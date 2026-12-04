@@ -31,7 +31,7 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 4. Buy one parent domain; set up wildcard DNS.
 5. Scaffold the golden template repo on the chosen stack: React Router v7 on Workers, D1 + Drizzle, Better Auth,
    Stripe test mode, shadcn/ui, Impeccable DESIGN.md.
-6. Write the scout brief format: problem, evidence, who pays, and a trademark flag (Pokémon names and art).
+6. ~~Write the scout brief format.~~ See `scout-brief.md`.
 
 Steps 3 and 4 are mine (accounts, money, keys). Build sessions do 5 and 6, and write the Terraform for me to apply.
 

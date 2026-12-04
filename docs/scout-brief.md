@@ -1,0 +1,104 @@
+# Scout brief format
+
+Each scout files one brief per idea. The critic ranks the briefs, I pick which ideas get a landing-page test, and the test's
+results are written back into the brief. Gate 1 asks whether the critic's picks match real signups, so every brief
+records a prediction before the test and the result after it.
+
+Briefs live in `briefs/` as `YYYY-MM-DD-<slug>.md`, one file per idea. A scout never edits another scout's brief. The
+critic adds only its own section, and the results section is filled in after the test.
+
+## Rules for scouts
+
+- **Evidence over opinion.** Every claim links to a source (a forum thread, search volume, a marketplace listing, a
+  review). A brief whose evidence is only the scout's own reasoning is rejected.
+- **Quote, don't paraphrase,** when the evidence is someone describing the problem. Keep quotes short and link them.
+- **No personal data.** Quote public posts without usernames or profile links beyond the post URL.
+- **Check before filing.** Search `briefs/` for the same problem. If one exists, add evidence to it in a new
+  `## More evidence` section instead of filing a duplicate.
+- **Flag, don't decide.** Trademark, legal and Rawmark-overlap questions are flagged for me; the scout doesn't settle
+  them.
+
+## Template
+
+Copy everything between the lines into a new file.
+
+---
+
+```markdown
+---
+id: YYYY-MM-DD-short-slug
+scout: <agent role and run id>
+niche: pokemon-collecting
+status: new            # new → shortlisted → testing → passed | dropped
+filed: YYYY-MM-DD
+---
+
+# <One line: who has the problem, and what it is>
+
+## Problem
+
+Two or three sentences. Who has it, when it happens, and what it costs them (time, money, missed cards, stress).
+
+## Evidence
+
+At least three independent sources. For each: link, date, and what it shows.
+
+| Source | Date | What it shows |
+|---|---|---|
+| <url> | YYYY-MM-DD | <short quote or number> |
+
+How often does it come up? Give a number if one exists (search volume, thread count, listing count) and say where it
+came from.
+
+## Who pays
+
+- **Buyer:** who would pay. Be specific: "players who buy sealed product to open" rather than "collectors".
+- **What they pay for it now:** money or time spent on today's workaround.
+- **Price guess:** one-time or subscription, and the amount. Say what it is based on.
+
+## What exists today
+
+The tools, spreadsheets, apps or services people use now, with links, and why they fall short. "Nothing exists" needs
+evidence of a search.
+
+## Smallest test
+
+The landing page that would test demand: the headline, the one action a visitor takes (join a waitlist, pre-order,
+answer one question), and where the traffic comes from (a subreddit, a Discord, a search ad).
+
+## Prediction
+
+Written before the test and never edited after it.
+
+- **Signup rate expected:** visitors → signups, as a percentage.
+- **Visitors needed:** how many before the result means anything.
+- **Confidence:** low | medium | high, and why.
+
+## Flags
+
+- [ ] **Trademark:** uses Pokémon names, logos, card images or set art in the product or its marketing.
+- [ ] **Rawmark overlap:** touches card grading, pricing or anything Rawmark already does.
+- [ ] **Legal or terms of service:** scrapes a site, handles money between users, or depends on a platform's API.
+- [ ] **Personal data:** stores anything beyond an email address.
+
+For each ticked box, say what triggers it.
+
+## Critic
+
+Filled in by the critic only.
+
+- **Score:** 1–10 for each: evidence, willingness to pay, ease of building from the template, risk (10 = least risk).
+- **Rank:** this brief's place in the current batch.
+- **Verdict:** test | hold | drop, with one sentence.
+
+## Results
+
+Filled in after the test.
+
+- **Dates run:**
+- **Visitors / signups / rate:**
+- **Matched prediction?** yes | no, and by how much.
+- **Decision (Zach, YYYY-MM-DD):** build | drop | retest.
+```
+
+---
