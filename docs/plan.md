@@ -24,13 +24,14 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 
 ## Day 1 steps
 
-1. Pick the first niche.
-2. Choose one stack and one host with a strong CLI/API.
+1. ~~Pick the first niche.~~ Pokémon collecting.
+2. ~~Choose one stack and one host with a strong CLI/API.~~ React Router v7 on Cloudflare Workers.
 3. Create a separate cloud org with budget alerts and scoped tokens; set up Anthropic workspaces and a CI service
    account with Terraform.
 4. Buy one parent domain; set up wildcard DNS.
-5. Scaffold the golden template repo: auth, database, Stripe test mode, shadcn/ui, Impeccable DESIGN.md.
-6. Write the scout brief format: problem, evidence, who pays.
+5. Scaffold the golden template repo on the chosen stack: React Router v7 on Workers, D1 + Drizzle, Better Auth,
+   Stripe test mode, shadcn/ui, Impeccable DESIGN.md.
+6. Write the scout brief format: problem, evidence, who pays, and a trademark flag (Pokémon names and art).
 
 Steps 3 and 4 are mine (accounts, money, keys). Build sessions do 5 and 6, and write the Terraform for me to apply.
 
@@ -68,12 +69,12 @@ Anthropic Terraform provider, beta 0.1.0.
 - Agents open PRs with a plan; I run `apply` for org-level changes.
 - Still through the Admin API: developer keys, invites, usage reports.
 
-## Open questions
+## Answered setup questions
 
-| Question | Board's guess | Notes |
-|---|---|---|
-| Which niche first? | Card grading / collectibles | Overlaps Rawmark. Decide whether that's on purpose (the lab feeds Rawmark) or pick a niche Rawmark doesn't cover. |
-| Hours per week? | About 5–8, evenings | Decides how many ideas can be approved. |
-| Which host for the template? | Vercel or Cloudflare | My other projects run on Hetzner + Cloudflare. For agent-made preview deploys on wildcard subdomains, Cloudflare is the easier fit, and the account exists. |
-| Which stack? | — | Keep Spring Boot + React (copied from Combpatible), or a JS stack that runs on the host itself? shadcn/ui and Cloudflare/Vercel lean JS. |
-| Repo layout? | — | The setup session suggested two repos: `app-lab` (Terraform, agent definitions, scout brief format, decisions log) and `app-template` (golden template, a GitHub template repo). This repo, `autonomy`, can be the lab repo. |
+Settled 2026-12-04; the reasons are in `decisions.md`.
+
+- Niche: Pokémon collecting.
+- Hours: 8 per week.
+- Host: Cloudflare.
+- Stack: React Router v7 on Workers, shadcn/ui, D1 + Drizzle, Better Auth, Stripe test mode.
+- Repos: this repo is the lab; the golden template gets its own template repo.
