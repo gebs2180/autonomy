@@ -25,12 +25,12 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 ## Day 1 steps
 
 1. ~~Pick the first niche.~~ Pokémon collecting.
-2. ~~Choose one stack and one host with a strong CLI/API.~~ React Router v7 on Cloudflare Workers.
+2. ~~Choose one stack and one host with a strong CLI/API.~~ React Router v8 on Cloudflare Workers.
 3. Create a separate cloud org with budget alerts and scoped tokens; set up Anthropic workspaces and a CI service
    account with Terraform.
 4. Buy one parent domain; set up wildcard DNS.
-5. Scaffold the golden template repo on the chosen stack: React Router v7 on Workers, D1 + Drizzle, Better Auth,
-   Stripe test mode, shadcn/ui, Impeccable DESIGN.md.
+5. ~~Scaffold the golden template repo.~~ `gebs2180/app-template` PR #1. Left for me: Stripe test checkout end to end,
+   a ruleset on `main` requiring its CI jobs, marking the repo as a template, and reviewing its proposed decisions.
 6. ~~Write the scout brief format.~~ See `scout-brief.md`.
 
 Steps 3 and 4 are mine (accounts, money, keys). Build sessions do 5 and 6, and write the Terraform for me to apply.
@@ -76,5 +76,5 @@ Settled 2026-12-04; the reasons are in `decisions.md`.
 - Niche: Pokémon collecting.
 - Hours: 8 per week.
 - Host: Cloudflare.
-- Stack: React Router v7 on Workers, shadcn/ui, D1 + Drizzle, Better Auth, Stripe test mode.
+- Stack: React Router v8 on Workers, shadcn/ui, D1 + Drizzle, Better Auth, Stripe test mode.
 - Repos: this repo is the lab; the golden template gets its own template repo.

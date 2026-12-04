@@ -2,7 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
-- **Stack:** React Router v7 on Cloudflare Workers; React + shadcn/ui + Tailwind; D1 through Drizzle; Better Auth inside
+- **React Router v8** (the successor to v7, and what Cloudflare's official template installs) instead of v7 (Zach,
+  2026-12-04).
+
+- **Stack:** React Router on Cloudflare Workers; React + shadcn/ui + Tailwind; D1 through Drizzle; Better Auth inside
   each app; R2, Queues and Cron Triggers for files and jobs; Stripe test mode. Apps that outgrow D1 move to Postgres
   through Hyperdrive (Neon or the existing Hetzner Postgres); apps that need heavy backend work can graduate to the
   Spring Boot setup on Hetzner. Rejected: Next.js through OpenNext (the adapter adds a deploy failure point, and Gate 2
