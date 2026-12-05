@@ -2,9 +2,22 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Template decisions approved**, as the build sessions proposed them, except the password minimum. The full list is
+  in `gebs2180/app-template`'s `CLAUDE.md` (Zach, 2026-12-04):
+  - Auth guards in every loader and action, enforced by a route-listing test; Better Auth called from the browser; rate
+    limits stored in D1.
+  - **Minimum password length 15**, not the proposed 12 (NIST SP 800-63B rev. 4, passwords as the only factor).
+  - Config validated on every request; live Stripe keys need both `APP_ENV=production` and `STRIPE_ALLOW_LIVE_KEYS`.
+  - Webhook idempotency through `stripe_event`, no downgrading a paid purchase, other apps' checkouts ignored through
+    `metadata.appUrl`.
+  - Look: shadcn `radix-vega`, Atkinson Hyperlegible Next, dark mode following the system.
+  - `@cloudflare/vitest-plugin`; exact pins; Dependabot with a 3-day cooldown; `secrets.required` in all environments.
+  - Held majors: TypeScript 7 (until typescript-eslint supports it), ESLint 10 (until eslint-plugin-jsx-a11y does);
+    `@types/node` follows the Node runtime major (24).
+- **`main` rulesets** on both repos: PRs required, no force pushes or deletions; `app-template` also requires
+  `typecheck`, `lint`, `test` and `build`. `autonomy` adds required checks once it has CI (Zach, 2026-12-04).
 - **React Router v8** (the successor to v7, and what Cloudflare's official template installs) instead of v7 (Zach,
   2026-12-04).
-
 - **Stack:** React Router on Cloudflare Workers; React + shadcn/ui + Tailwind; D1 through Drizzle; Better Auth inside
   each app; R2, Queues and Cron Triggers for files and jobs; Stripe test mode. Apps that outgrow D1 move to Postgres
   through Hyperdrive (Neon or the existing Hetzner Postgres); apps that need heavy backend work can graduate to the
