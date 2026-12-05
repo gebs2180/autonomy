@@ -1,0 +1,15 @@
+config:
+  default: true
+  # Docs wrap at 120 columns; tables and code blocks may run longer.
+  MD013:
+    line_length: 120
+    tables: false
+    code_blocks: false
+  # Kept light: style rules the docs don't follow on purpose.
+  MD032: false # lists straight after a bold label
+  MD034: false # bare URLs
+  MD036: false # bold labels used as small headings
+  MD060: false # compact table pipes
+ignores:
+  - "**/node_modules/**"
+  - "**/.terraform/**"

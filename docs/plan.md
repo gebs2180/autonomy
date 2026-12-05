@@ -109,6 +109,16 @@ Anthropic Terraform provider, beta 0.1.0.
 - Agents open PRs with a plan; I run `apply` for org-level changes.
 - Still through the Admin API: developer keys, invites, usage reports.
 
+Known gaps, found while writing `infra/anthropic/` (checked 2026-12-04; details in its README):
+
+- **Workspace spend limits through the API are early access.** The provider has `anthropic_beta_spend_limit`, but
+  Anthropic must enable workspace limits for the org. Interim: set them in the Console; Terraform takes them over
+  once enabled.
+- **An Admin API key can't manage service accounts or federation.** Apply with `ant auth login --scope org:admin`
+  instead, a short-lived sign-in. Workload identity itself works: GitHub Actions OIDC, keyless.
+- **No CI plan of org resources yet.** It would need an `org:admin` federation rule, which only the Console can
+  create and which can change anything in the org. CI runs `fmt` and `validate` only.
+
 ## Answered setup questions
 
 Settled 2026-12-04; the reasons are in `decisions.md`.
