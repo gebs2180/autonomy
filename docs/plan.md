@@ -15,6 +15,40 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 | 2 · Agents build | W7–W12 (Jan 15–Feb 25) | MVPs from the template; I approve ~1 in 20 ideas | **Gate 2, Feb 26**: 5 clean auto-deploys in a row |
 | 3 · Run | Feb 26 → | Ongoing ops + reports | — |
 
+## Gate 0 checklist (Dec 18: foundation ready)
+
+Gate 0 passes when every box is ticked, or when I waive a box with an entry in `decisions.md`. Phase 1 work (scouts,
+critic, pipeline) starts only after it passes.
+
+**Template and hosting**
+- [x] `app-template` on `main` with required checks, marked as a template, decisions recorded.
+- [x] Stripe test checkout passes locally.
+- [ ] Preview live at `template.autoshed.app`, and the smoke script passes against it.
+- [ ] On the live preview: sign-up with email confirmation, and a Stripe test checkout with its webhook recorded.
+- [ ] `docs/deploy.md` runbook followed end to end once, including one rollback.
+- [ ] `npm run new-app` tried once on a throwaway copy, and the copy deploys to its own subdomain, then is torn down.
+
+**Accounts and guardrails**
+- [x] Separate Cloudflare account on Workers Free; `autoshed.app` with wildcard DNS, DNSSEC, Full (strict) TLS.
+- [x] Deploy token scoped to the lab account and zone, with an expiry date. Rotation date noted here:
+      `__________`.
+- [x] Separate Autoshed Stripe account in test mode.
+- [ ] Resend: `autoshed.app` verified as a sending domain; a sending-only key in the preview environment.
+- [ ] GitHub secret scanning with push protection on both repos.
+
+**Agent infrastructure**
+- [ ] Anthropic organization or workspaces decided, and one workspace per agent role (scouts, critic, builders, ops)
+      created through Terraform, which I applied.
+- [ ] A spend limit on every workspace.
+- [ ] CI identity for agents uses workload identity, with no long-lived keys in GitHub.
+- [ ] `autonomy` has CI (at least `terraform fmt` and `validate`) and a ruleset that requires it.
+
+**Process**
+- [x] Scout brief format (`scout-brief.md`).
+- [ ] One example brief written by hand in `briefs/`, to calibrate the scouts and the critic.
+- [ ] Where the four day-one metrics are tracked (cost per idea, days to live, revenue share, manual fixes per deploy),
+      and how each is counted.
+
 ## Hosting autonomy (ramps alongside the phases)
 
 0. Golden template, one host, budget caps.
