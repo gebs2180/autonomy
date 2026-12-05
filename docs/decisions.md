@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Agent infrastructure Terraform** (`infra/anthropic/`, provider `anthropics/anthropic` 0.1.0 pinned exactly), as the
+  build session proposed (Zach, 2026-12-04):
+  - Apply after `ant auth login --profile admin --scope org:admin`, not with an Admin API key (Admin keys are refused
+    for service accounts and federation). Sign out after each apply.
+  - Workspace spend limits are set in the Console until Anthropic enables the spend-limit API preview, then handed to
+    Terraform (`manage_workspace_spend_limits = true`), after checking that plan's diff.
+  - One service account and GitHub OIDC federation rule per repository, `main` only, for push, schedule and manual
+    runs; pull requests get no token. Each new app repo needs its own account and rule.
+  - CI runs `fmt` and `validate` only. No CI `plan` until Phase 2 needs one, since it would need an org-admin identity.
+  - Hard cap on spend: prepaid credits with auto-reload off, so the lab can't spend more than was loaded.
 - **Separate Anthropic organization for the lab**, so the Terraform Admin API key, spend limits and bills can't
   touch Rawmark's or other projects' API use (Zach, 2026-12-04).
 - **Brand and parent domain: Autoshed, `autoshed.app`**, bought at Cloudflare's registrar. Apps live at
