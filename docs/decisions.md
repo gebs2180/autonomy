@@ -2,6 +2,8 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Separate Anthropic organization for the lab**, so the Terraform Admin API key, spend limits and bills can't
+  touch Rawmark's or other projects' API use (Zach, 2026-12-04).
 - **Brand and parent domain: Autoshed, `autoshed.app`**, bought at Cloudflare's registrar. Apps live at
   `<app>.autoshed.app`. A web trademark screen found no AUTOSHED mark; the nearest sound-alike is Autodesk, judged low
   risk. Rejected: pilotkiln and the other kiln names (KILN is used in software), batchloft, ovenlab (Zach, 2026-12-04).
