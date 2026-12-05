@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Metrics** live in `docs/metrics.md`, one row per idea, updated by PR. Cost per idea is cash spent on that idea
+  only, with my hours logged separately. Days to live run from my build decision to the first passing smoke test.
+  Any human change during an agent deploy counts as a manual fix (Zach, 2026-12-04).
 - **Agent infrastructure Terraform** (`infra/anthropic/`, provider `anthropics/anthropic` 0.1.0 pinned exactly), as the
   build session proposed (Zach, 2026-12-04):
   - Apply after `ant auth login --profile admin --scope org:admin`, not with an Admin API key (Admin keys are refused
