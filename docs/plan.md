@@ -26,7 +26,8 @@ critic, pipeline) starts only after it passes.
 - [x] Preview live at `template.autoshed.app`, and the smoke script passes against it.
 - [x] On the live preview: sign-up with email confirmation, and a Stripe test checkout with its webhook recorded.
 - [ ] `docs/deploy.md` runbook followed end to end once (done 2026-12-04), including one rollback (not yet).
-- [ ] `npm run new-app` tried once on a throwaway copy, and the copy deploys to its own subdomain, then is torn down.
+- [x] `npm run new-app` tried once on a throwaway copy, and the copy deploys to its own subdomain, then is torn down
+      (`dryrun.autoshed.app`, 2026-12-04; fixes in app-template #15).
 
 **Accounts and guardrails**
 - [x] Separate Cloudflare account on Workers Free; `autoshed.app` with wildcard DNS, DNSSEC, Full (strict) TLS.
