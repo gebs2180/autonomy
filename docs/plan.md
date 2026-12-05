@@ -23,9 +23,9 @@ critic, pipeline) starts only after it passes.
 **Template and hosting**
 - [x] `app-template` on `main` with required checks, marked as a template, decisions recorded.
 - [x] Stripe test checkout passes locally.
-- [ ] Preview live at `template.autoshed.app`, and the smoke script passes against it.
-- [ ] On the live preview: sign-up with email confirmation, and a Stripe test checkout with its webhook recorded.
-- [ ] `docs/deploy.md` runbook followed end to end once, including one rollback.
+- [x] Preview live at `template.autoshed.app`, and the smoke script passes against it.
+- [x] On the live preview: sign-up with email confirmation, and a Stripe test checkout with its webhook recorded.
+- [ ] `docs/deploy.md` runbook followed end to end once (done 2026-12-04), including one rollback (not yet).
 - [ ] `npm run new-app` tried once on a throwaway copy, and the copy deploys to its own subdomain, then is torn down.
 
 **Accounts and guardrails**
@@ -33,7 +33,7 @@ critic, pipeline) starts only after it passes.
 - [x] Deploy token scoped to the lab account and zone, with an expiry date. Rotation date noted here:
       `__________`.
 - [x] Separate Autoshed Stripe account in test mode.
-- [ ] Resend: `autoshed.app` verified as a sending domain; a sending-only key in the preview environment.
+- [x] Resend: `autoshed.app` verified as a sending domain; a sending-only key in the preview environment.
 - [ ] GitHub secret scanning with push protection on both repos.
 
 **Agent infrastructure**
@@ -42,7 +42,7 @@ critic, pipeline) starts only after it passes.
 - [ ] A spend limit on every workspace (in the Console for now).
 - [ ] Prepaid credits with auto-reload off, as the hard cap on the lab's Anthropic spend.
 - [ ] CI identity for agents uses workload identity, with no long-lived keys in GitHub.
-- [ ] `autonomy` has CI (at least `terraform fmt` and `validate`) and a ruleset that requires it.
+- [x] `autonomy` has CI (at least `terraform fmt` and `validate`) and a ruleset that requires it.
 
 **Process**
 - [x] Scout brief format (`scout-brief.md`).
