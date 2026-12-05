@@ -70,12 +70,6 @@ critic, pipeline) starts only after it passes.
 
 Steps 3 and 4 are mine (accounts, money, keys). Build sessions do 5 and 6, and write the Terraform for me to apply.
 
-## Open decisions
-
-- **Stripe Managed Payments** (Stripe as merchant of record, handling sales tax and VAT) is on by default in the new
-  Stripe account. It is off in test mode for now. Decide before any app takes real payments; either way, products
-  need a tax code.
-
 ## Always mine (human gate)
 
 - Money: Stripe, billing, spend caps.
