@@ -39,7 +39,8 @@ critic, pipeline) starts only after it passes.
 **Agent infrastructure**
 - [ ] Anthropic organization or workspaces decided, and one workspace per agent role (scouts, critic, builders, ops)
       created through Terraform, which I applied.
-- [ ] A spend limit on every workspace.
+- [ ] A spend limit on every workspace (in the Console for now).
+- [ ] Prepaid credits with auto-reload off, as the hard cap on the lab's Anthropic spend.
 - [ ] CI identity for agents uses workload identity, with no long-lived keys in GitHub.
 - [ ] `autonomy` has CI (at least `terraform fmt` and `validate`) and a ruleset that requires it.
 
