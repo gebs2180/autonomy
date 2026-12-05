@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Brand and parent domain: Autoshed, `autoshed.app`**, bought at Cloudflare's registrar. Apps live at
+  `<app>.autoshed.app`. A web trademark screen found no AUTOSHED mark; the nearest sound-alike is Autodesk, judged low
+  risk. Rejected: pilotkiln and the other kiln names (KILN is used in software), batchloft, ovenlab (Zach, 2026-12-04).
 - **Template decisions approved**, as the build sessions proposed them, except the password minimum. The full list is
   in `gebs2180/app-template`'s `CLAUDE.md` (Zach, 2026-12-04):
   - Auth guards in every loader and action, enforced by a route-listing test; Better Auth called from the browser; rate

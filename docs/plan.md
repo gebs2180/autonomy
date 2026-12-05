@@ -28,7 +28,7 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 2. ~~Choose one stack and one host with a strong CLI/API.~~ React Router v8 on Cloudflare Workers.
 3. Create a separate cloud org with budget alerts and scoped tokens; set up Anthropic workspaces and a CI service
    account with Terraform.
-4. Buy one parent domain; set up wildcard DNS.
+4. ~~Buy one parent domain~~ `autoshed.app`; set up wildcard DNS.
 5. ~~Scaffold the golden template repo.~~ `gebs2180/app-template` PR #1. Left for me: Stripe test checkout end to end,
    a ruleset on `main` requiring its CI jobs, marking the repo as a template, and reviewing its proposed decisions.
 6. ~~Write the scout brief format.~~ See `scout-brief.md`.
