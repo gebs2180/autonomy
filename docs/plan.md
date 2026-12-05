@@ -47,8 +47,7 @@ critic, pipeline) starts only after it passes.
 **Process**
 - [x] Scout brief format (`scout-brief.md`).
 - [ ] One example brief written by hand in `briefs/`, to calibrate the scouts and the critic.
-- [ ] Where the four day-one metrics are tracked (cost per idea, days to live, revenue share, manual fixes per deploy),
-      and how each is counted.
+- [x] Where the four day-one metrics are tracked, and how each is counted: `metrics.md`.
 
 ## Hosting autonomy (ramps alongside the phases)
 
