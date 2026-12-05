@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Stripe Managed Payments for every digital app that takes real payments**, from the first paid MVPs (about February
+  2027). The template sets `managed_payments[enabled]` explicitly on each Checkout session, on by default, with
+  product tax code `txcd_10103000` (personal) or `txcd_10103001` (business). We accept the extra 3.5% (about $35 per
+  $1,000) instead of registering for and filing US sales tax and EU/UK VAT. Apps that don't qualify (physical goods,
+  services, marketplaces) don't launch without a separate tax decision. Before the first live sale: confirm the
+  account's eligibility and refund settings, pass a test-mode checkout with it on, and have the template revoke
+  access on refund. Revisit at $3,000 monthly revenue (Zach, 2026-12-05).
 - **Metrics** live in `docs/metrics.md`, one row per idea, updated by PR. Cost per idea is cash spent on that idea
   only, with my hours logged separately. Days to live run from my build decision to the first passing smoke test.
   Any human change during an agent deploy counts as a manual fix (Zach, 2026-12-04).
