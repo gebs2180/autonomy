@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+
+  # The Anthropic provider is in beta and pinned exactly; review every bump against its changelog.
+  - package-ecosystem: terraform
+    directory: /infra/anthropic
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3

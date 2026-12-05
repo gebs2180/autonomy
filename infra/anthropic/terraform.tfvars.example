@@ -1,0 +1,23 @@
+# Copy to terraform.tfvars (gitignored) and fill in. Nothing here is a secret, but the repo is public,
+# so IDs stay out of git.
+
+organization_id = "00000000-0000-0000-0000-000000000000"
+
+# gh api repos/gebs2180/autonomy --jq '.id, .owner.id'
+# gh api repos/gebs2180/app-template --jq .id
+github_repository_owner_id = "000000000"
+github_repository_ids = {
+  autonomy     = "000000000"
+  app-template = "000000000"
+}
+
+# Whole US dollars per month. Zach sets the final numbers.
+workspace_monthly_spend_limit_usd = {
+  scouts   = 20
+  critic   = 10
+  builders = 25
+  ops      = 5
+}
+
+# Leave false until Anthropic enables workspace spend limits through the API for the org.
+manage_workspace_spend_limits = false
