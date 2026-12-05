@@ -26,14 +26,20 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 
 1. ~~Pick the first niche.~~ Pokémon collecting.
 2. ~~Choose one stack and one host with a strong CLI/API.~~ React Router v8 on Cloudflare Workers.
-3. Create a separate cloud org with budget alerts and scoped tokens; set up Anthropic workspaces and a CI service
-   account with Terraform.
-4. ~~Buy one parent domain~~ `autoshed.app`; set up wildcard DNS.
-5. ~~Scaffold the golden template repo.~~ `gebs2180/app-template` PR #1. Left for me: Stripe test checkout end to end,
-   a ruleset on `main` requiring its CI jobs, marking the repo as a template, and reviewing its proposed decisions.
+3. ~~Separate Cloudflare account and scoped deploy token~~ (Workers Free plan, so no overage bills; budget alerts
+   once on Workers Paid). Still to do: Anthropic workspaces and a CI service account with Terraform.
+4. ~~Buy one parent domain; set up wildcard DNS.~~ `autoshed.app`: wildcard `*` record, DNSSEC, Full (strict) TLS.
+5. ~~Scaffold the golden template repo.~~ `gebs2180/app-template`: rulesets, template flag and decisions done; Stripe
+   test checkout passed locally on a separate Autoshed Stripe account (2026-12-04).
 6. ~~Write the scout brief format.~~ See `scout-brief.md`.
 
 Steps 3 and 4 are mine (accounts, money, keys). Build sessions do 5 and 6, and write the Terraform for me to apply.
+
+## Open decisions
+
+- **Stripe Managed Payments** (Stripe as merchant of record, handling sales tax and VAT) is on by default in the new
+  Stripe account. It is off in test mode for now. Decide before any app takes real payments; either way, products
+  need a tax code.
 
 ## Always mine (human gate)
 
