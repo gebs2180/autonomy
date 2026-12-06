@@ -105,7 +105,9 @@ Written before the test and never edited after it.
 - **Rawmark overlap (not ticked):** no grading, pricing or card data.
 - **Legal:** a drawing for the right to buy may fall under raffle, lottery or sweepstakes law, which differs by
   place, especially if entry ever costs money or requires a purchase. The first version should take no entry fee or
-  payment, but that doesn't settle the question. Ad platforms may also have rules about drawings.
+  payment, but that doesn't settle the question. Ad platforms may also have rules about drawings. Follow-up research
+  (2026-12-05) found the free model very likely lawful in the US, and listed guardrails and questions for a lawyer:
+  [counterlot-drawing-law.md](../docs/research/counterlot-drawing-law.md).
 - **Personal data:** entrants' names and contact details, probably a phone number to limit duplicates, and possibly
   an ID check at pickup. Some entrants will be children.
 
