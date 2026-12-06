@@ -2,6 +2,8 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Phase 1 prep before Gate 0:** sessions may draft Phase 1 material (agent prompts, rubrics, hand-researched briefs)
+  before Gate 0 passes, as long as nothing runs on its own and no Terraform is applied (Zach, 2026-12-05).
 - **Avoid anything that needs a lawyer.** Legal fees would likely cost more than any setup or API spend in the lab, so
   ideas and features are designed to stay inside patterns that are clearly lawful without counsel. A feature that would
   need a lawyer is dropped or redesigned, not built. The critic scores an idea that can't launch without one as high

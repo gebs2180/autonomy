@@ -1,0 +1,64 @@
+# Agents
+
+Prompts and settings for the lab's Phase 1 agents, written as markdown so they can be wired into Terraform later
+(`anthropic_beta_agent` and related resources, provider `anthropics/anthropic` 0.1.0; see `infra/anthropic/README.md`).
+**Nothing here runs.** There is no workflow, schedule or Terraform for these agents yet, and Phase 1 starts only after
+Gate 0 passes (`docs/plan.md`). Drafting them early is allowed by the 2026-12-05 decision "Phase 1 prep before Gate 0".
+
+| Agent | File | Workspace | Job |
+|---|---|---|---|
+| Scout | [`scout.md`](scout.md) | `scouts` | Researches one niche and files briefs. |
+| Critic | [`critic.md`](critic.md) | `critic` | Scores and ranks a batch of briefs. |
+
+The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are not drafted.
+
+## Scout
+
+- **Input:** a niche (today `pokemon-collecting`), a run id, a cost budget in USD, and the repo checkout (`docs/scout-brief.md`,
+  `briefs/`).
+- **Output:** one PR with 0–3 new files `briefs/YYYY-MM-DD-<slug>.md` in the `docs/scout-brief.md` format, with
+  status `new`, and a PR body listing every candidate it screened and why it dropped the rest.
+- **Limits:** hard filters (no grading, pricing or anything Rawmark does; nothing that needs a lawyer; no Pokémon names,
+  logos or card art; at least three independent sources) and "flag, don't decide" on every legal, trademark and
+  overlap question. It screens up to 12 candidates, researches 5 and writes up at most 3.
+- **Tools:** web search, web fetch, read and write repo files, `git` and `gh` for a branch and a PR.
+
+## Critic
+
+- **Input:** a batch of briefs (named, or all with an empty Critic section), a run id and a cost budget.
+- **Output:** one PR that changes only the Critic sections of those briefs: four scores from 1 to 10 (evidence,
+  willingness to pay, ease of building from the template, risk), a rank, and a verdict (test | hold | drop) with one
+  sentence. Also a PR body with the scores in a table and any sources that failed its spot-checks.
+- **Limits:** it never edits a brief outside its Critic section and never changes status. An idea that can't launch
+  without a lawyer scores 3 or lower on risk (the rubric in `critic.md` defines that precisely).
+- **Tools:** read and edit repo files, web fetch (to spot-check sources), `git` and `gh`. No web search.
+
+## What stays human
+
+- **Zach picks which ideas get tested and built.** Agents file and advise; the critic's verdicts are advice, and he may
+  overrule them. Nothing moves a brief past `new` except him.
+- Scout and critic PRs are reviewed and merged by Zach. The agents don't enable auto-merge.
+- Money, accounts, spend limits, domains, legal and launch approval stay his, as in `docs/plan.md`.
+- Outreach, ad spend and posting are his. The agents contact no one.
+- Gate 1 (Jan 15) checks the critic's picks against real landing-page signups. The rubric changes only by a decision in
+  `docs/decisions.md`, so the scores stay comparable across the test.
+
+## Left for the Terraform step
+
+1. Gate 0's agent-infrastructure boxes: Zach applies `infra/anthropic/` (workspaces `scouts` and `critic`), sets
+   workspace spend limits in the Console, and loads prepaid credits with auto-reload off.
+2. **Set the `$TBD` cost budgets** in `scout.md` and `critic.md`, and the same numbers as workspace spend limits.
+3. Choose models for each agent, and check what `anthropic_beta_agent`, `anthropic_beta_environment` and friends can
+   express: system prompt from these files, the tool list, and a repo checkout. None of this is verified yet.
+4. **How agents get GitHub write access.** The federation rule in `infra/anthropic/` gives a short-lived Anthropic
+   token, not a GitHub one. Pushing a branch and opening a PR needs a GitHub credential, and the lab rule is no
+   long-lived keys. Options to decide (Zach's call): the workflow's own `GITHUB_TOKEN` with `contents` and
+   `pull-requests` write permission on a `workflow_dispatch` run, or a GitHub App with short-lived tokens. The federation
+   rules allow only `push`, `schedule` and `workflow_dispatch` on `main`, so a manual dispatch fits.
+5. The workflows that start each agent (manual first), added only after Gate 0 passes. Each run needs the run id and
+   budget in its task message.
+6. Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited the example
+   brief. Decide whether a search or fetch tool with better coverage is needed.
+7. Re-check the critic's calibration against the example brief after any change to either prompt, and again with the
+   first real briefs.
+8. Add a `briefs/` check to CI if useful (front matter present, a Critic section untouched by scouts). Not drafted.
