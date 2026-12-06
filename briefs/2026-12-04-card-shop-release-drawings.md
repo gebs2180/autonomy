@@ -113,11 +113,16 @@ Written before the test and never edited after it.
 
 ## Critic
 
-Filled in by the critic only.
+Hand-scored by Zach (2026-12-05) as the reference for calibrating the critic agent.
 
-- **Score:** 1–10 for each: evidence, willingness to pay, ease of building from the template, risk (10 = least risk).
-- **Rank:** this brief's place in the current batch.
-- **Verdict:** test | hold | drop, with one sentence.
+- **Score:** evidence 5, willingness to pay 3, ease of building from the template 8, risk 7.
+  - Evidence: the scalper problem is well reported, but no shop has asked for software.
+  - Willingness to pay: nothing shows a card shop paying for a tool like this.
+  - Ease: a form, a random draw and an admin page.
+  - Risk: assumes the free model only, with the guardrails in
+    [counterlot-drawing-law.md](../docs/research/counterlot-drawing-law.md).
+- **Rank:** 1 of 1 (no batch yet).
+- **Verdict:** test. It's cheap to check, and the waitlist page is already built.
 
 ## Results
 

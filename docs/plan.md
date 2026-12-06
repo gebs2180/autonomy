@@ -49,7 +49,8 @@ critic, pipeline) starts only after it passes.
 
 **Process**
 - [x] Scout brief format (`scout-brief.md`).
-- [ ] One example brief written by hand in `briefs/`, to calibrate the scouts and the critic.
+- [x] One example brief written by hand in `briefs/`, to calibrate the scouts and the critic
+      (`2026-12-04-card-shop-release-drawings.md`, reviewed and hand-scored by Zach, 2026-12-05).
 - [x] Where the four day-one metrics are tracked, and how each is counted: `metrics.md`.
 
 ## Hosting autonomy (ramps alongside the phases)
