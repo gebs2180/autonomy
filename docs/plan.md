@@ -35,7 +35,8 @@ critic, pipeline) starts only after it passes.
       `__________`.
 - [x] Separate Autoshed Stripe account in test mode.
 - [x] Resend: `autoshed.app` verified as a sending domain; a sending-only key in the preview environment.
-- [ ] GitHub secret scanning with push protection on both repos.
+- [x] GitHub secret scanning with push protection on both repos (on for `autonomy`, `app-template` and `counterlot`,
+      checked 2026-12-05).
 
 **Agent infrastructure**
 - [ ] Anthropic organization or workspaces decided, and one workspace per agent role (scouts, critic, builders, ops)
