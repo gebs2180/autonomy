@@ -25,7 +25,8 @@ critic, pipeline) starts only after it passes.
 - [x] Stripe test checkout passes locally.
 - [x] Preview live at `template.autoshed.app`, and the smoke script passes against it.
 - [x] On the live preview: sign-up with email confirmation, and a Stripe test checkout with its webhook recorded.
-- [ ] `docs/deploy.md` runbook followed end to end once (done 2026-12-04), including one rollback (not yet).
+- [x] `docs/deploy.md` runbook followed end to end once (done 2026-12-04), including one rollback (2026-12-05: rolled
+      the preview back to `ef364aac`, smoke test passed, redeployed `main` at `ebbf1f6`, smoke test passed).
 - [x] `npm run new-app` tried once on a throwaway copy, and the copy deploys to its own subdomain, then is torn down
       (`dryrun.autoshed.app`, 2026-12-04; fixes in app-template #15).
 
