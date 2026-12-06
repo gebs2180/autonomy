@@ -6,7 +6,7 @@ status: new
 filed: 2026-12-06
 ---
 
-# Card shops that buy collections juggle walk-ins, phone calls and emails because a lot's size decides how long the visit takes
+# Card shops that buy collections juggle walk-ins, calls and emails because lot size decides the visit length
 
 ## Problem
 
