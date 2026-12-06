@@ -6,8 +6,8 @@ Newest first. Each entry says who decided and when.
   `briefs/2026-12-04-card-shop-release-drawings.md`. Approved as the build session built it, with two changes (Zach,
   2026-12-05):
   1. **Name: Counterlot.** It names the difference (pickup at the counter) and isn't tied to Pokémon. counterlot.com was
-     unregistered and a web trademark screen found no conflict on 2026-12-05. A USPTO search is still due before
-     launch. Rejected: Drawstub, Fairstraw.
+     unregistered and a web trademark screen found no conflict on 2026-12-05. Zach's USPTO search found no
+     conflict (2026-12-05). Rejected: Drawstub, Fairstraw.
   2. **Price shown: $9.99 a month**, first drawing free, customers never pay to enter. Changed from the brief's $19
      guess, which was its weakest number.
   3. **Privacy wording** states exactly what is stored and why, and promises: "If we decide not to build it, we delete
