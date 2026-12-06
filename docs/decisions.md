@@ -2,6 +2,32 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Counterlot demand test** (`gebs2180/counterlot`, preview at `counterlot.autoshed.app`), from
+  `briefs/2026-12-04-card-shop-release-drawings.md`. Approved as the build session built it, with two changes (Zach,
+  2026-12-05):
+  1. **Name: Counterlot.** It names the difference (pickup at the counter) and isn't tied to Pokémon. counterlot.com was
+     unregistered and a web trademark screen found no conflict on 2026-12-05. A USPTO search is still due before
+     launch. Rejected: Drawstub, Fairstraw.
+  2. **Price shown: $9.99 a month**, first drawing free, customers never pay to enter. Changed from the brief's $19
+     guess, which was its weakest number.
+  3. **Privacy wording** states exactly what is stored and why, and promises: "If we decide not to build it, we delete
+     the list." That promise must be kept. Deletion requests go to `privacy@autoshed.app`, which has no mail routing
+     yet: it must receive mail before launch.
+  4. **Only the shop email is required**; shop name and city are optional. The "How did you sell your last hot
+     release?" question is removed, since a signup already gives what the test needs. This drops the brief's one
+     question.
+  5. **Sources are bucketed** as `ads`, `direct-note`, none or `other`, so visitors can't create rows. The search ad uses
+     `utm_source=ads` and Zach's notes to shops use `utm_source=direct-note`, exactly.
+  6. **Page views, not unique visitors**: home-page loads per UTC day and source, with no cookies; bots, prefetches and
+     signed-in visits are excluded. For the brief's "3% of visitors" prediction, visitors are the ad platform's click
+     count, with page views as a cross-check.
+  7. **Spam protection**: Cloudflare Turnstile, a hidden honeypot field, 10 tries per hour per network (keyed hash, IPv6
+     by /64) and 100 per hour in total.
+  8. **Admin access**: owner-only `/admin`, for a confirmed account listed in the `ADMIN_EMAILS` Worker secret, created
+     with `npm run admin:create`. Public sign-up and checkout are off for the test.
+  9. **Page claims**, stated as plans: "one entry per verified person" and winners drawn at random in a way shops and
+     customers can check. The brief's legal flags (raffle or sweepstakes law, ad-platform rules on drawings) are not
+     settled by this and come before any ads.
 - **Stripe Managed Payments for every digital app that takes real payments**, from the first paid MVPs (about February
   2027). The template sets `managed_payments[enabled]` explicitly on each Checkout session, on by default, with
   product tax code `txcd_10103000` (personal) or `txcd_10103001` (business). We accept the extra 3.5% (about $35 per
