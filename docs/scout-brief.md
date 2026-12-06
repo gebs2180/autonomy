@@ -88,6 +88,7 @@ For each ticked box, say what triggers it.
 Filled in by the critic only.
 
 - **Score:** 1–10 for each: evidence, willingness to pay, ease of building from the template, risk (10 = least risk).
+  An idea that can't launch without a lawyer scores 3 or lower on risk.
 - **Rank:** this brief's place in the current batch.
 - **Verdict:** test | hold | drop, with one sentence.
 
