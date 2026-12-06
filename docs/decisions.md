@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Avoid anything that needs a lawyer.** Legal fees would likely cost more than any setup or API spend in the lab, so
+  ideas and features are designed to stay inside patterns that are clearly lawful without counsel. A feature that would
+  need a lawyer is dropped or redesigned, not built. The critic scores an idea that can't launch without one as high
+  risk. For Counterlot, the product enforces the free model in code: no entry fees, deposits, card holds, purchase-linked
+  or bonus entries. It also builds in the guardrails from `docs/research/counterlot-drawing-law.md`: official rules
+  naming the shop as sponsor, an 18+ default, NY, FL and RI excluded by default, and "drawing" wording, never "raffle"
+  (Zach, 2026-12-05).
 - **Counterlot demand test** (`gebs2180/counterlot`, preview at `counterlot.autoshed.app`), from
   `briefs/2026-12-04-card-shop-release-drawings.md`. Approved as the build session built it, with two changes (Zach,
   2026-12-05):
