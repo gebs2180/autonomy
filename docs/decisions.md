@@ -2,6 +2,17 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Gate 1 measures each test against its own success measure**, not signups alone. The measure is written down
+  before a test starts: signups per visitor for a landing page, shops that ran a real drawing for Counterlot. Gate 1
+  passes when the critic's picks match those results. Phase 1 started early, on 2026-12-06, after Gate 0 passed
+  (Zach, 2026-12-06).
+- **Counterlot outreach prediction, fixed before the first note:** of 16 Columbus shops, about 5 reply, 3 sign up and
+  1–2 run a real drawing, at low confidence. The result is read after every shop has been contacted, one follow-up
+  has been sent, 14 days have passed, and each signed-up shop's release date has passed (Zach, 2026-12-06).
+- **Ohio "conducts" question accepted without a lawyer.** Ohio's ban on schemes of chance needs something of value
+  paid to enter. Counterlot's code makes paid, deposit and purchase-linked entry impossible, so a free drawing is at
+  most a lawful sweepstakes under R.C. 2915.01. If paid or purchase-linked entry is ever proposed, this must be
+  decided again (Zach, 2026-12-06).
 - **Counterlot: build first, outreach instead of ads.** An exception for Counterlot, not a new lab rule: most ideas are
   still tested with a page first (Zach, 2026-12-06).
   - Build a first working version before any demand result. Shops are unlikely to join a waitlist for a product that

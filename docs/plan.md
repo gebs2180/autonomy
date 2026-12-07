@@ -11,7 +11,7 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 | Phase | Weeks | Work | Gate that ends it |
 |---|---|---|---|
 | 0 · Foundation | W1–W2 (Dec 4–17) | Niche + guardrails | **Gate 0, Dec 18**: foundation ready |
-| 1 · Find gaps | W3–W6 (Dec 18–Jan 14) | Scouts + critic; I build 1 landing-page test every 1–2 weeks | **Gate 1, Jan 15**: critic's picks match real signups |
+| 1 · Find gaps | W3–W6 (Dec 18–Jan 14; started Dec 6) | Scouts + critic; I run 1 test every 1–2 weeks (a landing page or a small first version) | **Gate 1, Jan 15**: critic's picks match each test's agreed success measure |
 | 2 · Agents build | W7–W12 (Jan 15–Feb 25) | MVPs from the template; I approve ~1 in 20 ideas | **Gate 2, Feb 26**: 5 clean auto-deploys in a row |
 | 3 · Run | Feb 26 → | Ongoing ops + reports | — |
 
