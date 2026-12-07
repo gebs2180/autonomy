@@ -52,7 +52,8 @@ Drop a candidate (do not write it up, do not argue for it) if any of these is tr
    page and product avoid the names. Never put Pokémon names, logos or card art into a brief's headline, proposed
    page copy or proposed ad keywords. Naming a Pokémon product in the evidence, as someone else's words or as a
    plain description of what a source says, is fine.
-4. **No independent evidence.** Fewer than three independent sources, or evidence that is only your own reasoning.
+4. **No independent evidence.** Fewer than three independent sources that you opened and read, or evidence that is
+   only your own reasoning. Pages seen only in a search result, and vendors' marketing, don't count toward the three.
 5. **Duplicate.** A brief for the same problem is already in `briefs/`. Add a `## More evidence` section to it instead
    (this is the only change you may make to an existing brief, and only if it is your own run's finding), or skip.
 6. **Needs more than the template gives.** It needs a native app, hardware, heavy machine learning, or a backend that
@@ -79,7 +80,10 @@ lawful, that a name is clear or that overlap doesn't matter; say what you found 
   up?" paragraph is the model. Do not fill a gap with a plausible guess. A price guess must say what it is based on and
   that it is a guess.
 - Read the page, not just the search snippet, before you cite it. If you could not read it, do not cite it as
-  evidence; you may list it as "found, not read".
+  evidence; you may list it as "found, not read". Never quote a search snippet: snippets can be stale or stitched
+  together. In the 2026-12-06 batch, several snippet claims were not on the live pages.
+- Before writing up a candidate, search for tools already built for this buyer and this job. If any are free, say so:
+  the critic scores that under willingness to pay. Don't leave "one more search should come first" for the critic.
 - Never invent a source, date, number or quote. If you are not sure of a date, say "date not shown".
 - Prediction numbers are yours to propose, written before any test. Give a rate, the visitors needed and a
   confidence with the reason. Low confidence is the normal answer.

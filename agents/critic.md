@@ -62,6 +62,11 @@ discriminating.
 
 A problem shown to exist is not a demand shown to exist. Cap evidence at 5 when only the problem is evidenced.
 
+A practice shown to exist is not a problem. If the sources only show buyers doing something by hand (a form, a
+booking site, a rule on a page) and nobody describes it as a pain, cap evidence at 3. Posts by sellers of a fix
+(vendors' guides, comparisons, "best software" lists) don't count as independent sources. Neither do pages the scout
+only saw in a search result.
+
 ### Willingness to pay (will this buyer pay, and enough to matter)
 
 | Score | Anchor |
@@ -71,6 +76,10 @@ A problem shown to exist is not a demand shown to exist. Cap evidence at 5 when 
 | 5–6 | Paid tools exist for a nearby buyer group, and the guess sits sensibly among them; nothing shows this group paying. |
 | 3–4 | Adjacent tools exist but no evidence this buyer pays; free workarounds look adequate; the price guess is admitted to be weak. |
 | 1–2 | Free alternatives that fully work, or buyers who are known not to pay; or no price basis at all. |
+
+Competition belongs here, not in risk. Free tools built for this buyer and this job put willingness to pay at 1–2.
+A buyer paying for a general tool (a booking site, a form builder) that wasn't built for this job counts as no more
+than 3.
 
 ### Ease of building from the template (small React Router app on Cloudflare Workers, D1, Better Auth, Stripe test mode, Resend email)
 
@@ -83,6 +92,10 @@ A problem shown to exist is not a demand shown to exist. Cap evidence at 5 when 
 | 1–2 | Needs a native app, hardware, machine learning the template can't run, or a regulated integration. |
 
 ### Risk (10 = least risk). Covers legal, trademark, Rawmark overlap, platform and data risk.
+
+Risk is about harm and exposure (legal, trademark, personal data, platform dependence), not about how many rivals
+exist. Score competition under willingness to pay. Personal data counts: storing children's details or photos of what
+people own scores lower than storing business contacts.
 
 | Score | Anchor |
 |---|---|
@@ -109,11 +122,13 @@ level, break the tie by the one that is cheaper to test and say so.
 
 ## Verdict
 
-- **test:** evidence at least 4, willingness to pay at least 3, risk at least 5, and ranked in the top third of the
-  batch (at least one brief per batch may be test if it clears the bars). One sentence on why it's worth a landing page
+- **test:** evidence at least 4, willingness to pay at least 3, evidence + willingness to pay at least 8, risk at least
+  5, no open "one more search should come first" note from the scout, and ranked in the top third of the batch (at
+  least one brief per batch may be test if it clears the bars). One sentence on why it's worth a landing page
   and what the page should settle.
 - **hold:** promising but missing one thing a scout could find (a second buyer group, a price, a source that
-  couldn't be read) or lower ranked than the testing capacity. Say what is missing.
+  couldn't be read, a search the scout said should come first) or lower ranked than the testing capacity. Say what
+  is missing.
 - **drop:** risk 3 or lower, evidence 3 or lower, a duplicate of another brief, a hard filter from the scout prompt that
   the scout missed (grading, pricing, Rawmark overlap, Pokémon names or art needed, needs a lawyer), or failed
   spot-checks. Say which.
@@ -144,3 +159,18 @@ The rubric was checked against the one hand-scored brief (`briefs/2026-12-04-car
 evidence 5, willingness to pay 3, ease 8, risk 7, verdict test). The comparison, and the one anchor changed because of
 it, are in the PR that added this file. Re-run the comparison whenever the rubric changes, and again after Gate 1 with
 real results.
+
+**Blind run, 2026-12-06,** on the three `2026-12-06-*` briefs. Zach and the critic each scored without seeing the
+other's scores. Scores are evidence / willingness to pay / ease / risk.
+
+| Brief | Zach | Critic (old rubric) |
+|---|---|---|
+| Collection-buying appointments | 3 / 3 / 8 / 8, hold | 4 / 5 / 6 / 6, test |
+| Card-show table waitlist | 1 / 1 / 8 / 6, drop | 4 / 2 / 7 / 8, hold |
+| Prerelease seat waitlist | 2 / 2 / 8 / 9, drop | 2 / 3 / 7 / 6, drop |
+
+Both ranked appointments first. The critic was softer on evidence and willingness to pay, and its bar for test was
+too low, so the anchors and the verdict bar above were tightened (Zach, 2026-12-07). Zach's risk scores weighed
+competition. He agreed risk should mean legal and personal-data exposure, with competition scored under willingness
+to pay. Re-scored with the new anchors, the critic would give appointments evidence 3 and willingness to pay 3, which
+means hold. The card-show waitlist would get evidence 3 and willingness to pay 1–2, which means drop.
