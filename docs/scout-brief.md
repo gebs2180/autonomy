@@ -61,6 +61,13 @@ came from.
 The tools, spreadsheets, apps or services people use now, with links, and why they fall short. "Nothing exists" needs
 evidence of a search.
 
+**Who already builds here** (required, one line each):
+
+- **Free or hobbyist tools:** built for this buyer and this job, with links. Say "none found" only after a search.
+- **Funded industry software:** what it costs and why the smallest buyers don't use it.
+
+The critic scores these under willingness to pay.
+
 ## Smallest test
 
 The landing page that would test demand: the headline, the one action a visitor takes (join a waitlist, pre-order,
