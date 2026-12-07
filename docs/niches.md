@@ -9,6 +9,9 @@ Which niches the lab scouts, and how they're chosen. Zach picks the niches; scou
   niche has many hobbyist developers, so most obvious gaps already have a free tool (see the 2026-12-06 batch).
 - **Second niche:** not chosen yet. The candidates are scored below.
 
+The full candidate list is in [niches-longlist.md](niches-longlist.md): 249 niches grouped by industry sector, plus
+hobbyists and small organizations. Hard-filtered rows are marked. Score from that list in batches (Zach, 2026-12-07).
+
 ## How a niche is scored
 
 Each factor is scored 1–5, where 5 is best for the lab:
