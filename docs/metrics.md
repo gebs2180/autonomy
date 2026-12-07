@@ -20,7 +20,7 @@ is counted was decided by Zach on 2026-12-04 (see `decisions.md`).
 
 | Brief | Stage | Cost (USD) | My hours | Build decided | Live | Days to live | Revenue | Deploys | Manual fixes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [card-shop-release-drawings](../briefs/2026-12-04-card-shop-release-drawings.md) (Counterlot) | testing (page ready, not launched) | 0 | | | | | | | |
+| [card-shop-release-drawings](../briefs/2026-12-04-card-shop-release-drawings.md) (Counterlot) | live (first version on the preview; outreach not started) | 0 | | 2026-12-06 | 2026-12-06 | 0 | none | | |
 
 Stages: `brief` → `testing` (landing page) → `building` → `live` → `retired`. A retired app keeps its row.
 
