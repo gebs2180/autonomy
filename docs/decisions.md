@@ -2,6 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Counterlot: build first, outreach instead of ads.** An exception for Counterlot, not a new lab rule: most ideas are
+  still tested with a page first (Zach, 2026-12-06).
+  - Build a first working version before any demand result. Shops are unlikely to join a waitlist for a product that
+    doesn't exist, and the build costs about $0–10 in cash against $400 or more for the cheapest ad budget.
+  - No paid ads. The buyers are a few thousand independent shops, which direct outreach reaches more cheaply. Paid ads
+    come back only for ideas aimed at individual buyers.
+  - Outreach starts in Columbus, Ohio, offering each shop its next release drawing free.
+  - The result is shops contacted → shops signed up → shops that ran a real drawing, recorded in the brief's Results
+    and in `metrics.md`. The brief's ad-based prediction is recorded as not run, never edited.
+- **Lab Anthropic organization applied:** the separate Autoshed organization, funded by prepaid credits with
+  auto-reload off. Monthly workspace spend limits, set in the Console: scouts $20, critic $10, builders $25, ops $5 ($60
+  in total). The R2 state token `terraform-state-anthropic` expires 2027-12-06 (Zach, 2026-12-06).
 - **Phase 1 prep before Gate 0:** sessions may draft Phase 1 material (agent prompts, rubrics, hand-researched briefs)
   before Gate 0 passes, as long as nothing runs on its own and no Terraform is applied (Zach, 2026-12-05).
 - **Avoid anything that needs a lawyer.** Legal fees would likely cost more than any setup or API spend in the lab, so
