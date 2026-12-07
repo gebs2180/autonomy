@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Niche choice weighs builder density** (Zach, 2026-12-07).
+  - Niches full of technical hobbyists, like collecting, tend to have free tools for the obvious gaps. Niches with
+    fewer developers, such as beauty, trades and studios, may have more open gaps, usually beside funded industry
+    software.
+  - Niches are scored in `docs/niches.md` on builder density, funded software, buyers paying, reach and risk. Zach
+    picks which niches are active.
+  - Every brief now has a required "Who already builds here" line.
+  - Beauty, hair included, is in scope; overlap with Combpatible isn't a concern for the lab.
 - **Critic rubric tightened after the first blind calibration run** (Zach, 2026-12-07):
   - Risk means legal, trademark, personal-data and platform exposure. Competition is scored under willingness to pay.
   - Evidence caps at 3 when sources only show a practice that nobody calls a pain. Vendor marketing and search
