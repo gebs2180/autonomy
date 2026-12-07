@@ -280,8 +280,8 @@ Console. Do it every 90 days, and at once if a key may have leaked.
 ## Rotation and renewal
 
 - **Admin sign-in:** short-lived; sign in again (step 3) for each session. Nothing to rotate.
-- **R2 state token:** `terraform-state-anthropic` expires 2027-12-06. Before then, create a new token for the same bucket (step 2), use it for one
-  `terraform plan`, then delete the old one.
+- **R2 state token:** `terraform-state-anthropic` expires 2027-12-06. Before then, create a new token for the same
+  bucket (step 2), use it for one `terraform plan`, then delete the old one.
 - **CI identity:** nothing stored in GitHub, so nothing to rotate. To cut off a repository, remove it from
   `local.ci_repositories`, after first setting `deletion_protection = false` on its rules and service account and
   applying that.
