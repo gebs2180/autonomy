@@ -82,11 +82,14 @@ Written before the test and never edited after it.
 
 ## Critic
 
-Filled in by the critic only.
+Hand-scored by Zach (2026-12-06) in a blind calibration run; see `agents/critic.md`, Calibration.
 
-- **Score:** evidence, willingness to pay, ease of building from the template, risk.
-- **Rank:**
-- **Verdict:**
+- **Score:** evidence 1, willingness to pay 1, ease of building from the template 8, risk 6.
+- **Rank:** 3 of 3.
+- **Verdict:** drop. Free tools built for organizers already exist, and the only sources describing the pain are
+  vendors selling a fix.
+- **Critic agent, blind, old rubric:** 4 / 2 / 7 / 8, hold, rank 2. Zach's risk 6 weighed competition; under the
+  agreed rubric competition scores under willingness to pay, and this brief's risk would be about 8.
 
 ## Results
 

@@ -2,6 +2,15 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Critic rubric tightened after the first blind calibration run** (Zach, 2026-12-07):
+  - Risk means legal, trademark, personal-data and platform exposure. Competition is scored under willingness to pay.
+  - Evidence caps at 3 when sources only show a practice that nobody calls a pain. Vendor marketing and search
+    snippets don't count as sources.
+  - Free tools built for the job put willingness to pay at 1–2. Paying for a general tool counts as 3 at most.
+  - Test needs evidence + willingness to pay of at least 8 and no open "one more search" note.
+  - Scouts must read every page they cite, never quote a snippet, and search for existing tools before writing up.
+  - None of the 2026-12-06 batch is tested: appointments is on hold, and prerelease seats and card-show tables are
+    dropped.
 - **Gate 1 measures each test against its own success measure**, not signups alone. The measure is written down
   before a test starts: signups per visitor for a landing page, shops that ran a real drawing for Counterlot. Gate 1
   passes when the critic's picks match those results. Phase 1 started early, on 2026-12-06, after Gate 0 passed

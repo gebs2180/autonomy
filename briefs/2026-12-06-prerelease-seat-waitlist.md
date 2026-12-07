@@ -96,11 +96,16 @@ Written before the test and never edited after it.
 
 ## Critic
 
-Filled in by the critic only.
+Hand-scored by Zach (2026-12-06) in a blind calibration run; see `agents/critic.md`, Calibration.
 
-- **Score:** evidence, willingness to pay, ease of building from the template, risk.
-- **Rank:**
-- **Verdict:**
+- **Score:** evidence 2, willingness to pay 2, ease of building from the template 8, risk 9.
+- **Rank:** 2 of 3.
+- **Verdict:** drop. The evidence came from search snippets only, and the critic's spot-checks found claims that aren't
+  on the live pages.
+- **Critic agent, blind, old rubric:** 2 / 3 / 7 / 6, drop, rank 3. Its spot-checks: the Deck Depot page has no $25 fee
+  and does have a waitlist button. The Labyrinth "not held for absent players" quote isn't on the page. The first
+  Jotform is unavailable, and Rain City returns 404. Zach's risk 9 weighed competition; under the agreed rubric,
+  children's data puts it at about 6.
 
 ## Results
 
