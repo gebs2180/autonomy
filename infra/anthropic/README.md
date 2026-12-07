@@ -108,14 +108,15 @@ Nothing here is pasted into a Claude session.
 ### 1. Install the tools (once)
 
 ```powershell
-winget install --id Hashicorp.Terraform --exact --version 1.17.3
+winget install --id Hashicorp.Terraform --exact --version 1.17.2
 ```
 
 ```powershell
 winget install --id Anthropic.Ant --exact
 ```
 
-Open a new PowerShell window, then check both. `winget show Anthropic.Ant` should list Anthropic as the publisher.
+winget may not carry the newest patch; any 1.17.x satisfies `versions.tf`. Open a new PowerShell window, then
+check both. `winget show Anthropic.Ant` should list Anthropic as the publisher.
 
 ```powershell
 terraform version
@@ -193,13 +194,15 @@ $env:AWS_SECRET_ACCESS_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecu
 ### 6. Init and plan
 
 ```powershell
-terraform init -backend-config=backend.hcl
+terraform init "-backend-config=backend.hcl"
 ```
+
+PowerShell splits an unquoted `-flag=value` that contains a dot, so keep these arguments in quotes.
 
 `init` must not change `.terraform.lock.hcl`. If `git status` shows it modified, stop and ask in the main session.
 
 ```powershell
-terraform plan -out=tfplan
+terraform plan "-out=tfplan"
 ```
 
 ### 7. Read the plan before applying
@@ -277,7 +280,7 @@ Console. Do it every 90 days, and at once if a key may have leaked.
 ## Rotation and renewal
 
 - **Admin sign-in:** short-lived; sign in again (step 3) for each session. Nothing to rotate.
-- **R2 state token:** before its TTL ends, create a new token for the same bucket (step 2), use it for one
+- **R2 state token:** `terraform-state-anthropic` expires 2027-12-06. Before then, create a new token for the same bucket (step 2), use it for one
   `terraform plan`, then delete the old one.
 - **CI identity:** nothing stored in GitHub, so nothing to rotate. To cut off a repository, remove it from
   `local.ci_repositories`, after first setting `deletion_protection = false` on its rules and service account and

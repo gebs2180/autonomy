@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Lab Anthropic organization applied:** the separate Autoshed organization, funded by prepaid credits with
+  auto-reload off. Monthly workspace spend limits, set in the Console: scouts $20, critic $10, builders $25, ops $5 ($60
+  in total). The R2 state token `terraform-state-anthropic` expires 2027-12-06 (Zach, 2026-12-06).
 - **Phase 1 prep before Gate 0:** sessions may draft Phase 1 material (agent prompts, rubrics, hand-researched briefs)
   before Gate 0 passes, as long as nothing runs on its own and no Terraform is applied (Zach, 2026-12-05).
 - **Avoid anything that needs a lawyer.** Legal fees would likely cost more than any setup or API spend in the lab, so
