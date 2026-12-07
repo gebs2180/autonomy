@@ -11,6 +11,8 @@ Which niches the lab scouts, and how they're chosen. Zach picks the niches; scou
 
 The full candidate list is in [niches-longlist.md](niches-longlist.md): 249 niches grouped by industry sector, plus
 hobbyists and small organizations. Hard-filtered rows are marked. Score from that list in batches (Zach, 2026-12-07).
+A quick pass without sources over 199 of them is in [niches-quickscore.md](niches-quickscore.md); its scores only
+pick which niches get a sourced score here.
 
 ## How a niche is scored
 
