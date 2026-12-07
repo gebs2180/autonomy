@@ -20,6 +20,8 @@ A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so pla
 Gate 0 passes when every box is ticked, or when I waive a box with an entry in `decisions.md`. Phase 1 work (scouts,
 critic, pipeline) starts only after it passes.
 
+**Gate 0 passed on 2026-12-06**, every box ticked and none waived, 12 days ahead of schedule.
+
 **Template and hosting**
 - [x] `app-template` on `main` with required checks, marked as a template, decisions recorded.
 - [x] Stripe test checkout passes locally.
@@ -33,7 +35,7 @@ critic, pipeline) starts only after it passes.
 **Accounts and guardrails**
 - [x] Separate Cloudflare account on Workers Free; `autoshed.app` with wildcard DNS, DNSSEC, Full (strict) TLS.
 - [x] Deploy token scoped to the lab account and zone, with an expiry date. Rotation date noted here:
-      `__________`.
+      **before 2027-12-06** (the token expires that day).
 - [x] Separate Autoshed Stripe account in test mode.
 - [x] Resend: `autoshed.app` verified as a sending domain; a sending-only key in the preview environment.
 - [x] GitHub secret scanning with push protection on both repos (on for `autonomy`, `app-template` and `counterlot`,
