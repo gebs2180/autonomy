@@ -26,7 +26,8 @@ Hard-filter marks show rows the scoring should skip visibly; sources are at the 
 | **Total** | **249** |
 
 Hard-filter codes: **L** needs a lawyer to launch (reason given), **G** gambling-like, **M** money moving between
-users, **C** card grading or card pricing. A blank cell means no hard filter applies, not that the niche is safe.
+users, **C** card grading or card pricing, **F** financial services (Zach, 2026-12-07). A blank cell means no hard
+filter applies, not that the niche is safe.
 Buyer: owner-operator, small team (2–10 people), organizer (runs an event, league or group), or individual.
 
 ## 11 Agriculture (10)
@@ -149,16 +150,16 @@ Buyer: owner-operator, small team (2–10 people), organizer (runs an event, lea
 | Wedding and event videographers | 512110 | owner-operator | | |
 | Freelance graphic designers | 541430 | owner-operator | | |
 | Freelance web designers | 541511 | owner-operator | | |
-| Bookkeepers | 541219 | owner-operator | | |
+| Bookkeepers | 541219 | owner-operator | F | |
 | Translators and interpreters | 541930 | owner-operator | | |
 | Home inspectors | 541350 | owner-operator | | |
 | Land surveyors | 541370 | small team | | |
 | Interior designers | 541410 | owner-operator | | |
 | Marketing consultants | 541613 | owner-operator | | |
 | Freelance copywriters | 541990 | owner-operator | | |
-| Mobile notaries and loan signing agents | 541199 | owner-operator | | |
+| Mobile notaries and loan signing agents | 541199 | owner-operator | F: loan signings | |
 | Resume writers and career coaches | 541612 | owner-operator | | |
-| Tax preparers | 541213 | owner-operator | L: tax, financial | |
+| Tax preparers | 541213 | owner-operator | L: tax, financial; F | |
 | Solo attorneys | 541110 | owner-operator | L: legal | |
 
 ## 56 Admin and support (19)

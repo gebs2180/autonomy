@@ -28,7 +28,8 @@ Each factor is scored 1–5, where 5 is best for the lab:
 
 The total guides the choice but doesn't decide it. Gaps of 1–2 points are noise when inputs are guesses. Zach's own
 access to or knowledge of a niche counts as a tiebreaker. Every niche keeps the lab's hard filters: nothing that needs
-a lawyer, no gambling-like mechanics, no money moving between users, and no overlap with Rawmark's grading or pricing.
+a lawyer, no gambling-like mechanics, no money moving between users, no overlap with Rawmark's grading or pricing,
+and nothing for the financial services industry (Zach, 2026-12-07).
 Overlap with Combpatible isn't a concern (Zach, 2026-12-07).
 
 ## Candidates scored, 2026-12-07

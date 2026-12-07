@@ -151,14 +151,12 @@ Sorted by total, then by Pays; remaining ties follow the long list's order.
 | Wedding and event videographers | 3 | 2 | 4 | 3 | 4 | 16 | Edit-queue status for couples awaiting films |
 | Freelance graphic designers | 1 | 2 | 3 | 2 | 5 | 13 | none obvious |
 | Freelance web designers | 1 | 2 | 3 | 2 | 5 | 13 | none obvious |
-| Bookkeepers | 3 | 2 | 5 | 4 | 2 | 16 | Month-end client document chasing |
 | Translators and interpreters | 3 | 3 | 3 | 4 | 3 | 16 | Per-word quotes and deadline tracker |
 | Home inspectors | 4 | 2 | 5 | 4 | 3 | 18 | Repair-request list from report for agents |
 | Land surveyors | 4 | 2 | 4 | 4 | 3 | 17 | Field-crew scheduling and monument records |
 | Interior designers | 3 | 2 | 4 | 3 | 5 | 17 | Product sourcing board with markup |
 | Marketing consultants | 1 | 2 | 3 | 2 | 5 | 13 | none obvious |
 | Freelance copywriters | 1 | 3 | 2 | 2 | 5 | 13 | none obvious |
-| Mobile notaries and loan signing agents | 4 | 3 | 3 | 4 | 2 | 16 | Mileage and per-signing profit log |
 | Resume writers and career coaches | 2 | 3 | 3 | 3 | 4 | 15 | none obvious |
 
 ### 56 Admin and support

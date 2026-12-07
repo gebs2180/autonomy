@@ -2,12 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
-- **No monetization before Zach pre-clears it, and not before February 2027** (Zach, 2026-12-07).
-  - No live payments, no prices shown on any page, terms or outreach note, and no paid offers or pay questions to
-    buyers until then. Stripe stays in test mode in every app.
-  - Tests measure use, not willingness to pay. Counterlot is free during early access; its $9.99 planned price is
-    removed (this replaces item 2 of the Counterlot demand test entry below).
-  - The Managed Payments decision's "about February 2027" now means "after pre-clearance".
+- **Monetization needs no pre-clearance; no apps for the financial services industry** (Zach, 2026-12-07).
+  - Zach checked the outside-interests rules that apply to him: only a conflict of interest needs clearing, and the
+    lab's work would only conflict if it built for financial services. Monetization follows the lab's normal gates.
+  - New hard filter **F**: no apps or niches serving the financial services industry (banks, lenders, brokers,
+    advisers, insurers, bookkeeping, tax or payroll firms). Marked in `docs/niches-longlist.md`; the quick score
+    drops those rows.
+  - This replaces the entry below. Counterlot stays "free during early access" for now; showing a price again is a
+    separate call.
+- ~~**No monetization before Zach pre-clears it, and not before February 2027**~~ (Zach, 2026-12-07; replaced the
+  same day by the entry above).
 
 - **Niche choice weighs builder density** (Zach, 2026-12-07).
   - Niches full of technical hobbyists, like collecting, tend to have free tools for the obvious gaps. Niches with
