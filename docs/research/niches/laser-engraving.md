@@ -250,7 +250,8 @@ One thread, and the replies disagree on method rather than asking for a tool. Cr
 
 **Totals:** 24 URLs; 19 gave evidence, 1 loaded without evidence (the Craftybase redirect), 3 refused and 1 failed
 (404). By type: 7 forum pages (2 refused or missing), 6 vendor pages, 3 app listings, 3 repos, 2 machine-vendor blogs
-(1 refused), 3 others (a shop owner's post, Etsy's announcement, market data). GitHub was searched through its API, repos created since 2024-12-01.
+(1 refused), 3 others (a shop owner's post, Etsy's announcement, market data). GitHub was searched through its API,
+repos created since 2024-12-01.
 
 **Bias note:** the operator voices are thin: one new shop owner, one walk-in shop owner describing their own build,
 and pricing debaters on the LightBurn forum. Etsy shop pages and the Etsy forum body refused or needed a login, and
