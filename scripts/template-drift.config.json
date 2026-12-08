@@ -1,0 +1,68 @@
+{
+  "$comment": "Read by scripts/template-drift.mjs; see docs/guards.md. Globs are relative to each repo root: * stays within one folder, ** crosses folders. 'expected' wins over 'shared'.",
+  "template": "C:/Users/chief/projects/app-template",
+  "apps": [
+    { "name": "counterlot", "path": "C:/Users/chief/projects/counterlot" },
+    { "name": "tallybin", "path": "C:/Users/chief/projects/tallybin" }
+  ],
+  "shared": [
+    ".agents/**",
+    ".claude/launch.json",
+    ".dev.vars.example",
+    ".editorconfig",
+    ".gitattributes",
+    ".github/**",
+    ".gitignore",
+    ".npmrc",
+    ".nvmrc",
+    ".prettierignore",
+    ".prettierrc.json",
+    ".vscode/**",
+    "app/components/**",
+    "app/db/auth-schema.ts",
+    "app/db/client.server.ts",
+    "app/entry.server.tsx",
+    "app/env.d.ts",
+    "app/lib/**",
+    "components.json",
+    "drizzle.config.ts",
+    "eslint.config.js",
+    "package.json",
+    "public/_headers",
+    "react-router.config.ts",
+    "scripts/**",
+    "test/**",
+    "tsconfig*.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "workers/**"
+  ],
+  "expected": [
+    "app/lib/site.ts",
+    "app/lib/products.ts",
+    "app/root.tsx",
+    "app/app.css",
+    "app/routes.ts",
+    "app/routes/**",
+    "app/db/schema.ts",
+    "migrations/**",
+    "wrangler.jsonc",
+    "package-lock.json",
+    "public/favicon.svg",
+    "CLAUDE.md",
+    "README.md",
+    "DESIGN.md",
+    "docs/**"
+  ],
+  "appOnlyIn": [
+    ".github/**",
+    "app/components/**",
+    "app/lib/**",
+    "scripts/**",
+    "test/**",
+    "workers/**"
+  ],
+  "jsonIgnoreKeys": {
+    "package.json": ["name", "description"]
+  }
+}

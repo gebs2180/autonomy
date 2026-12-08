@@ -2,6 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Guards for hand checks** (Zach, 2026-12-08): a read-only template drift report, a read-only repo settings check
+  that Zach runs after creating each app repo, a pre-commit hook against commits in the home folder, and a banned
+  trademark terms check in the template's CI. Report first; codemods later, if the report shows they're needed. See
+  [guards](guards.md).
+
 - **Organizer test: prediction, pass mark, name and outreach set** (Zach, 2026-12-07, relayed by the main session).
   - Prediction and pass mark kept exactly as proposed in `docs/tests/2026-12-organizer-ledger-test-plan.md`: pass is
     at least 3 sign-ups and at least 2 replies describing the problem as their own; drop is no sign-ups and no reply
