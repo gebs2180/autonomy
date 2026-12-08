@@ -26,6 +26,7 @@ steps, and created nothing outside `gebs2180/autonomy`.
 | 2 | Create an **empty** GitHub repository `gebs2180/tallybin` (no README, no template: the local copy already holds the template's history). Public or private is Zach's call; Counterlot's is the model. | Zach | 2 min |
 | 3 | In `C:\Users\chief\projects\tallybin`: point `origin` at the new repo and push `main` only (commands below). This is the repo's first push, so it is his. | Zach | 2 min |
 | 4 | Add the ruleset on `main` requiring CI jobs `typecheck`, `lint`, `test` and `build`, as for the other apps. | Zach | 5 min |
+| 4a | In `C:\Users\chief\projects\autonomy`, run `node scripts/check-repo.mjs tallybin` and fix what it lists ([guards](../guards.md)). On 2026-12-08 it reported one gap: "Automatically delete head branches" is off. | Zach | 2 min |
 | 5 | Tell the main session. A session then pushes `claude/landing-page` and opens the PR with auto-merge. Zach reads it and the page copy. | session | — |
 | 6 | Cloudflare: create the preview database and a Turnstile widget for `tallybin.autoshed.app` (`docs/deploy.md` steps 2 and 3a in the Tallybin repo). Tell the main session; a session commits the database id and the site key in a small PR. | Zach | 10 min |
 | 7 | Apply the migrations, set the secrets, deploy, and create the admin account (`docs/deploy.md` steps 3, 6, 7 and 7a, "Landing page phase: the short path": no Stripe or Resend needed). The deploy creates the `tallybin.autoshed.app` custom domain. | Zach | 30 min |

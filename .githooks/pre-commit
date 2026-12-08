@@ -1,0 +1,17 @@
+#!/bin/sh
+# Refuses to commit when the repository's top level is the Windows home folder (C:\Users\chief): the first
+# `git init` for autonomy once ran there. Turn it on once per clone: git config core.hooksPath .githooks
+# See docs/guards.md.
+
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+# Lower case, forward slashes, no trailing slash; also accept the Git Bash form /c/users/chief.
+norm=$(printf '%s' "$top" | tr 'A-Z\\' 'a-z/' | sed -e 's:/*$::' -e 's:^/\([a-z]\)/:\1\:/:')
+
+case "$norm" in
+  c:/users/chief)
+    echo "pre-commit: refusing to commit: this repository's top level is the home folder ($top)." >&2
+    echo "pre-commit: run git rev-parse --show-toplevel and commit from the project's own folder." >&2
+    exit 1
+    ;;
+esac
+exit 0
