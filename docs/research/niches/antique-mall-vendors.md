@@ -294,7 +294,8 @@ side only.
 
 ## 5. Reach notes
 
-- **Through malls:** each mall holds many dealers (the forum renter above had three spaces in one mall); mall owners already buy dealer-portal software, so
+- **Through malls:** each mall holds many dealers (the forum renter above had three spaces in one mall); mall
+  owners already buy dealer-portal software, so
   a vendor tool would likely reach vendors through their malls' desks and bulletin boards.
 - **Mall directories:** many malls run small marketing sites (14 new mall sites on GitHub alone since 2024-12), but
   none lists its dealers.

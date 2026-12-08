@@ -8,9 +8,9 @@ caps follow `agents/critic.md`.
 
 - **Children's data.** Every gap here touches dancers who are mostly children: names, classes, body measurements,
   photos of costumes on them. That puts the niche's risk factor at 3 of 5 (on the critic's 1–10 scale, its 5–6 anchor:
-  "a data risk (such as children's data) that guardrails reduce but don't remove"). A design that stores measurements against a costume size and a first
-  name, with the parent as the account holder, reduces it; COPPA and state rules would need checking before launch,
-  which is flagged for Zach, not settled.
+  "a data risk (such as children's data) that guardrails reduce but don't remove"). A design that stores
+  measurements against a costume size and a first name, with the parent as the account holder, reduces it; COPPA
+  and state rules would need checking before launch, which is flagged for Zach, not settled.
 - **Money.** Costume fees are paid by parents to the studio. Any app here leaves charging to the studio's own billing
   and never sits in that flow. A used-costume resale board between families would move money between users and is
   excluded.
