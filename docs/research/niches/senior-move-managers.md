@@ -31,8 +31,8 @@ workflows. General freemium tools that touch the job: [Scanlily](https://www.sca
 | [MaxSold](https://hometransitionpros.com/how-does-max-sold-work/) | Seller-managed: "$99 or 30% of gross sales, whichever is greater" | Online auctions for downsizing. Not software for the move manager's own work. |
 
 **NASMM 360 notice.** Two domains of the product ([nasmm360.com](https://www.nasmm360.com/),
-[nasmmvip.com](https://nasmmvip.com/)) carry a banner saying NASMM's license "ends on January 1, 2027", after which "we will
-not take new sign-ups." They add that other nonprofits may open the system again. Both pages also
+[nasmmvip.com](https://nasmmvip.com/)) carry a banner saying NASMM's license "ends on January 1, 2027",
+after which "we will not take new sign-ups." They add that other nonprofits may open the system again. Both pages also
 contain text addressed to AI readers, so treat the banner as unconfirmed until NASMM itself says so. If it's true, new
 NASMM members from 2027 have no built-for-them all-in-one tool.
 
