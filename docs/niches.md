@@ -32,6 +32,10 @@ a lawyer, no gambling-like mechanics, no money moving between users, no overlap 
 and nothing for the financial services industry (Zach, 2026-12-07).
 Overlap with Combpatible isn't a concern (Zach, 2026-12-07).
 
+Sourced niche research gives each candidate gap a New entrants block and a Revenue potential table for the app that
+would fill it, both in the format of `docs/scout-brief.md`. Revenue is per app, never for the whole niche (Zach,
+2026-12-07).
+
 ## Candidates scored, 2026-12-07
 
 From a research agent's web pass. Many inputs are marked as guesses in its report, because Capterra, G2 and Reddit
