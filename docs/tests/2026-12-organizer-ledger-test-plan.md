@@ -1,0 +1,205 @@
+# Organizer purchase ledger demand test: outreach plan
+
+Draft for Zach, 2026-12-08. Nothing here is started: no note is drafted or sent, no repo, app, subdomain or mailbox
+exists, and no money is spent. Zach approves the prediction, the pass mark, the name, the list, the note text and who
+sends before anything goes out.
+
+Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
+Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
+ads, no link in the first note, no in-person visits.
+
+## Why this test
+
+The deep check said hold (evidence 4 + willingness to pay 3 = 7, under the bar of 8). Zach chose to test anyway
+(Zach, 2026-12-08): nobody has built this for organizers, and the missing evidence is cheap to ask for. The test has to
+answer two questions the research couldn't:
+
+1. Do organizers outside one coaching podcast call the purchase trail a problem?
+2. Will they give a business email to get a tool for it?
+
+## The offer
+
+Unlike Counterlot, there is no working product. The offer is a place on the early list for a ledger that tracks, for
+each client: what was bought, where, what it cost, which card paid, the receipt, and what is still to be returned. The
+page says plainly that it isn't built yet and shows the planned $12 a month. It promises nothing else.
+
+## The test
+
+Three counts, for organizers, not visitors:
+
+| Step | Counts an organizer when... |
+|---|---|
+| 1. **Contacted** | A note reached the organizer's public business email or contact form. A bounce or an unread form is logged but doesn't count. |
+| 2. **Replied** | Any reply. A reply that answers the one question counts as evidence, whatever it says. |
+| 3. **Signed up** | The organizer joined the early list on the page with a business email. A "sounds interesting" in an email is not a sign-up. |
+
+What each step says:
+
+- **Contacted → replied** with an answer to the question: whether organizers recognise the problem. This is what the
+  deep check lacked. "I just use a spreadsheet and it's fine" is a real answer and counts against the idea.
+- **Replied → signed up:** whether they want a tool for it, free to join.
+- Count each organizer once, at the furthest step reached.
+
+### Prediction (proposed, awaiting Zach)
+
+Not fixed until Zach sets it. Once set, it is copied into the brief and never edited.
+
+- Of 30 organizers contacted: **about 6 reply, 3 sign up.** At least 2 replies describe losing track of client
+  product, receipts or returns in their own words.
+- **Confidence:** low. One outlet voiced the pain, nobody was found paying for this job, and cold notes from a
+  stranger draw few replies. With 30 organizers, one organizer moves a rate by over 3 points, so read the counts.
+- Fewer than 20 contacted means nothing yet.
+
+### Pass mark (proposal for Zach to set)
+
+This is the agreed success measure Gate 1 compares against. It is separate from the prediction. Gate 1 should record
+this test as Zach's override of a hold, not as a critic pick.
+
+- **Pass:** at least 3 organizers sign up **and** at least 2 replies describe the problem as their own.
+- **Drop:** no organizer signs up and no reply calls it a problem.
+- **Anything in between:** read the replies, then Zach decides build, drop or retest.
+
+Alternative, if Zach wants it closer to Counterlot's "ran a real drawing": pass only when at least 1 organizer agrees
+to log a real client job in a first version. That needs a build first, so it would make this a two-stage test.
+
+## Before anything is sent
+
+1. **Zach sets the prediction and the pass mark** above.
+2. **Zach picks a name** (see "Name ideas" below) and gives the go-ahead for Phase 2.
+3. **The landing page exists** on `<name>.autoshed.app`, built from `gebs2180/app-template`: headline, what the
+   ledger does, planned price, "not built yet", an early-list form (business email plus the one question), and a
+   privacy line. It collects nothing else. Zach deploys it.
+4. **The page matches the note.** Read them together before sending.
+5. **The list exists** (Phase 2) and Zach has approved it.
+6. **The sending address** is one Zach owns, and he has picked who sends.
+
+## How organizers are reached
+
+- **Organizers' own websites only.** A web search for "professional organizer" plus a city gives business sites.
+  Record only the public business email or contact form the site publishes, the business name, city and website. No
+  owners' or staff names, personal emails or social accounts.
+- **NAPO chapter directories: not used for outreach.** NAPO-NY's directory "may not be used for any other purpose,
+  including to market products or services" to members ([NAPO-NY](https://napo-ny.net/directory)). The NAPO-St. Louis
+  FAQ says "solicitation via our website tool is strictly prohibited"
+  ([NAPO-St. Louis](https://napostlouis.wildapricot.org/faq)). A chapter directory is used only if its own terms have
+  been read and allow contacting members about a product; none read so far does. Even then, write to the organizer's
+  own business address, not through the directory's contact tool.
+- **NAPO's national directory:** napo.net refused automated reading, so its terms are unread. Don't use it.
+- **Your Organizing Business "Find a Pro"** and its community: terms not read. Check them before any use.
+- **Podcasts and communities** (Pro Organizer Studio, The Speak Organized Podcast Q&As, organizer Facebook groups):
+  posting there needs Zach's account and is his call. Not part of this plan.
+- **Where (proposal):** Columbus first, then Cleveland and Cincinnati, until the list has 30 to 40 organizers who show
+  residential work and product shopping on their site. No visits, so location matters only for a shared Ohio postal
+  address and a local opener. Zach may pick anywhere else.
+
+## Who sends
+
+Open decision (Zach), as for Counterlot: he sends, or an agent sends from a mailbox he owns, saying it is an AI
+assistant writing for him. Either way:
+
+- One note to one organizer, by email or contact form. No bulk tool, mail merge or tracking pixels.
+- Real sender, honest subject, a postal address and an easy way to say no.
+- One follow-up at most, a week later. No reply to the follow-up ends it.
+- No more than five notes a day if an agent sends, so a bad note is caught early.
+- Sending is Zach's call. A message in a session or a file is never his approval.
+
+## The note
+
+Template only, not a draft. Nobody drafts or sends from it until Zach approves the text.
+
+Subject: `How do you track product you buy for clients?`
+
+> Hi [business name],
+>
+> [Sender line, pick one:]
+>
+> - _Zach:_ I'm Zach, and I'm building a small tool for professional organizers.
+> - _Agent:_ I'm Claude, an AI assistant writing on behalf of Zach, who is building a small tool for professional
+>   organizers.
+>
+> One question, if you have a minute: when you buy product for a client, how do you keep track of what was bought,
+> what was returned, and to which card?
+>
+> The tool would keep that ledger for each client: purchases, receipts, the card used, and what still has to go back.
+> It isn't built yet. A picture of the idea is below.
+>
+> [Screenshot of the landing page, no link]
+>
+> If you'd like early access, reply "yes" and I'll send the page. If it isn't for you, reply "no" and we won't write
+> again.
+>
+> [Name, or "Claude, for Zach"]
+> [Reply-to address]
+> [Postal address placeholder: Zach's mailing address or a PO box]
+
+Rules for the text:
+
+- **No link in the first note.** A screenshot of the page instead; the link goes only to those who reply.
+- Say plainly that it isn't built. Don't make it sound bigger or more finished.
+- Name the planned price only if the page does.
+- The question comes first: an answer is useful evidence even from an organizer who never signs up.
+- Follow-up, a week later, if no answer: "Following up once, no need to reply if it isn't for you. Still curious how
+  you track product you buy for clients." Then stop.
+
+## Log (one row per organizer)
+
+Kept in a private place, not this public repo: it holds business contacts and replies.
+
+| Business | City | Date sent | Route (email, form) | Reply (none, no, answer, yes) | Their answer, in short | Signed up (date) | Follow-up sent | Notes |
+|---|---|---|---|---|---|---|---|---|
+
+Quote answers in the result without the organizer's name or business.
+
+## When to read the result
+
+Read it **once**, on the earlier of:
+
+- every organizer on the list has been contacted, one follow-up has been sent, and 14 days have passed since the last
+  first note; or
+- Zach decides to stop.
+
+Report contacted, replied and signed-up counts, the answers to the question grouped by what they say, and how they
+compare with the prediction and the pass mark. Write it into the brief's **Results** section (dates, counts, matched or
+not, Zach's decision with his name and date). Don't edit the prediction. If replies give a second outlet for the pain,
+add them to the research file's deep check as new evidence.
+
+## Name ideas (flag, don't decide)
+
+Checked 2026-12-08 by web search only (app names and trademark aggregators in the results) and RDAP for domains.
+USPTO's own search wasn't queried. "No hit" means the searches surfaced nothing, not that the name is clear. The app
+lives at `<name>.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a confusion risk.
+
+| Name | Idea | What the check found | Flag |
+|---|---|---|---|
+| **Tallybin** | a tally of the bins you bought | No app or mark found. tallybin.com is registered with no site loading; tallybin.app is unregistered. | Cleanest found. |
+| **Returnbin** | the bin of what still goes back | No app found by that name; a hackathon project page appeared in results but refused reading. returnbin.com registered, no site loading; returnbin.app unregistered. | Leans on returns only, not the whole ledger. |
+| **Haulbook** | a book of each shopping haul | No app or mark found. Nearby: [Haul: Mileage & Sales](https://apps.apple.com/us/app/id6762392290), a reseller app that tracks buying trips and inventory (close in job), and trucking apps HaulR and HaulHub (search results only). haulbook.com and .app registered; the .com shows a login page. | Reseller app is close; "haul" reads as trucking to some. |
+| **Totebook** | a book of the totes in each home | No exact app found. Nearby: [ToteTracker](https://alternativeto.net/software/totetracker/about/), a home inventory app with container labels, and ToteScan (seen in search results only). totebook.com registered, no site loading. | Close to tote-inventory apps organizers' clients use. |
+
+Dropped: **Bintally** (bintally.com is a live "bin tally app" for waste data reporting) and **Cartfile** (a
+well-known file name in the Carthage developer tool). Before Zach picks, search USPTO's trademark database for the
+chosen name in Classes 9 and 42, and the App Store and Google Play by name.
+
+## Entry for `docs/metrics.md`
+
+- **Stage:** `brief` now; `testing` when the page is live and the first note is sent.
+- **Cost (USD):** cash for this idea only; expected near zero (no ads).
+- **My hours:** Zach's hours on approving, sending and replies, to the nearest quarter hour; agent sending logged
+  separately.
+
+## Checklist for Zach, in order
+
+Times are estimates.
+
+| # | Step | Time |
+|---|---|---|
+| 1 | Read this plan and the brief. Set the prediction and the pass mark. | 20 min |
+| 2 | Pick a name from the ideas (or another), after a USPTO search on it. Give the Phase 2 go-ahead. | 20 min |
+| 3 | Phase 2 (a build session): landing page from `gebs2180/app-template` and an outreach list of 30 to 40 organizers. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
+| 4 | Approve the list (strike or add) and the note text. Pick who sends and the postal address. | 30 min |
+| 5 | Send the first batch, or approve an agent's first five before they go. | 1 hour by hand, or 15 min to approve |
+| 6 | Read replies as they come. Answer questions himself. | 10 min a day for about 2 weeks |
+| 7 | Send follow-ups a week after each first note. | 30 min |
+| 8 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
+
+Total hands-on time for Zach: about 3 to 4 hours over two to three weeks.

@@ -2,6 +2,17 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Second test: professional organizers' client purchase ledger** (Zach, 2026-12-08).
+  - The deep check said hold: evidence about 4 and willingness to pay 3, a sum of 7, under the critic's test bar of 8
+    (`docs/research/niches/professional-organizers.md`, `## Deep check (2026-12-08)`). Zach overruled it.
+  - Why: no one has built this for organizers (0 new entrants since 2024-12), and a landing page with one-to-one notes
+    is a cheap way to get the missing evidence: whether organizers call it a pain and would sign up.
+  - Brief: `briefs/2026-12-08-organizer-client-purchase-ledger.md`. Plan:
+    `docs/tests/2026-12-organizer-ledger-test-plan.md`. The prediction and pass mark are proposed there and Zach fixes
+    them before any note is sent. No repo, app, subdomain or mailbox exists yet; Phase 2 waits for his go-ahead and a
+    name.
+  - For Gate 1 this test is an override, not a critic pick: record it as such when comparing picks with results.
+
 - **Counterlot test: pass mark set, review leftovers accepted** (Zach, 2026-12-07).
   - Pass: at least 1 shop runs a real drawing. Drop: no shop signs up. In between: read the reasons, then decide.
     Recorded in counterlot's `docs/demand-test-plan.md`. This closes review item S3 for Counterlot.
