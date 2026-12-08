@@ -2,8 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
-- **Briefs show revenue at minimal, medium and high interest** (Zach, 2026-12-07). Reachable buyers × paying share ×
-  monthly price. The shares, 0.5%, 2% and 5%, were proposed by the main session and are fixed so briefs compare. The
+- **Briefs show revenue at minimal, medium and high interest, for the app, not the niche** (Zach, 2026-12-07). Niche
+  buyers × share with the app's problem × paying share × the app's monthly price. Niche research gives each candidate
+  gap its own table. The shares, 0.5%, 2% and 5%, were proposed by the main session and are fixed so briefs compare. The
   critic checks the arithmetic but doesn't score revenue.
 
 - **Reddit: apply for the API; scouts measure new entrants meanwhile** (Zach, 2026-12-07).

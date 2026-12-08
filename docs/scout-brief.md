@@ -67,21 +67,25 @@ came from.
 
 ## Revenue potential
 
-Three cases from the same two inputs, so briefs can be compared. This is arithmetic on guesses, not a forecast.
+Revenue for **this app**, not for the whole niche: only the buyers who have this problem, at this app's price. Three
+cases from the same inputs, so briefs can be compared. This is arithmetic on guesses, not a forecast.
 
-- **Reachable buyers:** how many buyers the lab could find and contact (association members, a directory count, a
-  census count of businesses), with a link. Say which count it is and why it fits this buyer.
-- **Price:** the monthly price from the price guess. For a one-time price, divide by 12 and say so.
+- **Niche buyers:** how many buyers in the niche the lab could find and contact (association members, a directory
+  count, a census count of businesses), with a link.
+- **Share with this problem:** the part of them who do this job and would use this app (for example, shops that
+  print team orders, or move managers who run estate sales). Give a source, or say it is a guess and what it rests on.
+- **App buyers:** niche buyers × share with this problem. This is the base for the table.
+- **Price:** this app's monthly price from the price guess. For a one-time price, divide by 12 and say so.
 
-| Interest | Paying share of reachable buyers | Paying customers | Monthly revenue | Yearly revenue |
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
 |---|---|---|---|---|
 | Minimal | 0.5% | | | |
 | Medium | 2% | | | |
 | High | 5% | | | |
 
 Round customers down to whole numbers. Use the shares as given, so every brief uses the same ones. If one case is
-clearly wrong for this buyer (for example, an association that endorses one tool), say why in one line under the table,
-and leave the numbers as they are.
+clearly wrong for this app (for example, an association that endorses a rival tool), say why in one line under the
+table, and leave the numbers as they are.
 
 ## What exists today
 
