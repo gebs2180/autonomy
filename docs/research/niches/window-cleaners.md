@@ -57,8 +57,10 @@ professional window cleaners from around the world"
 ([forum header](https://community.windowcleaner.com/t/getting-clients-to-schedule/48355)). Its public about page counts
 34,150 accounts but only 34 active in the last 30 days
 ([about.json](https://community.windowcleaner.com/about.json), read 2026-12-07), so this is a worldwide, mostly inactive
-account count. IWCA's member count wasn't readable ([iwca.org/welcome-to-the-iwca](https://iwca.org/welcome-to-the-iwca) refused,
-403). IBISWorld's window-washing business count rendered as "xx". Use 30,000 and read the cases as upper bounds.
+account count. IWCA's member count wasn't readable
+([iwca.org/welcome-to-the-iwca](https://iwca.org/welcome-to-the-iwca) refused, 403). IBISWorld's window-washing
+business count rendered as "xx".
+Use 30,000 and read the cases as upper bounds.
 
 ### Gap 1: rebook reminders for once- or twice-a-year residential customers
 
@@ -264,13 +266,13 @@ Store listing linked above were read through the GitHub API and the listing page
 | https://www.ibisworld.com/industry-statistics/number-of-businesses/window-washing-united-states/ | other (market data) | no (figures shown as "xx") | no |
 | https://www.windowcleaner.com/pages/window-cleaning-business-software | vendor page | no | yes (404) |
 
-**Totals:** 24 URLs; 19 gave evidence, 3 loaded without evidence, 2 refused or missing. By type: 11 forum threads, 1 forum stats page, 7
-vendor pages, 1 app listing, 2 association pages, 1 market-data page, 1 AI-builder page. Forum threads were read through
-the forum's public topic pages (Discourse); the forum search was used to find them.
+**Totals:** 24 URLs; 19 gave evidence, 3 loaded without evidence, 2 refused or missing. By type: 11 forum threads, 1
+forum stats page, 7 vendor pages, 1 app listing, 2 association pages, 1 market-data page, 1 AI-builder page.
+Forum threads were read through the forum's public topic pages (Discourse); the forum search was used to find them.
 
 **Bias note:** every operator voice comes from one forum, and most threads are from 2016–2022; the forum's activity
-dropped after 2023 (34 active users in the last 30 days). Facebook groups, where the 2022 estimates thread says the discussion started, weren't reachable.
-Reddit wasn't read.
+dropped after 2023 (34 active users in the last 30 days). Facebook groups, where the 2022 estimates thread says the
+discussion started, weren't reachable. Reddit wasn't read.
 
 ## 5. Reach notes
 
