@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Counterlot test: pass mark set, review leftovers accepted** (Zach, 2026-12-07).
+  - Pass: at least 1 shop runs a real drawing. Drop: no shop signs up. In between: read the reasons, then decide.
+    Recorded in counterlot's `docs/demand-test-plan.md`. This closes review item S3 for Counterlot.
+  - Accepted: the 7-day release limit applies to drawings made under the old rules, and `TERMS_VERSION` stays
+    unchanged (counterlot #13).
+  - Counterlot #13 and #14 deployed with `PICKUP_CODE_SECRET` set; smoke test passed.
+
 - **Briefs show revenue at minimal, medium and high interest, for the app, not the niche** (Zach, 2026-12-07). Niche
   buyers × share with the app's problem × paying share × the app's monthly price. Niche research gives each candidate
   gap its own table. The shares, 0.5%, 2% and 5%, were proposed by the main session and are fixed so briefs compare. The
