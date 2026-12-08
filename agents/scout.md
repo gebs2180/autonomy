@@ -93,6 +93,9 @@ lawful, that a name is clear or that overlap doesn't matter; say what you found 
 - Never invent a source, date, number or quote. If you are not sure of a date, say "date not shown".
 - Prediction numbers are yours to propose, written before any test. Give a rate, the visitors needed and a
   confidence with the reason. Low confidence is the normal answer.
+- Fill in the Revenue potential table in `docs/scout-brief.md` with its fixed shares (0.5%, 2%, 5%). The reachable
+  buyer count needs a link; never invent one. If no count can be found, write "no count found", list where you looked,
+  and leave the table empty.
 
 ## How many to screen and write up
 

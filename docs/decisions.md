@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Briefs show revenue at minimal, medium and high interest** (Zach, 2026-12-07). Reachable buyers × paying share ×
+  monthly price. The shares, 0.5%, 2% and 5%, were proposed by the main session and are fixed so briefs compare. The
+  critic checks the arithmetic but doesn't score revenue.
+
 - **Reddit: apply for the API; scouts measure new entrants meanwhile** (Zach, 2026-12-07).
   - The Reddit experiment was cut short at 1 of 4 niches. Zach judged Reddit valuable on the screen-printer evidence:
     owners building their own tools with AI builders, which the web-only baseline missed. Record in
