@@ -104,7 +104,7 @@ is why the deep check said hold, and why this test exists.
 
 ## Prediction
 
-**Proposed, awaiting Zach.** Zach fixes it before any note is sent; after that it is never edited.
+Set by Zach (2026-12-07) as proposed, before any note was sent. Never edited after this.
 
 - **Signup rate expected:** 10% of organizers contacted join the early list (counted by contact, not by page visitor,
   because there are no ads). About 20% reply at all.
@@ -120,8 +120,8 @@ is why the deep check said hold, and why this test exists.
 - [ ] **Legal or terms of service:** scrapes a site, handles money between users, or depends on a platform's API.
 - [x] **Personal data:** stores anything beyond an email address.
 
-- **Trademark (not ticked):** no Pokémon content. The app's own name needs a trademark screen before launch; name
-  ideas are flagged in the test plan.
+- **Trademark (not ticked):** no Pokémon content. The app is named **Tallybin** (Zach, 2026-12-07). The name was
+  checked only by web search and RDAP, not in USPTO's own database; see the test plan's name section.
 - **Rawmark overlap (not ticked):** none.
 - **Legal (not ticked):** no money moves between users; the organizer records their own purchases. Store a card
   nickname ("Amex ending 1234" as typed), never card numbers. Filter F (no financial services) doesn't apply: the

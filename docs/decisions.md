@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Organizer test: prediction, pass mark, name and outreach set** (Zach, 2026-12-07, relayed by the main session).
+  - Prediction and pass mark kept exactly as proposed in `docs/tests/2026-12-organizer-ledger-test-plan.md`: pass is
+    at least 3 sign-ups and at least 2 replies describing the problem as their own; drop is no sign-ups and no reply
+    calling it a problem.
+  - Name: **Tallybin**. Checked by web search and RDAP only, not in USPTO's own database.
+  - Outreach: 30–40 organizers from their own websites, Columbus first, then Cleveland and Cincinnati. No NAPO
+    directories. Zach sends from his Gmail and adds the postal address and screenshot himself.
+  - Phase 2 (landing page from `gebs2180/app-template` and the outreach list) approved. Zach creates the repo,
+    the Cloudflare resources and any mailbox.
+
 - **Second test: professional organizers' client purchase ledger** (Zach, 2026-12-08).
   - The deep check said hold: evidence about 4 and willingness to pay 3, a sum of 7, under the critic's test bar of 8
     (`docs/research/niches/professional-organizers.md`, `## Deep check (2026-12-08)`). Zach overruled it.
