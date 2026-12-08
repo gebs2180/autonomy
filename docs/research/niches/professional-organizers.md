@@ -318,3 +318,190 @@ voices (NAPO's members-only community, Facebook groups) wasn't reachable in this
 - **Ten in a week?** Yes. Organizers run public business websites with contact pages, and the chapter directories
   show where they are. The member counts weren't readable. Zach contacts them himself. The lab doesn't use chapter
   directories for marketing.
+
+## Deep check (2026-12-08)
+
+A second pass on gap 1 only, the per-client product ledger with receipts and returns. Web search and web fetch only;
+Reddit wasn't read, and no account, download or contact was made. Every page below was read; quotes are under 15
+words, with roles in place of names.
+
+### Verdict: hold
+
+**What decided it:** outside one coach-run podcast, no organizer was found calling the purchase trail a pain, and
+nobody in this buyer group was found asking for a tool or paying for one. Organizers who handle it describe policies
+and spreadsheets, not trouble. The problem is shown; demand isn't.
+
+By the critic's rubric this scores about evidence 4 and willingness to pay 3, a sum of 7, under the test bar of 8. No
+scout brief was written.
+
+**What would move it to test:** one more outlet where organizers describe losing track of client product or money
+(an organizer Facebook group or NAPO's member forum, read by Zach), or a short answer from a few organizers in the
+outreach below. Zach's hand skim of Reddit, which the lab requires before a pick, could also supply it.
+
+### What changed
+
+| Question | Before | After |
+|---|---|---|
+| Independent outlets with organizers describing the problem | 1 podcast, plus one owner's post (a practice) | Same podcast; one owner's post; one reader comment on a trainer's post. Still 1 outlet that calls it a pain. |
+| Anyone asking for a tool | Not shown | Not shown |
+| Anyone paying for this job | Not shown | Not shown; the nearest paid feature tracks the organizer's own stock (QuoteIQ Elite, $299.99 a month) |
+| New entrants for organizers since 2024-12 | 0 | 0 |
+| NAPO members | ~4,000 (NAPO's undated PDF) | 3,500–4,000; a chapter FAQ says about 3,500 |
+| High-case yearly revenue | $14,400 | $12,528 at 3,500 members |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- The three Pro Organizer Studio episodes (227, 249, 256) still carry it. Re-reading
+  [Episode 227](https://proorganizerstudio.com/podcast/227-wellness-for-professional-organizers-on-jobs): an
+  organizer who bought product before a client agreed says "I would forget what was in there and how much I paid".
+  The host moved all client purchases to Target, and says one store is unfriendly to organizers' returns.
+- A reader comment on a trainer's post about billing for shopping says marking up product would create "a bookkeeping
+  nightmare" ([Your Organizing Business](https://yourorganizingbusiness.com/shopping-research/), post 2025-10-02; the
+  commenter's role isn't stated). It is about markup, not lost receipts, and it is a reader, not the author.
+- An interior-design coach on returns of client-ordered product: "I see this question a lot"
+  ([post](https://www.capellakincheloe.com/blog/how-to-handle-returns), 2017-10-04). Interior designers are an
+  adjacent buyer group, so this doesn't count for organizers.
+
+**Practices, nobody calling them a pain** (capped at 3 by the critic's rule):
+
+- An organizing company's service agreement: product "reimbursed at cost", and returns can't be taken back after the
+  team leaves ([agreement](https://www.thecozyhomeorganizing.com/privacy-policy), ©2021; the URL says privacy policy,
+  the page is the service agreement).
+- A home organizer's shopping tips: overbuying and returning the extra "can be a smart approach", so keep the
+  receipts ([post](https://www.clearspacebyshiffy.com/post/5-tips-for-shopping-from-a-professional-organizer),
+  2025-01-18).
+- A pricing episode of a second podcast: "the product cost is always going to be separate"
+  ([Start Your Organizing Business, Episode 8](https://www.iheart.com/podcast/53-start-your-organizing-busin-268953240/episode/episode-8-mastering-professional-organizer-pricing-268953245/),
+  2025-02-25). Product is mentioned only as a pricing choice.
+- [The Orderly Space](https://www.theorderlyspace.com/blog-archive/running-your-own-organizing-business) (post dated
+  "Dec 29", no year; © 2020–2025) keeps its own stock, tracked in QuickBooks by an inventory manager, and gives
+  clients an itemized list. A second post by the same owner was cited in the first pass.
+- A Phoenix storage installer lists about $100 for "shopping and returns" as an organizer add-on
+  ([post](https://www.spacesolutionsaz.com/what-do-professional-organizers-charge-per-hour-in-phoenix/), 2025-03-07).
+
+**(b) People look for or build a fix.** Only the first pass's two: organizers logging purchases in the Notes app,
+Google Keep, Sortly and Scanlily (Episode 227; the host calls Scanlily "a little bit clunky"), and The Orderly Space's
+spreadsheets and QuickBooks. Found but not read: a free live Q&A of The Speak Organized Podcast (2026-05-01) has a
+segment titled "Managing product shopping, returns, and inventory" at 37:04
+([episode page](https://melanieb8.podbean.com/e/start-a-professional-organizing-business-client-acquisition-pricing-referrals-growth-tips/)).
+No transcript is published, so its content isn't known. It is the best lead for a second outlet.
+
+**(c) Someone pays.** Not shown. No organizer was found paying for anything that tracks per-client purchases.
+App-store reviews were checked: [Scanlily](https://apps.apple.com/us/app/scanlily-organize-with-ai/id1627766472)
+has 62 ratings, 4.6; the one organizer review (2024-05-20) is about client moves, with nothing on purchases,
+receipts or returns. Sortly, Dubsado and Everspruce reviews weren't readable as pages; Project 2 Payment has no
+app-store listing found.
+
+### 2. Competition, deeper
+
+**New entrants: still 0 for organizers since 2024-12.** Nothing found ties a purchase to a client and a return to
+the card it was charged on.
+
+- Closest funded feature: [QuoteIQ's home-organization CRM](https://myquoteiq.com/home-organization-business-crm/)
+  (vendor page, updated 2026-11-27) lists inventory of "bins, shelving and other product" on its Elite tier,
+  $299.99 a month, where stock is deducted when the linked invoice is paid. That tracks the organizer's own stock, not
+  client purchases or returns. The feature's first date isn't shown, so it isn't counted.
+- Checked for 2025–2026 additions, none found:
+  [Project 2 Payment](https://project2payment.com/get-organized/) (an item library and itemized invoices; no expenses,
+  receipts or returns; $20 a month), [Elenore](https://www.elenore.io/) (business system for organizers, $47–297 a
+  month plus setup; no purchases or returns), [StashDog](https://stashdog.io/partners/professional-organizers/) and
+  [SnapFind](https://www.snapfind.app/blog/how-much-do-professional-organizers-charge) (client home inventory with
+  organizer programs; no purchases), and [Capstone Outreach](https://www.capstoneoutreach.com/dubsado-alternative-for-organizers)
+  (follow-up app for organizers, 2026-09; no invoices or product).
+- General receipt and return trackers keep coming, all for consumers. New GitHub repos since the first pass:
+  [return-radar](https://github.com/jeet0740/return-radar) (2026-11-11),
+  [ReturnRadar](https://github.com/shrutikotgire0129/ReturnRadar) (2026-10-23),
+  [RECEIPTDRAWER](https://github.com/kervman1971/RECEIPTDRAWER) (2026-10-06),
+  [returnready](https://github.com/pasunurisairithvik-maker/returnready) (2026-09-30),
+  [ReceiptGuard](https://github.com/hiiwilliamss/ReceiptGuard) (2026-07-17) and
+  [Looply](https://github.com/zubairmuwwakil/return-saas) (2026-01-09). None has clients. A tool built for one
+  person's returns would need a client field and a card field to do this job.
+- Searched: GitHub (created since 2024-12-01) for "organizer client purchases" (3, none relevant), "client purchase
+  tracker" (86, none for organizers), "receipt return tracker" (34, consumer), "professional organizer app" (228,
+  task and file organizers), "purchases returns client" (2, retail back office), "product returns tracker" (225,
+  retail). Web searches for organizer apps launched in 2025–2026, "Dubsado HoneyBook organizer client products",
+  "professional organizer client purchases receipts returns spreadsheet" and return-tracker roundups: no organizer
+  tool. Interior-design sources say HoneyBook and Dubsado don't manage product orders; designers buy separate product
+  software for that. DesignFiles' pricing page returned 404, so that adjacent price wasn't read.
+
+### 3. Buyer count and price
+
+- **NAPO:** "approximately 3,500 members", per the
+  [NAPO-St. Louis FAQ](https://napostlouis.wildapricot.org/faq) (© 2006–2026). NAPO's own getting-started PDF says
+  about 4,000 (undated). napo.net's about page and directory refused (403). Use **3,500**, the lower figure.
+- **ICD:** no member count on its [home page](https://www.challengingdisorganization.org/) or FAQ page;
+  [GuideStar](https://www.guidestar.org/profile/68-0479473) shows program revenue but no members. ICD members overlap
+  with NAPO's, so it isn't added.
+- **Share with the problem:** still 50%, a guess. No survey of how many organizers buy product for clients was found.
+  A course seller's guide says most organizers use a hybrid, supplying small items while clients buy large ones
+  ([Professional Organizer Institute](https://professionalorganizerinstitute.com/essential-tools-and-supplies-for-professional-organizers/),
+  2025-11-27; it sells courses, so it isn't evidence). App buyers: 1,750.
+- **Price:** keep $12 a month. Comparables organizers pay for: Scanlily Pro $8.99, StashDog Plus $4.99, SnapFind Pro
+  $4.99 and Business from $29, Project 2 Payment $20, QuoteIQ Essentials $29.99 (no inventory) and Elite $299.99
+  (inventory). A narrow ledger sits between the client-inventory apps and the invoicing tool.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 8 | $96 | $1,152 |
+| Medium | 2% | 35 | $420 | $5,040 |
+| High | 5% | 87 | $1,044 | $12,528 |
+
+### 4. Reach
+
+Ten organizers in a week is still realistic by hand, through their own business websites:
+
+- **Organizers' own sites:** a web search for "professional organizer" plus a city gives business sites with contact
+  forms. This is the route to use.
+- **NAPO chapter directories:** show who works where, but don't use them for outreach. The NAPO-St. Louis FAQ says
+  solicitation through its website tool "is strictly prohibited", and NAPO-NY's terms forbid marketing to members.
+- **Your Organizing Business:** a "Find a Pro" directory and the POPS Circle community; its terms weren't read, so
+  check them before using it.
+- **Podcasts with live Q&As:** The Speak Organized Podcast and Pro Organizer Studio take listener questions. Asking
+  there needs an account, so only Zach can.
+
+The one question to ask, which would settle the hold: "When you buy product for a client, how do you keep track of
+what was bought, what was returned, and to which card?"
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://proorganizerstudio.com/podcast/227-wellness-for-professional-organizers-on-jobs | podcast transcript | yes | no |
+| https://yourorganizingbusiness.com/shopping-research/ | blog (trainer, affiliate links) | yes | no |
+| https://www.capellakincheloe.com/blog/how-to-handle-returns | blog (interior-design coach) | yes (adjacent group) | no |
+| https://www.thecozyhomeorganizing.com/privacy-policy | operator page | yes (practice) | no |
+| https://www.clearspacebyshiffy.com/post/5-tips-for-shopping-from-a-professional-organizer | blog (operator) | yes (practice) | no |
+| https://www.iheart.com/podcast/53-start-your-organizing-busin-268953240/episode/episode-8-mastering-professional-organizer-pricing-268953245/ | podcast transcript (coach) | yes (practice) | no |
+| https://www.theorderlyspace.com/blog-archive/running-your-own-organizing-business | blog (operator) | yes (practice) | no |
+| https://www.spacesolutionsaz.com/what-do-professional-organizers-charge-per-hour-in-phoenix/ | blog (installer) | yes (practice) | no |
+| https://melanieb8.podbean.com/e/start-a-professional-organizing-business-client-acquisition-pricing-referrals-growth-tips/ | podcast page, no transcript | no (topic only) | no |
+| https://proorganizerstudio.com/become-a-professional-organizer/blog/shop-organizing-products | podcast page | no (off topic) | no |
+| https://apps.apple.com/us/app/scanlily-organize-with-ai/id1627766472 | app store | yes (no purchase reviews) | no |
+| https://myquoteiq.com/home-organization-business-crm/ | vendor page | yes | no |
+| https://project2payment.com/get-organized/ | vendor page | yes | no |
+| https://project2payment.com/features/ | vendor page | no | yes (404) |
+| https://www.elenore.io/ | vendor page | yes | no |
+| https://stashdog.io/partners/professional-organizers/ | vendor page | yes | no |
+| https://www.snapfind.app/blog/how-much-do-professional-organizers-charge | vendor blog | yes | no |
+| https://www.capstoneoutreach.com/dubsado-alternative-for-organizers | vendor page | yes | no |
+| https://professionalorganizerinstitute.com/essential-tools-and-supplies-for-professional-organizers/ | course seller | no (seller) | no |
+| https://napostlouis.wildapricot.org/faq | association | yes | no |
+| https://napony.wildapricot.org/Home | association | yes (chapter count only) | no |
+| https://napola.wildapricot.org/What-We-Do/ | association | no | yes (404) |
+| https://napochicago.wildapricot.org/About | association | no | yes (403) |
+| https://www.napo.net/page/about | association | no | yes (403) |
+| https://www.napo.net/search/custom.asp?id=3809 | association directory | no | yes (403) |
+| https://www.challengingdisorganization.org/ | association | no (no count) | no |
+| https://challengingdisorganization.org/faqs | association | no (course page) | no |
+| https://www.guidestar.org/profile/68-0479473 | nonprofit data | no (no count) | no |
+| https://invoicequick.com/invoice-templates/professional-organizer-invoice-template | vendor template | no | yes (403) |
+| https://www.designfiles.co/pricing | vendor page | no | yes (404) |
+| https://www.katewaldoandco.com/dubsadoproorganizers | coach sales page | no | yes (403) |
+
+GitHub was searched through its API. The six new consumer return-tracker repos above were seen in search results with
+their descriptions and creation dates, not opened.
+
+**Bias note:** the only operator voice calling this a pain is still Pro Organizer Studio's coaching group. A second
+podcast was found, but its pricing episode treats product as a line on the quote, not a problem.
