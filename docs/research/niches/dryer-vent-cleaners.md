@@ -84,7 +84,7 @@ for, but no cleaner was shown paying for one. A guess of $29 a month, QuoteIQ's 
   - GitHub, repos created since 2024-12-01: "dryer vent" (225: websites), "dryer vent inspection" (3: websites), "vent
     cleaning report" (6: unrelated).
   - Product Hunt by web search: nothing for dryer vents.
-  - "<Leading product> alternatives": no leading vent-specific product to search; QuoteIQ's ranking names Jobber,
+  - "Leading product alternatives": no leading vent-specific product to search; QuoteIQ's ranking names Jobber,
     Housecall Pro, ServiceTitan, FieldPulse, WePro, Service Fusion and CleanSlate.
   - App Store by web search: no dryer vent report app found. InspectionFire.IO (see `chimney-sweeps.md`) covers dryer
     inspection reports for chimney sweeps.

@@ -231,8 +231,9 @@ All vendors. Evidence caps at 3.
 **Totals:** 21 URLs plus GitHub; 15 gave evidence, 1 loaded without evidence, 5 refused. By type: 9 vendor or template
 pages, 8 trade magazine pages, 2 podcast transcripts, 1 directory, 1 market-data page, 1 app listing.
 
-**Bias note:** the operator voices come from one owner-run podcast and one trade magazine whose maintenance series quotes equipment distributors, who sell service. Owner forums
-(Laundromat Resource's community, Facebook groups) and Reddit weren't read.
+**Bias note:** the operator voices come from one owner-run podcast and one trade magazine
+whose maintenance series quotes equipment distributors, who sell service. Owner forums (Laundromat Resource's
+community, Facebook groups) and Reddit weren't read.
 
 ## 5. Reach notes
 
