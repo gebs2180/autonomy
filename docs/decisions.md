@@ -2,6 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Reddit: apply for the API; scouts measure new entrants meanwhile** (Zach, 2026-12-07).
+  - The Reddit experiment was cut short at 1 of 4 niches. Zach judged Reddit valuable on the screen-printer evidence:
+    owners building their own tools with AI builders, which the web-only baseline missed. Record in
+    `docs/research/reddit-experiment-2026-12.md`.
+  - A hand-run step can't be part of an autonomous lab, and Claude's browsers block reddit.com. Nobody works around
+    that block.
+  - Zach applies for Reddit's Data API (draft in `docs/research/reddit-api-application.md`). That's his account and
+    terms decision.
+  - Every brief now has a required New entrants block: tools for the job from the last 24 months, who built them, and
+    where the scout searched. Builder density counts buyers building their own.
+  - Until API access, Zach skims Reddit by hand only for the niche he is about to pick.
+
 - **Monetization needs no pre-clearance; no apps for the financial services industry** (Zach, 2026-12-07).
   - Zach checked the outside-interests rules that apply to him: only a conflict of interest needs clearing, and the
     lab's work would only conflict if it built for financial services. Monetization follows the lab's normal gates.

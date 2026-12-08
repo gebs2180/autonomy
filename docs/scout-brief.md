@@ -18,6 +18,15 @@ critic adds only its own section, and the results section is filled in after the
 - **Flag, don't decide.** Trademark, legal and Rawmark-overlap questions are flagged for me; the scout doesn't settle
   them.
 
+## Sources scouts can't read
+
+- **Reddit.** Claude's browsers refuse reddit.com, and Reddit's terms allow automated access only through its approved
+  API. Until the lab has API access, scouts don't read Reddit and never work around the block: no old.reddit.com, no
+  `.json` URLs, no mirrors, front-ends or search-engine caches. Say in the brief that Reddit wasn't read. The
+  required New entrants block covers part of what Reddit showed in the December 2026 test
+  (`docs/research/reddit-experiment-2026-12.md`). Before a niche is picked, Zach skims its Reddit threads by hand.
+- Any other site that refuses automated reading: list it as "found, not read" and don't cite it.
+
 ## Template
 
 Copy everything between the lines into a new file.
@@ -66,7 +75,24 @@ evidence of a search.
 - **Free or hobbyist tools:** built for this buyer and this job, with links. Say "none found" only after a search.
 - **Funded industry software:** what it costs and why the smallest buyers don't use it.
 
-The critic scores these under willingness to pay.
+**New entrants** (required): tools for this buyer and this job that appeared in the last 24 months, including ones
+built by the buyers themselves. This stands in for the community threads scouts can't read (see "Sources scouts
+can't read" below).
+
+- **Count:** n new tools, each with a link and its first-seen date (first commit, launch post, first listing or
+  first review). Say "date not shown" when there is none.
+- **Who built them:** buyers building their own (an operator's repo or "I built" post), outside developers, or funded
+  companies. Owner-built tools count even when they are private, if a public page says they exist.
+- **Searched:** list each place searched and what it gave, including empty results:
+  - GitHub, by the job's words and created in the last 24 months
+  - Product Hunt and Indie Hackers launches
+  - "<leading product> alternatives" pages, and the rivals each vendor's own comparison pages name
+  - App Store and Google Play listings, and their newest reviews
+  - the niche's trade forums, for "I built", "my own system", "spreadsheet" and AI builder names (Claude, Lovable,
+    Bolt, ChatGPT)
+
+Two or more new entrants for the same job in 24 months means the gap is filling: say so. The critic scores these
+under willingness to pay.
 
 ## Smallest test
 

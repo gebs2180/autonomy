@@ -84,6 +84,12 @@ lawful, that a name is clear or that overlap doesn't matter; say what you found 
   together. In the 2026-12-06 batch, several snippet claims were not on the live pages.
 - Before writing up a candidate, search for tools already built for this buyer and this job. If any are free, say so:
   the critic scores that under willingness to pay. Don't leave "one more search should come first" for the critic.
+- Fill in the required New entrants block in `docs/scout-brief.md`: tools for this job that appeared in the last 24
+  months, who built them (buyers themselves, outside developers or funded companies), and every place you searched,
+  empty results included. Buyers building their own tools with AI builders is a real pattern in some trades; look for
+  it in trade forums.
+- Do not read Reddit and do not try to: no reddit.com, old.reddit.com, `.json` URLs, mirrors, front-ends or caches.
+  Say in the brief that Reddit wasn't read.
 - Never invent a source, date, number or quote. If you are not sure of a date, say "date not shown".
 - Prediction numbers are yours to propose, written before any test. Give a rate, the visitors needed and a
   confidence with the reason. Low confidence is the normal answer.

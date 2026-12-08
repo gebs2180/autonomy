@@ -1,7 +1,11 @@
-# Reddit experiment, December 2026: not run
+# Reddit experiment, December 2026: cut short at 1 of 4
 
-**Result: not run. Claude's browsers block reddit.com.** No Reddit thread was opened in any niche, so the pass mark
-can't be judged. The design is kept below so the experiment can be run later without redesigning it.
+**Result: cut short at 1 of 4 niches, by hand. Zach judged Reddit valuable on the screen-printer evidence (Zach,
+2026-12-07).** Claude's browsers block reddit.com, so no session could run the design below. Zach then read threads
+himself and pasted them into the main session, which scored them against the pass mark. Screen printers met the mark;
+two other niches got one off-target thread each; piano tuners got none. The pass mark needed 2 of 4, so by its own
+terms the experiment did not pass. It was stopped there because a hand-run step can't be part of an autonomous lab.
+What replaces it is under "Decision" at the end.
 
 ## Design (fixed before results; Zach accepted it on 2026-12-07)
 
@@ -46,18 +50,32 @@ written at 19:24 EST.
 
 ## Results
 
+The browser attempts below produced no data. The table is from Zach's hand-run pass on the evening of 2026-12-07:
+threads he found and pasted in, scored by the main session.
+
 | Niche | New pain with 2+ threads | Factor moved by 1+ | Threads read | Useful threads |
 |---|---|---|---|---|
+| Custom screen printers | Yes: quoting only, with live blank-garment prices | Yes: builder density 2 → 1 | 3 | 3 |
+| Senior move managers | No | No | 1 | 0 (about moving companies, a different trade) |
+| Christmas light installers | No | No | 1 | 0 (about hobbyist light-show software) |
 | Piano tuners | not run | not run | 0 | 0 |
-| Christmas light installers | not run | not run | 0 | 0 |
-| Senior move managers | not run | not run | 0 | 0 |
-| Custom screen printers | not run | not run | 0 | 0 |
 
-**Verdict against the pass mark:** none. The experiment produced no data, so it neither passes nor fails, and the
-1–2 of 4 prediction is untested. The four niche files are unchanged: they have no Reddit section, because there was
-nothing to append.
+**Verdict against the pass mark:** 1 of 4, so not passed. The two misses were off-target threads, not targeted
+searches that came up empty, so they say little about Reddit. Screen printers is likely Reddit's best case: a large,
+active trade subreddit. The 1–2 of 4 prediction held, at the bottom of its range.
 
-**Cost:** one session, 0 threads, 5 blocked attempts across two browsers, and three round trips to the main session.
+**What Reddit showed for screen printers that the web-only baseline didn't** (details in
+`docs/research/niches/screen-printers.md`, section "Reddit, hand-run pass"):
+
+- Shop owners building their own systems, with Claude or Lovable named, and outside developers building for shops.
+- Price complaints about the funded tools, and shops quoting in spreadsheets on two threads.
+- Newer rivals the baseline didn't list: Decogro, Ob-print (in beta), Swivl, DecoNetwork, PriceIt, ShopWorks.
+
+**Across the lab:** the moving-company thread showed owners building their own tools too (one in FileMaker, one
+scheduling "thru Claude"), so the pattern showed up in two trades. That thread also listed about a dozen moving
+software products, many pitched by vendors in the comments, so vendor replies on r/sweatystartup don't count.
+
+**Cost:** about an hour of Zach's time for 5 threads, plus scoring in the main session.
 
 ## What this does show
 
@@ -67,13 +85,12 @@ nothing to append.
   operator voices, and the screen printers file couldn't read T-Shirt Forums. Those remain the niches where a
   community source would most likely change a score.
 
-## Options (Zach's call)
+## Decision (Zach, 2026-12-07)
 
-No recommendation is made here. The options are:
-
-- **Skip Reddit.** Scouts keep the web-only method, and the baseline files stand as they are.
-- **Zach reads Reddit by hand and pastes threads in.** The design above still applies. Zach would search the four
-  Reddit-arm niches, paste the thread text or URLs into a session, and a session would score them against the pass
-  mark.
-- **Apply for API access.** Reddit's official API needs approval and a commercial contract. That is an account and
-  money decision for Zach.
+- Reddit adds evidence the web-only method misses, but a hand-run step can't be part of an autonomous lab.
+- Zach applies for Reddit's Data API, the only approved route for unattended reading. The draft application is in
+  `docs/research/reddit-api-application.md`.
+- Until then, scouts don't read Reddit, and every brief has a required New entrants block (`docs/scout-brief.md`). It
+  measures the main thing Reddit showed here, tools appearing for the job, from sources scouts can read.
+- Zach skims Reddit by hand only for the niche he is about to pick: a gate, not a research step.
+- The design above stays. If API access comes through, run it on the four Reddit-arm niches through the API.
