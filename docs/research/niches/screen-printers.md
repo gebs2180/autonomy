@@ -151,3 +151,24 @@ proofs were unread, so the proof evidence leans on sign and print forums.
 - **Forums:** T-Shirt Forums (refused automated reading), Signs101 and PrintPlanet.
 - **Ten in a week?** Yes. Every town has shops with public websites and phone numbers. But vendors already court these
   shops hard, so replies may be fewer.
+
+## 6. Reddit, hand-run pass (2026-12-07)
+
+Part of the Reddit experiment (`docs/research/reddit-experiment-2026-12.md`). Claude's browsers block reddit.com, so
+Zach read three r/SCREENPRINTING threads himself and pasted them in; the main session scored them. Usernames aren't
+recorded. One thread's URL was kept; the other two were pasted as text only.
+
+| Thread | What it adds |
+|---|---|
+| Separations and RIP software (AccuRIP); URL not recorded | A separations and RIP pain, on this one thread only. |
+| Quotes, invoicing and job management; URL not recorded | Four owners say they are building or have built their own system, one "using Claude" and one telling others to "use lovable". Shops run on Google Drive, Wave and spreadsheets because "These software's can get expensive". Names DecoNetwork, Swivl, Decogro and Ob-print (in beta). |
+| [What shop management software are people actually using](https://www.reddit.com/r/SCREENPRINTING/comments/1qy7ot5/what_shop_management_software_are_people_actually/) | An outside developer building "something similar for a potential client". Printavo at "$400+ a month" for one shop; ShopWorks "stupid expensive"; a shopVOX customer using it only for quotes, as "a glorified spreadsheet that connects to suppliers for pricing". Quote formulas in Google Sheets. Names PriceIt (built by screen printers), ShopWorks, Teesom and Monday.com. A QuoteWerks employee's reply is left out as vendor content. |
+
+**Score change:** builder density **2 → 1**, on two threads: owners building their own tools with AI builders, and
+outside developers building for shops. The total moves from 17 to **16**. Funded software and buyers pay stay as they
+were: more rivals of the same kind, and paying confirmed.
+
+**New candidate gap, on two threads: quoting only, with live blank-garment prices.** A low flat-price quote calculator
+that pulls current blank prices from suppliers (SanMar, S&S) for shops that don't want a full shop system. Catches:
+PriceIt and QuoteWerks already quote, and supplier price feeds need each supplier's API access, which is unchecked.
+Worth a scout brief at most.

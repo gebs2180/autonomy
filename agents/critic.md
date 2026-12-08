@@ -78,6 +78,8 @@ only saw in a search result.
 | 1–2 | Free alternatives that fully work, or buyers who are known not to pay; or no price basis at all. |
 
 Competition belongs here, not in risk. Free tools built for this buyer and this job put willingness to pay at 1–2.
+Name the brief's New entrants count in the willingness-to-pay line. Two or more new entrants for the same job in 24
+months is competition like any other: score it with the anchors above.
 A buyer paying for a general tool (a booking site, a form builder) that wasn't built for this job counts as no more
 than 3.
 
@@ -127,8 +129,8 @@ level, break the tie by the one that is cheaper to test and say so.
   least one brief per batch may be test if it clears the bars). One sentence on why it's worth a landing page
   and what the page should settle.
 - **hold:** promising but missing one thing a scout could find (a second buyer group, a price, a source that
-  couldn't be read, a search the scout said should come first) or lower ranked than the testing capacity. Say what
-  is missing.
+  couldn't be read, a search the scout said should come first, or a New entrants block that is missing or lists no
+  searches) or lower ranked than the testing capacity. Say what is missing.
 - **drop:** risk 3 or lower, evidence 3 or lower, a duplicate of another brief, a hard filter from the scout prompt that
   the scout missed (grading, pricing, Rawmark overlap, Pokémon names or art needed, needs a lawyer), or failed
   spot-checks. Say which.

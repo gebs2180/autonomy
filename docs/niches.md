@@ -20,7 +20,7 @@ Each factor is scored 1–5, where 5 is best for the lab:
 
 | Factor | 5 means |
 |---|---|
-| **Builder density** | Few hobbyist or indie developers already build free tools for these buyers. |
+| **Builder density** | Few hobbyist or indie developers already build free tools for these buyers, and few buyers build their own (with AI builders or otherwise). Count new entrants from the last 24 months, as in `docs/scout-brief.md`. |
 | **Funded software** | Industry software leaves gaps, or is too expensive or complex for the smallest operators. |
 | **Buyers pay** | Buyers already pay for software, at roughly $10–50 a month. |
 | **Reach** | Buyers can be found and contacted by hand: directories, associations, local clusters, recurring events. |
