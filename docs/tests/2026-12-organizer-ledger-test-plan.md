@@ -1,8 +1,9 @@
 # Organizer purchase ledger demand test: outreach plan
 
-Draft for Zach, 2026-12-08. Nothing here is started: no note is drafted or sent, no repo, app, subdomain or mailbox
-exists, and no money is spent. Zach approves the prediction, the pass mark, the name, the list, the note text and who
-sends before anything goes out.
+Draft for Zach, 2026-12-08; prediction, pass mark, name and outreach set by Zach on 2026-12-07 (relayed by the main
+session). Nothing is sent yet: no note is drafted, no repo, app, subdomain or mailbox exists, and no money is spent.
+Zach approves the list and the note text before anything goes out. The app is **Tallybin**, at
+`tallybin.autoshed.app` once Zach deploys it.
 
 Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
 Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
@@ -40,9 +41,9 @@ What each step says:
 - **Replied → signed up:** whether they want a tool for it, free to join.
 - Count each organizer once, at the furthest step reached.
 
-### Prediction (proposed, awaiting Zach)
+### Prediction (set by Zach, 2026-12-07; never edited)
 
-Not fixed until Zach sets it. Once set, it is copied into the brief and never edited.
+Zach kept this prediction as proposed. It is copied into the brief and never edited.
 
 - Of 30 organizers contacted: **about 6 reply, 3 sign up.** At least 2 replies describe losing track of client
   product, receipts or returns in their own words.
@@ -50,7 +51,7 @@ Not fixed until Zach sets it. Once set, it is copied into the brief and never ed
   stranger draw few replies. With 30 organizers, one organizer moves a rate by over 3 points, so read the counts.
 - Fewer than 20 contacted means nothing yet.
 
-### Pass mark (proposal for Zach to set)
+### Pass mark (set by Zach, 2026-12-07, before any note was sent)
 
 This is the agreed success measure Gate 1 compares against. It is separate from the prediction. Gate 1 should record
 this test as Zach's override of a hold, not as a critic pick.
@@ -59,16 +60,14 @@ this test as Zach's override of a hold, not as a critic pick.
 - **Drop:** no organizer signs up and no reply calls it a problem.
 - **Anything in between:** read the replies, then Zach decides build, drop or retest.
 
-Alternative, if Zach wants it closer to Counterlot's "ran a real drawing": pass only when at least 1 organizer agrees
-to log a real client job in a first version. That needs a build first, so it would make this a two-stage test.
-
 ## Before anything is sent
 
-1. **Zach sets the prediction and the pass mark** above.
-2. **Zach picks a name** (see "Name ideas" below) and gives the go-ahead for Phase 2.
-3. **The landing page exists** on `<name>.autoshed.app`, built from `gebs2180/app-template`: headline, what the
-   ledger does, planned price, "not built yet", an early-list form (business email plus the one question), and a
-   privacy line. It collects nothing else. Zach deploys it.
+1. **Prediction and pass mark:** set (Zach, 2026-12-07).
+2. **Name and go-ahead:** Tallybin, Phase 2 approved (Zach, 2026-12-07).
+3. **The landing page exists** on `tallybin.autoshed.app`, built from `gebs2180/app-template`: headline, what the
+   ledger does, planned price, "not built yet", an early-list form (business email, optional business name and
+   city, and the one question) and a privacy note. It collects nothing else. The code is ready; Zach's setup steps
+   are in [2026-12-tallybin-setup-checklist.md](2026-12-tallybin-setup-checklist.md). Zach deploys it.
 4. **The page matches the note.** Read them together before sending.
 5. **The list exists** (Phase 2) and Zach has approved it.
 6. **The sending address** is one Zach owns, and he has picked who sends.
@@ -88,14 +87,15 @@ to log a real client job in a first version. That needs a build first, so it wou
 - **Your Organizing Business "Find a Pro"** and its community: terms not read. Check them before any use.
 - **Podcasts and communities** (Pro Organizer Studio, The Speak Organized Podcast Q&As, organizer Facebook groups):
   posting there needs Zach's account and is his call. Not part of this plan.
-- **Where (proposal):** Columbus first, then Cleveland and Cincinnati, until the list has 30 to 40 organizers who show
-  residential work and product shopping on their site. No visits, so location matters only for a shared Ohio postal
-  address and a local opener. Zach may pick anywhere else.
+- **Where (Zach, 2026-12-07):** Columbus first, then Cleveland and Cincinnati: 30 to 40 organizers who show
+  residential work on their site, ranked by signs of product shopping. No visits, so location matters only for a
+  shared Ohio postal address and a local opener. List: 37 organizers in
+  [2026-12-organizer-outreach-list-ohio.md](2026-12-organizer-outreach-list-ohio.md).
 
 ## Who sends
 
-Open decision (Zach), as for Counterlot: he sends, or an agent sends from a mailbox he owns, saying it is an AI
-assistant writing for him. Either way:
+**Zach sends** (Zach, 2026-12-07), as for Counterlot: drafts go in his Gmail, and he adds the postal address and the
+screenshot himself. No session drafts or sends. The rules:
 
 - One note to one organizer, by email or contact form. No bulk tool, mail merge or tracking pixels.
 - Real sender, honest subject, a postal address and an easy way to say no.
@@ -163,7 +163,9 @@ compare with the prediction and the pass mark. Write it into the brief's **Resul
 not, Zach's decision with his name and date). Don't edit the prediction. If replies give a second outlet for the pain,
 add them to the research file's deep check as new evidence.
 
-## Name ideas (flag, don't decide)
+## Name ideas
+
+**Chosen: Tallybin** (Zach, 2026-12-07). Checked only by web search and RDAP, not in USPTO's own database.
 
 Checked 2026-12-08 by web search only (app names and trademark aggregators in the results) and RDAP for domains.
 USPTO's own search wasn't queried. "No hit" means the searches surfaced nothing, not that the name is clear. The app
@@ -193,8 +195,8 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | Read this plan and the brief. Set the prediction and the pass mark. | 20 min |
-| 2 | Pick a name from the ideas (or another), after a USPTO search on it. Give the Phase 2 go-ahead. | 20 min |
+| 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
+| 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. A USPTO search on "Tallybin" (Classes 9 and 42) is still worth five minutes. | 5 min |
 | 3 | Phase 2 (a build session): landing page from `gebs2180/app-template` and an outreach list of 30 to 40 organizers. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | Approve the list (strike or add) and the note text. Pick who sends and the postal address. | 30 min |
 | 5 | Send the first batch, or approve an agent's first five before they go. | 1 hour by hand, or 15 min to approve |
