@@ -243,3 +243,159 @@ community, Facebook groups) and Reddit weren't read.
 - **American Coin-Op:** a trade magazine with operator columnists.
 - **Storefronts:** every store is a public local business, often with the owner's number on the door.
 - **Ten in a week?** Yes, by visiting or calling local stores.
+
+## Deep check (2026-12-08)
+
+A second pass on Gap 1, the machine downtime and repair log: web search, web fetch and the GitHub results from the
+baseline. No Reddit, no accounts, no downloads, nobody contacted. Every page cited below was read; vendor pages are
+marketing.
+
+**Verdict: drop.** What decided it: at least four products now sell this exact job to laundromat owners, and the
+cheapest, built by an operator, costs $5 a month per store. The gap the baseline saw (a repair history for stores
+without networked machines) has been filled in 2026 by tools built for it, and POS vendors now bundle it free.
+
+### What changed
+
+| Item | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Dedicated repair-log products | none found; 2 GitHub builds | 2 more sold for this job: PocketTrack, LaundryManagerPro |
+| Repair tracking inside laundromat POS | not seen | Wash-Dry-Fold POS, Gorilla POS, Deelo |
+| Cheapest close substitute | Laundry Boss $4 a machine (not built for the job) | PocketTrack $5 a month per store |
+| Operator voices for the problem | 1 owner (podcast), 1 columnist | +1 columnist (2018); still nobody asking for software |
+| Evidence score | 5 (problem only) | 5 (problem only) |
+| Willingness to pay band | 4–5 | 1–2 (cheap tools built for this buyer and job) |
+| High case, yearly | $47,340 at $15 | $31,560 at $10 |
+
+### 1. Demand evidence
+
+**(a) The problem exists.** Shown, as before:
+
+- An American Coin-Op columnist, 2018, under the heading "Keep a repair record": "keep a logbook of every repair",
+  with a page per machine in a spiral notebook ([American Coin-Op, 2018-09-18](https://americancoinop.com/node/83634)).
+  A second column by a different writer from the 2024 one in the baseline, but it is advice, not a complaint: a
+  practice, not a pain.
+- The baseline's owner-host quote (show 188) and 2024 column stand. A 2026 episode with a technician who also owns
+  stores ([show 251](https://www.laundromatresource.com/?p=75571), page modified 2026-06-24) says owners should
+  understand basic maintenance; no passage on logs or records was found in the part read.
+
+**(b) People look for or build a fix.** Shown, and this is what changed:
+
+- An operator-built product: PocketTrack says it was "Built by a laundromat operator, for laundromat operators"
+  ([PocketTrack](https://www.pockettrack.app/)).
+- A multi-store owner who builds software (show 255, page modified 2026-08-12): "that's what I did to build the
+  software myself" ([show 255](https://www.laundromatresource.com/show255)). His tools are for inventory, scheduling
+  and customer messages, not repairs.
+- The two 2026 GitHub builds from the baseline.
+
+No owner was read asking for a repair log in their own words. Reddit, Facebook groups and the Laundromat Resource
+community weren't read.
+
+**(c) Someone pays.** Not shown. PocketTrack, LaundryManagerPro and the POS vendors list no customer counts for repair
+tracking. Wash-Dry-Fold POS claims 1,300 systems since 2016, with repair tracking bundled, not sold alone.
+
+Evidence stays at 5: the problem is clear, nobody in the buyer group is shown asking for software.
+
+### 2. Competition
+
+**Built for this job (laundromat repair or downtime log):**
+
+| Product | Maker as stated | Price as stated | Fit | First seen |
+|---|---|---|---|---|
+| [PocketTrack](https://www.pockettrack.app/) | PocketTrack LLC, "built by a laundromat operator" | $5 a month per store, billed yearly; first 90 days free | Machine status, downtime timer, event history, customer kiosk to flag a broken machine | date not shown (© 2026) |
+| [LaundryManagerPro](https://www.laundrymanagerpro.com/pricing) | Northstar Logic Group LLC | $20 a month per store, no setup fee | Repair tracking "at its core", QR sticker per machine, no-login vendor links, downtime cost, weekly digest | date not shown (© 2026) |
+| [Wash-Dry-Fold POS](https://www.washdryfoldpos.com/features-list/laundromat-machine-repair-tracking/) | US company, since 2016 | not shown; repair tracking included, "no maintenance add-on" | Repair tickets by machine number, status, email alerts, history per machine | feature date not shown |
+| [Gorilla POS](https://www.gorillapos.com/blog/best-laundromat-software) | Gorilla POS | not shown | Staff log repair tickets from the floor with photos | blog post 2026-07-25 |
+| [Deelo](https://www.deelo.ai/blog/best-laundromat-software-2026) | Deelo.ai | from $19 a seat a month | Machine reports become work orders; mean time to repair per machine | guide 2026-05-06 |
+
+Wash-Dry-Fold POS's own page names the gap the baseline described: "The log book only works if everyone writes in
+it." First-seen dates couldn't be checked: the Wayback Machine refused the fetch tool, and the dates above are the
+pages' own.
+
+**Machine makers' and payment systems' tools:** a comparison page lists Alliance Insights (Speed Queen, Huebsch),
+DexterLive, Laundroworks and Cents as full monitoring, and CCI's FasCard with out-of-service alerts
+([Laundromat Software, 2026](https://laundromatsoftware.com/machine-controls/)). These report faults and usage on
+networked machines; none was read describing a repair log with parts and cost. Electrolux's and Continental's own apps
+weren't found or read.
+
+**General CMMS:** UpKeep has a laundromat page (baseline). QuipAssist has a laundromat guide with cycle-based PM and
+repair-history analysis ([QuipAssist](https://quipassist.com/equipment-maintenance-for-commercial-laundromats/)).
+No MaintainX or Limble laundromat customer page was found by search.
+
+**New entrants (re-run)**
+
+- **Count: 2 confirmed since 2024-12 (the GitHub builds), plus 2 dedicated products with no date shown (PocketTrack,
+  LaundryManagerPro).** Gorilla POS and Deelo market the feature in 2026 posts but are wider tools, so they aren't
+  counted. Either way: filling.
+- **Who built them:** two individuals (GitHub), one operator's company (PocketTrack), one LLC (LaundryManagerPro).
+- **Searched, beyond the baseline:**
+  - Web search: "laundromat maintenance tracking app for owners 2026" (PocketTrack, LaundryManagerPro, Wash-Dry-Fold
+    POS, Deelo, KioSoft, listicles), "laundromat repair tracking software per machine history downtime" (Gorilla POS,
+    Neurobird, QuipAssist, Laundromat Software comparison), "laundromat maintenance app App Store" (payment apps,
+    EquipMate, no owner repair app), AI-builder terms with "laundromat" and "I built" (Taskade templates, no laundromat
+    repair build), "MaintainX OR Limble laundromat" (none).
+  - Read: the pages in the table, the Deelo and Gorilla POS guides, and the Laundromat Software comparison.
+  - Refused or failed: Neurobird's coin-laundry page (410 Gone), the Wayback Machine (fetch refused).
+  - Not searched again: Google Play reviews, Product Hunt and Indie Hackers (only the baseline's search).
+
+**Can a newcomer still win?** Not with this gap as framed. An owner can buy a tool built for exactly this at $5 a
+month from someone who runs laundromats, or get it free inside a POS. A $10–15 app from the lab would be later,
+dearer and with no industry voice. The one opening the reading suggests is the other side of the repair: the repair
+companies that serve many stores (show 188's guest co-owns one and runs his own records system). That is a different
+buyer with no evidence gathered, so it would need its own scout pass, not this brief.
+
+### 3. Buyer count and price
+
+- **Count:** IBISWorld 17,570 businesses (baseline, read). The Coin Laundry Association's
+  [industry overview](https://laundryassociation.org/for-investors/industry-overview/) says about 29,500 coin
+  laundries, with no date or method given. Census County Business Patterns (NAICS 812310) wasn't read: the Census API
+  needs a key. Use 17,570; the association figure counts stores, not owners.
+- **Share with the problem:** 30% stays a guess. It is lower in practice now: owners on Wash-Dry-Fold POS, Gorilla
+  POS, Cents or networked machines already have a log or alerts.
+- **Price:** what owners pay, from pages read: PocketTrack $5 per store, LaundryManagerPro $20 per store, Deelo $19
+  a seat, UpKeep $24 a user, Laundry Boss $4 a machine, Cents $89 and up. The baseline's $15 sits above the closest
+  match. Revised to $10, and that assumes the lab could even get the store-owner's attention against $5.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 26 | $260 | $3,120 |
+| Medium | 2% | 105 | $1,050 | $12,600 |
+| High | 5% | 263 | $2,630 | $31,560 |
+
+App buyers 5,271 (17,570 × 30%), as before. At PocketTrack's $5 the high case is $15,780. The high case is not
+credible with two dedicated rivals and POS bundles.
+
+### 4. Reach
+
+Ten owners in a week is still easy and doesn't change the verdict: local stores by phone or visit (every store is
+listed on maps with a number); the Coin Laundry Association; Laundromat Resource's owner community; American Coin-Op's
+operator columnists. None of these was contacted.
+
+### 5. Verdict
+
+**Drop Gap 1.** Evidence 5 (problem only); willingness to pay 1–2 under the critic rubric, because tools built for
+this buyer and this job are sold at $5–20 a store and bundled free in POS systems. The sum is under the 8 a test
+needs. No scout brief was written. Gaps 2 and 3 fall with it: both are features of the products above. If laundromats
+stay on the list, the next pass should scout repair companies that serve laundromats, not owners.
+
+### Deep check sources
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://americancoinop.com/node/83634 | trade magazine (2018) | yes | no |
+| https://www.laundromatresource.com/?p=75571 | podcast transcript (show 251) | no (nothing on logs in part read) | no |
+| https://www.laundromatresource.com/show255 | podcast transcript | yes (owner builds own software) | no |
+| https://www.pockettrack.app/ | vendor page | yes | no |
+| https://www.laundrymanagerpro.com/ and /pricing, /about | vendor page | yes | no |
+| https://www.washdryfoldpos.com/features-list/laundromat-machine-repair-tracking/ | vendor page | yes | no |
+| https://www.washdryfoldpos.com/pricing | vendor page | no | yes (404) |
+| https://www.gorillapos.com/blog/best-laundromat-software | vendor blog (2026-07-25) | yes | no |
+| https://www.deelo.ai/blog/best-laundromat-software-2026 | vendor blog (2026-05-06) | yes | no |
+| https://quipassist.com/equipment-maintenance-for-commercial-laundromats/ | vendor page | yes | no |
+| https://laundromatsoftware.com/machine-controls/ | comparison page (2026) | yes | no |
+| https://neurobird.com/coinlaundry/ | vendor page | no | yes (410) |
+| https://laundryassociation.org/for-investors/industry-overview/ | association page | yes | no |
+| https://api.census.gov/data/2022/cbp | government data | no | yes (key required) |
+| web.archive.org CDX | archive | no | yes (fetch refused) |
+
+**Bias note:** the new evidence is mostly vendor pages, which show supply, not demand. They count here as competition,
+which is what decided the verdict; none is used as evidence that owners want the tool.
