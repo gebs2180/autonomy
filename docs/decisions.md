@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Harness review changes 1–5 approved** (Zach, 2026-12-08, relayed by the main session). From
+  `docs/research/harness-review-2026-12.md`: (1) the scout and critic see real spend and time, and the `$TBD` budgets
+  are set from a measured pilot run, with the numbers still Zach's; (2) a "Problems with this run" section in every
+  scout and critic PR, and no working around a broken tool; (3) `scripts/check-briefs.mjs` as the one completion check
+  for briefs, replacing the critic's arithmetic check; (4) `scripts/critic-calibration.mjs`, and every change to
+  `agents/scout.md` or `agents/critic.md` comes with a calibration run before and after; (5) a read-only prompt audit,
+  a report only. Changes 6–10 of the review are not part of this decision.
+
 - **Guards for hand checks** (Zach, 2026-12-08): a read-only template drift report, a read-only repo settings check
   that Zach runs after creating each app repo, a pre-commit hook against commits in the home folder, and a banned
   trademark terms check in the template's CI. Report first; codemods later, if the report shows they're needed. See
