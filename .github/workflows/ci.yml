@@ -42,6 +42,23 @@ jobs:
       - name: validate
         run: terraform validate
 
+  # Plain Node, no dependencies: the runner's preinstalled Node is enough. Test files are listed by name, since
+  # `node --test` globs need Node 21+.
+  briefs:
+    name: briefs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: script tests
+        run: node --test scripts/check-briefs.test.mjs
+
+      - name: check briefs
+        run: node scripts/check-briefs.mjs
+
   markdown:
     name: markdown
     runs-on: ubuntu-24.04

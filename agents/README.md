@@ -99,4 +99,9 @@ changing a prompt or the run workflow: they are the evidence of what broke.
    brief. Decide whether a search or fetch tool with better coverage is needed.
 7. Re-check the critic's calibration against the example brief after any change to either prompt, and again with the
    first real briefs.
-8. Add a `briefs/` check to CI if useful (front matter present, a Critic section untouched by scouts). Not drafted.
+8. ~~Add a `briefs/` check to CI.~~ Done: `scripts/check-briefs.mjs` (see `docs/guards.md`). The run workflow runs
+   it with `--role scout` or `--role critic`, and `--base` set to the commit SHA it recorded before the agent started
+   (`git rev-parse HEAD`), after the agent commits. Not `origin/main`: on a shallow checkout it may be missing, and
+   once fetched it includes other merges. On failure it sends the output back to the agent once; if the second try
+   fails too, the PR opens anyway with the output in its body, marked as failing, for Zach. Neither agent can run it
+   itself: their tools allow no shell beyond `git`.

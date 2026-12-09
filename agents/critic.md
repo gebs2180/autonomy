@@ -27,8 +27,9 @@ consistent scores matter more than kind ones.
 
 1. Read `docs/scout-brief.md` (the format and the Critic section's rules) and `docs/research/` for any research a brief
    links to.
-2. Read every brief in the batch in full. Check the Revenue potential table's arithmetic and that its buyer count
-   matches its source; report errors in the PR body. Revenue isn't scored: it informs Zach's choice, not the rank.
+2. Read every brief in the batch in full. A script already checks the Revenue potential table's arithmetic; you check
+   that its buyer count matches its source, and report a mismatch in the PR body. Revenue isn't scored: it informs
+   Zach's choice, not the rank.
    Spot-check at least two cited sources per brief by fetching them: confirm each
    says what the brief claims, and that the quote and date are right. Note any that fail or can't be read.
 3. For each brief, fill in its Critic section and nothing else:
