@@ -144,7 +144,12 @@ or not, with the base.
 - Scout: only files in `briefs/`; new briefs have `status: new`, `scout: scout, run <id>`, and the template's Critic
   and Results sections unchanged; an existing brief may only gain a `## More evidence` section.
 - Critic: only the Critic sections of existing briefs change; a Critic section that was already filled is left alone;
-  each new one has scores and the line `Scored by the critic agent, run <id>, <date>.`
+  each new one has scores and the line `Scored by the critic agent, run <id>, <date>.` Across the run's batch, the
+  ranks are distinct, each says "of N" for the batch size, and they follow the ranking rules in `agents/critic.md`
+  (risk 3 or lower last, then evidence + willingness to pay, then ease, then risk; level briefs in either order). A
+  test verdict meets every bar, with "top third" read as rank floor(N/3) or better, at least rank 1. A brief with
+  risk or evidence 3 or lower is a drop. The critic's judgment calls (the cheaper-to-test tie-break, the "one more
+  search" note, the other drop reasons) aren't checked (Zach, 2026-12-08).
 
 Exit 0 when everything passes, 1 with a list of problems per file, 2 on a bad option or a git error. CI's `briefs`
 job runs it, and its tests (`scripts/check-briefs.test.mjs`), on every PR. Whether `briefs` becomes a required check is

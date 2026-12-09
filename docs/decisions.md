@@ -2,6 +2,21 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Prompt audit findings applied** (Zach, 2026-12-08, relayed by the main session). From
+  `docs/research/prompt-audit-2026-12-08.md`:
+  - Hard filter F (financial services) added to the scout's hard filters and the critic's drop list.
+  - Critic scores are whole numbers; between two anchor rows, the nearer row's boundary number.
+  - **Rubric process change:** `scripts/check-briefs.mjs --role critic` now checks each critic run's ranks and
+    verdict bars against its scores. The rubric's anchors, ranking order and verdict bars are unchanged; only who
+    checks the arithmetic changes. The judgment parts (the cheaper-to-test tie-break, the "one more search" note,
+    the other drop reasons) stay with the critic.
+  - The scout screens to its budget instead of fixed counts (12 screened, 5 researched), keeping the cap of 3
+    write-ups and the full screened list in the PR.
+  - Removed the stale "today: pokemon-collecting" line and the 2026-12-06 incident sentence from the scout prompt.
+  - Run signals prefer the platform's session or task budget over a hand-built countdown (`agents/README.md`).
+  - Not applied: finding 7 (an agent run token that can merge) stays a flag for `agents/README.md` item 4. Findings
+    9 and 10 are not part of this decision.
+
 - **Harness review changes 1–5 approved** (Zach, 2026-12-08, relayed by the main session). From
   `docs/research/harness-review-2026-12.md`: (1) the scout and critic see real spend and time, and the `$TBD` budgets
   are set from a measured pilot run, with the numbers still Zach's; (2) a "Problems with this run" section in every

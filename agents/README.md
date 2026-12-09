@@ -14,13 +14,13 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
 
 ## Scout
 
-- **Input:** a niche (today `pokemon-collecting`), a run id, a cost budget in USD, and the repo checkout (`docs/scout-brief.md`,
-  `briefs/`).
+- **Input:** a niche, a run id, a cost budget in USD, and the repo checkout (`docs/scout-brief.md`, `briefs/`).
 - **Output:** one PR with 0–3 new files `briefs/YYYY-MM-DD-<slug>.md` in the `docs/scout-brief.md` format, with
   status `new`, and a PR body listing every candidate it screened and why it dropped the rest.
 - **Limits:** hard filters (no grading, pricing or anything Rawmark does; nothing that needs a lawyer; no Pokémon names,
-  logos or card art; at least three independent sources) and "flag, don't decide" on every legal, trademark and
-  overlap question. It screens up to 12 candidates, researches 5 and writes up at most 3.
+  logos or card art; nothing for the financial services industry; at least three independent sources) and "flag,
+  don't decide" on every legal, trademark and overlap question. It screens as widely as its budget allows and writes
+  up at most 3.
 - **Tools:** web search, web fetch, read and write repo files, `git` and `gh` for a branch and a PR.
 
 ## Critic
@@ -59,9 +59,17 @@ Spend and elapsed time: <where to read them>
 ```
 
 **Where spend and time come from.** Not chosen yet: it depends on what the agent runtime exposes (item 3 below). In
-order of preference: the runtime's own per-session usage and clock, shown to the agent; a read-only "run status" tool
-the workflow provides that returns spend and elapsed time; or, if neither exists, the wall-clock limit alone, with the
-workspace spend limit as the only cost stop. Whatever is chosen gets written here.
+order of preference (prompt audit finding 8, Zach, 2026-12-08):
+
+1. The platform's own budget: a managed-agents session budget (a hard dollar cap per session) and, where the agent
+   runs on the Messages API, a task budget, which the model sees and paces against. Both are supported forms, so the
+   model isn't relying on a count the workflow wrote by hand.
+2. The runtime's own per-session usage and clock, shown to the agent.
+3. A read-only "run status" tool the workflow provides that returns spend and elapsed time. A hand-built count can
+   make the agent wrap up early if it is wrong, so it comes last.
+4. If none of these exists, the wall-clock limit alone, with the workspace spend limit as the only cost stop.
+
+Size any of them from the measured pilot runs below. Whatever is chosen gets written here.
 
 **Hard stops stay.** The workspace spend limit and the prepaid credits with auto-reload off (`docs/plan.md`, Gate 0)
 are the backstop if the signal is wrong. The prompts tell the agent this.
@@ -93,6 +101,10 @@ changing a prompt or the run workflow: they are the evidence of what broke.
    long-lived keys. Options to decide (Zach's call): the workflow's own `GITHUB_TOKEN` with `contents` and
    `pull-requests` write permission on a `workflow_dispatch` run, or a GitHub App with short-lived tokens. The federation
    rules allow only `push`, `schedule` and `workflow_dispatch` on `main`, so a manual dispatch fits.
+   **Open flag (prompt audit finding 7, not yet decided):** "Zach reviews and merges" is enforced only by the
+   prompts. `main` needs no approving review and auto-merge is allowed, so a run token with `pull-requests` write
+   could enable auto-merge on its own green PR. Choose a credential that can't merge, or require an approving review
+   on `scout/*` and `critic/*` branches. Both are Zach's settings.
 5. The workflows that start each agent (manual first), added only after Gate 0 passes. Each run's task message starts
    with the lines in "Run signals".
 6. Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited the example

@@ -50,8 +50,8 @@ brief's Critic section is already filled in (by a person or an earlier run), ski
 
 ## Rubric
 
-Score what the brief shows, not what you believe about the market. Use the anchors; use in-between numbers when a
-brief sits between two. Spread scores across the range: a batch where everything is 6–8 is a sign you are not
+Score what the brief shows, not what you believe about the market. Use the anchors, in whole numbers; when a brief
+sits between two rows, pick the nearer row's boundary number. Spread scores across the range: a batch where everything is 6–8 is a sign you are not
 discriminating.
 
 ### Evidence (how well the brief shows that the buyer has the problem and wants a fix)
@@ -126,6 +126,9 @@ Rank the batch from best to worst by this order: any brief with risk 3 or lower 
 willingness to pay (higher first); ties broken by ease, then risk. Give each brief a distinct rank; if two are truly
 level, break the tie by the one that is cheaper to test and say so.
 
+A script checks the ranks and the verdict bars below against your scores, so put your effort into the scores, the
+cheaper-to-test tie-break and the verdict sentences.
+
 ## Verdict
 
 - **test:** evidence at least 4, willingness to pay at least 3, evidence + willingness to pay at least 8, risk at least
@@ -136,8 +139,8 @@ level, break the tie by the one that is cheaper to test and say so.
   couldn't be read, a search the scout said should come first, or a New entrants block that is missing or lists no
   searches) or lower ranked than the testing capacity. Say what is missing.
 - **drop:** risk 3 or lower, evidence 3 or lower, a duplicate of another brief, a hard filter from the scout prompt that
-  the scout missed (grading, pricing, Rawmark overlap, Pokémon names or art needed, needs a lawyer), or failed
-  spot-checks. Say which.
+  the scout missed (grading, pricing, Rawmark overlap, Pokémon names or art needed, needs a lawyer, serves the
+  financial services industry), or failed spot-checks. Say which.
 
 The verdicts are advice. Zach picks which ideas get tested, and may overrule any of them.
 
