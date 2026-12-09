@@ -93,10 +93,11 @@ Hand-scored by Zach (2026-12-06) in a blind calibration run; see `agents/critic.
 
 - **Score:** evidence 3, willingness to pay 3, ease of building from the template 8, risk 8.
 - **Rank:** 1 of 3.
-- **Verdict:** hold. The problem is a practice shops already cope with, nobody is shown wanting a tool, and the search
-  for existing tools hasn't been done.
+- **Verdict:** drop. Evidence 3 or lower is a drop (Zach, 2026-12-08); his blind-run verdict was hold. The problem is
+  a practice shops already cope with, nobody is shown wanting a tool, and the search for existing tools hasn't been
+  done.
 - **Critic agent, blind, old rubric:** 4 / 5 / 6 / 6, test, rank 1. Its spot-check confirmed the Midwest Cards page.
-  Under the tightened rubric it would be 3 / 3, hold.
+  Under the tightened rubric it would be 3 / 3, drop.
 
 ## Results
 

@@ -213,4 +213,6 @@ Both ranked appointments first. The critic was softer on evidence and willingnes
 too low, so the anchors and the verdict bar above were tightened (Zach, 2026-12-07). Zach's risk scores weighed
 competition. He agreed risk should mean legal and personal-data exposure, with competition scored under willingness
 to pay. Re-scored with the new anchors, the critic would give appointments evidence 3 and willingness to pay 3, which
-means hold. The card-show waitlist would get evidence 3 and willingness to pay 1–2, which means drop.
+means drop: evidence 3 or lower is a drop. Zach's hand verdict of hold in the table is superseded by that bar (Zach,
+2026-12-08), and the brief now records drop. The card-show waitlist would get evidence 3 and willingness to pay 1–2,
+which also means drop.
