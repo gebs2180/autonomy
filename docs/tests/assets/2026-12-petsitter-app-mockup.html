@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pet-sitter holiday waitlist: app mockup</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f7f6f2; color: #1d1c1a; font-size: 14px; }
+  .banner { background: #fff4d6; color: #6b4e00; text-align: center; font-size: 12px; padding: 6px; border-bottom: 1px solid #ecd9a0; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: #fff; border-bottom: 1px solid #e6e3dc; }
+  header .brand { font-weight: 700; font-size: 17px; }
+  header .brand small { font-weight: 400; color: #8a857b; font-size: 12px; margin-left: 8px; }
+  header .who { font-size: 13px; color: #6b675f; }
+  main { padding: 16px 28px 18px; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+  .top h1 { font-size: 22px; margin: 0 0 4px; }
+  .top p { margin: 0; color: #6b675f; }
+  .btn { background: #2d5b46; color: #fff; border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 13px; white-space: nowrap; display: inline-block; }
+  .btn.ghost { background: #fff; color: #2d5b46; border: 1px solid #bcd3c6; }
+  .card { background: #fff; border: 1px solid #e6e3dc; border-radius: 12px; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 10px; }
+  .day { border: 1px solid #ece9e2; border-radius: 10px; padding: 7px; text-align: center; }
+  .day .d { font-size: 12px; color: #8a857b; }
+  .day .n { font-size: 20px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .day .s { font-size: 12px; }
+  .day.full { background: #fbeee9; border-color: #f1d2c7; }
+  .day.full .s { color: #9a3419; font-weight: 600; }
+  .day.open { background: #eaf4ee; border-color: #cfe5d7; }
+  .day.open .s { color: #1d6b3a; font-weight: 600; }
+  .day.freed { outline: 2px solid #d9a521; }
+  .row2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-top: 12px; }
+  .box { padding: 12px 16px; }
+  .box h2 { font-size: 15px; margin: 0 0 4px; }
+  .box .sub { color: #8a857b; font-size: 12px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8a857b; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #ece9e2; }
+  td { padding: 5px 8px; border-bottom: 1px solid #f1efe9; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td.pos { font-weight: 700; color: #6b675f; width: 26px; }
+  td small { display: block; color: #8a857b; font-size: 12px; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .reg { background: #e7eefb; color: #1f3d8a; }
+  .newc { background: #f0eee9; color: #6b675f; }
+  .offer { background: #fff4d6; color: #6b4e00; }
+  .alert { display: flex; justify-content: space-between; align-items: center; background: #fff8e6; border: 1px solid #f0dca6; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px; }
+  .req { border: 1px solid #ece9e2; border-radius: 10px; padding: 12px; background: #fcfbf8; }
+  .req .slots { font-size: 13px; margin: 8px 0; }
+  .req .slots b { color: #1d6b3a; }
+  .field { border: 1px solid #ddd8cd; border-radius: 6px; padding: 7px 9px; color: #8a857b; margin-bottom: 8px; background: #fff; font-size: 13px; }
+  .muted { color: #8a857b; font-size: 12px; }
+  .rule { margin-top: 8px; font-size: 12px; color: #6b675f; border-top: 1px solid #f1efe9; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="banner">Mockup of the planned app: not built yet. Sample data.</div>
+<header>
+  <div class="brand">[App name]<small>holiday waitlist</small></div>
+  <div class="who">Your pet-sitting business</div>
+</header>
+<main>
+  <div class="top">
+    <div>
+      <h1>Christmas week · Dec 21 – 27</h1>
+      <p>Daily limit: 6 visits · 14 requests · 5 on the waitlist</p>
+    </div>
+    <div class="btn">Share your request page</div>
+  </div>
+
+  <div class="card days">
+    <div class="day full"><div class="d">Mon 21</div><div class="n">6/6</div><div class="s">Full</div></div>
+    <div class="day full"><div class="d">Tue 22</div><div class="n">6/6</div><div class="s">Full</div></div>
+    <div class="day full"><div class="d">Wed 23</div><div class="n">6/6</div><div class="s">Full</div></div>
+    <div class="day open freed"><div class="d">Thu 24</div><div class="n">5/6</div><div class="s">1 freed</div></div>
+    <div class="day full"><div class="d">Fri 25</div><div class="n">6/6</div><div class="s">Full</div></div>
+    <div class="day full"><div class="d">Sat 26</div><div class="n">6/6</div><div class="s">Full</div></div>
+    <div class="day open"><div class="d">Sun 27</div><div class="n">4/6</div><div class="s">2 open</div></div>
+  </div>
+
+  <div class="row2">
+    <div class="card box">
+      <h2>Waitlist</h2>
+      <p class="sub">Regulars first, then by time of request</p>
+      <div class="alert">
+        <span>Client 3 cancelled Dec 24. Offer sent to <b>Client 11</b>. If there's no answer by 8 PM, it goes to the next.</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th></th><th>Client</th><th>Dates</th><th>Asked</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pos">1</td><td>Client 11<small>Regular · 2 cats</small></td><td>Dec 24</td><td>Nov 2</td><td><span class="pill offer">Offer sent</span></td></tr>
+          <tr><td class="pos">2</td><td>Client 6<small>Regular · 1 dog</small></td><td>Dec 24</td><td>Nov 19</td><td><span class="pill reg">Waiting</span></td></tr>
+          <tr><td class="pos">3</td><td>Client 22<small>1 dog, 1 cat</small></td><td>Dec 24 – 26</td><td>Oct 30</td><td><span class="pill newc">New client</span></td></tr>
+          <tr><td class="pos">4</td><td>Client 25<small>2 dogs</small></td><td>Dec 22 – 24</td><td>Nov 8</td><td><span class="pill newc">New client</span></td></tr>
+          <tr><td class="pos">5</td><td>Client 27<small>1 cat</small></td><td>Dec 25</td><td>Dec 1</td><td><span class="pill newc">New client</span></td></tr>
+        </tbody>
+      </table>
+      <div class="rule">Client 11 is a regular, so they come before Client 22, who asked earlier.</div>
+    </div>
+
+    <div class="card box">
+      <h2>What clients see</h2>
+      <p class="sub">Your request page</p>
+      <div class="req">
+        <div class="muted">Request holiday care</div>
+        <div class="slots">Dec 27: <b>2 of 6 visits open</b><br>Dec 21 – 26: full, join the waitlist</div>
+        <div class="field">Your email</div>
+        <div class="field">Dates needed</div>
+        <div class="field">Pets</div>
+        <div class="btn" style="width:100%; text-align:center">Send request</div>
+      </div>
+      <p class="muted" style="margin-top:10px">You approve each booking. Nothing is booked until you say yes.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>
