@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: script tests
-        run: node --test scripts/check-briefs.test.mjs
+        run: node --test scripts/check-briefs.test.mjs scripts/critic-calibration.test.mjs
 
       - name: check briefs
         run: node scripts/check-briefs.mjs

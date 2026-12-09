@@ -97,8 +97,10 @@ changing a prompt or the run workflow: they are the evidence of what broke.
    with the lines in "Run signals".
 6. Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited the example
    brief. Decide whether a search or fetch tool with better coverage is needed.
-7. Re-check the critic's calibration against the example brief after any change to either prompt, and again with the
-   first real briefs.
+7. Calibration runs before and after any change to either prompt, with `scripts/critic-calibration.mjs` (see
+   `critic.md`, "Calibration", and `docs/guards.md`), and again with the first real briefs. The run workflow needs a
+   calibration mode: a scratch branch with the calibration briefs' Critic sections emptied (`prepare`), a critic run
+   on them that is never merged, and `compare` on that branch.
 8. ~~Add a `briefs/` check to CI.~~ Done: `scripts/check-briefs.mjs` (see `docs/guards.md`). The run workflow runs
    it with `--role scout` or `--role critic`, and `--base` set to the commit SHA it recorded before the agent started
    (`git rev-parse HEAD`), after the agent commits. Not `origin/main`: on a shallow checkout it may be missing, and

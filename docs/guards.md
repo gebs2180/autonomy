@@ -1,8 +1,9 @@
 # Guards: checks that used to be done by hand
 
-Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check added the same day. All of
-them only read: none changes a repository, a setting or a file. A further guard, the banned-terms check, lives in
-`gebs2180/app-template` and runs in every app's CI (`scripts/check-banned-terms.mjs` there).
+Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check and critic calibration added
+the same day. None changes a repository or a setting; the only file any of them writes is the calibration batch, in a
+folder outside `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in every
+app's CI (`scripts/check-banned-terms.mjs` there).
 
 | Guard | Command | When |
 |---|---|---|
@@ -10,6 +11,7 @@ them only read: none changes a repository, a setting or a file. A further guard,
 | Repository settings check | `node scripts/check-repo.mjs <repo>` | Right after Zach creates a repo, and after he changes its settings |
 | Home-folder commit guard | `.githooks/pre-commit` | On every commit, once turned on |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
+| Critic calibration | `node scripts/critic-calibration.mjs` | Before and after every change to a scout or critic prompt |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
 
@@ -147,3 +149,35 @@ or not, with the base.
 Exit 0 when everything passes, 1 with a list of problems per file, 2 on a bad option or a git error. CI's `briefs`
 job runs it, and its tests (`scripts/check-briefs.test.mjs`), on every PR. Whether `briefs` becomes a required check is
 a ruleset setting, so Zach's call. How the agents' run workflow uses it is in `agents/README.md`, item 8.
+
+## Critic calibration
+
+Added with harness review change 4 (approved by Zach, 2026-12-08). Gate 1 compares the critic's picks with real
+results, so a prompt change that moves its scores should be seen before it ships. The calibration set is every brief
+whose Critic section says "Hand-scored by Zach" (four on 2026-12-08). The rule for prompt changes is in
+`agents/critic.md`, "Calibration".
+
+1. Make a batch with the hand scores removed. This writes copies to a folder and never touches `briefs/`:
+
+   ```powershell
+   node scripts/critic-calibration.mjs prepare --out ..\calibration-batch
+   ```
+
+2. On a scratch branch, copy those files over `briefs/`, run the critic on them, and keep its branch. Never merge it:
+   it would replace Zach's scores.
+3. Compare the critic's scores on that branch (or in a folder of its scored copies) with Zach's:
+
+   ```powershell
+   node scripts/critic-calibration.mjs compare --run critic/2026-12-20-cal1 --spend 1.40 --label "before: rubric v3"
+   ```
+
+It prints each brief's scores side by side, how many verdicts match, how many pairs of briefs are in the same order by
+evidence + willingness to pay, the mean difference and mean absolute difference per score, and a row to paste into
+"Calibration runs" in `agents/critic.md`. With four briefs a one-point difference is noise, and the report says so.
+
+**Not fully blind.** The scratch branch still holds `agents/critic.md`, whose Calibration section lists Zach's scores
+for the first blind run. The critic's prompt doesn't send it there, as in the 2026-12-06 blind run, but nothing stops
+it reading the file. If that matters, remove the table from the scratch branch too.
+
+Exit 0 when it prints a report, 2 on a bad option or when the run's briefs can't be read. It only writes in `prepare`,
+and only to the `--out` folder, which may not be `briefs/`.
