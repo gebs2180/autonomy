@@ -30,12 +30,12 @@ names contain a first name; they are recorded as the business's own trade name.
 | 5 | [The Calm Home Company](https://www.thecalmhome.co/) | Cleveland, Akron, Canton | Email hello@thecalmhome.co; booking [thecalmhome.co/booking](https://www.thecalmhome.co/booking) | [Home](https://www.thecalmhome.co/): sources containers "at cost with no markup" |
 | 6 | [Time 4 Organizing](https://www.time4organizing.com/) | Columbus and suburbs, including Powell and Dublin | Form: [time4organizing.com/contact](https://www.time4organizing.com/contact/); named email on site | [Services](https://www.time4organizing.com/services/): client reimburses "the cost of the materials and supplies" |
 | 7 | [The Everyday Organizer](https://www.theeverydayorganizer.net/) | Cincinnati | Email everydayorganizer@gmail.com; booking via the site's Calendly link | [Services](https://www.theeverydayorganizer.net/services): "$70/ hour + product selected for your needs". Site content looks 2022-era. |
-| 8 | [Organize With Kurnsie](https://organizewithkurnsie.com/) | Delaware, Powell, Lewis Center, Dublin, Westerville, Worthington, Columbus and others | Booking form: [organizewithkurnsie.com/book-now](https://organizewithkurnsie.com/book-now) | [Home](https://organizewithkurnsie.com/): "Products are not included in price"; product shopping in packages |
+| 8 | [Organize With Kurnsie](https://organizewithkurnsie.com/) | Delaware, Powell, Lewis Center, Dublin, Westerville, Worthington, Columbus and others | Named email on site (found 2026-12-09); booking form: [organizewithkurnsie.com/book-now](https://organizewithkurnsie.com/book-now) | [Home](https://organizewithkurnsie.com/): "Products are not included in price"; product shopping in packages |
 | 9 | [Orderly](https://www.orderlycolumbus.com/) | New Albany, Dublin, Upper Arlington, Worthington, Westerville, Powell, Delaware, Bexley and others | Form: [orderlycolumbus.com/contact](https://www.orderlycolumbus.com/contact); named email on site | [Home organization](https://www.orderlycolumbus.com/home-organization): "Optional Shopping & Product Sourcing" |
 | 10 | [Well Placed Co.](https://wellplacedcolumbus.com/) | Columbus, Upper Arlington, Grandview, Dublin, Worthington, Bexley, Hilliard, Powell, New Albany | Email hello@wellplacedcolumbus.com; form on the home page | [Home](https://wellplacedcolumbus.com/): "product sourcing" in its a la carte services |
-| 11 | [NEAT Method Columbus](https://neatmethod.com/pages/columbus) | Columbus, New Albany, Upper Arlington, Powell, Bexley, Dublin | Franchise form: [neatmethod.com/pages/get-in-touch](https://neatmethod.com/pages/get-in-touch) | [Services FAQ](https://neatmethod.com/pages/services): product cost "is separate from our service fees" |
-| 12 | [NEAT Method Cleveland](https://neatmethod.com/pages/cleveland) | Rocky River, Chagrin Falls, Westlake, Shaker Heights, Gates Mills, Hudson | Same franchise form as #11 | Same FAQ as #11 |
-| 13 | [NEAT Method Cincinnati](https://neatmethod.com/pages/cincinnati) | Indian Hill, Hyde Park, Anderson Township, Mason, Montgomery, Madeira | Same franchise form as #11 | Same FAQ as #11 |
+| 11 | [NEAT Method Columbus](https://neatmethod.com/locations/oh/columbus) | Columbus, New Albany, Upper Arlington, Powell, Bexley, Dublin | **Hold (2026-12-09):** "Contact Us" now opens a national support-ticket form ([contact-support](https://neatmethod.com/pages/contact-support)); a person-named franchise address is in the page source | [Services FAQ](https://neatmethod.com/pages/services): product cost "is separate from our service fees" |
+| 12 | ~~[NEAT Method Cleveland](https://neatmethod.com/locations/oh/cleveland)~~ | Rocky River, Chagrin Falls, Westlake, Shaker Heights, Gates Mills, Hudson | **Drop (2026-12-09):** same support-ticket form as #11 | Same FAQ as #11 |
+| 13 | ~~[NEAT Method Cincinnati](https://neatmethod.com/locations/oh/cincinnati)~~ | Indian Hill, Hyde Park, Anderson Township, Mason, Montgomery, Madeira | **Drop (2026-12-09):** same support-ticket form as #11 | Same FAQ as #11 |
 | 14 | [Simplify in Style](https://www.simplifyinstyle.com/) | Greater Cincinnati | Email hello@simplifyinstyle.com; booking [simplifyinstyle.com/schedule-a-consultation](https://www.simplifyinstyle.com/schedule-a-consultation) | [Home organizing](https://www.simplifyinstyle.com/home-organizing): "shop for organizational supplies to match your space" |
 | 15 | [The Casual Factotum](https://www.thecasualfactotum.com/home-organizing) | Cincinnati, Northern Kentucky, within 40 miles of Mason | Named email on site; booking via the site's Calendly link | [Prices](https://www.thecasualfactotum.com/prices): rate covers purchasing of storage items |
 | 16 | [Cinci Creative Organizers](https://www.cincicreativeorganizers.com/) | Cincinnati, Montgomery | Form: [about page](https://www.cincicreativeorganizers.com/about-us1.html) | [Services](https://www.cincicreativeorganizers.com/services-cinci-creative-organizers---professional-organizing-serving-cincinnati-montgomery-and-surrounding-areas.html): "Shopping Assistance" |
@@ -73,6 +73,66 @@ names contain a first name; they are recorded as the business's own trade name.
 
 37 organizers: 21 first, 7 second, 9 third. By city: Columbus 16, Cleveland and Akron 12, Cincinnati 9. That meets
 the 30 to 40 target. The plan's prediction counts the first 30 contacted.
+
+After the 2026-12-09 re-check: 35 left to write to (two NEAT rows dropped), 34 if Zach also drops the held NEAT
+Columbus row. Still above 30.
+
+## Re-check, 2026-12-09
+
+Every site above was loaded again on 2026-12-09, in a browser, before any note goes out. Nothing was sent or
+submitted. "Date seen" is the newest year the site itself shows: a footer copyright or a dated post. Many site
+builders keep the copyright year current on their own, so a current year shows the site is paid for, not that the
+owner answers mail. "None shown" means no year appears on the pages read.
+
+| # | Loads | Date seen | Contact route still there | Action |
+|---|---|---|---|---|
+| 1 | yes | none shown | form and named email | keep |
+| 2 | yes | © 2024–2025 | form (embedded) | keep; form only |
+| 3 | yes | © 2020–2026 | form and named email | keep (Gmail draft ready) |
+| 4 | yes | none shown | form and named email | keep (Gmail draft ready) |
+| 5 | yes | © 2026 | business email, booking page | keep |
+| 6 | yes (refuses scripts; read in a browser) | © 2026 | form and named email | keep (Gmail draft ready) |
+| 7 | yes | none shown | business Gmail address | keep; site still looks 2022-era |
+| 8 | yes | © 2026 | booking form; a named email is now on the site | keep (Gmail draft ready, to the named email) |
+| 9 | yes | © 2025 | form and named email | keep (Gmail draft ready) |
+| 10 | yes | © 2026 | business email and form | keep (Gmail draft ready) |
+| 11 | yes | none shown | "Contact Us" now opens a national support-ticket form | hold: Zach decides |
+| 12 | yes | none shown | same support-ticket form | drop: franchise duplicate, no local route |
+| 13 | yes | none shown | same support-ticket form | drop: franchise duplicate, no local route |
+| 14 | yes | © 2025 | business email, booking page | keep |
+| 15 | yes | none shown | named email, booking link | keep |
+| 16 | yes | none shown | form on the about page | keep; no date anywhere, may be dormant |
+| 17 | yes | none shown | named email; the contact page's only form is a site log-in form | keep; email only |
+| 18 | yes | © 2025 | HoneyBook form; named email | keep |
+| 19 | yes | none shown | business email | keep |
+| 20 | yes | none shown | named email | keep |
+| 21 | yes | © 2026 | form | keep; form only |
+| 22 | yes | © 2025 | HoneyBook link; named email | keep |
+| 23 | yes | © 2026 | form and named email | keep |
+| 24 | yes | none shown | business email | keep |
+| 25 | yes | © 2026 | business Gmail address | keep |
+| 26 | yes | © 2025 | form | keep; form only |
+| 27 | yes | © 2012–2026 | form and named email | keep |
+| 28 | yes | blog posts dated 2026 | named email written out in words on the contact page; the forms are newsletter sign-ups | keep; email only |
+| 29 | yes | © 2025 | business Gmail address | keep |
+| 30 | yes | © 2025 | business Gmail address | keep |
+| 31 | yes | none shown | form and named email | keep |
+| 32 | yes | © 2022 | business Gmail address | keep; may be inactive, write last |
+| 33 | yes | © 2020 | form | keep; may be inactive, write last |
+| 34 | yes (refuses scripts; read in a browser) | 2026 in the footer | form | keep; form only |
+| 35 | yes (refuses scripts; read in a browser) | © 2026 | form | keep; form only |
+| 36 | yes | none shown | form | keep; form only |
+| 37 | yes | none shown | form (embedded Dubsado form) | keep; form only |
+
+**Priority 1, Cleveland/Akron and Cincinnati, public route as of 2026-12-09:** #1 form plus named email; #5
+hello@thecalmhome.co; #7 everydayorganizer@gmail.com; #14 hello@simplifyinstyle.com; #15 named email; #16 form; #17
+named email; #18 HoneyBook form plus named email; #19 info@lilacorganizing.com; #20 named email. #12 and #13 are
+dropped.
+
+**Booking forms aren't message boxes.** Several routes (#8's booking form, #18 and #22 on HoneyBook, #37 on Dubsado)
+are client intake forms that ask for a home address, project type or budget. Answer only the fields that fit a note
+from a toolmaker, and don't invent client details to get past required fields. If the form won't send without them,
+use the site's email instead, or skip the organizer.
 
 ## Considered and left out
 

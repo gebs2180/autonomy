@@ -1,9 +1,10 @@
 # Organizer purchase ledger demand test: outreach plan
 
 Draft for Zach, 2026-12-08; prediction, pass mark, name and outreach set by Zach on 2026-12-07 (relayed by the main
-session). Nothing is sent yet: no note is drafted, no repo, app, subdomain or mailbox exists, and no money is spent.
-Zach approves the list and the note text before anything goes out. The app is **Tallybin**, at
-`tallybin.autoshed.app` once Zach deploys it.
+session). Status on 2026-12-09: nothing is sent and no money is spent. The page is live at `tallybin.autoshed.app`,
+six Columbus notes wait as drafts in Zach's Gmail, and the pre-send check is in
+[2026-12-tallybin-validation.md](2026-12-tallybin-validation.md). Zach approves the list and the note text before
+anything goes out. The app is **Tallybin**.
 
 Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
 Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
@@ -148,6 +149,37 @@ Rules for the text:
 - The question comes first: an answer is useful evidence even from an organizer who never signs up.
 - Follow-up, a week later, if no answer: "Following up once, no need to reply if it isn't for you. Still curious how
   you track product you buy for clients." Then stop.
+
+### Form text (for organizers reachable only by a contact form)
+
+Drafted 2026-12-09 from the template above, for Zach to approve. A form can't carry the two pictures, so the words
+describe the screen instead. Still no link, still says it isn't built, and no price, because the page isn't shown. It
+is about 750 characters, which fits a typical message box. Put the sender's own name, email and phone in the form's
+own fields. If the form has a subject field, use the note's subject.
+
+```text
+Hi [business name],
+
+I'm Zach, and I'm building a small tool for professional organizers.
+
+One question, if you have a minute: when you buy product for a client, how do you keep track of what was bought,
+what was returned, and to which card?
+
+The tool would keep that ledger for each client. You'd log each purchase with its store, cost, the card that paid
+and a photo of the receipt. After the session you'd tick what the client kept, and the rest would land on a returns
+list. It would also add up what the client owes you for product, ready for your invoice.
+
+It isn't built yet, and there's nothing to buy. If you'd like early access, just reply and I'll send you the page.
+If it's not for you, no worries.
+
+Zach
+[Reply-to address]
+[Postal address]
+```
+
+- A form's message box often strips line breaks. The text reads fine as one block.
+- When someone replies, send the page as `https://tallybin.autoshed.app/?utm_source=direct-note`, so their sign-up
+  is counted as coming from a note. Without the tag the page records it as "none".
 
 ## Log (one row per organizer)
 
