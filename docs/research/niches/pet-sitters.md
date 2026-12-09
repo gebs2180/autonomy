@@ -260,3 +260,156 @@ reading, and Reddit wasn't read.
   holiday tool would be sold in summer, not December.
 - **Software vendors' communities:** Time To Pet's blog and help center serve thousands of sitting businesses.
 - **Ten in a week?** Yes: sitters run local websites with contact forms. Zach contacts them himself.
+
+## Deep check (2026-12-09)
+
+A second pass on gap 1 only: holiday capacity, a waitlist and regulars-first booking. Web search and the in-app
+browser only; Reddit wasn't read, and no account, download or contact was made. Every page below was read on
+2026-12-09; quotes are under 15 words, with roles in place of names.
+
+### Verdict: test
+
+**What decided it:** this is the only gap of the five deep-checked on 2026-12-09 where sitters themselves are shown
+asking a vendor for part of the fix. On Precise Petcare's public feature board, users ask for daily limits per sitter
+and for clients to see how many slots are left. PSI's survey puts a number on the problem: 53% of members expect to be
+fully booked 2–3 weeks before a holiday. The main sitter tool, Time To Pet, still answers with a workaround article,
+and its public roadmap shows no waitlist. Waitlists are now sold to boarding facilities (Goose, MoeGo, Gingr,
+Revelation Pets), not to in-home sitters.
+
+By the critic's rubric this scores evidence 6 and willingness to pay 5, a sum of 11, over the test bar of 8.
+
+**What would change it:** a sitter-focused tool shipping a waitlist (watch Time To Pet's roadmap and Precise Petcare's
+board), or a landing page that draws no sign-ups from sitters in the six months before the next holiday rush. Rover's
+community Q&A, the outlet where sitters discussed holiday waitlists most, closed on 2026-01-14, so that source is gone
+for good.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Sitters asking for software | Not shown | Precise Petcare users ask for per-sitter daily limits and open slots shown to clients (comments 2026-03 to 2026-06) |
+| Funded tools for sitters with capacity or waitlist | Time To Pet: none; Revelation Pets for boarding | Precise Petcare shipped a "Daily Pet Capacity" alert (2025-12-09); still no sitter waitlist |
+| Waitlists for facilities | MoeGo, Revelation Pets | Plus Goose (2026-09-23) and Gingr; KennelBooker publishes waitlist advice for kennels (2026-08-19) |
+| New entrants for sitters since 2024-12 | 0 | 1, partial (Precise Petcare's capacity alert, no waitlist) |
+| Evidence score | 5–6 | 6 |
+| High-case yearly revenue | $10,176 | $10,176 (count and price unchanged) |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- PSI's 2024 holiday survey of "more than 450 member businesses": 53% "expect to be fully booked" at least 2–3 weeks
+  before the holiday, and 85% refer requests elsewhere when booked
+  ([PSI, 2024-10-17](https://www.petsit.com/pet-sitters-international-releases-2024-pet-sitter-holiday-survey)).
+- PSI's December 2025 release repeats the numbers and says many businesses "do get booked up in advance of major
+  holidays" ([PSI, 2025-12-03](https://www.petsit.com/psi-offers-tips-for-securing-pet-care-for-last-minute-holiday-plans)).
+  Same survey, so it isn't counted as a second outlet. No 2025 or 2026 holiday survey was found.
+- The baseline's full-time sitter in RNZ (2025-11-17) turning clients away when dates overlap still stands.
+
+**(b) People look for or build a fix.**
+
+- Precise Petcare's public feature board, post
+  "[Daily Pet Capacity](https://precisepetcare.canny.io/feedback/p/daily-pet-capacity)" (9 voters). The vendor
+  shipped capacity alerts on 2025-12-09. Users then asked for more: a limit on "visits per day" per sitter
+  (2026-03-04), walkers who "can only do 2 or 3 walks per day" (2026-03-05), and a solo sitter asking that clients
+  "see like #/# slots are full" (2026-06-13). Nobody on the board asks for a waitlist by that word (a search of the
+  board for "waitlist" and "wait list" returned nothing), but these are buyers asking for the capacity half of the job.
+- Time To Pet's help article on making a waitlist with office notes and tasks, for when "your team is at full capacity
+  for the holidays" ([Time To Pet help, 2025-11-12](https://help.timetopet.com/en/articles/11571027-best-practices-for-creating-a-waitlist)).
+  A vendor page, so not independent, but a vendor writing workarounds suggests customers asked.
+- Rover's guide for sitters, updated 2026-12-01: tell regulars "you're giving them priority"
+  ([Rover](https://www.rover.com/blog/sitter-resources/a-step-by-step-guide-to-your-seasonal-business/)).
+  Rover is a marketplace, so this is advice, not a sitter's voice.
+
+**(c) Someone pays.** Not shown for this job. Sitters pay $20–79 a month for Time To Pet, Precise Petcare and Pet
+Sitter Plus, none of which sells a waitlist. Facilities pay for tools that include one.
+
+**Not readable:** Rover's community Q&A threads on holiday waitlists and repeat clients now redirect to a notice that
+the Q&A "is closed as of January 14, 2026". A search summary quoted them, but they can't be read or cited. Reddit and
+sitters' Facebook groups would matter here and weren't read.
+
+Evidence 6: three independent outlets (PSI's survey, RNZ, Precise Petcare's user board) show the problem with a number,
+and some buyers ask for part of a fix. Not 7, because the ask is for capacity limits, not the waitlist itself.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count for in-home sitters: 1, partial, so not filling.** Precise Petcare's "Daily Pet Capacity" alert (funded
+  vendor, shipped 2025-12-09) warns when a day is full. It has no waitlist, no regulars-first order and no offer to the
+  next client when a slot frees.
+- **For facilities, not counted:** Goose's waitlist for boarding and daycare, "Written by" its staff on 2026-09-23,
+  converts a waitlist entry into a booking ([Goose help](https://intercom.help/goose-pet/en/articles/17125350-waitlist));
+  grooming is excluded. KennelBooker's waitlist guide for kennels is dated 2026-08-19 (search result, not read).
+- **Who built them:** funded vendors. No individual or sitter-built waitlist was found.
+- **Time To Pet:** its public roadmap's "Under consideration" tab lists route optimization, branded apps and per-service
+  holiday pricing; no waitlist or capacity item was seen
+  ([Time To Pet Product Plan](https://productplan.timetopet.com/tabs/3-under-consideration)). The "In progress" and
+  "Launched" tabs render in script and weren't read.
+- **Searched:** GitHub repos created since 2024-12-01 for "pet sitter waitlist" (1, PawVault's own beta sign-up page),
+  "pet sitting waitlist" (0), "pet sitter holiday" (1, a marketplace), "pet sitter capacity" (0). Web searches for
+  pet-sitting software with a waitlist in 2026, for Time To Pet, Precise Petcare, Pet Sitter Plus and PetPocketbook
+  waitlist or capacity features, and for sitter holiday waitlist policies. Precise Petcare's board searched for
+  "waitlist", "wait list" and "holiday". App Store and Google Play: not searched again.
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 4,000. PSI says "nearly 4,000 pet sitters" were contacted for its 2026 survey
+  ([PSI, 2026](https://www.petsit.com/new-pet-sitting-data-highlights-strong-career-outlook)).
+- **Share with the problem:** 53%, PSI's share expecting to be fully booked 2–3 weeks before a holiday. App buyers:
+  4,000 × 53% = 2,120.
+- **Price:** $8 a month, unchanged: an add-on beside a $20–79 main tool. Facility tools bundle waitlists into
+  $50–200 plans, so nothing here anchors a stand-alone price.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 10 | $80 | $960 |
+| Medium | 2% | 42 | $336 | $4,032 |
+| High | 5% | 106 | $848 | $10,176 |
+
+Sitters use a holiday tool a few months a year, so some would cancel between seasons; the yearly figures assume they
+don't.
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 6 | PSI's 53% plus sitters on Precise Petcare's board asking for daily limits and visible open slots; nobody asks for a waitlist by name |
+| Willingness to pay | 5 | Sitters pay $20–79 for tools built for them, but none sells this job; facilities pay for waitlists inside larger plans. New entrants: 1, partial |
+| Ease | 8 | Accounts, a request form, a priority rule (regulars first, then time of request), email offers when a slot frees |
+| Risk | 8 | Client names, emails, dates and pets; no keys or access codes. Order by rule, never by random draw, so nothing is gambling-like or a repeat of Counterlot's drawing |
+
+### 5. Reach
+
+- **Timing:** PSI says 53% start taking holiday bookings six months ahead, so a page launched now catches sitters
+  in this season's rush and again when Easter and summer bookings open.
+- **Sitters' own sites:** a search for "pet sitting" plus a city gives business sites with contact forms. Ten in a
+  week is realistic by hand.
+- **PSI:** its locator lists members by area; check its terms before using it for outreach.
+- **Vendor communities:** Precise Petcare's feature board is public; posting there needs an account, so only Zach can.
+
+The one question to ask: "When you're full for a holiday, how do you decide who gets a cancelled slot, and where do
+you keep the list?"
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://www.petsit.com/pet-sitters-international-releases-2024-pet-sitter-holiday-survey | association | yes | no |
+| https://www.petsit.com/psi-offers-tips-for-securing-pet-care-for-last-minute-holiday-plans | association | yes | no |
+| https://www.petsit.com/new-pet-sitting-data-highlights-strong-career-outlook | association | yes (count) | no |
+| https://precisepetcare.canny.io/feedback/p/daily-pet-capacity | vendor feature board (user posts) | yes | no |
+| https://precisepetcare.canny.io/feedback?search=holiday | vendor feature board | no (no waitlist post) | no |
+| https://precisepetcare.canny.io/feedback?search=waitlist | vendor feature board | no (nothing found) | no |
+| https://help.timetopet.com/en/articles/11571027-best-practices-for-creating-a-waitlist | vendor help | yes | no |
+| https://www.timetopet.com/blog/how-to-prepare-for-the-holidays | vendor blog | no (no waitlist) | no |
+| https://productplan.timetopet.com/tabs/3-under-consideration | vendor roadmap | yes (no waitlist) | no |
+| https://intercom.help/goose-pet/en/articles/17125350-waitlist | vendor help | yes (facilities) | no |
+| https://www.rover.com/blog/sitter-resources/a-step-by-step-guide-to-your-seasonal-business/ | marketplace guide | yes (advice) | no |
+| https://www.rover.com/community/question/4268/holiday-bookings-repeat-clients/?sort=votes | forum | no | yes (Q&A closed 2026-01-14) |
+| https://petpals.squarespace.com/bookingandfees | sitter policy page | no | yes (404) |
+| https://www.petsit.com/last-minute-pet-sitting-requests-should-pet-sitters-accept-them | association | no | yes (404) |
+| https://sites.google.com/view/pootchpetsitting/pricing/peak-months | sitter site | no (empty page) | no |
+
+GitHub was searched through its API. **Bias note:** the strongest new source is a vendor's own feature board; its
+posters are paying customers of one tool, which may not speak for sitters on Time To Pet.

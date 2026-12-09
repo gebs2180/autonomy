@@ -249,3 +249,114 @@ found describing the run sheet as a pain in their own words.
 - **Chauffeur Driven:** the trade magazine; dated news items, December 2026.
 - **WeddingWire:** 2,101 transportation listings with public profiles.
 - **Ten in a week?** Yes, from WeddingWire profiles and operators' own sites. Zach contacts them himself.
+
+## Deep check (2026-12-09)
+
+A second pass on gap 1 only: a wedding-day run sheet across vehicles. Web search, the in-app browser and the GitHub API
+only; Reddit wasn't read, and no account, download or contact was made. Every page below was read on 2026-12-09;
+quotes are under 15 words, with roles in place of names.
+
+### Verdict: drop
+
+**What decided it:** evidence 3. The operators' own pages describe the run sheet as advice to couples ("create a single
+schedule"), and the trouble they name is the couple's ("last-minute changes that don't reach everyone"). No operator was
+found calling the work a burden for the company or asking for a tool. Limo Anywhere's July 2026 trip-sheet guide
+shows operators already print per-vehicle driver and customer trip sheets from their dispatch tool. What's missing is
+only the view across vehicles, and nobody was shown missing it.
+
+**What would change it:** an operator outlet (Chauffeur Driven, the NLA's forums, or a Facebook group) where owners
+complain about re-sending wedding timelines across several drivers. That outlet couldn't be read here.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Operator voices | Operators' advice pages to couples | Same, plus one operator page naming changes that "don't reach everyone" (said to couples) |
+| Per-vehicle trip sheets in funded tools | Moovs manifests on Enterprise ($999) | Limo Anywhere prints driver and customer trip sheets per reservation (guide dated 2026-07-24); Moovs Enterprise still $999 |
+| New entrants since 2024-12 | 0 | 0 for operators; couples and one developer built shuttle guides and an optimizer on GitHub (not counted) |
+| Evidence score | 3–4 | 3 |
+| High-case yearly revenue | $11,340 | $11,340 |
+
+### 1. Demand evidence
+
+**(a) The problem exists, as a practice told to couples.**
+
+- A New Jersey limo company: "No written timeline for pickups and arrivals" is a common mistake, and the fix is to
+  "create a single schedule"; it names "last-minute changes that don't reach everyone"
+  ([RPD Limousine](https://www.rpdlimo.com/wedding-transportation-mistakes-to-avoid), undated). The pain is described
+  as the couple's.
+- Limo Anywhere's guide on trip sheets: trip notes should answer "questions the chauffeur would otherwise have to ask
+  dispatch" ([Limo Anywhere, 2026-07-24](https://www.limoanywhere.com/2026/07/24/best-practices-creating-trip-sheets-that-work/)).
+  A vendor page, about single reservations.
+- Another operator's wedding-mistakes page is about choosing a reputable company, not timelines
+  ([Echo Limousine](https://echolimousine.com/wedding-mistakes-to-avoid/)).
+
+**(b) People look for or build a fix.** Couples do it themselves: a GitHub repo created 2026-10-21 lays out every
+shuttle's stops and seats for one couple's wedding weekend, built from the transport company's schedule. It isn't
+linked here because it names a private couple. A developer built an airport-shuttle optimizer for weddings
+([wedding-shuttle-optimizer](https://github.com/aryanmsr/wedding-shuttle-optimizer), 2025-12-31). Neither is for the
+operator.
+
+**(c) Someone pays.** Not shown. Large operators get manifests on Moovs' Enterprise plan, "$999" a month
+([Moovs pricing](https://www.moovsapp.com/pricing)).
+
+Evidence 3: the practice is shown; the operator's own pain isn't.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count for operators: 0, so not filling.**
+- **Not counted:** couple-side builds on GitHub: wedding-shuttles (2026-10-21), wedding-shuttle-signup (2026-08-18,
+  no README), wedding-shuttle-optimizer (2025-12-31). These show couples and planners solving the
+  multi-vehicle plan themselves, which weakens the operator's need to.
+- **Funded:** Limo Anywhere's per-reservation trip sheets (from $99 a month, baseline); Moovs manifests on Enterprise.
+- **Who built them:** individuals for one wedding each; funded dispatch vendors.
+- **Searched:** GitHub repos created since 2024-12-01 for "limo wedding" (22, operators' sites), "wedding
+  transportation" (41, operators' sites), "chauffeur manifest" (0), "wedding shuttle" (6: 3 couple-side tools).
+  Web searches for limo operators on multi-vehicle wedding coordination, wedding transportation apps launched in
+  2026, and multi-vehicle run sheet templates.
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 2,101. WeddingWire's US grid shows "Transportation 2,101 vendors"
+  ([WeddingWire](https://www.weddingwire.com/c/oh-ohio/wedding-vendors/605-sca.html), read 2026-12-09). The NLA
+  advocates for "approximately 1,400 worldwide members" ([NLA](https://www.limo.org/)).
+- **Share with the problem:** 60%, unchanged guess: firms running more than one vehicle per wedding. App buyers: 2,101
+  × 60% = 1,260.6, so 1,260.
+- **Price:** $15 a month, unchanged.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 6 | $90 | $1,080 |
+| Medium | 2% | 25 | $375 | $4,500 |
+| High | 5% | 63 | $945 | $11,340 |
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 3 | Operators' advice pages show the practice; the named trouble is the couple's |
+| Willingness to pay | 4 | Operators pay $99–549 for dispatch, and cross-vehicle manifests sit on a $999 plan; nobody pays for this alone. New entrants: 0 |
+| Ease | 8 | Events, vehicles, stops and riders; a shareable page per wedding |
+| Risk | 7 | Guest names and phones; the dispatch system stays the record of each regulated trip |
+
+### 5. Reach
+
+Unchanged: WeddingWire's 2,101 listings, the NLA and the CD/NLA show (2027-02-28 to 03-02).
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://www.rpdlimo.com/wedding-transportation-mistakes-to-avoid | operator page | yes (practice) | no |
+| https://echolimousine.com/wedding-mistakes-to-avoid/ | operator page | no | no |
+| https://www.limoanywhere.com/2026/07/24/best-practices-creating-trip-sheets-that-work/ | vendor guide | yes | no |
+| https://www.moovsapp.com/pricing | vendor page | yes | no |
+| https://www.weddingwire.com/c/oh-ohio/wedding-vendors/605-sca.html | directory | yes (count) | no |
+| https://www.limo.org/ | association | yes (count) | no |
+| A couple's wedding-shuttle repo (not linked: names a private couple) | GitHub | yes (couple-side) | no |
+| https://github.com/aryanmsr/wedding-shuttle-optimizer | GitHub | yes (couple-side) | no |
+
+GitHub was searched through its API. **Bias note:** every operator source is marketing to couples; operator-to-operator
+outlets weren't reachable.
