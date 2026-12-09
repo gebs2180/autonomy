@@ -121,3 +121,31 @@ In the plan, under the note, as "Form text":
 
 Form-only organizers on the list as of 2026-12-09: #2, #21 and #11 (held) in Columbus, then rows 16, 26, 33, 34,
 35, 36 and 37.
+
+## 5. Page check (headline and blind test)
+
+Run 2026-12-09 by the main session, per [page-check.md](page-check.md), after the drafts were written and before
+sending.
+
+**Headline:** "Every bin you buy for a client, tracked: what, where, which card, and what goes back." It names the
+brief's problem in the organizer's nouns (bins, which card, what goes back), and fails the swap test: with a pet
+sitter's or a landscaper's nouns it stops being true. **Pass.**
+
+**Blind test:** a fresh subagent saw only `tallybin-preview.jpg`, the landing-page crop the drafts embed.
+
+| Question | Answer, summarised | Match |
+|---|---|---|
+| What is it | Software to track product bought for clients: kept, returns list, what each client owes. Not built yet. | Yes |
+| Who for | Professional organizers who buy bins for clients and then return and bill. | Yes |
+| Cost | $12 a month per business, nothing today. | Yes |
+| What it'd remember | The headline, especially "which card" and "what goes back". | Yes, the problem |
+| Generic | Standard starter-template layout: off-white page, text-only logo, pill badge, three equal step cards, greys only, no mark or colour. The copy "saves it". | Template, not page |
+| Would type an email | "Probably yes": the "isn't built yet" box and specific steps feel real, but nothing in the crop says who runs it. | Yes, with a gap |
+
+**Result: pass.** No change before sending. Notes:
+
+- "Who runs it" is answered by the note itself, which is signed by Zach. The privacy section is on the live page,
+  below the crop.
+- The early-access button is a small outlined grey button the agent called hard to see. That's the template's
+  styling, so it's a note for `gebs2180/app-template`, not a Tallybin fix. Same for the all-grey look: brand work
+  waits until an app passes its demand test.

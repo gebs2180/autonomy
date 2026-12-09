@@ -96,6 +96,7 @@ Today is 2026-12-09. Christmas is Friday 2026-12-25 and New Year's Day is Friday
 4. **The landing page exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy below.
    Zach creates the repo and deploys, as for Tallybin.
 5. **The page matches the note and the mockup.** Read them together before sending.
+   - **Page check passed:** the headline and blind test in [page-check.md](page-check.md).
 6. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md), striking or adding.
 7. **The sending address** is one Zach owns, and he has picked who sends.
 
