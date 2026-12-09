@@ -243,3 +243,145 @@ who sits on the ATA Tent Rental Division board. Reddit wasn't read, and no owner
   (2027-03-02), where installers gather.
 - **Local:** tent firms serve a metro and publish install guides for customers, like the Indiana sheet above.
 - **Ten in a week?** Yes, from company websites and association pages. Zach contacts them himself.
+
+## Deep check (2026-12-09)
+
+A second pass on gap 1 only: a site survey with the 811 locate ticket and permit status for each install. Web search
+and the in-app browser only; Reddit wasn't read, and no account, download or contact was made. Every page below was
+read on 2026-12-09; quotes are under 15 words, with roles in place of names.
+
+### Verdict: hold
+
+**What decided it:** the problem is shown better than any other gap in this batch, and nobody was shown asking for
+software or paying for this job. A tent company wrote in InTents (2025) that it now gives one staff member the job of
+filing the 811 request for every staked install. That followed a 2015 job where 40 stakes punctured a water main. The
+tent association runs a "Call Before You Stake" campaign. But GoodEvent, which gives its tent tools away free, now says
+on its tent page that it will "Store permit requirements by jurisdiction" and schedule permit lead time. Whether that
+is real, and free, must be settled before a page is worth running.
+
+By the critic's rubric this scores evidence 5 and willingness to pay 4, a sum of 9, which clears the test bar of 8.
+It stays a hold because of the GoodEvent check, a search that should come first.
+
+**What would move it to test:** a look inside GoodEvent's free plan showing no 811 ticket status or permit tracking
+per install (that needs an account, so Zach's call). Or three tent operators saying they track locates on paper or in
+their heads. **What would drop it:** GoodEvent, or another free tent tool, already tracking 811 ticket numbers and
+expiry per job.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Operator outlets describing the cost | InTents 2026 column, one customer sheet, BizBash | Plus InTents 2025: a staff role for 811 requests after a water-main strike |
+| Association activity | ATA Tent group exists | TRD's "Call Before You Stake" campaign with the Common Ground Alliance |
+| Funded tent tool covering permits | None found | GoodEvent claims permit requirements by jurisdiction and permit lead-time scheduling (tier and date not shown) |
+| General 811 ticket tools | Not checked | 811spotter (Irth, volume pricing) and three 2026 GitHub builds, all for excavators |
+| New entrants for tent installs | 0 | 0 tent-specific; 3 general 811 trackers by individuals, not counted |
+| Buyer count | WeddingWire 3,405 event rentals | WeddingWire 3,406; TRD's own page says 270 members |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- A Sacramento tent company's recruiting manager, in InTents: in spring 2015, "40 of those stakes punctured a main
+  water line", and since then one long-time staff member is "responsible for ensuring 811 requests are made for every
+  project involving staking". The 811 notice needs about three days, and they give five
+  ([InTents, 2025-04-01](https://intentsmag.com/2025/04/01/811-dig/)).
+- An ATA Tent Rental Division board member and tent company COO: "the client said it's clear" should carry "zero
+  weight"; the sidebar checklist is for sales and project teams to "clip this out, laminate it"
+  ([InTents, 2026-06-01](https://intentsmag.com/2026/06/01/measure-twice-site-visit-once/)). Re-read; same column as
+  the baseline.
+- The Tent Rental Division's campaign page: the company "who will install a tent" should call 811, 2–3 business days
+  ahead ([TRD, Call Before You Stake](https://tent.textiles.org/811-call-before-you-stake/)). An association page.
+- The baseline's Indiana customer sheet and the BizBash permit quotes stand.
+
+**(b) People look for or build a fix.** Paper checklists (the laminated sidebar) and a person whose job is the 811
+request. Three individuals on GitHub built 811 ticket trackers in 2026 (below), all for excavators, not tent firms.
+
+**(c) Someone pays.** Not shown for tent installs. Excavators pay for 811 ticket software (811spotter, BOSSDig), priced
+by ticket volume and not published.
+
+Evidence 5: three outlets with operators describing a real cost (a water main, stopped installs, underquoted labor),
+plus the association. Capped at 5 because nobody asks for software.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count for tent installs: 0, so not filling.**
+- **Adjacent, not counted:** three individual GitHub builds for excavators' 811 tickets:
+  [811-tracker](https://github.com/spartan811117-Evie/811-tracker) (2026-10-26; South Dakota tickets, expiry and
+  renewals, stored on the device), 811Dog (2026-04-24; a Tennessee ticket monitor) and 811-ticket-geo (2026-03-23),
+  the last two from their GitHub search descriptions. None links a ticket to a tent
+  install, a permit or a customer. They show that a single-state 811 tracker is a weekend build.
+- **Funded and possibly overlapping:** GoodEvent's tent page says clearspan firms can "Store permit requirements by
+  jurisdiction" and "Schedule permitting lead time before installation dates", and its Maps tool lets staff "Mark
+  utility locations" ([GoodEvent](https://www.goodevent.com/tent-rental-software),
+  [GoodEvent tent](https://www.goodevent.com/industries/tent-rental)). Neither page mentions 811 tickets, and neither
+  shows the feature's date or which plan has it. GoodEvent says "500+ companies" use it.
+- **Excavator tools:** 811spotter, BOSSDig and Irth, seen in search results only (811spotter's platform is priced by
+  ticket volume, per a result summary, not read). Built for contractors who dig daily.
+- **Who built them:** a funded tent vendor (GoodEvent), funded excavator vendors and three individuals.
+- **Searched:** GitHub repos created since 2024-12-01 for "tent permit" (0), "tent rental" (76, websites), "811
+  ticket" (16, 3 trackers), "locate ticket" (37, utility-company tools). Web searches for tent rental software with
+  site survey, permit or locate features in 2026, InTents on 811 and permits, tent-stake utility strikes, and 811
+  ticket apps for contractors. GoodEvent's two tent pages searched for "permit", "811", "locate" and "survey".
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 3,406. WeddingWire's US vendor grid shows "Event Rentals 3,406 vendors"
+  ([WeddingWire](https://www.weddingwire.com/c/oh-ohio/wedding-vendors/605-sca.html), read 2026-12-09). It mixes
+  tent, decor and party firms. The Tent Rental Division serves "270 members in the commercial tent rental markets"
+  ([TRD members page](https://tent.textiles.org/membership/members/), undated), the reachable core.
+- **Share with the problem:** 25%, a guess: the firms in that grid that install staked tents. App buyers: 3,406 × 25%
+  = 851.5, so 851.
+- **Price:** $20 a month, unchanged: an add-on beside a $59–499 rental tool.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 4 | $80 | $960 |
+| Medium | 2% | 17 | $340 | $4,080 |
+| High | 5% | 42 | $840 | $10,080 |
+
+On the TRD's 270 alone, even the high case is 13 customers.
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 5 | Operators describe a water-main strike, a dedicated 811 role and stopped installs; nobody asks for software |
+| Willingness to pay | 4 | Firms pay $59–499 for rental suites and excavators pay for 811 tools, but nobody pays for this job, and GoodEvent's free tool may cover permits. New entrants: 0 |
+| Ease | 7 | Accounts, a job form, dates with reminders (a scheduled job), photo upload of the marked site |
+| Risk | 7 | Client addresses and site photos. Locate and permit rules differ by state and city, so the tool records what the operator enters and never says what the law requires |
+
+### 5. Reach
+
+- **Safe Tenting trainings** (ARA): College Station 2027-01-26, Boston 2027-03-02, per the baseline.
+- **TRD members:** the division's 270 members are the reachable core; tent firms also publish customer install
+  guides with contact details.
+- **Ten in a week?** Yes, from company websites. Winter is the slow season for tents, so January to March suits
+  outreach.
+
+The one question to ask: "For each staked install, where do you keep the 811 ticket number, its expiry and the permit
+status, and who checks them before the crew leaves?"
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://intentsmag.com/2025/04/01/811-dig/ | trade magazine (operator) | yes | no |
+| https://intentsmag.com/2026/06/01/measure-twice-site-visit-once/ | trade magazine (operator) | yes | no |
+| https://tent.textiles.org/811-call-before-you-stake/ | association | yes | no |
+| https://tent.textiles.org/membership/members/ | association | yes (count) | no |
+| https://tent.textiles.org/membership/ | association | no | no |
+| https://tent.textiles.org/ | association | no | no |
+| https://www.goodevent.com/tent-rental-software | vendor page | yes | no |
+| https://www.goodevent.com/industries/tent-rental | vendor page | yes | no |
+| https://www.weddingwire.com/c/oh-ohio/wedding-vendors/605-sca.html | directory | yes (count) | no |
+| https://github.com/spartan811117-Evie/811-tracker | GitHub | yes (adjacent) | no |
+| https://thecitizenonline.com/?p=50811 | local news (stake gas-line strike) | no | yes (404) |
+| https://intercom.help/hill-country-event-rentals/en/articles/15805651-underground-utility-requirements-call-811 | operator help page | no | yes (404) |
+| https://www.ararental.org/Rental-Pulse/Article/ArticleId/3315/ARA-Healthcare-Solution | trade news | no | yes (redirected to an index) |
+
+GitHub was searched through its API; 811Dog and 811-ticket-geo were seen in search results with their descriptions
+and dates, not opened. **Bias note:** both
+operator voices come from one trade magazine run by the association that also runs the safety campaign.

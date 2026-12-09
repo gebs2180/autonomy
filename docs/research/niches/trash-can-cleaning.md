@@ -164,3 +164,116 @@ BinRoute's page was read: "a smart waste management dashboard for municipal flee
 [summit]: https://bincleaningsummit.com/
 [tbcd]: https://www.trashbincleanersdirect.com/why-the-2026-trash-bin-cleaners-direct-fall-summit-could-be-the-most-valuable-three-days-you-invest-in-your-business/
 [fbpost]: https://thetrashcancleaners.com/largest-facebook-group-for-trash-bin-cleaning/
+
+## Deep check (2026-12-09)
+
+A second pass on gap 1, proving route density before and after buying the rig. Gaps 2 and 3 are already sold in every
+bin-cleaning CRM. The app here would be a neighbourhood sign-up page that maps interested homes by trash-pickup day,
+so a new operator can see whether a route exists before buying a $55,000–90,000 rig. Web search, the in-app browser
+and the GitHub API only; Reddit and Facebook weren't read, and no account, download or contact was made. Every page
+below was read on 2026-12-09; quotes are under 15 words, with roles in place of names.
+
+### Verdict: hold
+
+**What decided it:** the pain is real and still voiced by two operators, but the buyer is weak and the money isn't
+there. The person with the problem is usually someone who hasn't started yet. Once operators run a route, QuoteIQ sells
+density zones and maps by pickup day, and iRoutes sells a door-to-door module. Free guides now walk new operators
+through the density math, one of them an AI spreadsheet tutorial from 2026-11-01. A sum of evidence 4 and willingness to
+pay 2 is 6, under the test bar of 8. It isn't a drop only because evidence sits at 4.
+
+**What would change it:** prospective operators shown paying for a pre-launch tool, such as a course or a
+startup kit with a density map sold by a trailer maker, at a stated price. Without that, expect a drop.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Operator voices on density | 2 (PWR 2021, PWI 2021) | Same 2; PWI re-read; PWR's replies are collapsed on today's page |
+| Funded tools mapping customers by pickup day | QuoteIQ, iRoutes | QuoteIQ "route density zones" on Elite and up; same set |
+| Free help for the density math | Not counted | A 2026-11-01 AI spreadsheet tutorial; a 2026-09 AI route-density planner for any field service |
+| New entrants since 2024-12 | Not counted for this gap | 0 for bin cleaners; 2 general, not counted |
+| Evidence score | 4 | 4 |
+| High-case yearly revenue | Not computed | $3,960 |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- A Florida bin-cleaning operator a few months in: "Need to get density or it's hard to turn a profit."
+  ([PWI forum, 2021](https://propowerwash.com/board/upload/threads/wheelie-bin-trash-can-service-pricing.32599/)).
+  Another poster, who had looked into the service years earlier, found nobody interested when calling customers.
+- The baseline's former bin-truck owner on 200–250 customers to break even
+  ([PWR forum, 2021](https://pressurewashingresource.com/community/t/sold-trash-bin-cleaning-truck/29637)). Today's
+  page shows the opening post (sold "for personal reasons") with the replies collapsed, so the break-even quote rests
+  on the baseline's reading.
+- An Excel-and-AI trainer's tutorial says seller pages never tell you "how many subscribers it takes to fill a route
+  day" ([tutorial, 2026-11-01](https://sagnikbhattacharya.com/blog/bin-cleaning-business-routes)). A writer, not an
+  operator, and it sells consulting.
+
+**(b) People look for or build a fix.** Door-to-door selling, QuoteIQ's map, and now free spreadsheet walkthroughs.
+No operator was found asking for a pre-launch density tool.
+
+**(c) Someone pays.** Not shown for this job.
+
+Evidence 4: two independent operators describe the pain; nobody asks for software.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count for bin cleaners: 0, so not filling.**
+- **Not counted:** [Route Density Planner](https://github.com/Zion-support/route-density-planner) (2026-09-23, a
+  company's "field-service routing AI" for any trade) and the 2026-11-01 tutorial above (a cost-per-stop sheet, not
+  software).
+- **Funded, for running operators:** QuoteIQ lists "Set up route density zones" and route density on its Elite tier
+  and up ([QuoteIQ](https://myquoteiq.com/industries/trash-bin-cleaning-software/)); the baseline's iRoutes Door 2 Door
+  module ($29) stands.
+- **Who built them:** a funded CRM vendor and an AI app company; nothing by an operator or an individual for bin
+  cleaners.
+- **Searched:** GitHub repos created since 2024-12-01 for "bin cleaning" (1,005, nearly all unrelated), "trash can
+  cleaning" (85, websites), "trash bin cleaning" (85, websites), "route density" (296, GPS and games; one field-service
+  planner). Web searches for pre-selling a bin route, density maps by trash day, break-even customer counts, and
+  operators who sold a rig for lack of customers.
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 1,500. The Bin Cleaners Network Facebook group had "over 1,500 members" when its post was written
+  ([post](https://thetrashcancleaners.com/largest-facebook-group-for-trash-bin-cleaning/), 2021 per the baseline). The
+  2027 summit expects "a few hundred operators" ([Bin Cleaning Summit](https://bincleaningsummit.com/)).
+- **Share with the problem:** 30%, a guess: members still building a first route or planning one. App buyers: 1,500 ×
+  30% = 450.
+- **Price:** $15 a month, a guess, and only while building a route; established operators get maps in their CRM.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 2 | $30 | $360 |
+| Medium | 2% | 9 | $135 | $1,620 |
+| High | 5% | 22 | $330 | $3,960 |
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 4 | Two independent operators, both 2021, name density as the pain; nobody asks for software |
+| Willingness to pay | 2 | The buyer is pre-revenue; running operators get density maps in a CRM they already pay for, and free guides do the math. New entrants: 0 |
+| Ease | 7 | A sign-up page, pickup-day zones on a map (a map API with limits), counts per zone |
+| Risk | 8 | Prospective customers' home addresses and pickup days; wash-water rules bind the operator, not the tool |
+
+### 5. Reach
+
+Unchanged: no roster. The Bin Cleaning Summit (2027-02-05 to 06, Las Vegas, "$225 now, $249 from December 9") and
+operators' own websites. A Facebook group is the main gathering place and wasn't read.
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://propowerwash.com/board/upload/threads/wheelie-bin-trash-can-service-pricing.32599/ | forum | yes | no |
+| https://pressurewashingresource.com/community/t/sold-trash-bin-cleaning-truck/29637 | forum | partly (replies collapsed) | no |
+| https://sagnikbhattacharya.com/blog/bin-cleaning-business-routes | blog (trainer) | yes | no |
+| https://myquoteiq.com/industries/trash-bin-cleaning-software/ | vendor page | yes | no |
+| https://bincleaningsummit.com/ | event | yes (reach) | no |
+| https://thetrashcancleaners.com/largest-facebook-group-for-trash-bin-cleaning/ | operator blog | yes (count) | no |
+| https://github.com/Zion-support/route-density-planner | GitHub | yes (not counted) | no |
+
+GitHub was searched through its API. **Bias note:** both operator voices are from 2021, when the industry was newer.

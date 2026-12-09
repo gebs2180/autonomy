@@ -164,3 +164,128 @@ host not resolving). 19 contributed evidence; 2 vendor posts were read but used 
 [pwr-discussion]: https://pressurewashingresource.com/community/t/christmas-lights-discussion-split-off-from-winterizing-thread/32204
 [pwr-workshops]: https://pressurewashingresource.com/community/t/christmas-light-business-workshops/14561
 [pwi-lights]: https://propowerwash.com/board/upload/threads/do-you-hang-christmas-lights.32181/
+
+## Deep check (2026-12-09)
+
+A second pass on gap 2, per-house storage, takedown and re-install records. That is the one app-sized gap here: gap 1,
+quoting, already had four tools built for it. Web search, the in-app browser and the GitHub API only; Reddit and
+Facebook weren't read, and no account, download or contact was made. Every page below was read on 2026-12-09; quotes
+are under 15 words, with roles in place of names.
+
+### Verdict: drop
+
+**What decided it:** two reasons, each enough alone. First, evidence is 3: every operator source describes the
+practice (label each customer's totes, photograph the display), and the only sources calling it a pain sell a fix.
+Second, the gap is filling. Since the baseline, at least four tools built for installers were found that tie lights
+or bins to a house: Pinecone ("labels tubs with the customer's ID"), Pin Drop (records "which bin it went into"),
+JingleCRM (inventory tracking, from $30 a month) and LightHawk (a job tracker from quote to removal). A custom-software
+shop now tells installers to buy Pinecone or JingleCRM rather than build.
+
+**What would change it:** nothing a scout could find. Only installers saying, in their own words, that the new tools
+don't fit (for example, too much for a solo crew) would reopen it, and the lab would then be the fifth entrant.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Tools tracking stored lights per house | ServicePro only ("whose lights are in which bin") | Plus Pinecone, Pin Drop; JingleCRM and LightHawk partly |
+| Operator voices calling it a pain | None (practice only) | None; a supplier guide and a 2019 trade article add practice |
+| New entrants since 2024-12 | Not counted for this gap | 2 dated (Pinecone, privacy policy 2026-07-15; a GitHub installer platform, 2026-09-22), 3 undated |
+| Evidence score | 3 | 3 |
+| High-case yearly revenue | Not computed | $19,200 on CLIPA's 8,000 |
+
+### 1. Demand evidence
+
+**(a) The problem exists, as a practice.**
+
+- SiteOne, a supplier, in a guide for contractors: label and store products "by the jobsite and feature", with
+  roofline sections marked like "Peak 1" ([SiteOne, 2025-05-22](https://www.siteone.com/en/articles/lighting/efficient-holiday-lighting-installations)).
+  Advice, not a complaint.
+- A Total Landscape Care article quotes installers on service calls through the season; it was updated 2026-10-12
+  ([TLC, 2019-12-12](https://www.totallandscapecare.com/business/article/15042370/keeping-christmas-bright-with-proper-holiday-lighting-maintenance)).
+  The storage passage a search summary quoted (totes "inventoried and labeled") sits past the part of the page that was
+  read, so it isn't counted.
+- The baseline's forum posts (installers boxing customers' lights and insuring that stock) stand. All practice.
+
+**(b) People look for or build a fix.** Vendors name the pain: Pinecone says a spreadsheet works until "a bin goes to
+the wrong house" ([Pinecone](https://www.pineconepro.com/about)), and RaftLabs, a custom-software shop, says storage
+bins "live in spreadsheets, texts, and notebooks"
+([RaftLabs](https://www.raftlabs.com/services/christmas-light-installation-management)). Both sell a fix, so neither
+counts.
+
+**(c) Someone pays.** Not shown for this job alone. Installers pay $197–400 a year for quoting tools (baseline).
+
+Evidence 3: the practice is shown; nobody independent calls it a pain.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+| Tool | Who built it | Fit for this gap | Date |
+|---|---|---|---|
+| [Pinecone](https://www.pineconepro.com/about) | Not named; says it is "powered by a marketing mind" | "labels tubs with the customer's ID"; takedown as its own step | Privacy policy "Last updated July 15, 2026"; © 2026 |
+| [Pin Drop](https://pindrop.it/industries/holiday-christmas-light-installation) | Map-app company | Design, photos and "the bin the kit lives in" on each property pin | Not shown |
+| [JingleCRM](https://jinglecrm.com/) | Company; iPhone and iPad apps | "Inventory Tracking" of lights, clips and timers; property history. Solo $30, Team $60 a month | Not shown |
+| [LightHawk](https://www.christmaslightsdesign.com/lighthawk) | Design company | Job tracker "Quoted → Sold → Installed → Removed"; storage not named on the part read | Not shown |
+| [christmas-light-installation-platform](https://github.com/agassiee/christmas-light-installation-platform) | Individual | Per-property seasons, install and removal jobs, before and after photos; no bin field in its schema | 2026-09-22 (first migration) |
+
+- **Count: 2 dated in the last 24 months, plus 3 undated, so filling.**
+- **Not counted:** [christmas-lights-tracker](https://github.com/chesapeakepros-ai/christmas-lights-tracker) (an
+  installer's one-page job tracker, 2026-09-21; "Storage" is an expense category, not a bin) and LightOps CRM (an
+  estimate prototype, 2026-10-13). ShineCRM's docs treat holiday lighting as a service type; the holiday section
+  wasn't reached in the part read.
+- **Searched:** GitHub repos created since 2024-12-01 for "christmas light storage" (2, websites), "christmas lights
+  customer" (2, shops), "holiday lighting" (74, websites and home automation), "christmas light install" (7, of which 3
+  are tools). Web searches for installer storage and bin tracking, for 2026 Christmas light software with storage, and
+  for Pinecone and JingleCRM by name. JingleCRM's App Store listing wasn't found.
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 8,000. CLIPA has "over 8,000 members", per LightNOW
+  ([LightNOW, 2024-05](https://www.lightnowblog.com/2024/05/the-fast-growing-business-of-holiday-lights-installation/)).
+  CLIPA grew from a Facebook group, so members may include people who aren't running a business yet.
+- **Share with the problem:** 40%, a guess: installers who store customers' lights rather than leave them with the
+  customer. App buyers: 8,000 × 40% = 3,200.
+- **Price:** $10 a month, a guess, below JingleCRM's $30 Solo plan, which already includes inventory tracking.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 16 | $160 | $1,920 |
+| Medium | 2% | 64 | $640 | $7,680 |
+| High | 5% | 160 | $1,600 | $19,200 |
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 3 | Practice only; the sources naming the pain sell a fix |
+| Willingness to pay | 2 | Tools built for this buyer and job now exist from $30 a month, alongside free quoting tiers. New entrants: 2 dated, 3 undated |
+| Ease | 8 | Customers, properties, bins and photos; a CRUD app |
+| Risk | 8 | Home addresses and photos of houses; nothing regulated |
+
+### 5. Reach
+
+Unchanged from the baseline: CLIPA, the July Christmas Expo and pressure-washing forums, February to August. A
+podcast for installers launched in 2025 (Christmas Light Installers Mastermind, seen in a search result, not read).
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://www.siteone.com/en/articles/lighting/efficient-holiday-lighting-installations | supplier guide | yes (practice) | no |
+| https://www.totallandscapecare.com/business/article/15042370/keeping-christmas-bright-with-proper-holiday-lighting-maintenance | trade news | no (storage passage not reached) | no |
+| https://www.raftlabs.com/services/christmas-light-installation-management | vendor page | yes (names Pinecone, JingleCRM) | no |
+| https://www.pineconepro.com/about | vendor page | yes | no |
+| https://www.pineconepro.com/privacy | vendor page | yes (date) | no |
+| https://www.pineconepro.com/ | vendor page | no (prices not tied to plans) | no |
+| https://pindrop.it/industries/holiday-christmas-light-installation | vendor page | yes | no |
+| https://jinglecrm.com/ | vendor page | yes | no |
+| https://www.christmaslightsdesign.com/lighthawk | vendor page | yes | no |
+| https://docs.shinecx.com/guides/exterior-cleaning-workflows#holiday-lighting | vendor docs | no | no |
+| https://www.lightnowblog.com/2024/05/the-fast-growing-business-of-holiday-lights-installation/ | trade news | yes (count) | no |
+| https://github.com/agassiee/christmas-light-installation-platform | GitHub | yes | no |
+| https://github.com/chesapeakepros-ai/christmas-lights-tracker | GitHub | yes (not counted) | no |
+| https://github.com/BuiltByCobe/lightops-crm | GitHub | no (estimates only) | no |
+
+GitHub was searched through its API, and the three installer repos' READMEs, file trees and schema were read.
+**Bias note:** every page that names the pain is selling software.
