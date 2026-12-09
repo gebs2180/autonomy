@@ -43,20 +43,58 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
 - Gate 1 (Jan 15) checks the critic's picks against real landing-page signups. The rubric changes only by a decision in
   `docs/decisions.md`, so the scores stay comparable across the test.
 
+## Run signals
+
+From the harness review (`docs/research/harness-review-2026-12.md`, change 1): an agent asked to stay within a budget
+must be able to see its spend and the time, not estimate them.
+
+**Task message.** Every scout and critic run's task message starts with these lines, filled in by the run workflow:
+
+```text
+Run id: <id>
+Started: <ISO 8601 time, UTC>
+Wall-clock limit: <minutes>
+Cost budget: <USD>
+Spend and elapsed time: <where to read them>
+```
+
+**Where spend and time come from.** Not chosen yet: it depends on what the agent runtime exposes (item 3 below). In
+order of preference: the runtime's own per-session usage and clock, shown to the agent; a read-only "run status" tool
+the workflow provides that returns spend and elapsed time; or, if neither exists, the wall-clock limit alone, with the
+workspace spend limit as the only cost stop. Whatever is chosen gets written here.
+
+**Hard stops stay.** The workspace spend limit and the prepaid credits with auto-reload off (`docs/plan.md`, Gate 0)
+are the backstop if the signal is wrong. The prompts tell the agent this.
+
+**Setting the budgets (Zach).** The `$TBD` numbers are set from one measured pilot run per agent, not a guess:
+
+1. Run the agent once by hand with a generous cap: for the scout, the `scouts` workspace limit; for the critic, a
+   batch of the four calibration briefs (`critic.md`, "Calibration") under the `critic` workspace limit.
+2. Read the run's actual spend and duration from the Console usage page, and the PR's "spend" line.
+3. Record both in `docs/metrics.md` under the run, and check the PR's quality as usual: a pilot that skimped is not a
+   fair measure.
+4. Propose a budget of about 1.5 times the measured spend, and a wall-clock limit of about 1.5 times the duration.
+   Zach sets the numbers, in `scout.md` and `critic.md` and as a decision in `docs/decisions.md`.
+
+**Problems with this run.** Both prompts end their PR body with this section. Read the last few runs' sections before
+changing a prompt or the run workflow: they are the evidence of what broke.
+
 ## Left for the Terraform step
 
 1. Gate 0's agent-infrastructure boxes: Zach applies `infra/anthropic/` (workspaces `scouts` and `critic`), sets
    workspace spend limits in the Console, and loads prepaid credits with auto-reload off.
-2. **Set the `$TBD` cost budgets** in `scout.md` and `critic.md`, and the same numbers as workspace spend limits.
+2. **Set the `$TBD` cost budgets** in `scout.md` and `critic.md` from measured pilot runs (see "Run signals"), and
+   the same numbers as workspace spend limits.
 3. Choose models for each agent, and check what `anthropic_beta_agent`, `anthropic_beta_environment` and friends can
-   express: system prompt from these files, the tool list, and a repo checkout. None of this is verified yet.
+   express: system prompt from these files, the tool list, a repo checkout, and whether the agent can see its own
+   spend and elapsed time (see "Run signals"). None of this is verified yet.
 4. **How agents get GitHub write access.** The federation rule in `infra/anthropic/` gives a short-lived Anthropic
    token, not a GitHub one. Pushing a branch and opening a PR needs a GitHub credential, and the lab rule is no
    long-lived keys. Options to decide (Zach's call): the workflow's own `GITHUB_TOKEN` with `contents` and
    `pull-requests` write permission on a `workflow_dispatch` run, or a GitHub App with short-lived tokens. The federation
    rules allow only `push`, `schedule` and `workflow_dispatch` on `main`, so a manual dispatch fits.
-5. The workflows that start each agent (manual first), added only after Gate 0 passes. Each run needs the run id and
-   budget in its task message.
+5. The workflows that start each agent (manual first), added only after Gate 0 passes. Each run's task message starts
+   with the lines in "Run signals".
 6. Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited the example
    brief. Decide whether a search or fetch tool with better coverage is needed.
 7. Re-check the critic's calibration against the example brief after any change to either prompt, and again with the

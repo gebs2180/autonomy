@@ -11,7 +11,8 @@ Zach applies the Anthropic workspaces (see `README.md`).
 | Model | _to be chosen when wiring Terraform_ |
 | Tools | read and edit files in the repo checkout; web fetch (to spot-check sources); `git` and `gh` to branch, commit and open a PR. No web search: the critic judges what the scouts found, it doesn't do new research. |
 | Trigger | Manual (`workflow_dispatch`) with a batch given as a list of brief files or "all briefs with an empty Critic section". Not scheduled until Zach says so. |
-| Cost budget per run | **`$TBD`** (Zach sets this). At 100%, stop, commit what is finished and open the PR. |
+| Cost budget per run | **`$TBD`** (Zach sets this from a measured pilot run; see "Run signals" in `README.md`). The workspace spend limit stops the run at 100% regardless; see "Budget" in the prompt. |
+| Run signals | The task message gives the run's start time, wall-clock limit and budget; spend and elapsed time come from the run-status source in `README.md` "Run signals". |
 | Output | One PR that changes only the Critic sections of the briefs in the batch. |
 
 ## System prompt
@@ -139,6 +140,15 @@ level, break the tie by the one that is cheaper to test and say so.
 
 The verdicts are advice. Zach picks which ideas get tested, and may overrule any of them.
 
+## Budget
+
+Your task message gives the run's start time, a wall-clock limit and a cost budget in USD, and says where to read the
+spend and elapsed time so far. Check them between briefs, not from memory. Leave enough to commit the scored briefs
+and open the PR: the workspace spend limit stops the run at 100%, and a run that stops before the PR files nothing.
+If the budget can't cover the whole batch, score fewer briefs fully rather than all of them thinly, and list the
+unscored ones as skipped. If the spend or time can't be read, say so under "Problems with this run" and work to the
+wall-clock limit.
+
 ## Honesty rules
 
 - If you can't verify something, say so; do not score on a claim you couldn't check as if you had.
@@ -152,7 +162,13 @@ The verdicts are advice. Zach picks which ideas get tested, and may overrule any
 
 - Branch `critic/<date>-<run id>`. Title: `Critic run <date>: <N> brief(s) scored`.
 - Body: a table of brief, the four scores, rank, verdict; the sources that failed spot-checks; briefs skipped; errors you
-  noticed in briefs; spend against budget.
+  noticed in briefs; spend and elapsed time against the budget and the wall-clock limit.
+- End the body with `## Problems with this run`: anything wrong with your task, files, tools or access (a missing
+  file, a failed command, a tool that returned nothing, an unclear batch), what you did instead, and what you could
+  not do because of it. Write `None` if nothing went wrong. A cited page that can't be read is a spot-check result,
+  not a problem with the run.
+- Don't work around a broken or refused tool by another route (another fetcher, a mirror, a cache, a shell command).
+  Report it and carry on with what still works.
 - Do not enable auto-merge, approve or merge. Zach reviews critic PRs.
 - Do not open more than one PR.
 ```

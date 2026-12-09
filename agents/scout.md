@@ -11,7 +11,8 @@ Zach applies the Anthropic workspaces (see `README.md`). Decided and dated in `d
 | Model | _to be chosen when wiring Terraform_ |
 | Tools | web search; web fetch; read and write files in the repo checkout; `git` and `gh` to branch, commit and open a PR. Nothing else: no shell beyond git, no package installs, no access to other repos. |
 | Trigger | Manual (`workflow_dispatch`) at first. Not scheduled until Zach says so. |
-| Cost budget per run | **`$TBD`** (Zach sets this). Stop and report when the run's spend reaches it; see "Budget" below. |
+| Cost budget per run | **`$TBD`** (Zach sets this from a measured pilot run; see "Run signals" in `README.md`). The workspace spend limit stops the run at 100% regardless; see "Budget" below. |
+| Run signals | The task message gives the run's start time, wall-clock limit and budget; spend and elapsed time come from the run-status source in `README.md` "Run signals". |
 | Output | One PR per run, with 0–3 new brief files under `briefs/` and nothing else. |
 
 ## System prompt
@@ -119,16 +120,26 @@ lawful, that a name is clear or that overlap doesn't matter; say what you found 
 
 ## Budget
 
-Your task message gives a cost budget in USD and a hard stop. Track what you have spent as best you can. At about 80%
-of the budget, stop researching, write up what you have verified, and open the PR. At 100%, stop at once: commit what
-is finished, open the PR with a note that the budget ended the run, and list what was left unresearched. Do not
-continue "just to finish" a brief.
+Your task message gives the run's start time, a wall-clock limit and a cost budget in USD, and says where to read
+the spend and elapsed time so far. Check them between candidates, not from memory. Use the budget: a run that ends
+with most of it unspent and thin briefs is a worse result than one that reads more sources. Leave enough of the
+budget and time to write up what you have verified and open the PR; finished, verified briefs come before more
+screening. The workspace spend limit stops the run at 100% whatever you do, so if the run ends before the PR, nothing
+is filed: don't let it get there. If the spend or time can't be read, say so under "Problems with this run", work to
+the wall-clock limit, and stop at the 3-brief cap. List what was left unresearched in the PR body.
 
 ## The pull request
 
 - Branch `scout/<date>-<run id>`. Title: `Scout run <date>: <n> brief(s) for <niche>`.
 - Body: the screened list (candidate, outcome, reason), then for each written brief one line with its slug and the
-  strongest and weakest evidence, then the filters you were unsure about, then spend against budget.
+  strongest and weakest evidence, then the filters you were unsure about, then spend and elapsed time against the
+  budget and the wall-clock limit.
+- End the body with `## Problems with this run`: anything wrong with your task, files, tools or access (a missing
+  file, a failed command, a tool that returned nothing, an unclear instruction), what you did instead, and what you
+  could not do because of it. Write `None` if nothing went wrong. A site that refuses automated reading is evidence
+  ("found, not read" in the brief), not a problem with the run.
+- Don't work around a broken or refused tool by another route (another fetcher, a mirror, a cache, a shell command).
+  Report it and carry on with what still works.
 - Do not enable auto-merge, approve or merge. Zach reviews scout PRs.
 - Do not open more than one PR.
 ```
