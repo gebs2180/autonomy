@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tallybin app mockup</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f8f7f4; color: #1c1b19; font-size: 14px; }
+  .banner { background: #fff4d6; color: #6b4e00; text-align: center; font-size: 12px; padding: 6px; border-bottom: 1px solid #ecd9a0; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: #fff; border-bottom: 1px solid #e6e3dc; }
+  header .brand { font-weight: 700; font-size: 17px; }
+  header .who { font-size: 13px; color: #6b675f; }
+  .wrap { display: grid; grid-template-columns: 210px 1fr; min-height: 640px; }
+  aside { background: #fff; border-right: 1px solid #e6e3dc; padding: 18px 14px; }
+  aside h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8a857b; margin: 0 0 10px 8px; }
+  aside a { display: block; padding: 8px 10px; border-radius: 8px; color: #1c1b19; text-decoration: none; margin-bottom: 2px; }
+  aside a small { display: block; color: #8a857b; font-size: 12px; }
+  aside a.on { background: #eef2fb; color: #1f3d8a; font-weight: 600; }
+  aside .new { margin-top: 14px; border: 1px dashed #c9c4b8; color: #6b675f; text-align: center; }
+  main { padding: 22px 28px; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+  .top h1 { font-size: 22px; margin: 0 0 4px; }
+  .top p { margin: 0; color: #6b675f; }
+  .btn { background: #1f3d8a; color: #fff; border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .btn.ghost { background: #fff; color: #1f3d8a; border: 1px solid #c8d2ee; }
+  .card { background: #fff; border: 1px solid #e6e3dc; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #8a857b; font-weight: 600; padding: 10px 12px; border-bottom: 1px solid #ece9e2; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f1efe9; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .store { color: #6b675f; font-size: 12px; }
+  .rcpt { display: inline-block; width: 22px; height: 28px; border: 1px solid #d8d3c8; border-radius: 3px; background: repeating-linear-gradient(#fff 0 4px, #eceae4 4px 5px); vertical-align: middle; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .kept { background: #e5f4ea; color: #1d6b3a; }
+  .ret { background: #fde9e4; color: #9a3419; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .box { padding: 16px 18px; }
+  .box h2 { font-size: 15px; margin: 0 0 10px; }
+  .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1efe9; }
+  .line:last-of-type { border-bottom: none; }
+  .line span small { display: block; color: #8a857b; font-size: 12px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 12px; }
+  .total strong { font-size: 26px; }
+  .muted { color: #8a857b; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="banner">Mockup of the planned app: not built yet. Sample data.</div>
+<header>
+  <div class="brand">Tallybin</div>
+  <div class="who">Your organizing business</div>
+</header>
+<div class="wrap">
+  <aside>
+    <h3>Clients</h3>
+    <a class="on" href="#">Client 14<small>Pantry + mudroom</small></a>
+    <a href="#">Client 13<small>Garage reset</small></a>
+    <a href="#">Client 12<small>Kids' closets</small></a>
+    <a href="#">Client 11<small>Home office</small></a>
+    <a class="new" href="#">+ New client</a>
+  </aside>
+  <main>
+    <div class="top">
+      <div>
+        <h1>Client 14 · Pantry + mudroom</h1>
+        <p>Shopping trip Dec 8 · 5 purchases · 2 to return</p>
+      </div>
+      <div class="btn">+ Log a purchase</div>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Card</th><th>Receipt</th><th class="num">Cost</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>6 clear pantry bins<div class="store">The Container Store</div></td><td>Visa ··4821</td><td><span class="rcpt"></span></td><td class="num">$89.94</td><td><span class="pill kept">Kept</span></td></tr>
+          <tr><td>2 turntables, 11 in<div class="store">Target</div></td><td>Amex ··1007</td><td><span class="rcpt"></span></td><td class="num">$31.98</td><td><span class="pill kept">Kept</span></td></tr>
+          <tr><td>4 wire baskets<div class="store">HomeGoods</div></td><td>Visa ··4821</td><td><span class="rcpt"></span></td><td class="num">$55.96</td><td><span class="pill ret">Return by Dec 20</span></td></tr>
+          <tr><td>Label tape, 2 rolls<div class="store">Amazon</div></td><td>Visa ··4821</td><td><span class="rcpt"></span></td><td class="num">$18.99</td><td><span class="pill kept">Kept</span></td></tr>
+          <tr><td>3 shoe racks<div class="store">IKEA</div></td><td>Amex ··1007</td><td><span class="rcpt"></span></td><td class="num">$44.97</td><td><span class="pill ret">Return by Jan 6</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="row2">
+      <div class="card box">
+        <h2>Still to return</h2>
+        <div class="line"><span>4 wire baskets<small>HomeGoods · Visa ··4821 · by Dec 20</small></span><span>$55.96</span></div>
+        <div class="line"><span>3 shoe racks<small>IKEA · Amex ··1007 · by Jan 6</small></span><span>$44.97</span></div>
+      </div>
+      <div class="card box">
+        <h2>Client owes you for product</h2>
+        <div class="total"><strong>$140.91</strong><span class="muted">3 items kept</span></div>
+        <div class="btn ghost" style="display:inline-block">Copy for invoice</div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

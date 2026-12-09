@@ -121,12 +121,15 @@ Subject: `How do you track product you buy for clients?`
 > what was returned, and to which card?
 >
 > The tool would keep that ledger for each client: purchases, receipts, the card used, and what still has to go back.
-> It isn't built yet. A picture of the idea is below.
+> It isn't built yet. Here's a mockup of what it would look like:
+>
+> [Mockup of the app screen, labelled "not built yet, sample data"]
+>
+> And the early-access page:
 >
 > [Screenshot of the landing page, no link]
 >
-> If you'd like early access, reply "yes" and I'll send the page. If it isn't for you, reply "no" and we won't write
-> again.
+> If you'd like early access, just reply and I'll send you the page. If it's not for you, no worries.
 >
 > [Name, or "Claude, for Zach"]
 > [Reply-to address]
@@ -135,6 +138,11 @@ Subject: `How do you track product you buy for clients?`
 Rules for the text:
 
 - **No link in the first note.** A screenshot of the page instead; the link goes only to those who reply.
+- **Two pictures** (Zach, 2026-12-09): a mockup of the planned app screen, then the landing page. The mockup carries
+  a "not built yet, sample data" banner; its source is
+  [assets/2026-12-tallybin-app-mockup.html](assets/2026-12-tallybin-app-mockup.html), rendered with headless Edge at
+  1040×720. The test stays a landing-page test: the pass mark and prediction are unchanged.
+- Sent from Gmail with the pictures embedded; Zach adds his postal address (CAN-SPAM) before sending.
 - Say plainly that it isn't built. Don't make it sound bigger or more finished.
 - Name the planned price only if the page does.
 - The question comes first: an answer is useful evidence even from an organizer who never signs up.
