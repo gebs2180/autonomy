@@ -256,6 +256,72 @@ export function checkBrief(file, text) {
   return problems;
 }
 
+// ---- A critic run's batch: ranks and verdict bars (agents/critic.md, "Rank" and "Verdict") --------------------
+
+/**
+ * The critic's ranking order as a comparator: negative when `a` ranks before `b`, 0 when the rules leave them level
+ * (the critic then breaks the tie by which is cheaper to test, a judgment no script checks). Risk 3 or lower goes
+ * last; then evidence + willingness to pay, higher first; then ease; then risk.
+ */
+export function rankOrder(a, b) {
+  const last = (s) => (s.risk <= 3 ? 1 : 0);
+  return last(a) - last(b)
+    || (b.evidence + b.wtp) - (a.evidence + a.wtp)
+    || b.ease - a.ease
+    || b.risk - a.risk;
+}
+
+/** How many ranks count as the top third of a batch of `n`: at least one. */
+export const topThird = (n) => Math.max(1, Math.floor(n / 3));
+
+/**
+ * Checks one critic run's batch. `entries` is [{ path, critic }] for every brief the run scored, each `critic` a
+ * parsed Critic section (from parseCritic, possibly with format problems). Returns { path → problems[] }. Only the arithmetic is checked: the "one more search"
+ * note and the other drop reasons (duplicate, missed filter, failed spot-checks) are the critic's judgment.
+ */
+export function checkCriticBatch(entries) {
+  const out = {};
+  const add = (path, p) => (out[path] ??= []).push(p);
+  const n = entries.length;
+  const name = (e) => basename(e.path, ".md");
+  const byRank = new Map();
+  for (const e of entries) {
+    const { rank, of } = e.critic;
+    if (rank === null) continue; // a missing rank line is already a format problem
+    if (of !== n) add(e.path, `rank says "of ${of}", but this run scored ${n} brief(s)`);
+    if (byRank.has(rank)) add(e.path, `rank ${rank} is also given to ${name(byRank.get(rank))}`);
+    else byRank.set(rank, e);
+  }
+  // A brief whose scores didn't parse cleanly counts toward N (the critic ranked it) but is left out of the order and
+  // bar checks; its format problems are reported on their own.
+  const clean = entries.filter((e) => !e.critic.problems?.length);
+  for (const a of clean) {
+    for (const b of clean) {
+      if (a !== b && a.critic.rank < b.critic.rank && rankOrder(a.critic, b.critic) > 0) {
+        add(a.path, `ranked ${a.critic.rank}, above ${name(b)} (${b.critic.rank}), but the ranking rules put it below`);
+      }
+    }
+  }
+  const top = topThird(n);
+  for (const e of clean) {
+    const s = e.critic;
+    if (s.verdict === "test") {
+      const missed = [
+        s.evidence < 4 && "evidence at least 4",
+        s.wtp < 3 && "willingness to pay at least 3",
+        s.evidence + s.wtp < 8 && "evidence + willingness to pay at least 8",
+        s.risk < 5 && "risk at least 5",
+        s.rank > top && `ranked in the top third (rank ${top} or better of ${n})`,
+      ].filter(Boolean);
+      if (missed.length) add(e.path, `verdict test, but it misses the bar: ${missed.join("; ")}`);
+    }
+    if ((s.risk <= 3 || s.evidence <= 3) && s.verdict !== "drop") {
+      add(e.path, `verdict ${s.verdict}, but risk or evidence is 3 or lower, which means drop`);
+    }
+  }
+  return out;
+}
+
 // ---- What a scout or critic run changed ------------------------------------------------------------------------
 
 function git(args) {
@@ -380,6 +446,18 @@ function main() {
       for (const c of changes) {
         if (c.status !== "D" && /^briefs\/[^/]+\.md$/.test(c.path)) {
           results.set(c.path, [...(results.get(c.path) ?? []), ...checkBrief(c.path, c.after)]);
+        }
+      }
+      if (role === "critic") {
+        const scored = changes
+          .filter((c) => c.status === "M" && /^briefs\/[^/]+\.md$/.test(c.path))
+          .map((c) => ({
+            path: c.path,
+            critic: parseCritic(sectionText(parseSections(parseFrontMatter(c.after).body), "Critic")),
+          }))
+          .filter((x) => x.critic);
+        for (const [path, problems] of Object.entries(checkCriticBatch(scored))) {
+          results.set(path, [...(results.get(path) ?? []), ...problems]);
         }
       }
       if (!changes.length) console.log(`No changes since ${base}.`);

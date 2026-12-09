@@ -5,7 +5,9 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { checkBrief, checkRunChanges, parseCritic, templateSections } from "./check-briefs.mjs";
+import {
+  checkBrief, checkCriticBatch, checkRunChanges, parseCritic, rankOrder, templateSections, topThird,
+} from "./check-briefs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const template = templateSections(readFileSync(join(root, "docs", "scout-brief.md"), "utf8"));
@@ -229,4 +231,52 @@ test("every brief in the repo passes", async () => {
   for (const f of readdirSync(join(root, "briefs")).filter((x) => x.endsWith(".md"))) {
     assert.deepEqual(checkBrief(join("briefs", f), readFileSync(join(root, "briefs", f), "utf8")), [], f);
   }
+});
+
+const sc = (evidence, wtp, ease, risk, verdict, rank, of) => ({ evidence, wtp, ease, risk, verdict, rank, of });
+
+test("rank order: risk 3 or lower last, then evidence + willingness to pay, then ease, then risk", () => {
+  assert.ok(rankOrder(sc(2, 2, 5, 6), sc(9, 9, 9, 3)) < 0);
+  assert.ok(rankOrder(sc(5, 4, 1, 6), sc(4, 4, 9, 9)) < 0);
+  assert.ok(rankOrder(sc(4, 4, 8, 6), sc(4, 4, 7, 9)) < 0);
+  assert.ok(rankOrder(sc(4, 4, 8, 9), sc(4, 4, 8, 6)) < 0);
+  assert.equal(rankOrder(sc(4, 4, 8, 6), sc(4, 4, 8, 6)), 0);
+  assert.deepEqual([3, 4, 5, 6, 9].map(topThird), [1, 1, 1, 2, 3]);
+});
+
+test("a consistent critic batch passes, ties in any order", () => {
+  const batch = [
+    { path: "briefs/a.md", critic: sc(5, 4, 8, 7, "test", 1, 4) },
+    { path: "briefs/b.md", critic: sc(4, 3, 8, 7, "hold", 2, 4) },
+    { path: "briefs/c.md", critic: sc(4, 3, 8, 7, "hold", 3, 4) },
+    { path: "briefs/d.md", critic: sc(5, 5, 8, 3, "drop", 4, 4) },
+  ];
+  assert.deepEqual(checkCriticBatch(batch), {});
+});
+
+test("wrong order, shared ranks, wrong totals and verdicts that break the bars are reported", () => {
+  const out = checkCriticBatch([
+    { path: "briefs/a.md", critic: sc(4, 3, 8, 7, "test", 1, 3) },
+    { path: "briefs/b.md", critic: sc(6, 4, 8, 7, "test", 2, 2) },
+    { path: "briefs/c.md", critic: sc(3, 5, 8, 7, "hold", 2, 3) },
+  ]);
+  const a = out["briefs/a.md"].join("\n");
+  assert.match(a, /above b \(2\), but the ranking rules put it below/);
+  assert.match(a, /above c \(2\)/);
+  assert.match(a, /misses the bar: evidence \+ willingness to pay at least 8$/m);
+  const b = out["briefs/b.md"].join("\n");
+  assert.match(b, /"of 2", but this run scored 3/);
+  assert.match(b, /ranked in the top third \(rank 1 or better of 3\)/);
+  const c = out["briefs/c.md"].join("\n");
+  assert.match(c, /rank 2 is also given to b/);
+  assert.match(c, /verdict hold, but risk or evidence is 3 or lower/);
+});
+
+test("a brief with a format problem still counts toward N but skips the order and bar checks", () => {
+  const bad = { ...sc(4, 3, 8, 7, "test", 2, 2), risk: null, problems: ["Critic: no risk score"] };
+  const out = checkCriticBatch([
+    { path: "briefs/a.md", critic: { ...sc(5, 4, 8, 7, "test", 1, 2), problems: [] } },
+    { path: "briefs/b.md", critic: bad },
+  ]);
+  assert.deepEqual(out, {});
 });
