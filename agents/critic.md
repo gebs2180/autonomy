@@ -181,6 +181,22 @@ evidence 5, willingness to pay 3, ease 8, risk 7, verdict test). The comparison,
 it, are in the PR that added this file. Re-run the comparison whenever the rubric changes, and again after Gate 1 with
 real results.
 
+**Before and after every prompt change** (harness review change 4, Zach, 2026-12-08). Any change to `scout.md` or
+`critic.md`, including one from a prompt audit, ships with a calibration run before the change and one after it,
+each recorded as a row in "Calibration runs" below. A scout change needs the critic rows too: scouts write what the
+critic scores. This starts with the first change made after the critic can run; until then there is nothing to run.
+How to run one is in `docs/guards.md`, "Critic calibration". The calibration set is every brief hand-scored by Zach;
+add each brief he scores by hand later.
+
+### Calibration runs
+
+Made with `node scripts/critic-calibration.mjs compare`. Verdicts and pairs are counts of agreement with Zach; bias is
+the mean of critic minus Zach for evidence / willingness to pay / ease / risk (positive means the critic is softer).
+
+| Date | Change | Verdicts match | Pairs in order | Bias | Spend |
+|---|---|---|---|---|---|
+| | No runs yet. | | | | |
+
 **Blind run, 2026-12-06,** on the three `2026-12-06-*` briefs. Zach and the critic each scored without seeing the
 other's scores. Scores are evidence / willingness to pay / ease / risk.
 
