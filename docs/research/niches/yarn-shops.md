@@ -239,3 +239,115 @@ seller of booking software. No shop owner's forum post or review was read. The b
 - **Podcasts:** Craft Industry Alliance interviews shop owners often; Ravelry lists shops behind a login.
 - **Ten in a week?** Yes: shops have public sites and phones, and crawl lists group them by region. Zach contacts
   them himself.
+
+## Deep check (2026-12-09)
+
+A second pass on gap 1 only: class signups with kit reservations and a waitlist, the gap with the highest evidence
+cap. Web search, the in-app browser, web fetch and the GitHub API; Reddit wasn't read, and no account, download or
+contact was made. Every page below was read on 2026-12-09 unless the source log says it was refused; quotes are under
+15 words, with roles in place of names.
+
+### Verdict: drop
+
+**What decided it:** evidence 3, which is a drop by the critic's bar. The one new reading cuts both ways. The craft
+POS tools that list "Classes group" and "Assemble kits" in their Core tier (Rain, Like Sew) don't name a waitlist on
+their pricing pages, so part of the gap may be open. But no shop owner was read asking for one: a large shop runs its
+waitlist through Customer Service, by hand, and nobody calls that a pain. There is still no readable count of yarn
+shops.
+
+**Overlap to note:** a class waitlist is the same mechanic as the pet-sitter holiday waitlist (TEST). If that test
+draws sign-ups, a waitlist built for sitters could be offered to yarn and quilt shops later without a separate
+test. It shouldn't be tested on its own first.
+
+**What would change it:** a shop owner, on a Craft Industry Alliance episode or in TNNA's resources, describing
+students lost from full classes or kits set aside for no-shows; and a readable shop count.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Owners describing the problem | One owner's worry about classes not filling; WEBS's policy | Unchanged; no new owner voice found |
+| Craft POS coverage | Rain and Like Sew sell classes and kits | Both list classes and kits in Core; neither names a waitlist on its pricing page. Square Plus ($49) has a waitlist for appointments |
+| New entrants since 2024-12 | 0 | 0 |
+| Buyer count | Placeholder (3,000) | No count found |
+| Evidence score | Cap 3–4 | 3 |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- WEBS, a large yarn shop, under "FULL CLASSES AND WAIT LISTS": "please contact Customer Service to be put on the wait
+  list", and "we will contact the wait list to fill the available spot"; materials are bought before class
+  ([WEBS registration info](https://yarn.com/pages/registration-info), © 2005–2025). A policy, run by hand.
+- Rain's guide to craft classes talks of kits and ways "to increase signups and fill open class spots"
+  ([Rain blog, 2025-05-14](https://www.rainpos.com/blog/hosting-craft-classes)); it doesn't mention waitlists or kit
+  holds. A seller of a fix, not counted.
+- The baseline's two owner podcasts (St. Louis, 2024; Ohio, 2025) weren't re-read. A 2026 Craft Industry Alliance
+  episode on a yarn shop's first year (#312) was found only in podcast listings, and its notes weren't readable.
+
+**(b) People look for or build a fix.** Not shown. No owner was read asking for a class waitlist or kit holds.
+
+**(c) Someone pays.** Shops pay $99 a month and up for craft POS with classes and kits
+([Like Sew pricing](https://likesew.com/pricing), [Rain pricing](https://rainpos.com/pricing); Core prices not shown),
+or $49 for Square Plus's appointment waitlist
+([Square Appointments pricing](https://squareup.com/us/en/appointments/pricing)). Nobody is shown paying for a class
+waitlist alone.
+
+Evidence 3: one large shop's policy and a vendor guide show the practice; nobody calls it a pain.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count: 0.**
+- **Who built them:** none found. Funded craft POS (Rain, Like Sew) sell classes and kits; Square sells waitlists for
+  appointments, not group classes (the part of its pricing page read shows no class capacity).
+- **Searched:** GitHub repos created since 2024-12-01 for "yarn shop class" (0) and "yarn store class booking" (0);
+  web searches for yarn shop owners on class waitlists, kits and special orders in 2026, and for yarn shop counts.
+
+### 3. Buyer count and price
+
+- **Niche buyers: no count found.** TNNA's 2016 market summary and its old Local Yarn Store Day page returned 404, its
+  2027 participating-store list has state headings and no stores yet, its 2024–2025 industry survey page gives no shop
+  count, and poidata.io refused (403). The table keeps the baseline's **3,000 placeholder, not a source**.
+- **Share with the problem:** 60%, the baseline's guess: shops that teach classes. App buyers: 1,800.
+- **Price:** $15 a month, the baseline's guess below Square Plus.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 9 | $135 | $1,620 |
+| Medium | 2% | 36 | $540 | $6,480 |
+| High | 5% | 90 | $1,350 | $16,200 |
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 3 | WEBS runs a waitlist by phone; no owner calls classes, kits or waitlists a pain |
+| Willingness to pay | 3 | Shops pay for craft POS with classes and kits, and Square's waitlist is a general tool (capped at 3). New entrants: 0 |
+| Ease | 8 | Classes with seats, a sign-up form, a kit hold per seat, a waitlist in order and email offers |
+| Risk | 7 | Students' names and contacts; some classes include children, so a roster needs only a parent's contact |
+
+Hard filter F doesn't apply: class fees stay in the shop's own POS.
+
+### 5. Reach
+
+Unchanged from the baseline: regional yarn crawls, shops' own sites and Craft Industry Alliance's podcast.
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://yarn.com/pages/registration-info | shop policy | yes | no |
+| https://www.rainpos.com/blog/hosting-craft-classes | vendor blog | yes (vendor) | no |
+| https://likesew.com/pricing | vendor pricing | yes (price) | no |
+| https://rainpos.com/pricing | vendor pricing | yes (price) | no |
+| https://squareup.com/us/en/appointments/pricing | vendor pricing | yes (price; page truncated) | no |
+| https://tnna.org/products/tnna-industry-survey-2024-to-2025 | trade association | no (no count) | no |
+| https://tnna.org/pages/lys-day-participating-stores | trade association | no (2027 list empty) | no |
+| https://tnna.org/resources/Documents/TNNA%202016%20Market%20Summary%20FINAL.pdf | trade association | no | yes (404) |
+| https://tnna.org/Local-Yarn-Store-Day | trade association | no | yes (404) |
+| https://poidata.io/report/yarn-store/united-states | directory | no | yes (403) |
+
+GitHub was searched through its API. **Bias note:** the only shop voice in this pass is a large shop's policy page;
+small shops' owners would be on podcasts and in groups that weren't readable.

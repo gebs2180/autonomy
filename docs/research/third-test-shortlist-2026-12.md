@@ -113,3 +113,75 @@ becomes a test. Its off-season (January to March) is the right time to reach ten
 
 Before any pick, the lab's rule of a hand skim of Reddit still applies. The two places that matter most here are
 sitters' threads on holiday waitlists and tent installers' threads on locates. Claude can't read either.
+
+## Second batch: five more deep checks, 2026-12-09
+
+Run later the same day, in the same format, on the next five niches by sourced total. Each check is a
+`## Deep check (2026-12-09)` section in the niche's own file.
+
+### How the second five were picked
+
+After the first batch, seven niches without a deep check were left at 18; the rest score 17 or lower. Two of the seven
+were skipped:
+
+- **Carpet cleaners:** its best gap's baseline cap was 1–3, the lowest left.
+- **Piano tuners:** all three gaps are filled. Flat-priced tools (KeyRoute, Mazurka, Cantus) were built for the main
+  complaint, and reminders are every tool's core feature, so willingness to pay would sit at 1–2 whatever the evidence.
+
+None of the five picked fails a hard filter. None overlaps Counterlot or Tallybin. One gap shares a mechanic with the
+pet-sitter waitlist (yarn shops' class waitlist), noted below. For each niche the check took the single best
+app-sized gap, which wasn't always the baseline's gap 1:
+
+| Niche (18) | Gap checked | Why that gap |
+|---|---|---|
+| Dryer-vent cleaners | Unit-by-unit reports for apartment complexes | Baseline gap 1; the only one with a price anchor |
+| Quilt shops | Longarm rental booking with renter certification | More app-sized than BOM clubs, and keeps the app out of the shop's billing |
+| Yarn shops | Class signups with kits and a waitlist | Baseline gap 1, the highest cap (3–4) |
+| Boarding kennels | Incident and bite log with a re-test date | MoeGo took playgroups (gap 1) in July 2026 |
+| Wedding decor rentals | Post-event return count and damage check | Gap 1 already has three new entrants |
+
+### Second five ranked
+
+Ranked as the critic would. Scores are evidence / willingness to pay / ease / risk.
+
+| Rank | Niche and gap | Scores | E + W | Verdict | New entrants (24 months) | High case, yearly |
+|---|---|---|---|---|---|---|
+| 1 | Dryer-vent cleaners: per-unit reports | 3 / 4 / 8 / 9 | 7 | drop | 0 counted (1 unread) | $32,016 |
+| 2 | Quilt shops: longarm rental booking | 3 / 3 / 8 / 8 | 6 | drop | 0 | $5,400 (placeholder count) |
+| 3 | Yarn shops: class waitlist and kits | 3 / 3 / 8 / 7 | 6 | drop | 0 | $16,200 (placeholder count) |
+| 4 | Boarding kennels: incident log | 3 / 2 / 8 / 7 | 5 | drop | 1, funded (MoeGo) | $14,400 |
+| 5 | Wedding decor: return count | 2 / 2 / 7 / 9 | 4 | drop | 0 counted (1 unread) | $12,240 |
+
+Quilt shops rank above yarn shops on the risk tie-break (8 to 7).
+
+All five are drops on evidence 3 or lower. The pattern is the same in each: the web shows the practice (shops'
+policies, landlords' threads, vendors' help pages) but no buyer calling it a pain. In three of the five, an incumbent
+the buyer already pays for has also added the job: MoeGo's incident records, Booqable's return check, and craft POS
+classes and kits.
+
+### Against the current top three
+
+| Niche and gap | Scores | E + W | Verdict |
+|---|---|---|---|
+| Pet sitters: holiday waitlist (first batch, 1) | 6 / 5 / 8 / 8 | 11 | **test** |
+| Tent rentals: 811 and permit status (first batch, 2) | 5 / 4 / 7 / 7 | 9 | hold |
+| Limo: wedding run sheet (first batch, 3) | 3 / 4 / 8 / 7 | 7 | drop |
+| Dryer-vent cleaners: per-unit reports (best of this batch) | 3 / 4 / 8 / 9 | 7 | drop |
+
+None of the new five displaces the top three. The best of them, dryer-vent reports, ties limo on evidence plus
+willingness to pay (7) and would rank above it only on the risk tie-break; both are drops. Pet sitters stays the
+recommendation, and tent rentals stays the fallback.
+
+**One link to the pet-sitter test:** yarn shops' class waitlist (and quilt shops' sold-out rental blocks) run on the
+same rule as the sitter waitlist: a fixed number of places, an ordered list and an offer when a place frees. If the
+sitter page draws sign-ups, the same waitlist could later be offered to craft shops without a test of its own. Neither
+craft niche earns a test before that.
+
+### What this means for the next search
+
+Every niche at 18 now has a deep check except carpet cleaners and piano tuners, and both were skipped for cause. The
+next tier is ten niches at 17 (window cleaners, wedding DJs, voice teachers, screen printers, record stores, longarm
+quilting, furniture upholsterers, florists, escape rooms, bridal hair and makeup). The web-only ceiling seen in the
+first batch held here: without buyers' own forums, gaps that are practices top out at evidence 3. The gaps worth a
+deep check next are ones whose baseline already found a buyer asking a vendor for something, as the pet-sitter one
+did.
