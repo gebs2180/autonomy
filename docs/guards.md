@@ -1,14 +1,15 @@
 # Guards: checks that used to be done by hand
 
-Three scripts and a hook in this repo, chosen by Zach on 2026-12-08. All of them only read: none changes a repository,
-a setting or a file. A fourth guard, the banned-terms check, lives in `gebs2180/app-template` and runs in every app's
-CI (`scripts/check-banned-terms.mjs` there).
+Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check added the same day. All of
+them only read: none changes a repository, a setting or a file. A further guard, the banned-terms check, lives in
+`gebs2180/app-template` and runs in every app's CI (`scripts/check-banned-terms.mjs` there).
 
 | Guard | Command | When |
 |---|---|---|
 | Template drift report | `node scripts/template-drift.mjs` | Before porting a fix between apps, and weekly |
 | Repository settings check | `node scripts/check-repo.mjs <repo>` | Right after Zach creates a repo, and after he changes its settings |
 | Home-folder commit guard | `.githooks/pre-commit` | On every commit, once turned on |
+| Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
 
@@ -104,3 +105,45 @@ Proposed instead, both Zach's call:
 
 A global `core.hooksPath` pointing at this hook would cover the home folder too, but it would replace every other
 repo's own hooks (Rawmark's and Combpatible's included), so it isn't proposed.
+
+## Brief check
+
+Added with harness review change 3 (approved by Zach, 2026-12-08): the one completion check for briefs, covering
+the parts of `docs/scout-brief.md` a script can judge. Judgment (whether sources are independent, whether evidence is
+strong) stays with the critic and Zach.
+
+```powershell
+node scripts/check-briefs.mjs
+```
+
+```powershell
+node scripts/check-briefs.mjs --role scout --base 0f0a6ee
+```
+
+**Every brief** (no arguments, or a list of brief files):
+
+- front matter has `id`, `scout`, `niche`, `status` and `filed`; `id` matches the file name and `filed` its date;
+  status is one of the format's five;
+- a title line and every section of the format;
+- at least three Evidence rows, each with a URL and a date (or "date not shown");
+- the Revenue potential arithmetic: app buyers, the fixed 0.5%, 2% and 5% shares, customers rounded down, monthly
+  revenue (to the dollar) and yearly revenue, from a Price line written "$N a month"; an empty table must say "no
+  count found";
+- the New entrants block with a Count and a Searched line;
+- a filled-in Critic section: four whole scores from 1 to 10, a rank "n of N" and a verdict of test, hold or drop.
+
+Revenue potential and New entrants are required only from briefs filed on or after 2026-12-07, when they were added
+to the format; older briefs predate them.
+
+**What a run changed** (`--role scout` or `--role critic`, with `--base` the commit SHA the run started from, recorded
+before the agent starts; not `origin/main`, which may be missing or have moved): compares the working tree, committed
+or not, with the base.
+
+- Scout: only files in `briefs/`; new briefs have `status: new`, `scout: scout, run <id>`, and the template's Critic
+  and Results sections unchanged; an existing brief may only gain a `## More evidence` section.
+- Critic: only the Critic sections of existing briefs change; a Critic section that was already filled is left alone;
+  each new one has scores and the line `Scored by the critic agent, run <id>, <date>.`
+
+Exit 0 when everything passes, 1 with a list of problems per file, 2 on a bad option or a git error. CI's `briefs`
+job runs it, and its tests (`scripts/check-briefs.test.mjs`), on every PR. Whether `briefs` becomes a required check is
+a ruleset setting, so Zach's call. How the agents' run workflow uses it is in `agents/README.md`, item 8.
