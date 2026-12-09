@@ -210,3 +210,125 @@ systems, so independent cleaners' needs are inferred, not shown.
   small tool.
 - **Ten in a week?** Possible through the C-DET locator and local search, but there's no association list to start
   from.
+
+## Deep check (2026-12-09)
+
+A second pass on gap 1 only: unit-by-unit service reports for apartment complexes. Web search, the in-app browser,
+web fetch and the GitHub API; Reddit wasn't read, and no account, download or contact was made. Every page below was
+read on 2026-12-09 unless the source log says it was refused; quotes are under 15 words, with roles in place of names.
+
+### Verdict: drop
+
+**What decided it:** evidence 3, which is a drop by the critic's bar. The new sources are on the property side, not
+the cleaner's: landlords on BiggerPockets buy bulk cleanings and like photo proof, and a franchise's paid press
+release sells "service records and certificates" to portfolios. No cleaner was read calling per-unit reports a burden,
+and no property manager was read asking for a better report. Meanwhile, a custom-software shop now pitches exactly
+this job: "reports file per unit" for property contracts.
+
+**What would change it:** a cleaner, in a trade outlet (CSIA, NADCA or a vent cleaners' group), describing hours lost
+building per-unit reports; or a fire department rule that requires per-unit records, read in full. Seattle's dryer
+exhaust cleaning rule (CAM 6000) may be one, but it refused automated reading.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Buyers describing the problem | None; three sellers of the service | Landlords on BiggerPockets (2023) buy bulk cleanings and value photo proof; nobody names reports as a pain |
+| Funded or custom tools for per-unit reports | RaftLabs (custom, from $10K) as a signal | RaftLabs' page now read: per-unit reports are its stated multi-unit pitch; Vent & Duct Pro (search result only) sells branded reports from $49 |
+| New entrants since 2024-12 | 0 | 0 counted; Vent & Duct Pro's date couldn't be read |
+| Evidence score | Cap 3 | 3 |
+| High-case yearly revenue | $32,016 | $32,016 (count re-read, unchanged) |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- A landlord on BiggerPockets paid "Regularly $250 a cleaning, we got bulk pricing for $150 each." A property manager
+  in the thread cleans every two years, and shows owners a photo reel: "now we can show them why we do this"
+  ([BiggerPockets, 2023-08-04 to 2023-10-26](https://biggerpockets.com/forums/899/topics/1133651-dryer-vents-clean-them-or-fire)).
+  Others in the thread say annual cleaning isn't needed. This is the property side, and the records point is about
+  showing owners, not inspectors.
+- Dryer Vent Wizard's paid press release lists "Service records and certificates to support insurance compliance"
+  for real estate portfolios
+  ([Washington City Paper, paid placement, 2026-08-28](https://pr.washingtoncitypaper.com/article/Dryer-Vent-Wizard-has-Real-Estate-Investor-Endorsement-for-Enhanced-Portfolio-Safety-and-Efficiency/6a91bbd32eaed80002dfd408)).
+  A seller of the service, so not counted as independent.
+- The baseline's three seller pages (American Services, Dryer Vent Wizard Charlotte, Oxi Fresh) were not re-read.
+
+**(b) People look for or build a fix.**
+
+- RaftLabs builds custom vent software where "reports file per unit, and one reminder conversation covers the whole
+  building"; "Every project starts at $10K"
+  ([RaftLabs](https://www.raftlabs.com/services/dryer-vent-cleaning-management), © 2026). A seller of a fix, not
+  counted, but it names this exact job as the reason to buy.
+- QuoteIQ's own ranking of vent software (updated 2026-11-25) lists eight tools; its multi-unit point is that a
+  property manager "wants one visit per cycle and one bill", answered with mass invoicing, not per-unit reports
+  ([QuoteIQ](https://myquoteiq.com/top-8-softwares-for-dryer-vent-cleaning-in-2026/)). A vendor ranking itself first.
+
+**(c) Someone pays.** Not shown for reports alone. Property owners pay $150–250 a vent; cleaners pay $29–699 a month
+for field tools.
+
+**Not readable:** Seattle Fire's dryer exhaust cleaning rule (403), Vent & Duct Pro on Capterra (403), and HUD's
+NSPIRE dryer vent standard (the PDF's text couldn't be extracted).
+
+Evidence 3: the practice of per-unit proof is shown from both sides, but nobody calls producing it a pain, and the
+only sources naming per-unit reports are sellers.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count: 0 counted.** Vent & Duct Pro appeared in search results as vent and duct software with a branded report per
+  job (airflow, photos, fire-risk notes) from $49 a month, but its Capterra page refused (403) and no launch date was
+  read, so it isn't counted. If it launched after 2024-12, the count is 1.
+- **Who built them:** funded field-service tools (QuoteIQ, Jobber, Housecall Pro, WePro, Service Fusion) and a custom
+  shop (RaftLabs). No cleaner-built tool found.
+- **Searched:** GitHub repos created since 2024-12-01 for "dryer vent" (228: cleaners' websites) and the baseline's
+  report queries; web searches for dryer vent inspection report apps launched in 2026, multi-unit report software,
+  "Vent & Duct Pro" and "CleanSlate" (QuoteIQ names CleanSlate as vent-specific; no product page was found).
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 18,597. IBISWorld: "18,597 Air Duct Cleaning Services in the US businesses as of 2024"
+  ([IBISWorld](https://www.ibisworld.com/united-states/number-of-businesses/air-duct-cleaning-services/6218), re-read
+  today). The class is broader than dryer vents.
+- **Share with the problem:** 10%, the baseline's guess: firms that clean dryer vents and take multi-unit contracts.
+  App buyers: 18,597 × 10% = 1,859.
+- **Price:** $29 a month, QuoteIQ's entry price ($29.99); Vent & Duct Pro's $49 would sit above it.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 9 | $261 | $3,132 |
+| Medium | 2% | 37 | $1,073 | $12,876 |
+| High | 5% | 92 | $2,668 | $32,016 |
+
+The base is a broad census count and the share is a guess; read these as the upper edge.
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 3 | Per-unit proof shown as a practice by landlords and sellers; no cleaner or manager calls it a pain |
+| Willingness to pay | 4 | Cleaners pay $29–699 for field tools, and a custom shop sells this job from $10K, but nobody is shown paying for reports alone. New entrants: 0 counted (1 unread) |
+| Ease | 8 | Properties, units, a pass/fail checklist with photos per unit and a PDF report |
+| Risk | 9 | Business contacts, unit numbers and photos of vents; no personal data beyond a property contact |
+
+Hard filter F (financial services) doesn't apply, and no other hard filter does.
+
+### 5. Reach
+
+Unchanged from the baseline: the C-DET locator by state, and local search. Franchises do much of the multi-unit work.
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://biggerpockets.com/forums/899/topics/1133651-dryer-vents-clean-them-or-fire | forum (landlords) | yes | no |
+| https://pr.washingtoncitypaper.com/article/Dryer-Vent-Wizard-has-Real-Estate-Investor-Endorsement-for-Enhanced-Portfolio-Safety-and-Efficiency/6a91bbd32eaed80002dfd408 | paid press release | yes (seller) | no |
+| https://www.raftlabs.com/services/dryer-vent-cleaning-management | custom software vendor | yes (seller of a fix) | no |
+| https://myquoteiq.com/top-8-softwares-for-dryer-vent-cleaning-in-2026/ | vendor ranking | yes (prices) | no |
+| https://www.ibisworld.com/united-states/number-of-businesses/air-duct-cleaning-services/6218 | market data | yes (count) | no |
+| https://www.seattle.gov/documents/Departments/Fire/Business/CAM6000_ClothesDryerExhaustCleaning.pdf | fire code | no | yes (403) |
+| https://www.capterra.com/p/10044876/Vent-Duct-Pro/ | review site | no | yes (403) |
+| https://www.hud.gov/sites/dfiles/PIH/documents/NSPIRE-Standards-v2.2-Clothes-Dryer-Exhaust-Vent.pdf | federal standard | no (text not extractable) | no |
+
+GitHub was searched through its API. **Bias note:** every source naming per-unit reports sells something.

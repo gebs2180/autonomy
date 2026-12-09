@@ -252,3 +252,120 @@ FabShop PDFs weren't readable in this pass. The buyer count is a placeholder.
   count not stated.
 - **Directories:** QuiltingHub and QuiltMap list shops by state (not readable in this pass).
 - **Ten in a week?** Yes: shops have public sites, phone numbers and hop listings. Zach contacts them himself.
+
+## Deep check (2026-12-09)
+
+A second pass on one gap: gap 2, longarm rental booking with renter certification. It was picked over gap 1 (BOM
+clubs) because it is the more app-sized job: one calendar per machine, a certified-renter list and a lapse rule, with
+no subscription billing that would pull the lab toward the shop's money. Web search, the in-app browser, web fetch and
+the GitHub API; Reddit wasn't read, and no account, download or contact was made. Every page below was read on
+2026-12-09 unless the source log says it was refused; quotes are under 15 words, with roles in place of names.
+
+### Verdict: drop
+
+**What decided it:** evidence 3, which is a drop by the critic's bar. Five shops now show the practice clearly: a
+required certification class, re-certification after a lapse, deposits, fixed blocks and sold-out sessions. No shop
+owner was read calling it hard to run, and shops run it on general tools (Acuity, Shopify listings, a class
+registration site) without complaint. There is still no readable count of quilt shops.
+
+**What would change it:** a shop owner, on a trade podcast (Quilt Shop Conversations) or in FabShop's rental guide,
+describing renters booking without current certification or slots lost to no-shows; and a readable shop count.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Shops showing the practice | Three policy pages | Five: plus a Kansas City studio's sold-out rental session and a Louisville shop's $20 refresher for lapsed renters |
+| Owners calling it a pain | None | Still none |
+| Tools used | Acuity, Shopify, email and phone | Plus Corsizio, a class registration and payments site; no longarm-specific tool found |
+| New entrants since 2024-12 | 0 | 0 |
+| Buyer count | Placeholder (3,000) | No count found |
+| Evidence score | Cap 3 | 3 |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- A Texas shop: renters must "re-certify if they have not rented from us in the last 90 days"; "Reservations require a
+  non-refundable 25% deposit"; "Availability based on staffing."
+  ([Running Doe Quilts](https://runningdoequilts.com/pages/longarm-rental), © 2026).
+- A Kansas City sewing studio sells longarm rental blocks on a class registration site: "All rental times require
+  pre-registration; walk-ins are not permitted." The 2026-08-21 session showed "No more spots available currently."
+  ([Corsizio event page](https://site.corsizio.com/event/6a45756ac9e79be045543939)). Renters need prior operator
+  training.
+- A Louisville shop requires its Rental Certification Class (two students a class) before hourly rental, and offers a
+  $20 refresher to lapsed renters ([Quilted Joy](https://quiltedjoy.com/pages/rental-certification), © 2026; the
+  class details came from the part of the page read only as a summary).
+- A longarm maker's education director: "Rental studios typically schedule appointments in 2- or 4-hour time blocks."
+  ([APQS, 2018-03-20](https://apqs.com/quilting-the-quilt-owning-the-quilt-process)). Old, and a manufacturer.
+- The baseline's Troll Brothers page (48-hour booking rule, no-show forfeits) wasn't re-read.
+
+**(b) People look for or build a fix.** FabShop sells a 70+ page longarm rental program guide whose topics include
+"Monitoring your renters"
+([FabShop](https://fabshopnet.com/learn/biz-books/long-arm-rental-program-guide/)); the page gives no price or date.
+That shows shops want a playbook, not that they want software.
+
+**(c) Someone pays.** Shops pay for general booking and registration tools; no price was read for this use.
+
+Evidence 3: the practice is shown by five shops and a manufacturer, but nobody calls it a pain.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count: 0.** LongArm Assistant (Capterra, 403; search summary only) serves longarm quilters who quilt for clients,
+  not shops renting machine time.
+- **Who built them:** none found. Shops use Acuity, Shopify product listings, Corsizio and phone calls.
+- **Searched:** GitHub repos created since 2024-12-01 for "quilt shop" (13: shop sites, a template, a shop-hop app and
+  a proximity finder) and "longarm" (37: none about quilting); web searches for longarm rental software and apps,
+  quilt shop rental scheduling, and owners on running rental programs.
+
+### 3. Buyer count and price
+
+- **Niche buyers: no count found.** FabShop's June 2026 market-data PDF and June 2025 trends PDF returned no readable
+  text; Craft Industry Alliance's 2025 quilting survey article gives no shop count (it says "64% of quilters prefer to
+  buy quilting supplies at their local shop"); IBISWorld's fabric, craft and sewing store class is far broader. The
+  table keeps the baseline's **3,000 placeholder, not a source**.
+- **Share with the problem:** 20%, the baseline's guess: shops with a rental longarm. App buyers: 600.
+- **Price:** $15 a month, the baseline's guess near general booking tools.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 3 | $45 | $540 |
+| Medium | 2% | 12 | $180 | $2,160 |
+| High | 5% | 30 | $450 | $5,400 |
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 3 | Five shops show certification, lapses, deposits and sold-out blocks; no owner calls it a pain |
+| Willingness to pay | 3 | Shops pay for general booking tools (Acuity, Corsizio), which the critic caps at 3. New entrants: 0 |
+| Ease | 8 | Machines, time blocks, a certified-renter list with a lapse date, and email reminders; deposits stay in the shop's own checkout |
+| Risk | 8 | Renters' names and contacts; no payments if deposits stay with the shop |
+
+Hard filter F doesn't apply as long as the app never takes the deposit.
+
+### 5. Reach
+
+Unchanged from the baseline: shop hops, the FabShop Network and shops' own sites. Shops that rent longarms say so on
+their sites, which makes them easy to list by hand.
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://runningdoequilts.com/pages/longarm-rental | shop page | yes | no |
+| https://site.corsizio.com/event/6a45756ac9e79be045543939 | studio's event page | yes | no |
+| https://quiltedjoy.com/pages/rental-certification | shop page | yes (partly summary) | no |
+| https://quiltedjoy.com/blogs/blog/a-family-of-newly-minted-longarm-renters | shop blog | no | no |
+| https://apqs.com/quilting-the-quilt-owning-the-quilt-process | manufacturer blog (2018) | yes | no |
+| https://fabshopnet.com/learn/biz-books/long-arm-rental-program-guide/ | trade network | yes | no |
+| https://craftindustryalliance.org/the-size-of-the-quilting-market-quilting-trends-survey-results-2025 | trade group | no (no count) | no |
+| https://fabshopnet.com/downloads/Fabric-and-Quliting-Market-Data-and-Stats-June2026.pdf | trade network | no (text not extractable) | no |
+| https://fabshopnet.com/downloads/Todays-Quilting-Trends-June2025.pdf | trade network | no (text not extractable) | no |
+| https://pnqs.net/longarm-rentals | shop page | no | yes (404) |
+| https://www.capterra.com/p/10049291/LongArm-Assistant/ | review site | no | yes (403) |
+
+GitHub was searched through its API. **Bias note:** shops' own policy pages show how rentals run, not how hard they
+are to run; the voices that would settle it are on shop-owner podcasts that weren't readable.

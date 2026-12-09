@@ -234,3 +234,115 @@ three of the five owners are outside the US. No independent owner voice was reac
   readable.
 - **Local clusters:** decor rental is local (delivery by the mile), so a test can target one metro.
 - **Ten in a week?** Yes, from directory profiles and owners' own sites. Zach contacts them himself.
+
+## Deep check (2026-12-09)
+
+A second pass on one gap: gap 2, the post-event return count and damage check. It was picked over gap 1 because gap 1
+has three new entrants on top of Booqable's $29 plan, so it is a drop on competition alone. Web search, the in-app
+browser, web fetch and the GitHub API; Reddit wasn't read, and no account, download or contact was made. Every page
+below was read on 2026-12-09 unless the source log says it was refused; quotes are under 15 words, with roles in
+place of names.
+
+### Verdict: drop
+
+**What decided it:** evidence 2 and willingness to pay 2. No owner was read describing the return count as a pain;
+the only pages on it are rental-software vendors. And the job is already inside the tool decor owners buy first:
+Booqable's return screen checks off each item, keeps part of the deposit with a reason, and takes damaged stock out
+of inventory or books it for repair. Reservety's decor-specific count is still "In beta testing".
+
+**What would change it:** owners in their own words (a trade group, a podcast or a forum other than Reddit) describing
+disputes over missing or damaged pieces that their rental tool didn't settle.
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Owners describing the problem | None; vendor narratives | Still none; RW Elephant's damage post asks readers for their challenges and quotes no owner |
+| Incumbent coverage | Booqable barcode add-ons; Reservety's count in beta | Booqable's help (2026-08-19) covers per-item returns, deposit deductions and repair downtime; Reservety's count still in beta |
+| New entrants since 2024-12 | 0 | 0 counted; one GitHub "event-rental operations platform" (2026-08-10) not read |
+| Evidence score | Cap 2–3 | 2 |
+| High-case yearly revenue | $12,240 | $12,240 (count re-read: 3,406, one more listing) |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- RW Elephant, rental software built by rental owners: "Every event rental business deals with damages." The post
+  ends by asking readers about their challenges with damaged or missing items
+  ([RW Elephant](https://rwelephant.com/blog/dealing-with-damages-in-your-event-rental-business), © 2026, no date). A
+  vendor, not counted.
+- Booqable: owners know repairing or discarding returned products "is almost inevitable"
+  ([Booqable help, 2026-08-19](https://help.booqable.com/en/articles/7978695-how-to-handle-security-deposits-and-damaged-products-on-orders)).
+  A vendor, not counted.
+- Decor rental policy pages (deposit deductions for missing or broken pieces) appeared in search results but weren't
+  read, so they aren't cited. They would show a practice, not a pain.
+
+**(b) People look for or build a fix.**
+
+- Reservety's decor page still marks the count of returned items "In beta testing"; plans start at "$59/mo"
+  ([Reservety](https://reservety.com/solutions/decor-rental-software.html), © 2026).
+- TapGoods' guide to damaged-equipment reports tells owners to attach documents to the order
+  ([TapGoods, 2026-01-16](https://www.tapgoods.com/pro/blog/tool-equipment-rental-software/equipment-rental-inventory-tracking/damaged-equipment-report/)).
+  A vendor's guide, not a feature page.
+
+**(c) Someone pays.** Owners pay Booqable ($29 and up) and Reservety ($59 and up), which include returns. Nobody is
+shown paying for a return check alone.
+
+Evidence 2: every source is a seller of a fix.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count: 0 counted.** [Decora](https://github.com/Abdulhadiny/Decora) ("Event-Rental Operations Platform", repo
+  created 2026-08-10) was found but not read, so it isn't counted.
+- **Who built them:** funded rental tools cover it (Booqable, Reservety in beta, RW Elephant, TapGoods). No owner-built
+  tool found.
+- **Searched:** GitHub repos created since 2024-12-01 for "decor rental" (60: rental companies' websites and student
+  projects) and "event rental return" (5, none for this job); web searches for Booqable and Goodshuffle return checks,
+  owners on damaged returns and deposits, and rental damage-report software.
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 3,406. WeddingWire's vendor index shows "Event Rentals 3,406 vendors"
+  ([WeddingWire](https://www.weddingwire.com/wedding-vendors), re-read today; 3,405 on 2026-12-07). Many are tent,
+  chair or equipment firms.
+- **Share with the problem:** 50%, the baseline's guess: the decor-focused share. App buyers: 3,406 × 50% = 1,703.
+- **Price:** $12 a month, the baseline's guess for an add-on.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 8 | $96 | $1,152 |
+| Medium | 2% | 34 | $408 | $4,896 |
+| High | 5% | 85 | $1,020 | $12,240 |
+
+The high case is unlikely: the owners who'd pay already run a rental tool that does this.
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 2 | Only vendor pages; no owner voice |
+| Willingness to pay | 2 | Booqable's $29 plan already handles per-item returns and deposit deductions. New entrants: 0 counted |
+| Ease | 7 | Orders with item counts, a check-in screen, photos, and a charge summary; it needs the owner's order data, so an import or an integration |
+| Risk | 9 | Couples' contacts and order lines; the app records damage but takes no payment |
+
+Hard filter F doesn't apply: the app records deductions and never holds or moves the deposit.
+
+### 5. Reach
+
+Unchanged from the baseline: WeddingWire and The Knot profiles and owners' own sites, by metro.
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://help.booqable.com/en/articles/7978695-how-to-handle-security-deposits-and-damaged-products-on-orders | vendor help | yes (competition) | no |
+| https://reservety.com/solutions/decor-rental-software.html | vendor | yes (still beta) | no |
+| https://rwelephant.com/blog/dealing-with-damages-in-your-event-rental-business | vendor blog | yes (vendor) | no |
+| https://www.tapgoods.com/pro/blog/tool-equipment-rental-software/equipment-rental-inventory-tracking/damaged-equipment-report/ | vendor blog | no (guide only) | no |
+| https://www.weddingwire.com/wedding-vendors | directory | yes (count) | no |
+| https://booqable.com/blog/batch-product-checks | vendor blog | no | yes (404) |
+| https://booqable.com/blog/product-checks | vendor blog | no | yes (404) |
+
+GitHub was searched through its API. **Bias note:** no source in this pass is independent of a rental-software seller.

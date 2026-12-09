@@ -249,3 +249,132 @@ and Daycare Podcast (Barkleigh) exists but its episode pages redirected and were
   is easy by hand.
 - **Ten in a week?** Yes. The harder question is whether any would switch or add a tool, since most already pay
   $50–209 a month.
+
+## Deep check (2026-12-09)
+
+A second pass on one gap: gap 2, an incident and bite log with a re-evaluation follow-up. It was picked over gap 1
+because MoeGo shipped playgroups in July 2026, and the one piece of gap 1 no vendor sells (which pairs of dogs
+clashed) would come out of incident records anyway. Web search, the in-app browser, web fetch and the GitHub API;
+Reddit wasn't read, and no account, download or contact was made. Every page below was read on 2026-12-09 unless the
+source log says it was refused; quotes are under 15 words, with roles in place of names.
+
+### Verdict: drop
+
+**What decided it:** evidence 3 and willingness to pay 2. Every source is still a vendor or a template seller; no
+operator was read calling incident records a pain. And the main tools now do most of the job: MoeGo records each
+incident with type, pets, injuries, a vet visit and up to ten attachments, and flags the pet with a red paw icon;
+ProPetWare has had incident types with severity since 2019. The missing pieces (a re-test date, a hold on group play,
+a note to the owner) are features a vendor can add in a sprint.
+
+**What would change it:** operators, in IBPSA's resources, the Pet Boarding and Daycare Podcast or their own groups,
+describing a dog returned to group play without a re-test, or a state inspector citing missing incident records
+(North Carolina's kennel inspection pages and Colorado's PACFA reporting page refused or returned no text).
+
+### What changed
+
+| Question | Baseline (2026-12-07) | Deep check |
+|---|---|---|
+| Operators describing the problem | None; vendors and one anonymous complaint | Still none |
+| Incident records in facility software | Gingr comments and icons; no structured record with a re-test date | MoeGo: structured incident record with attachments (help article updated the day before this pass); ProPetWare: severity levels since 2019 |
+| New entrants since 2024-12 | 0 | 1, funded (MoeGo's incident logging, blog 2025-01-30) |
+| Evidence score | Cap 3 | 3 |
+| High-case yearly revenue | $14,400 | $14,400 (count re-read, unchanged) |
+
+### 1. Demand evidence
+
+**(a) The problem exists.**
+
+- Time To Pet's facility safety post: "Incident reports aren't just paperwork; they're tools for improvement,
+  accountability, and trust."
+  ([Time To Pet, 2026-03-05](https://www.timetopet.com/blog/dog-daycare-boarding-facility-safety)). A vendor; the post
+  doesn't say Time To Pet sells an incident feature.
+- The baseline's anonymous submission on a trainer's podcast (staff making report cards up) wasn't re-read.
+
+**(b) People look for or build a fix.**
+
+- MoeGo's blog: "Record fights, injuries, illnesses, or bites directly from the Home View or Pet Profile."
+  ([MoeGo, 2025-01-30](https://www.moego.pet/blog/track-pets-manage-lodging-log-incidents)).
+- MoeGo's help article lists the fields: incident type, pets, location, date and time, staff injury, pet injury, vet
+  visit, a description and attachments. Alerts go to staff: "It goes to staff of the incident's location"
+  ([MoeGo help](http://help.moego.pet/en/articles/12833403-how-to-record-and-manage-pet-incidents), "Updated
+  yesterday"). No owner notice, re-test date or group-play hold is mentioned.
+- ProPetWare: incident types with "varying levels of severity: Low, Medium and High", a "resolve" step with notes, and
+  "These incidents are for facility eyes only"
+  ([ProPetWare, 2019-09-17, updated 2023-08-25](https://www.propetware.com/knowledge-base/how-do-i-add-an-incident-report/)).
+- All three are sellers of a fix and don't count as independent evidence. Template sellers (Paperform, an Etsy
+  spreadsheet, a grooming association's bite form) appeared in search results and weren't read.
+
+**(c) Someone pays.** Facilities pay $50–209 a month for software that now includes incident records. Nobody is shown
+paying for an incident log alone.
+
+**Not readable:** an operator's incident-report policy (Partners Dogs, sign-in page); North Carolina kennel inspection
+documents (two 404s, one PDF with no readable text); Colorado PACFA's death and escape reporting page (403).
+
+Evidence 3: three vendor pages and no operator voice; the critic doesn't count sellers of a fix.
+
+### 2. Competition and New entrants
+
+**New entrants (since 2024-12)**
+
+- **Count: 1, funded, so not filling by the two-entrant rule, but taken by an incumbent.** MoeGo's incident logging
+  (blog dated 2025-01-30; help article updated 2026-12-08).
+- **Not counted:** DoggieDashboard (free up to 10 pet profiles, $40 a month after; no launch date shown, and its feature
+  list doesn't name incidents) ([DoggieDashboard](https://doggiedashboard.com/)). PocketSuite's 2026 comparison of
+  Gingr, MoeGo, Goose, DaySmart Pet, Paw Partner and PocketSuite doesn't mention incident reports
+  ([PocketSuite](https://pocketsuite.io/post/pet-daycare-software-comparison-2026/)).
+- **Who built them:** funded vendors. No operator-built tool found.
+- **Searched:** GitHub repos created since 2024-12-01 for "dog daycare incident" (0), "kennel incident" (1, unrelated)
+  and "dog daycare" (193: course projects and facility sites); web searches for daycare incident report software,
+  Gingr and MoeGo incident features in 2026, and operator forum threads on bite logs.
+
+### 3. Buyer count and price
+
+- **Niche buyers:** 8,000. "More than 8,000 are members of IBPSA"
+  ([San Antonio Report, 2019-01-23](https://sanantonioreport.org/not-just-a-pet-project-dog-day-care-part-of-a-growing-pet-care-industry/),
+  re-read today). Seven years old, and members include groomers, sitters and walkers. No newer count was found on
+  IBPSA's pages.
+- **Share with the problem:** 30%, the baseline's guess: facilities with group play and enough staff that records pass
+  between shifts. App buyers: 8,000 × 30% = 2,400.
+- **Price:** $10 a month, the baseline's guess for an add-on.
+
+| Interest | Paying share of app buyers | Paying customers | Monthly revenue | Yearly revenue |
+|---|---|---|---|---|
+| Minimal | 0.5% | 12 | $120 | $1,440 |
+| Medium | 2% | 48 | $480 | $5,760 |
+| High | 5% | 120 | $1,200 | $14,400 |
+
+The high case is unlikely: MoeGo customers already have the record.
+
+### 4. Scores (critic-style)
+
+| Factor | Score | Deciding fact |
+|---|---|---|
+| Evidence | 3 | Only vendor pages; no operator calls incident records a pain |
+| Willingness to pay | 2 | The job sits inside $50–209 tools this buyer already pays for; MoeGo and ProPetWare record incidents. New entrants: 1, funded |
+| Ease | 8 | Pets, incidents, a re-test date, a group-play hold and an email to the owner |
+| Risk | 7 | Owners' contacts and bite records about their dogs; records like these can matter in a dispute, so retention and access need care |
+
+Hard filter F doesn't apply, and no other hard filter does.
+
+### 5. Reach
+
+Unchanged from the baseline: storefront facilities with public sites, and IBPSA's directory.
+
+### Source log for this pass
+
+| URL | Type | Evidence | Refused |
+|---|---|---|---|
+| https://www.timetopet.com/blog/dog-daycare-boarding-facility-safety | vendor blog | yes (vendor) | no |
+| https://www.moego.pet/blog/track-pets-manage-lodging-log-incidents | vendor blog | yes (competition) | no |
+| http://help.moego.pet/en/articles/12833403-how-to-record-and-manage-pet-incidents | vendor help | yes (competition) | no |
+| https://www.propetware.com/knowledge-base/how-do-i-add-an-incident-report/ | vendor help | yes (competition) | no |
+| https://doggiedashboard.com/ | vendor | yes (price) | no |
+| https://pocketsuite.io/post/pet-daycare-software-comparison-2026/ | vendor comparison | no (no incidents) | no |
+| https://sanantonioreport.org/not-just-a-pet-project-dog-day-care-part-of-a-growing-pet-care-industry/ | news (2019) | yes (count) | no |
+| https://knowledge.partnersdogs.com/incident-reports | operator SOP | no | yes (sign-in) |
+| https://ag.colorado.gov/pacfa-death-and-escape-reporting | state regulator | no | yes (403) |
+| https://www.ncagr.gov/veterinary/pet-paradise-mooresville/open | state regulator | no (PDF text not extractable) | no |
+| https://www.capterra.com/p/248595/DoggieDashboard/reviews/7169266/ | review site | no | yes (403) |
+
+Two more North Carolina inspection links returned 404. GitHub was searched through its API. **Bias note:** as in the
+baseline, the evidence is vendor marketing; operators' voices would be in IBPSA's members-only pages and groups.
