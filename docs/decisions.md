@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Every test page gets a page check before outreach** (Zach, 2026-12-09). Two steps, in
+  `docs/tests/page-check.md`: the headline must state the brief's problem in the buyer's words, and a fresh agent
+  that sees only a screenshot must say what the page is, who it's for and what looks generic. Taken from a design
+  article (Tobi, "How to Make Claude Brand Like a Real Designer", X, 2026-12-08). Its full `/brand` skill (brand
+  book, custom logo, colour engine) was not adopted: branding waits until an app has passed its demand test.
+
 - **Evidence 3 or lower means drop, with no exception** (Zach, 2026-12-08, relayed by the main session). The critic's
   drop bar stands as written, and `scripts/check-briefs.mjs --role critic` enforces it. Zach's earlier hold on the
   collection-buying appointments brief (evidence 3, willingness to pay 3, from the 2026-12-06 blind run) is
