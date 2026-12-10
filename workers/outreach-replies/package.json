@@ -1,0 +1,34 @@
+{
+  "name": "outreach-replies",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "typegen": "wrangler types --strict-vars=false",
+    "typecheck": "npm run typegen && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:production": "wrangler d1 migrations apply DB --remote --env production",
+    "deploy:production": "wrangler deploy --env production",
+    "postinstall": "wrangler types --strict-vars=false"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "postal-mime": "4.2.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "drizzle-kit": "0.31.11",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.171.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  }
+}

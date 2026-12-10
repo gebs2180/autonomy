@@ -1,0 +1,258 @@
+/**
+ * The daily digest: what came in since the last digest, and running totals per test.
+ *
+ * - loadDigestData reads D1.
+ * - buildDigest is pure: data in, subject and text out. Tested on its own.
+ * - runDigest sends it through Resend, then marks the messages as digested. A failed send leaves them for the next
+ *   run; the per-day `digest` row and Resend's Idempotency-Key stop a retried cron run from mailing twice.
+ */
+import { asc, count, countDistinct, eq, inArray, isNull, sql } from "drizzle-orm";
+
+import { digest, inboundMessage, LABELS, send, suppression, type Label } from "./schema";
+import type { Db } from "./store";
+
+export interface NewMessage {
+  id: number;
+  receivedAt: Date;
+  fromAddress: string;
+  subject: string;
+  label: Label;
+  testId: string | null;
+  contactEmail: string | null;
+  snippet: string;
+}
+
+export interface TestTotals {
+  testId: string;
+  /** Distinct contacts sent a first note. */
+  contacts: number;
+  sendsLast24h: number;
+  followUps: number;
+  failedSends: number;
+  /** Distinct contacts per label, all time. */
+  replied: number;
+  optOuts: number;
+  bounces: number;
+  autoReplies: number;
+}
+
+export interface DigestData {
+  day: string;
+  outreachEnabled: boolean;
+  newMessages: NewMessage[];
+  tests: TestTotals[];
+  suppressionTotal: number;
+  /** New bounces whose failed address couldn't be read: Zach checks those by hand. */
+  unmatchedBounces: number;
+}
+
+export async function loadDigestData(database: Db, now: Date, outreachEnabled: boolean): Promise<DigestData> {
+  const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+
+  const newMessages = await database
+    .select({
+      id: inboundMessage.id,
+      receivedAt: inboundMessage.receivedAt,
+      fromAddress: inboundMessage.fromAddress,
+      subject: inboundMessage.subject,
+      label: inboundMessage.label,
+      testId: inboundMessage.testId,
+      contactEmail: inboundMessage.contactEmail,
+      snippet: inboundMessage.snippet,
+    })
+    .from(inboundMessage)
+    .where(isNull(inboundMessage.digestedAt))
+    .orderBy(asc(inboundMessage.receivedAt));
+
+  const sendRows = await database
+    .select({
+      testId: send.testId,
+      contacts: sql<number>`count(distinct case when ${send.template} = 'first' and ${send.status} = 'sent' then ${send.contactEmail} end)`,
+      sendsLast24h: sql<number>`sum(case when ${send.sentAt} >= ${since.getTime()} and ${send.status} = 'sent' then 1 else 0 end)`,
+      followUps: sql<number>`sum(case when ${send.template} = 'follow_up' and ${send.status} = 'sent' then 1 else 0 end)`,
+      failedSends: sql<number>`sum(case when ${send.status} = 'failed' then 1 else 0 end)`,
+    })
+    .from(send)
+    .groupBy(send.testId);
+
+  const labelRows = await database
+    .select({ testId: inboundMessage.testId, label: inboundMessage.label, contacts: countDistinct(inboundMessage.contactEmail) })
+    .from(inboundMessage)
+    .where(sql`${inboundMessage.testId} is not null`)
+    .groupBy(inboundMessage.testId, inboundMessage.label);
+
+  const tests = new Map<string, TestTotals>();
+  const totalsFor = (testId: string): TestTotals => {
+    let totals = tests.get(testId);
+    if (!totals) {
+      totals = { testId, contacts: 0, sendsLast24h: 0, followUps: 0, failedSends: 0, replied: 0, optOuts: 0, bounces: 0, autoReplies: 0 };
+      tests.set(testId, totals);
+    }
+    return totals;
+  };
+  for (const row of sendRows) {
+    Object.assign(totalsFor(row.testId), {
+      contacts: Number(row.contacts ?? 0),
+      sendsLast24h: Number(row.sendsLast24h ?? 0),
+      followUps: Number(row.followUps ?? 0),
+      failedSends: Number(row.failedSends ?? 0),
+    });
+  }
+  for (const row of labelRows) {
+    if (!row.testId) continue;
+    const totals = totalsFor(row.testId);
+    if (row.label === "reply") totals.replied = row.contacts;
+    if (row.label === "opt_out") totals.optOuts = row.contacts;
+    if (row.label === "bounce") totals.bounces = row.contacts;
+    if (row.label === "auto_reply") totals.autoReplies = row.contacts;
+  }
+
+  const [suppressionRow] = await database.select({ n: count() }).from(suppression);
+  return {
+    day: now.toISOString().slice(0, 10),
+    outreachEnabled,
+    newMessages,
+    tests: [...tests.values()].sort((a, b) => a.testId.localeCompare(b.testId)),
+    suppressionTotal: suppressionRow?.n ?? 0,
+    unmatchedBounces: newMessages.filter((m) => m.label === "bounce" && !m.contactEmail).length,
+  };
+}
+
+const LABEL_NAMES: Record<Label, string> = {
+  reply: "reply",
+  opt_out: "opt-out",
+  bounce: "bounce",
+  auto_reply: "auto-reply",
+  report: "DMARC report",
+};
+
+function plural(n: number, word: string): string {
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
+
+function percent(part: number, whole: number): string {
+  return whole === 0 ? "n/a" : `${Math.round((part / whole) * 1000) / 10}%`;
+}
+
+/** Keeps attacker-controlled header text on one short line. */
+function oneLine(value: string, max = 120): string {
+  const flat = value.replace(/[\r\n\t]+/g, " ").trim();
+  return flat.length <= max ? flat : `${flat.slice(0, max - 1)}…`;
+}
+
+export function buildDigest(data: DigestData): { subject: string; text: string } {
+  const counts = new Map<Label, number>(LABELS.map((label) => [label, 0]));
+  for (const message of data.newMessages) counts.set(message.label, (counts.get(message.label) ?? 0) + 1);
+
+  const countLine = LABELS.filter((label) => (counts.get(label) ?? 0) > 0)
+    .map((label) => `${counts.get(label)} ${LABEL_NAMES[label]}`)
+    .join(", ");
+  const subject = `Outreach digest ${data.day}: ${
+    data.newMessages.length === 0 ? "nothing new" : `${data.newMessages.length} new (${countLine})`
+  }`;
+
+  const lines: string[] = [];
+  lines.push(`Outreach digest for ${data.day}`);
+  lines.push(`Sending switch (OUTREACH_ENABLED): ${data.outreachEnabled ? "ON" : "off"}`);
+  lines.push("");
+
+  lines.push(`NEW SINCE THE LAST DIGEST: ${data.newMessages.length}`);
+  for (const label of LABELS) lines.push(`  ${LABEL_NAMES[label]}: ${counts.get(label) ?? 0}`);
+  lines.push("");
+
+  const people = data.newMessages.filter((m) => m.label !== "report");
+  if (people.length > 0) {
+    lines.push("NEW MESSAGES (the full text is in your inbox)");
+    for (const m of people) {
+      const test = m.testId ? ` [${m.testId}]` : " [no test matched]";
+      const who = m.label === "bounce" ? `bounce for ${m.contactEmail ?? "unknown address"}` : m.fromAddress;
+      lines.push(`- ${LABEL_NAMES[m.label]}${test}: ${oneLine(who, 80)}`);
+      lines.push(`  Subject: ${oneLine(m.subject) || "(none)"}`);
+      if (m.snippet && m.label !== "bounce") lines.push(`  "${oneLine(m.snippet, 200)}"`);
+    }
+    lines.push("");
+  }
+
+  lines.push("PER TEST (all time; contacts = first notes sent)");
+  if (data.tests.length === 0) lines.push("  No sends recorded yet. Add them with scripts/record-sends.mjs.");
+  for (const t of data.tests) {
+    lines.push(`- ${t.testId}`);
+    lines.push(`  Contacts: ${t.contacts}; sends in the last 24 hours: ${t.sendsLast24h}; follow-ups: ${t.followUps}; failed: ${t.failedSends}`);
+    lines.push(`  Replied: ${t.replied} (${percent(t.replied, t.contacts)}); opt-outs: ${t.optOuts}; bounces: ${t.bounces} (${percent(t.bounces, t.contacts)}); auto-replies: ${t.autoReplies}`);
+    if (t.contacts > 0 && t.bounces / t.contacts >= 0.05) lines.push("  STOP RULE: bounce rate is 5% or more. Pause this test.");
+  }
+  lines.push("");
+
+  lines.push(`Suppression list: ${plural(data.suppressionTotal, "address")}. Check it before every batch.`);
+  if (data.unmatchedBounces > 0) {
+    lines.push(`${plural(data.unmatchedBounces, "bounce")} since the last digest named no address: check the forwarded copy and add it by hand.`);
+  }
+  lines.push("Most bounces and all complaints show only in the Resend dashboard: check it and add them to the suppression list.");
+  lines.push("Sign-ups come from each app's own admin page.");
+
+  return { subject, text: lines.join("\n") };
+}
+
+export interface DigestEnv {
+  DB: D1Database;
+  RESEND_API_KEY: string;
+  DIGEST_TO: string;
+  DIGEST_FROM: string;
+  OUTREACH_ENABLED: string;
+  MAIL_DOMAIN: string;
+}
+
+export async function runDigest(
+  env: DigestEnv,
+  database: Db,
+  now: Date,
+  doFetch: typeof fetch = fetch,
+): Promise<{ sent: boolean; emailId: string | null }> {
+  const day = now.toISOString().slice(0, 10);
+  const already = await database.select({ day: digest.day }).from(digest).where(eq(digest.day, day));
+  if (already.length > 0) return { sent: false, emailId: null };
+
+  const data = await loadDigestData(database, now, env.OUTREACH_ENABLED === "true");
+  const { subject, text } = buildDigest(data);
+
+  let emailId: string;
+  if (!env.RESEND_API_KEY) {
+    console.log("digest.console", { note: "RESEND_API_KEY is empty, so the digest was printed instead of sent", subject, text });
+    emailId = "console";
+  } else {
+    assertExternal(env.DIGEST_TO, env.MAIL_DOMAIN, "DIGEST_TO");
+    const response = await doFetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+        "User-Agent": "autoshed-outreach-replies/1.0",
+        "Idempotency-Key": `outreach-digest/${day}`,
+      },
+      body: JSON.stringify({ from: env.DIGEST_FROM, to: [env.DIGEST_TO], subject, text }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) {
+      // The body explains the failure; it never echoes the key.
+      throw new Error(`Resend responded ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    }
+    emailId = (await response.json<{ id?: string }>()).id ?? "unknown";
+  }
+
+  const ids = data.newMessages.map((m) => m.id);
+  // D1 allows 100 bound parameters per statement.
+  for (let i = 0; i < ids.length; i += 90) {
+    await database.update(inboundMessage).set({ digestedAt: now }).where(inArray(inboundMessage.id, ids.slice(i, i + 90)));
+  }
+  await database.insert(digest).values({ day, sentAt: now, newMessages: ids.length, emailId }).onConflictDoNothing();
+  return { sent: true, emailId };
+}
+
+/** Refuses an address on the outreach subdomain itself, which would loop back into this Worker. */
+export function assertExternal(address: string, mailDomain: string, name: string): void {
+  const value = address.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) throw new Error(`${name} is not set to an email address`);
+  const domain = value.split("@")[1] ?? "";
+  const own = mailDomain.toLowerCase();
+  if (domain === own || domain.endsWith(`.${own}`)) throw new Error(`${name} must not be on ${mailDomain}: it would loop`);
+}

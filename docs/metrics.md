@@ -25,6 +25,32 @@ is counted was decided by Zach on 2026-12-04 (see `decisions.md`).
 
 Stages: `brief` → `testing` (landing page) → `building` → `live` → `retired`. A retired app keeps its row.
 
+## Outreach (from O1)
+
+Added 2026-12-10 for stage O1 of the [outreach autonomy plan](outreach-autonomy.md). One row per test sent under an
+envelope, updated when its result is read.
+
+How each is counted:
+
+- **Contacts:** distinct businesses sent a first note (email or contact form). A bounce still counts as contacted
+  here; it is also counted under bounces.
+- **Reply rate:** contacts with a message labelled `reply` (not auto-replies or opt-outs), divided by contacts, as
+  the digest counts it. Opt-outs are their own column.
+- **Sign-up rate:** contacts who joined the test's early list, divided by contacts. From the app's admin page.
+- **Opt-outs:** distinct contacts, from the reply Worker's labels (checked by hand for mislabels).
+- **Bounces:** distinct contacts, from the Resend dashboard (most bounces go to Resend's return path, not the
+  Worker) plus any the Worker labelled.
+- **Complaints:** spam complaints shown in the Resend dashboard for the subdomain.
+- **Draft edit rate:** drafts marked `beyond` or `error` in the private send log, divided by drafts sent. The O1 gate
+  is 10% or fewer, with no `error`, for two tests in a row.
+- **Zach's minutes:** his time on the test's outreach (approving, sending, recording, reading replies), as a count.
+
+| Test | Envelope | Contacts | Reply rate | Sign-up rate | Opt-outs | Bounces | Complaints | Draft edit rate | Wrong-recipient or wrong-fact errors | Zach's minutes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `2026-12-petsitter-waitlist` | [draft, awaiting Zach](tests/2026-12-petsitter-waitlist-envelope.md) | | | | | | | | | |
+
+Shared outreach costs (the virtual postal mailbox) are left out of per-idea cost, like the domain.
+
 ## Deploy log
 
 One row per agent deploy, from Phase 2 on.

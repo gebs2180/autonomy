@@ -1,0 +1,77 @@
+/**
+ * Reply Worker for outreach O1 (docs/outreach-autonomy.md). Cloudflare Email Routing sends mail for
+ * zach@, hello@ and dmarc@hello.autoshed.app here (rules in infra/outreach-dns). Each message is logged to D1 with a
+ * triage label, then forwarded to FORWARD_TO. A daily Cron Trigger emails DIGEST_TO a summary through Resend.
+ *
+ * Environments
+ * - Top level = local development and tests. Never deploy it.
+ * - env.production = the one deployed Worker, script name "outreach-replies" (the Email Routing rules name it).
+ *
+ * Bindings, vars, secrets and triggers are NOT inherited by environments: repeat them in every env block.
+ * After changing them, run `npm.cmd run typegen`.
+ *
+ * No email address of Zach's goes in this file: FORWARD_TO and DIGEST_TO are secrets, set with
+ * `npx.cmd wrangler secret put <NAME> --env production`.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outreach-replies-local",
+  "main": "./src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // ---------------------------------------------------------------- local (top level)
+  "vars": {
+    // Stub for the later sending Worker (stage O2). Nothing reads it to send yet; the digest reports it.
+    // Only Zach sets it to "true", and only after O1's gate passes.
+    "OUTREACH_ENABLED": "false",
+    "DIGEST_FROM": "Outreach digest <digest@hello.autoshed.app>",
+    "MAIL_DOMAIN": "hello.autoshed.app",
+  },
+  // Names only. Values go in .dev.vars (local) or `wrangler secret put --env production` (deployed).
+  "secrets": {
+    "required": ["FORWARD_TO", "DIGEST_TO", "RESEND_API_KEY"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "outreach-replies-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "triggers": { "crons": [] },
+
+  "env": {
+    // -------------------------------------------------------------- production
+    "production": {
+      // The script name the Email Routing rules point at. Keep in step with reply_worker_name in infra/outreach-dns.
+      "name": "outreach-replies",
+      // The Autoshed lab account (`npx.cmd wrangler whoami`), as in app-template. Not a secret.
+      "account_id": "5e36ff3b0d724c5ae832f7c8b4886076",
+      // No HTTP surface: the Worker has only email and scheduled handlers.
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": {
+        "OUTREACH_ENABLED": "false",
+        "DIGEST_FROM": "Outreach digest <digest@hello.autoshed.app>",
+        "MAIL_DOMAIN": "hello.autoshed.app",
+      },
+      "secrets": {
+        "required": ["FORWARD_TO", "DIGEST_TO", "RESEND_API_KEY"],
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "outreach-replies",
+          // From `npx.cmd wrangler d1 create outreach-replies`.
+          "database_id": "REPLACE_WITH_DATABASE_ID",
+          "migrations_dir": "migrations",
+        },
+      ],
+      // Daily digest at 12:00 UTC: 7:00 in Ohio in winter, 8:00 in summer.
+      "triggers": { "crons": ["0 12 * * *"] },
+    },
+  },
+}
