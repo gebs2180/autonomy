@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local runs only. Tests never read it: vitest.config.ts sets its own fake values.
+# Use example.test addresses locally. With RESEND_API_KEY empty, the digest is printed instead of sent.
+FORWARD_TO=you@example.test
+DIGEST_TO=you@example.test
+RESEND_API_KEY=

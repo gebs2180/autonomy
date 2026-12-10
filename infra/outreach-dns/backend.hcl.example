@@ -1,0 +1,9 @@
+# Copy to backend.hcl (gitignored) and replace the account ID with the lab Cloudflare account's ID
+# (dashboard > R2 > Overview, "Account ID"). Then: terraform init -backend-config=backend.hcl
+#
+# Credentials are not set here. Put the bucket-scoped R2 token in your shell as
+# AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY (see README.md).
+
+endpoints = {
+  s3 = "https://<CLOUDFLARE_ACCOUNT_ID>.r2.cloudflarestorage.com"
+}

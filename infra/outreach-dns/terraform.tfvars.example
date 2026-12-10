@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars (gitignored) and fill in. Nothing here is a secret, but the repo is public, so IDs stay
+# out of git.
+
+# Cloudflare dashboard > autoshed.app > Overview, "Zone ID".
+zone_id = "00000000000000000000000000000000"
+
+# From Resend > Domains > hello.autoshed.app > Records. Copy exactly.
+resend_dkim_value     = "p=PASTE_THE_WHOLE_VALUE_FROM_RESEND"
+resend_return_path_mx = "feedback-smtp.us-east-1.amazonses.com"
+# Only if Resend shows a different SPF value for "send":
+# resend_return_path_spf = "v=spf1 include:amazonses.com ~all"
+
+# Defaults, shown for reference:
+# dmarc_rua                = "mailto:dmarc@hello.autoshed.app"
+# dmarc_policy             = "none" # "quarantine" after warm-up, by Zach's decision
+# manage_email_routing_dns = true
+# reply_worker_name        = "outreach-replies"
+# routed_local_parts       = ["zach", "hello", "dmarc"]

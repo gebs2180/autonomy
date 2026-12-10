@@ -42,6 +42,58 @@ jobs:
       - name: validate
         run: terraform validate
 
+  # Same checks for the outreach DNS config. No plan: Zach applies with his own Cloudflare token.
+  terraform-outreach-dns:
+    name: terraform-outreach-dns
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra/outreach-dns
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+
+      - name: fmt
+        run: terraform fmt -check -recursive -diff
+
+      - name: init
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: validate
+        run: terraform validate
+
+  # The reply Worker: typecheck and tests (workerd with a local D1; Resend is stubbed). No deploy from CI.
+  outreach-replies:
+    name: outreach-replies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workers/outreach-replies
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: workers/outreach-replies/.nvmrc
+          cache: npm
+          cache-dependency-path: workers/outreach-replies/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
   # Plain Node, no dependencies: the runner's preinstalled Node is enough. Test files are listed by name, since
   # `node --test` globs need Node 21+.
   briefs:

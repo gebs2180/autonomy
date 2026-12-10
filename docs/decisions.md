@@ -2,6 +2,25 @@
 
 Newest first. Each entry says who decided and when.
 
+- **O1 build choices** (build session, 2026-12-10; Zach can overrule any in review). Within the approved outreach
+  plan, for `infra/outreach-dns`, `workers/outreach-replies` and the O1 docs:
+  - DNS in its own Terraform root, `infra/outreach-dns`, with `cloudflare/cloudflare` pinned exactly at `5.30.0` and
+    state in the existing R2 bucket under its own key. Resend's DKIM is a TXT record (`resend._domainkey`), not the
+    CNAMEs the brief expected; its return path is `send.hello.autoshed.app`, so it never clashes with Email Routing's
+    MX on `hello.autoshed.app`.
+  - DMARC `rua` goes to `dmarc@hello.autoshed.app`, routed through the reply Worker, so no personal address is in the
+    repo.
+  - The Worker logs before it forwards and never lets a logging error block a forward; a forward error is thrown so
+    the sender retries. Rows are unique per Message-ID. Only the first 64 KiB of a message is parsed (Workers Free
+    CPU limit).
+  - `FORWARD_TO` and `DIGEST_TO` are Worker secrets, not vars, to keep Zach's address out of the repo.
+  - Opt-out keywords, beyond the brief's "no thanks", "unsubscribe" and "remove": "opt out", "not interested", "stop
+    emailing", "don't email us". Matched only outside quoted text, because every note's footer says "no thanks".
+  - Two Resend keys, both sending-only and limited to the subdomain: one for Gmail's SMTP, one for the digest.
+  - The Worker is deployed before the Terraform apply, because the routing rules name it.
+  - Bounces and complaints in O1 are read from the Resend dashboard and added to the suppression list by hand: Resend's
+    return path receives most bounces, so the Worker sees few. Resend webhooks are left for the O2 sender.
+
 - **Outreach autonomy plan approved, without paid ads** (Zach, 2026-12-10). `docs/outreach-autonomy.md`: stages O0–O3,
   each with a gate; a per-test send envelope enforced in code; the `hello.autoshed.app` subdomain; replies through
   Cloudflare Email Routing; a virtual postal address; pet sitters as the first O1 test from Jan 5. Paid ads are left
