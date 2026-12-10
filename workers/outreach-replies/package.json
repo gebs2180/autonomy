@@ -21,7 +21,7 @@
     "postal-mime": "4.2.1"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.10.3",
+    "@cloudflare/vitest-plugin": "1.10.4",
     "drizzle-kit": "0.31.11",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
