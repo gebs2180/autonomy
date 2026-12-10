@@ -2,6 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Outreach autonomy plan approved, without paid ads** (Zach, 2026-12-10). `docs/outreach-autonomy.md`: stages O0–O3,
+  each with a gate; a per-test send envelope enforced in code; the `hello.autoshed.app` subdomain; replies through
+  Cloudflare Email Routing; a virtual postal address; pet sitters as the first O1 test from Jan 5. Paid ads are left
+  out to keep costs down. The O1 setup is built now; the sending tool waits for O1's gate.
+
 - **Every test page gets a page check before outreach** (Zach, 2026-12-09). Two steps, in
   `docs/tests/page-check.md`: the headline must state the brief's problem in the buyer's words, and a fresh agent
   that sees only a screenshot must say what the page is, who it's for and what looks generic. Taken from a design

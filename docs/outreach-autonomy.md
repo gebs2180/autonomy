@@ -1,6 +1,7 @@
 # Outreach autonomy plan
 
-**Status: proposed, awaiting Zach.** Written 2026-12-10 by the main session, at Zach's request ("continue moving more
+**Status: approved (Zach, 2026-12-10), without paid ads.** O1 setup is being built; nothing is live yet. Written
+2026-12-10 by the main session, at Zach's request ("continue moving more
 towards full autonomy, especially with outreach"). Nothing here is set up until Zach approves it; the decisions are at
 the end.
 
@@ -38,7 +39,7 @@ limits Zach sets".
 | **O0 · now** | Zach, from personal Gmail | Picks the list, edits and sends every email | Outreach mailbox and postal address set up |
 | **O1 · shadow** | Zach, from the outreach mailbox | Approves the list; sends the agent's final drafts, editing only where needed | Two tests in a row with 10% or fewer of drafts edited beyond the address and greeting, and no wrong-recipient or wrong-fact errors |
 | **O2 · capped sending** | Agent, through `send_outreach` | Approves each test's envelope; reads the daily digest; approves reply drafts | Two tests in a row with no envelope breach, bounce rate under 3% and no spam complaint |
-| **O3 · channels and budget** | Agent, across email plus approved channels (ads, association posts) | Sets a monthly outreach budget and the allowed channels | None planned beyond this; reviewed at each phase gate |
+| **O3 · channels and budget** | Agent, across email plus approved channels (association posts; no paid ads) | Sets a monthly outreach budget and the allowed channels | None planned beyond this; reviewed at each phase gate |
 
 Replies stay human-answered until O2's gate passes. From O2 the agent triages replies and drafts answers, and Zach
 approves each answer. Letting the agent answer on its own is a separate later decision, not part of this plan.
@@ -100,9 +101,7 @@ These are independent of the stages and can start in O1:
   something. Pass marks get restated as rates.
 - **Associations and groups:** chapter directories and member boards (organizer and pet-sitter associations). One
   approved post reaches more people than 40 emails. Each post is Zach-approved until O3.
-- **Small paid ads (O3, or earlier as a one-off):** $50–100 per test on Meta or Google, pointed at the landing page.
-  The waitlist sign-up rate needs no replies, and the spend cap is enforced by the ad platform itself. Needs a money
-  decision.
+- **Paid ads: left out** to keep costs down (Zach, 2026-12-10). Revisit only with a new decision.
 - **Give before asking:** a small free tool or template (a holiday slot planner for sitters, a returns-tracker sheet
   for organizers). Use counts as signal, and the follow-up ask gets warmer.
 
@@ -112,16 +111,21 @@ These are independent of the stages and can start in O1:
 - Per test: contacts, reply rate, sign-up rate, opt-outs, bounces, complaints.
 - Zach's minutes per test, logged as a count.
 
-## Decisions for Zach
+## Decisions (Zach, 2026-12-10)
 
-1. Approve this plan, or change it.
-2. Sending subdomain: `hello.autoshed.app`, or another name.
-3. Replies: Cloudflare Email Routing into a Worker (recommended), or a Google Workspace mailbox.
-4. Postal address: set up a virtual mailbox, or use an address you already have.
-5. First test under O1: pet sitters (January), or Tallybin's follow-ups.
-6. Paid ads: allow one $50–100 trial now, or wait for O3.
-7. Footer wording, as above, or changed.
+Zach said "proceed, but leave out paid ads for now to keep costs lower". The main session's recommendations stand for
+the rest:
 
-Once approved: a build session writes the sending Worker, the `send_outreach` tool, the reply Worker, the Terraform
-for the DNS records and the envelope template, with `/code-review high` (it touches a sending key). Zach then creates
-the accounts and applies.
+1. The plan is approved.
+2. Sending subdomain: `hello.autoshed.app`.
+3. Replies: Cloudflare Email Routing into a Worker.
+4. Postal address: a virtual mailbox (about $10 a month), set up by Zach.
+5. First test under O1: pet sitters, from Jan 5.
+6. Paid ads: none.
+7. Footer wording as written above; Zach can still change it before the first O1 send.
+
+Build order:
+- **Now, for O1:** the reply Worker and digest, the Terraform for the DNS records, the envelope template and Zach's
+  setup checklist. In O1, Zach sends by hand from the subdomain through Gmail's "Send mail as" with Resend's SMTP.
+- **After O1's gate:** the sending Worker and the `send_outreach` tool. Building them earlier would be later-phase
+  automation.
