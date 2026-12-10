@@ -64,10 +64,10 @@ critic, pipeline) starts only after it passes.
 2. Agents press go: wildcard subdomains, auto-rollback, 30-day teardown of dead apps.
 3. Ops agent opens fixes as PRs.
 
-## Outreach autonomy (proposed)
+## Outreach autonomy
 
 Staged from "agents draft, I send" to "agents send within limits I set", with a gate at each step:
-[`outreach-autonomy.md`](outreach-autonomy.md). Proposed 2026-12-10; nothing is set up until I approve it.
+[`outreach-autonomy.md`](outreach-autonomy.md). Approved 2026-12-10, without paid ads; O1 setup first.
 
 ## Day 1 steps
 
