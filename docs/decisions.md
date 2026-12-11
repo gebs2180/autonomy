@@ -2,6 +2,23 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Phase 1 agent Terraform choices** (build session B, 2026-12-10; Zach can overrule any in review). Within his
+  2026-12-10 runtime decisions, for `infra/anthropic/agents.tf`:
+  - **A provider alias and an `ant` sign-in per workspace** (`scouts`, `critic`). The provider's docs say Managed
+    Agents resources go in the workspace the credential acts in, and an `org:admin`-only sign-in acts in none, so the
+    existing admin block can't create them. Each alias also sets `workspace_id`, so a sign-in to the wrong workspace
+    stops the plan. Not yet run against the real org; Zach's Dec 13 plan is the test.
+  - **Two environments, not one:** `scout-cloud` and `critic-cloud`, one per workspace, because each is created in its
+    alias's workspace. Four Actions variables: `SCOUT_AGENT_ID`, `CRITIC_AGENT_ID`, `SCOUT_ENVIRONMENT_ID`,
+    `CRITIC_ENVIRONMENT_ID`. Both environments `unrestricted` for the pilots; the critic's may move to `limited` after.
+  - **System prompts read from `agents/*.md`** at plan time (the `text` block under "System prompt"), so a merged
+    prompt change shows as an agent update in the next plan.
+  - **Tools:** the full Managed Agents toolset with `always_allow` (no one approves mid-run), web search off for the
+    critic, and the `run_status` custom tool on both, taking no input. Bash stays on because git runs through it; the
+    "git only" limit is in the prompts.
+  - **Subagents, workflows and advisor turned off** on both agents: one thread per run, as the prompts assume.
+  - **`ant` pinned to 2.17.0** in the runbook (memo blocker 5).
+
 - **Phase 1 runtime decisions: the memo's recommendations, all three** (Zach, 2026-12-10). From
   `docs/phase1-readiness-2026-12.md`:
   1. **GitHub access, option A:** agents get no GitHub credential. They clone the public repo, write files and a PR

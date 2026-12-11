@@ -14,6 +14,24 @@ variable "anthropic_profile" {
   default     = "admin"
 }
 
+variable "agent_workspace_profiles" {
+  description = <<-EOT
+    The `ant` CLI profile for each workspace that holds Managed Agents resources. Each is a default-scope
+    sign-in to that one workspace: `ant auth login --profile <name> --workspace-id <wrkspc_...>`. An
+    org:admin-only sign-in acts in no workspace, so it can't manage agents or environments.
+  EOT
+  type        = map(string)
+  default = {
+    scouts = "scouts"
+    critic = "critic"
+  }
+
+  validation {
+    condition     = length(setsubtract(["scouts", "critic"], keys(var.agent_workspace_profiles))) == 0
+    error_message = "agent_workspace_profiles needs a profile for both scouts and critic."
+  }
+}
+
 variable "workspace_monthly_spend_limit_usd" {
   description = "Monthly spend cap per workspace, in whole US dollars. Keys must match local.roles. Zach sets the final numbers."
   type        = map(number)
