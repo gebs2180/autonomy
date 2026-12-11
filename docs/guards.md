@@ -180,9 +180,10 @@ It prints each brief's scores side by side, how many verdicts match, how many pa
 evidence + willingness to pay, the mean difference and mean absolute difference per score, and a row to paste into
 "Calibration runs" in `agents/critic.md`. With four briefs a one-point difference is noise, and the report says so.
 
-**Not fully blind.** The scratch branch still holds `agents/critic.md`, whose Calibration section lists Zach's scores
-for the first blind run. The critic's prompt doesn't send it there, as in the 2026-12-06 blind run, but nothing stops
-it reading the file. If that matters, remove the table from the scratch branch too.
+**Not fully blind, by hand.** A scratch branch made by hand still holds `agents/critic.md`, whose Calibration section
+lists Zach's scores for the first blind run, and other docs that quote them. The run workflow's calibration mode
+(`agents/README.md`, "Running an agent") does all three steps and also removes those: the Calibration section and every
+doc that quotes a calibration brief's scores.
 
 Exit 0 when it prints a report, 2 on a bad option or when the run's briefs can't be read. It only writes in `prepare`,
 and only to the `--out` folder, which may not be `briefs/`.

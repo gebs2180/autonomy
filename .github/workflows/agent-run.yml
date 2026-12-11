@@ -1,0 +1,276 @@
+name: Agent run
+
+# One scout or critic run on Claude Managed Agents, started by hand. There is no schedule on purpose: scheduled runs
+# wait until Zach says so after Gate 1 (docs/factory.md, Automations). Runbook: agents/README.md, "Running an agent".
+#
+# The agent holds no GitHub credential. It clones this public repo and writes its files to the session's output
+# folder; this workflow checks them and opens the PR with its own GITHUB_TOKEN, and never merges or enables
+# auto-merge. Anthropic access is by workload identity (the job's OIDC token), with no stored key.
+#
+# Inputs reach scripts only through env, never interpolated into a shell line.
+
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: "Which agent"
+        type: choice
+        options: [scout, critic]
+        required: true
+      niche:
+        description: "Scout: the niche to research. Leave empty for a critic run."
+        type: string
+        default: ""
+      batch:
+        description: "Critic: brief names separated by spaces, or 'empty' for every brief with an empty Critic section. Leave empty for a scout run or calibration."
+        type: string
+        default: ""
+      run_id:
+        description: "Run id, e.g. pilot1: lower-case letters, digits and hyphens. Goes into the branch name."
+        type: string
+        required: true
+      budget_usd:
+        description: "Session budget in dollars, a hard cap (e.g. 5). At most 20."
+        type: string
+        required: true
+      limit_minutes:
+        description: "Wall-clock limit in minutes (10–240). The workflow interrupts the session at this point."
+        type: string
+        required: true
+        default: "90"
+      calibration:
+        description: "Critic calibration mode: the hand-scored briefs plus Tallybin, blind, on a scratch branch; no PR."
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: agent-run-${{ inputs.agent }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      date: ${{ steps.inputs.outputs.date }}
+      branch: ${{ steps.inputs.outputs.branch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Check inputs
+        id: inputs
+        run: node scripts/agent-run.mjs validate
+        env:
+          INPUT_AGENT: ${{ inputs.agent }}
+          INPUT_NICHE: ${{ inputs.niche }}
+          INPUT_BATCH: ${{ inputs.batch }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+          INPUT_BUDGET_USD: ${{ inputs.budget_usd }}
+          INPUT_LIMIT_MINUTES: ${{ inputs.limit_minutes }}
+          INPUT_CALIBRATION: ${{ inputs.calibration }}
+
+  # Calibration mode only: a scratch branch cal/<date>-<run id> with the batch's Critic sections reset and Zach's hand
+  # scores removed from the docs, so the critic scores blind. Never merged; calibration-report deletes it.
+  calibration-branch:
+    name: calibration branch
+    needs: validate
+    if: inputs.calibration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+      batch: ${{ steps.prepare.outputs.batch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # This job pushes the scratch branch, so it keeps the token in the checkout.
+          persist-credentials: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Prepare the blind batch
+        id: prepare
+        run: node scripts/agent-run.mjs prepare-calibration
+
+      - name: Push the scratch branch
+        id: push
+        env:
+          BRANCH: ${{ needs.validate.outputs.branch }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -A -- briefs agents docs
+          git commit -m "Calibration batch for run $RUN_ID (scratch branch, never merged)"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  run:
+    name: run
+    needs: [validate, calibration-branch]
+    if: >-
+      always() && needs.validate.result == 'success' &&
+      (needs.calibration-branch.result == 'success' || needs.calibration-branch.result == 'skipped')
+    runs-on: ubuntu-24.04
+    # Above the 240-minute input cap plus the 15-minute retry allowance and the download and check steps.
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      has_output: ${{ steps.run.outputs.has_output }}
+    env:
+      INPUT_AGENT: ${{ inputs.agent }}
+      # Non-secret IDs from Actions variables. The script picks the scout's or critic's set.
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_RULE_SCOUTS: ${{ vars.ANTHROPIC_RULE_SCOUTS }}
+      ANTHROPIC_RULE_CRITIC: ${{ vars.ANTHROPIC_RULE_CRITIC }}
+      SCOUT_AGENT_ID: ${{ vars.SCOUT_AGENT_ID }}
+      CRITIC_AGENT_ID: ${{ vars.CRITIC_AGENT_ID }}
+      ENVIRONMENT_ID: ${{ vars.ENVIRONMENT_ID }}
+      SCOUT_ENVIRONMENT_ID: ${{ vars.SCOUT_ENVIRONMENT_ID }}
+      CRITIC_ENVIRONMENT_ID: ${{ vars.CRITIC_ENVIRONMENT_ID }}
+      SCOUTS_WORKSPACE_ID: ${{ vars.SCOUTS_WORKSPACE_ID }}
+      CRITIC_WORKSPACE_ID: ${{ vars.CRITIC_WORKSPACE_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The commit the agent's clone is at: main as dispatched, or the calibration branch.
+          ref: ${{ needs.calibration-branch.outputs.sha || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Run the agent
+        id: run
+        run: node scripts/agent-run.mjs run
+        env:
+          INPUT_NICHE: ${{ inputs.niche }}
+          INPUT_BATCH: ${{ inputs.batch }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+          INPUT_BUDGET_USD: ${{ inputs.budget_usd }}
+          INPUT_LIMIT_MINUTES: ${{ inputs.limit_minutes }}
+          INPUT_CALIBRATION: ${{ inputs.calibration }}
+          BASE_SHA: ${{ needs.calibration-branch.outputs.sha || github.sha }}
+          CHECKOUT_BRANCH: ${{ inputs.calibration && needs.validate.outputs.branch || '' }}
+          CALIBRATION_BATCH: ${{ needs.calibration-branch.outputs.batch }}
+          RUN_DATE: ${{ needs.validate.outputs.date }}
+          OUT_DIR: ${{ runner.temp }}/agent-run
+          SESSION_FILE: ${{ runner.temp }}/session-id
+
+      - name: Stop the session if the job failed or was cancelled
+        if: failure() || cancelled()
+        run: node scripts/agent-run.mjs interrupt
+        env:
+          SESSION_FILE: ${{ runner.temp }}/session-id
+
+      - name: Keep the run's files
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-run-${{ inputs.run_id }}
+          path: ${{ runner.temp }}/agent-run
+          if-no-files-found: ignore
+          retention-days: 30
+
+  publish:
+    name: open the PR
+    needs: [validate, run]
+    if: >-
+      always() && !inputs.calibration && needs.run.result == 'success' && needs.run.outputs.has_output == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # This job pushes the run's branch, so it keeps the token in the checkout.
+          persist-credentials: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: agent-run-${{ inputs.run_id }}
+          path: ${{ runner.temp }}/agent-run
+
+      - name: Copy the briefs
+        id: files
+        run: node scripts/agent-run.mjs publish --dir "$RUNNER_TEMP/agent-run"
+
+      # Pushes the branch and opens the PR. No `gh pr merge` and no auto-merge: Zach reviews and merges. CI on this PR
+      # waits for Zach's "Approve workflows to run", because GITHUB_TOKEN opened it.
+      - name: Commit, push and open the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.files.outputs.title }}
+          BRANCH: ${{ steps.files.outputs.branch }}
+          SESSION_ID: ${{ steps.files.outputs.session_id }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -- briefs
+          # --allow-empty: a scout run with no brief still gets a PR, for its screened list.
+          git commit --allow-empty -m "$TITLE" -m "Agent run $RUN_ID, session $SESSION_ID, committed by the agent-run workflow."
+          git push origin "HEAD:refs/heads/$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/agent-run/pr-body.md"
+
+  calibration-report:
+    name: calibration report
+    needs: [validate, calibration-branch, run]
+    if: always() && inputs.calibration && needs.calibration-branch.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      # Only to delete the scratch branch.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Main, where Zach's hand scores are; the token stays for deleting the scratch branch.
+          persist-credentials: true
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.run.outputs.has_output == 'true'
+        with:
+          name: agent-run-${{ inputs.run_id }}
+          path: ${{ runner.temp }}/agent-run
+
+      - name: Compare with Zach's scores
+        if: needs.run.outputs.has_output == 'true'
+        run: node scripts/agent-run.mjs calibration-report --dir "$RUNNER_TEMP/agent-run"
+
+      - name: Delete the scratch branch
+        if: always()
+        env:
+          BRANCH: ${{ needs.validate.outputs.branch }}
+        run: git push origin --delete "$BRANCH"
