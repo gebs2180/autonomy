@@ -1,8 +1,9 @@
 # Phase 1 readiness: what stands between today and the first scout and critic run
 
 Written 2026-12-09 for Zach, at the Autonomy main session's request, so the blockers can be cleared in one sitting.
-Nothing here is decided or applied: every recommendation needs Zach's yes, and the decisions go into
-`docs/decisions.md` once he makes them. The sources read, Anthropic's and GitHub's docs included, are listed at the end.
+**Decided 2026-12-10 (Zach):** the three recommendations below, the workspace limits kept through the pilots, and
+Tallybin added to the calibration batch; see `docs/decisions.md`. The Actions PR setting is on. Nothing is applied yet.
+The sources read, Anthropic's and GitHub's docs included, are listed at the end.
 
 ## The three decisions that unblock everything
 
