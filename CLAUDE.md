@@ -5,6 +5,9 @@ and open questions are in `docs/plan.md`; decisions go in `docs/decisions.md` wi
 
 The global CLAUDE.md rules apply. This file adds the project's own.
 
+How the lab works end to end (stages, gates, who approves, what enforces it) is in `docs/factory.md`. Every build or
+research session brief starts from `docs/templates/session-brief.md`.
+
 ## Rules
 
 - Agents gain autonomy only after a gate passes (see `docs/plan.md`). Don't build automation for a later phase early.

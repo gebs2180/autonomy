@@ -1,0 +1,103 @@
+# The factory
+
+One page that defines how Autoshed turns a niche into a tested idea, and a tested idea into a live app: who does each
+step, what moves work forward, who approves, what enforces it and what it's measured by. Other docs hold the detail;
+this page is the map, and it's the source a session or an agent reads first.
+
+Adopted 2026-12-10 (Zach), borrowing the five headings of Warp's Open Factory Spec (agents, workflows, automations,
+governance, evaluation) without its file format or runtime. A change to how the lab works is a change to this file,
+made by PR with an entry in `decisions.md` (see [Changing the factory](#changing-the-factory)).
+
+## Agents and sessions
+
+| Who | Where defined | Job | Holds credentials? |
+|---|---|---|---|
+| **Zach** | — | Every decision in [Governance](#governance); sends outreach until O2 | Yes, the only one |
+| **Main session** | `CLAUDE.md` files | Talks with Zach, writes briefs for sessions, relays input both ways, reviews reports, quick fixes | GitHub through Zach's `gh` |
+| **Build sessions** | A brief from [the template](templates/session-brief.md) | Code, Terraform, docs; one PR each with auto-merge | Same; never secrets |
+| **Research sessions** | Same template | Niche research, deep checks, test prep; docs PRs only | Same |
+| **App-template orchestrator** | Its own session in `~/projects/app-template` | Template changes and their build sessions | Same |
+| **Scout agent** | [`agents/scout.md`](../agents/scout.md) | Researches one niche, files 0–3 briefs | None (Phase 1 design: no GitHub credential) |
+| **Critic agent** | [`agents/critic.md`](../agents/critic.md) | Scores, ranks and gives verdicts on a batch of briefs | None |
+
+The scout and critic don't run yet; Phase 1's wiring decisions are in
+[`phase1-readiness-2026-12.md`](phase1-readiness-2026-12.md). Builder and ops agents are Phase 2 and 3 and aren't
+drafted.
+
+## Workflow
+
+Each stage's output is the next stage's input. "Approves" is the gate to the next stage; "Enforced by" is what
+checks the gate without anyone's judgment, where something does.
+
+| # | Stage | Done by | Output | Approves | Enforced by | Moves |
+|---|---|---|---|---|---|---|
+| 1 | **Pick niches** | Zach | Active list in [`niches.md`](niches.md) | Zach | — | — |
+| 2 | **Scout** | Scout agent / research session | `briefs/<date>-<slug>.md`, status `new`, in the [brief format](scout-brief.md) | — | `scripts/check-briefs.mjs` in CI | Briefs filed |
+| 3 | **Critic** | Critic agent / session | Scores, rank, verdict in each brief's Critic section | — | `check-briefs --role critic` (evidence ≤3 is drop) | Critic picks vs. results (Gate 1) |
+| 4 | **Deep check** | Research session | Sourced verdict test / hold / drop in `docs/research/` | Zach picks which to test | — | — |
+| 5 | **Test prep** | Research session | Test plan, outreach list, mockup in `docs/tests/` | Zach: go-ahead, prediction, pass mark, name (after his USPTO search), list | — | — |
+| 6 | **Landing page** | Build session from `gebs2180/app-template` | `<name>.autoshed.app` | Zach creates the repo and deploys | Template CI (typecheck, lint, test, build, banned terms); smoke test; [page check](tests/page-check.md) | Days from decision to live |
+| 7 | **Outreach** | Zach (O0–O1), agent within an envelope (O2+) | Sends, replies, sign-ups | Zach approves each test's [envelope](tests/envelope-template.md) | The envelope in code from O2; reply Worker's suppression list | Reply and sign-up rates, Zach's minutes |
+| 8 | **Read the result** | Main session drafts; Zach decides | Result against the pass mark, in the test plan and [`metrics.md`](metrics.md) | Zach: build, hold or drop | — | Critic agreement (Gate 1) |
+| 9 | **Build** (Phase 2) | Build sessions, later builder agents | MVP from the template | Zach approves which ideas get built | Template CI, smoke test, design audit | Days to live, manual fixes per deploy |
+| 10 | **Live and retire** | Zach launches; ops later | A live app, or a retired one | Zach: launch approval, graduating winners | Planned: 30-day teardown of dead apps | Share of apps with revenue |
+
+Outreach has its own staged path, O0–O3, in [`outreach-autonomy.md`](outreach-autonomy.md).
+
+## Automations
+
+**Running now:** none that starts work on its own. CI runs on every PR (`.github/workflows/ci.yml`); the outreach
+reply Worker, once Zach deploys it, logs replies and sends a daily digest. Neither creates work.
+
+**Planned, each only after its gate** (`plan.md`: don't build automation for a later phase early):
+
+| Automation | Unlocked by |
+|---|---|
+| Scout and critic runs started by a workflow (`workflow_dispatch`) | Phase 1 decisions applied |
+| Scheduled scout runs | Zach says so, after Gate 1 |
+| Agent-sent outreach (`send_outreach`) | O1's gate |
+| Agents deploy and press go | Gate 2 (5 clean auto-deploys) |
+| Ops agent opens fixes as PRs | Hosting autonomy step 3 |
+
+## Governance
+
+**Always Zach's** (`plan.md` "Always mine", `CLAUDE.md`): money, accounts, domains, legal, which ideas get built, launch
+approval and graduating winners, every command that changes a server, every secret.
+
+**Rules every session follows** (global and project `CLAUDE.md`):
+
+- Secrets never pass through a session; `.env` files only with masked output; never a server's `.env`.
+- Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes.
+- `/code-review` before committing: medium by default, high for money, auth, security and anything that sends email.
+  Docs-only changes skip it.
+- At most five heavy writing sessions at once; check the 5-hour meter first.
+- All of Zach's input goes through the main session.
+- Lab apps share nothing with Rawmark or Combpatible; no Pokémon IP without the legal gate.
+- No scripting around Reddit's block; no in-person outreach; no paid ads (Zach, 2026-12-10).
+- People-named email addresses stay out of the public repo.
+- Before pointing Zach at a doc, make sure it's on local `main` or send the file.
+
+**Checks that replace judgment:** listed in [`guards.md`](guards.md): template drift, repository settings, the
+home-folder commit guard, the brief check, critic calibration, and the template's banned-terms check.
+
+## Evaluation
+
+- **The four day-one numbers:** cost per idea tested, days from idea to live, share of apps with revenue, manual fixes
+  per deploy ([`metrics.md`](metrics.md)).
+- **Outreach (from O1):** draft edit rate, reply rate, sign-up rate, opt-outs, bounces, complaints, Zach's minutes per
+  test.
+- **Gate 1 (Jan 15):** do the critic's picks match each test's agreed success measure?
+- **Gate 2 (Feb 26):** five clean auto-deploys in a row.
+- **Prompt changes:** `scripts/critic-calibration.mjs` before and after every scout or critic prompt change.
+
+## Changing the factory
+
+Any change to a stage, a gate, an agent's prompt or a rule above:
+
+1. Is made by PR to this file (and the detailed doc it touches), with an entry in `decisions.md`.
+2. Says in that entry what it should move, in terms of the numbers under [Evaluation](#evaluation), for example
+   "page check: fewer tests sent with a page that misreads its buyer" or "shadow mode: Zach's minutes per test".
+3. Is looked at again at the next gate: did the number move? Kept, changed or dropped, recorded in `decisions.md`.
+
+Briefs for build and research sessions start from [`templates/session-brief.md`](templates/session-brief.md), so the
+standing rules travel with every session instead of being retyped.

@@ -64,6 +64,10 @@ critic, pipeline) starts only after it passes.
 2. Agents press go: wildcard subdomains, auto-rollback, 30-day teardown of dead apps.
 3. Ops agent opens fixes as PRs.
 
+## The factory
+
+The whole pipeline on one page, with each stage's gate, approver, check and metric: [`factory.md`](factory.md).
+
 ## Outreach autonomy
 
 Staged from "agents draft, I send" to "agents send within limits I set", with a gate at each step:
