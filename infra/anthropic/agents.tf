@@ -48,7 +48,7 @@ locals {
   run_status_tool = {
     custom = {
       name        = "run_status"
-      description = "Returns this run's spend and elapsed time, read from the session's own usage: spent_usd, budget_usd, elapsed_minutes and limit_minutes. Call it whenever you need to know your spend or time; never estimate them. It takes no input and changes nothing."
+      description = "Returns this run's spend and elapsed time so far, read from the session's own usage: {spent_usd, budget_usd, elapsed_minutes, limit_minutes}. Read-only. Call it between candidates or briefs instead of estimating."
       input_schema = jsonencode({
         type                 = "object"
         properties           = {}

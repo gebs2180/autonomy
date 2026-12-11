@@ -425,8 +425,34 @@ gh variable set CRITIC_ENVIRONMENT_ID --repo gebs2180/autonomy --body "$(terrafo
 gh variable list --repo gebs2180/autonomy
 ```
 
-Session A's workflow also reads the organization, service account and federation rule IDs. Its README names those
-variables; their values are in `terraform output` (`ci_service_account_ids`, `ci_federation_rule_ids`).
+The workflow also reads these auth and link variables. Set any that aren't set yet (`gh variable list` shows which):
+
+```powershell
+gh variable set ANTHROPIC_ORGANIZATION_ID --repo gebs2180/autonomy --body "<organization_id from terraform.tfvars>"
+```
+
+```powershell
+gh variable set ANTHROPIC_SERVICE_ACCOUNT_ID --repo gebs2180/autonomy --body "$(terraform output -json ci_service_account_ids | ConvertFrom-Json | Select-Object -ExpandProperty autonomy)"
+```
+
+```powershell
+gh variable set ANTHROPIC_RULE_SCOUTS --repo gebs2180/autonomy --body "$(terraform output -json ci_federation_rule_ids | ConvertFrom-Json | Select-Object -ExpandProperty autonomy-scouts)"
+```
+
+```powershell
+gh variable set ANTHROPIC_RULE_CRITIC --repo gebs2180/autonomy --body "$(terraform output -json ci_federation_rule_ids | ConvertFrom-Json | Select-Object -ExpandProperty autonomy-critic)"
+```
+
+```powershell
+gh variable set SCOUTS_WORKSPACE_ID --repo gebs2180/autonomy --body "$(terraform output -json workspace_ids | ConvertFrom-Json | Select-Object -ExpandProperty scouts)"
+```
+
+```powershell
+gh variable set CRITIC_WORKSPACE_ID --repo gebs2180/autonomy --body "$(terraform output -json workspace_ids | ConvertFrom-Json | Select-Object -ExpandProperty critic)"
+```
+
+The two workspace IDs are only for the workflow's Console links. `ENVIRONMENT_ID` is not needed: the workflow uses the
+two per-agent environment variables and falls back to it only when they are unset.
 
 ### A7. Clean up
 
