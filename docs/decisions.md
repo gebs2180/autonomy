@@ -2,6 +2,36 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Agent run workflow build choices** (build session A, 2026-12-10; Zach can overrule any in review). Within the
+  Phase 1 runtime decisions below, for `.github/workflows/agent-run.yml` and `scripts/agent-run*.mjs`:
+  - Raw HTTP with Node's `fetch` and no dependencies, like the repo's other scripts, rather than the Anthropic SDK and a
+    `package.json`. Auth is workload identity only: the script asks GitHub for a fresh OIDC token at every exchange,
+    so runs longer than the ~10-minute access token need no refresh loop writing a token file.
+  - The workflow polls the session's events every 5 seconds instead of holding an SSE stream: a dropped stream can't
+    lose a `run_status` call, at the cost of up to 5 seconds' wait per call.
+  - Async tools stay off: `run_status` is answered at once, and the simpler loop is easier to trust in a first run.
+  - A built-in or MCP tool call that pauses for approval is denied, since no one watches a run.
+  - Output contract: flat files in `/mnt/session/outputs/`, only `pr-body.md` and `YYYY-MM-DD-<slug>.md`; a critic only
+    its batch; a scout at most 3 new briefs. Anything else is reported and not committed.
+  - Input limits: budget at most $20 (the larger workspace limit), wall clock 10–240 minutes; the job's timeout is
+    300 minutes. The one retry turn after a failed `check-briefs` may run 15 minutes past the limit, and isn't tried
+    when the session is at its budget, was interrupted, or the limit has passed.
+  - A scout run with no brief still opens a PR (an empty commit), so its screened list reaches Zach.
+  - Three permission sets in separate jobs: the run job has `id-token: write` and read-only contents; only the PR job
+    has `contents: write` and `pull-requests: write`; the calibration jobs have `contents: write` for the scratch
+    branch. A failed or cancelled run job interrupts its session.
+  - Calibration mode hides Zach's hand scores from the critic's clone: it resets the batch's Critic sections (Tallybin
+    included), removes `agents/critic.md`'s Calibration section, and deletes `docs/decisions.md` and any doc that
+    quotes a calibration brief's scores or says "Hand-scored by Zach", on the scratch branch only. It opens no PR,
+    writes the comparison to the run summary, keeps the scored copies as an artifact for 30 days, and deletes the
+    branch.
+  - Actions variable names: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_RULE_SCOUTS`,
+    `ANTHROPIC_RULE_CRITIC`, `SCOUT_AGENT_ID`, `CRITIC_AGENT_ID`, and optionally
+    the two workspace IDs for Console links. Each agent's environment is `SCOUT_ENVIRONMENT_ID` or
+    `CRITIC_ENVIRONMENT_ID`, matching session B's two environments, with `ENVIRONMENT_ID` as a fallback. No secrets.
+  - Should move: Zach's minutes per run (one dispatch, one approval click, one review), and spend per run measured
+    from the session's own list cost rather than guessed.
+
 - **Phase 1 agent Terraform choices** (build session B, 2026-12-10; Zach can overrule any in review). Within his
   2026-12-10 runtime decisions, for `infra/anthropic/agents.tf`:
   - **A provider alias and an `ant` sign-in per workspace** (`scouts`, `critic`). The provider's docs say Managed
