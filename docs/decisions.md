@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The factory is written down in one place** (Zach, 2026-12-10). `docs/factory.md` maps every stage, gate, approver,
+  check and metric, using the five headings of Warp's Open Factory Spec (agents, workflows, automations, governance,
+  evaluation) without its format or runtime. Session briefs start from `docs/templates/session-brief.md`, so the
+  standing rules and known pitfalls travel with every session. Should move: fewer briefs that go out missing a rule
+  or pitfall (the first app-template tests brief did). Changes to the factory now say which number they should move,
+  and are looked at again at the next gate.
+
 - **O1 build choices** (build session, 2026-12-10; Zach can overrule any in review). Within the approved outreach
   plan, for `infra/outreach-dns`, `workers/outreach-replies` and the O1 docs:
   - DNS in its own Terraform root, `infra/outreach-dns`, with `cloudflare/cloudflare` pinned exactly at `5.30.0` and
