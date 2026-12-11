@@ -2,6 +2,21 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Phase 1 runtime decisions: the memo's recommendations, all three** (Zach, 2026-12-10). From
+  `docs/phase1-readiness-2026-12.md`:
+  1. **GitHub access, option A:** agents get no GitHub credential. They clone the public repo, write files and a PR
+     body to the session's output folder, and the run workflow pushes and opens the PR with its own short-lived
+     `GITHUB_TOKEN`. Zach turned on "Allow GitHub Actions to create and approve pull requests" the same day.
+  2. **Runtime:** Claude Managed Agents in the `scouts` and `critic` workspaces, started by a manual
+     `workflow_dispatch`, each session with a hard budget in dollars and a `run_status` custom tool the workflow
+     answers from the session's own usage.
+  3. **Models and pilot caps:** both agents on Claude Opus 5.5. The critic pilot is calibration run 1, with a $5
+     session budget. The scout pilot has an $8 session budget.
+  - Riding along, on the main session's recommendation, which Zach accepted with the three: the monthly workspace limits
+    stay at $20 scouts and $10 critic through the pilots and are set again on Dec 17 from measured spend; the
+    Tallybin brief joins the calibration batch as a blind, scored-but-not-calibration brief, its "No critic run" note
+    reset, so Gate 1 has the critic's blind score for both live tests.
+
 - **The factory is written down in one place** (Zach, 2026-12-10). `docs/factory.md` maps every stage, gate, approver,
   check and metric, using the five headings of Warp's Open Factory Spec (agents, workflows, automations, governance,
   evaluation) without its format or runtime. Session briefs start from `docs/templates/session-brief.md`, so the
