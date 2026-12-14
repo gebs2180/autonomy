@@ -5,8 +5,12 @@
  * - buildDigest is pure: data in, subject and text out. Tested on its own.
  * - runDigest sends it through Resend, then marks the messages as digested. A failed send leaves them for the next
  *   run; the per-day `digest` row and Resend's Idempotency-Key stop a retried cron run from mailing twice.
+ *
+ * Bounded whatever arrives: the digest lists at most DIGEST_LIST_LIMIT messages, counts the rest with aggregate
+ * queries, and marks every message up to the newest one it saw as digested in one statement. A flood can't make it
+ * too large or too slow to send, which would otherwise leave the rows undigested and fail every later run too.
  */
-import { asc, count, countDistinct, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, countDistinct, eq, isNull, lte, max, ne, sql } from "drizzle-orm";
 
 import { digest, inboundMessage, LABELS, send, suppression, type Label } from "./schema";
 import type { Db } from "./store";
@@ -20,7 +24,11 @@ export interface NewMessage {
   testId: string | null;
   contactEmail: string | null;
   snippet: string;
+  senderVerified: boolean;
 }
+
+/** Most messages listed one by one in a digest; the rest are counted. */
+export const DIGEST_LIST_LIMIT = 100;
 
 export interface TestTotals {
   testId: string;
@@ -39,7 +47,14 @@ export interface TestTotals {
 export interface DigestData {
   day: string;
   outreachEnabled: boolean;
+  /** All messages since the last digest, by label. */
+  newCounts: Record<Label, number>;
+  /** Up to DIGEST_LIST_LIMIT new messages that aren't DMARC reports: verified senders first, then oldest first. */
   newMessages: NewMessage[];
+  /** New messages from senders that failed authentication (src/auth.ts). */
+  unverified: number;
+  /** The newest message id included, so runDigest marks exactly what was counted. Null when nothing is new. */
+  maxId: number | null;
   tests: TestTotals[];
   suppressionTotal: number;
   /** New bounces whose failed address couldn't be read: Zach checks those by hand. */
@@ -48,6 +63,10 @@ export interface DigestData {
 
 export async function loadDigestData(database: Db, now: Date, outreachEnabled: boolean): Promise<DigestData> {
   const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+
+  const [newest] = await database.select({ id: max(inboundMessage.id) }).from(inboundMessage).where(isNull(inboundMessage.digestedAt));
+  const maxId = newest?.id ?? null;
+  const pending = and(isNull(inboundMessage.digestedAt), lte(inboundMessage.id, maxId ?? 0));
 
   const newMessages = await database
     .select({
@@ -59,10 +78,30 @@ export async function loadDigestData(database: Db, now: Date, outreachEnabled: b
       testId: inboundMessage.testId,
       contactEmail: inboundMessage.contactEmail,
       snippet: inboundMessage.snippet,
+      senderVerified: inboundMessage.senderVerified,
     })
     .from(inboundMessage)
-    .where(isNull(inboundMessage.digestedAt))
-    .orderBy(asc(inboundMessage.receivedAt));
+    .where(and(pending, ne(inboundMessage.label, "report")))
+    // Verified senders first, so a flood of unverified mail can't push real replies out of the list.
+    .orderBy(desc(inboundMessage.senderVerified), asc(inboundMessage.id))
+    .limit(DIGEST_LIST_LIMIT);
+
+  const newCounts = Object.fromEntries(LABELS.map((label) => [label, 0])) as Record<Label, number>;
+  const countRows = await database
+    .select({ label: inboundMessage.label, n: count() })
+    .from(inboundMessage)
+    .where(pending)
+    .groupBy(inboundMessage.label);
+  for (const row of countRows) newCounts[row.label] = row.n;
+
+  const [unverifiedRow] = await database
+    .select({ n: count() })
+    .from(inboundMessage)
+    .where(and(pending, eq(inboundMessage.senderVerified, false), ne(inboundMessage.label, "report")));
+  const [unmatchedRow] = await database
+    .select({ n: count() })
+    .from(inboundMessage)
+    .where(and(pending, eq(inboundMessage.label, "bounce"), isNull(inboundMessage.contactEmail)));
 
   const sendRows = await database
     .select({
@@ -111,10 +150,13 @@ export async function loadDigestData(database: Db, now: Date, outreachEnabled: b
   return {
     day: now.toISOString().slice(0, 10),
     outreachEnabled,
+    newCounts,
     newMessages,
+    unverified: unverifiedRow?.n ?? 0,
+    maxId,
     tests: [...tests.values()].sort((a, b) => a.testId.localeCompare(b.testId)),
     suppressionTotal: suppressionRow?.n ?? 0,
-    unmatchedBounces: newMessages.filter((m) => m.label === "bounce" && !m.contactEmail).length,
+    unmatchedBounces: unmatchedRow?.n ?? 0,
   };
 }
 
@@ -141,34 +183,38 @@ function oneLine(value: string, max = 120): string {
 }
 
 export function buildDigest(data: DigestData): { subject: string; text: string } {
-  const counts = new Map<Label, number>(LABELS.map((label) => [label, 0]));
-  for (const message of data.newMessages) counts.set(message.label, (counts.get(message.label) ?? 0) + 1);
-
-  const countLine = LABELS.filter((label) => (counts.get(label) ?? 0) > 0)
-    .map((label) => `${counts.get(label)} ${LABEL_NAMES[label]}`)
+  const total = LABELS.reduce((sum, label) => sum + data.newCounts[label], 0);
+  const countLine = LABELS.filter((label) => data.newCounts[label] > 0)
+    .map((label) => `${data.newCounts[label]} ${LABEL_NAMES[label]}`)
     .join(", ");
-  const subject = `Outreach digest ${data.day}: ${
-    data.newMessages.length === 0 ? "nothing new" : `${data.newMessages.length} new (${countLine})`
-  }`;
+  const subject = `Outreach digest ${data.day}: ${total === 0 ? "nothing new" : `${total} new (${countLine})`}`;
 
   const lines: string[] = [];
   lines.push(`Outreach digest for ${data.day}`);
   lines.push(`Sending switch (OUTREACH_ENABLED): ${data.outreachEnabled ? "ON" : "off"}`);
   lines.push("");
 
-  lines.push(`NEW SINCE THE LAST DIGEST: ${data.newMessages.length}`);
-  for (const label of LABELS) lines.push(`  ${LABEL_NAMES[label]}: ${counts.get(label) ?? 0}`);
+  lines.push(`NEW SINCE THE LAST DIGEST: ${total}`);
+  for (const label of LABELS) lines.push(`  ${LABEL_NAMES[label]}: ${data.newCounts[label]}`);
+  if (data.unverified > 0) {
+    lines.push(
+      `  ${plural(data.unverified, "message")} from unverified senders: not matched to a test and not suppressed. Check the forwarded copy; suppress by hand if it is real.`,
+    );
+  }
   lines.push("");
 
-  const people = data.newMessages.filter((m) => m.label !== "report");
-  if (people.length > 0) {
+  if (data.newMessages.length > 0) {
     lines.push("NEW MESSAGES (the full text is in your inbox)");
-    for (const m of people) {
-      const test = m.testId ? ` [${m.testId}]` : " [no test matched]";
+    for (const m of data.newMessages) {
+      const test = m.testId ? ` [${m.testId}]` : m.senderVerified ? " [no test matched]" : " [UNVERIFIED sender]";
       const who = m.label === "bounce" ? `bounce for ${m.contactEmail ?? "unknown address"}` : m.fromAddress;
       lines.push(`- ${LABEL_NAMES[m.label]}${test}: ${oneLine(who, 80)}`);
       lines.push(`  Subject: ${oneLine(m.subject) || "(none)"}`);
       if (m.snippet && m.label !== "bounce") lines.push(`  "${oneLine(m.snippet, 200)}"`);
+    }
+    const listable = total - data.newCounts.report;
+    if (listable > data.newMessages.length) {
+      lines.push(`- ...and ${listable - data.newMessages.length} more, not listed. Their copies are in your inbox.`);
     }
     lines.push("");
   }
@@ -239,12 +285,15 @@ export async function runDigest(
     emailId = (await response.json<{ id?: string }>()).id ?? "unknown";
   }
 
-  const ids = data.newMessages.map((m) => m.id);
-  // D1 allows 100 bound parameters per statement.
-  for (let i = 0; i < ids.length; i += 90) {
-    await database.update(inboundMessage).set({ digestedAt: now }).where(inArray(inboundMessage.id, ids.slice(i, i + 90)));
+  // Everything the digest counted, listed or not, in one statement.
+  if (data.maxId !== null) {
+    await database
+      .update(inboundMessage)
+      .set({ digestedAt: now })
+      .where(and(isNull(inboundMessage.digestedAt), lte(inboundMessage.id, data.maxId)));
   }
-  await database.insert(digest).values({ day, sentAt: now, newMessages: ids.length, emailId }).onConflictDoNothing();
+  const newTotal = LABELS.reduce((sum, label) => sum + data.newCounts[label], 0);
+  await database.insert(digest).values({ day, sentAt: now, newMessages: newTotal, emailId }).onConflictDoNothing();
   return { sent: true, emailId };
 }
 

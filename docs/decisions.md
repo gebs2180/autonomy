@@ -2,6 +2,15 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Reply Worker trusts a sender only after Email Routing authenticates it** (security-fix session, 2026-12-13; from
+  the 2026-12-14 security review, M6; Zach can overrule in review). A message counts towards a test or suppresses an
+  address only when the first `Authentication-Results` field (authserv-id `mx.cloudflare.net`) shows DMARC passing
+  for the From domain, or a DKIM pass signed by the From domain or a parent of it. Everything else is logged as
+  unverified, forwarded and flagged in the digest, with no automatic effect. A bounce suppresses only a contact in
+  `send`. Logging stops at 300 messages a UTC day (mail is still forwarded), and the digest lists at most 100
+  messages and counts the rest. Kept the triage label as is and added a `sender_verified` column rather than a new
+  `unverified` label, so a real opt-out from an unauthenticated domain still reads as an opt-out to Zach.
+
 - **Agent run workflow build choices** (build session A, 2026-12-10; Zach can overrule any in review). Within the
   Phase 1 runtime decisions below, for `.github/workflows/agent-run.yml` and `scripts/agent-run*.mjs`:
   - Raw HTTP with Node's `fetch` and no dependencies, like the repo's other scripts, rather than the Anthropic SDK and a

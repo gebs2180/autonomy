@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { count, desc, eq, gte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 import type { ParsedInbound } from "./parse";
@@ -9,19 +9,42 @@ export function db(d1: D1Database) {
 }
 export type Db = ReturnType<typeof db>;
 
+/**
+ * Most messages logged per UTC day. Past it a message is still forwarded but not logged, so a flood can't fill D1
+ * or the digest. Verified replies from contacts in `send` are exempt, so a flood can't hide them.
+ */
+export const DAILY_LOG_CAP = 300;
+
 export interface RecordResult {
-  /** False when the same Message-ID was logged before (an Email Routing retry). */
+  /** False when the same Message-ID was logged before (an Email Routing retry), or the daily cap was reached. */
   inserted: boolean;
+  /** True when the message wasn't logged because DAILY_LOG_CAP messages were already logged today. */
+  capped: boolean;
   testId: string | null;
   suppressed: boolean;
 }
 
 /**
- * Logs one inbound message and, for an opt-out or a bounce with a known recipient, adds the contact to the
- * suppression list. Idempotent per Message-ID.
+ * Logs one inbound message. Idempotent per Message-ID.
+ *
+ * Only a verified sender (src/auth.ts) is matched to a test or changes the suppression list: an opt-out suppresses
+ * the sender; a bounce suppresses the failed recipient, and only when that is a contact we sent to. Unverified mail
+ * is logged with sender_verified = false and shown as such in the digest, so Zach can act on it by hand.
  */
-export async function recordInbound(database: Db, parsed: ParsedInbound, now: Date): Promise<RecordResult> {
-  const testId = parsed.contactEmail ? await latestTestFor(database, parsed.contactEmail) : null;
+export async function recordInbound(
+  database: Db,
+  parsed: ParsedInbound,
+  now: Date,
+  dailyCap: number = DAILY_LOG_CAP,
+): Promise<RecordResult> {
+  const testId = parsed.senderVerified && parsed.contactEmail ? await latestTestFor(database, parsed.contactEmail) : null;
+
+  // A verified contact we wrote to is always logged: there are only as many as `send` has rows.
+  if (testId === null) {
+    const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const [today] = await database.select({ n: count() }).from(inboundMessage).where(gte(inboundMessage.receivedAt, dayStart));
+    if ((today?.n ?? 0) >= dailyCap) return { inserted: false, capped: true, testId: null, suppressed: false };
+  }
 
   const inserted = await database
     .insert(inboundMessage)
@@ -36,17 +59,22 @@ export async function recordInbound(database: Db, parsed: ParsedInbound, now: Da
       label: parsed.label,
       contactEmail: parsed.contactEmail,
       testId,
+      senderVerified: parsed.senderVerified,
     })
     .onConflictDoNothing({ target: inboundMessage.messageId })
     .returning({ id: inboundMessage.id });
 
   let suppressed = false;
-  if ((parsed.label === "opt_out" || parsed.label === "bounce") && parsed.contactEmail) {
+  const suppress =
+    parsed.senderVerified &&
+    parsed.contactEmail !== null &&
+    (parsed.label === "opt_out" || (parsed.label === "bounce" && testId !== null));
+  if (suppress && parsed.contactEmail) {
     await database
       .insert(suppression)
       .values({
         email: parsed.contactEmail,
-        reason: parsed.label,
+        reason: parsed.label === "bounce" ? "bounce" : "opt_out",
         sourceMessageId: parsed.messageId,
         createdAt: now,
       })
@@ -54,7 +82,7 @@ export async function recordInbound(database: Db, parsed: ParsedInbound, now: Da
     suppressed = true;
   }
 
-  return { inserted: inserted.length > 0, testId, suppressed };
+  return { inserted: inserted.length > 0, capped: false, testId, suppressed };
 }
 
 async function latestTestFor(database: Db, contactEmail: string): Promise<string | null> {

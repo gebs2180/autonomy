@@ -35,8 +35,25 @@ export function makeMessage(options: { from: string; to: string; raw: string }) 
   return { message, forward };
 }
 
-export function plainEmail(options: { from: string; to?: string; subject: string; body: string; messageId?: string; extraHeaders?: string }) {
+/** The Authentication-Results field Email Routing prepends when the From domain passes DMARC. */
+export function passingAuth(fromHeader: string): string {
+  const domain = /@([^\s>]+)/.exec(fromHeader)?.[1]?.toLowerCase() ?? "example.test";
+  return `Authentication-Results: mx.cloudflare.net; spf=pass smtp.mailfrom=${domain}; dkim=pass header.d=${domain} header.s=s1 header.b=abc; dmarc=pass header.from=${domain}`;
+}
+
+export function plainEmail(options: {
+  from: string;
+  to?: string;
+  subject: string;
+  body: string;
+  messageId?: string;
+  extraHeaders?: string;
+  /** The first header field, as Email Routing prepends it. Defaults to a DMARC pass for the From domain; null for none. */
+  authResults?: string | null;
+}) {
+  const auth = options.authResults === undefined ? passingAuth(options.from) : options.authResults;
   return [
+    ...(auth ? [auth] : []),
     `From: ${options.from}`,
     `To: ${options.to ?? "zach@hello.autoshed.app"}`,
     `Subject: ${options.subject}`,
