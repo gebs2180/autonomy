@@ -8,11 +8,13 @@ Newest first. Each entry says who decided and when.
   that most ideas are still tested with a page first. How it applies (which tests build first, the gate option, early
   access on `preview` or `production`) is still open: [queue](zach-queue.md) D1 and G7.
 
-- **Phase 1 pilots run: critic `cal1` and scout `pilot1` and `pilot2`** (Zach dispatched them, 2026-12-14; recorded
+- **Phase 1 pilots run: critic `cal1` and `cal2`, scout `pilot1` and `pilot2`** (Zach dispatched them, 2026-12-14; recorded
   by the docs cleanup session; wording to confirm, Zach). A record of results, not a new rule:
   - `cal1`, the critic pilot and calibration run 1: 3 of 4 verdicts matched Zach's, 5 of 5 pairs in order, $0.87 of
     the $5 cap in 3.3 minutes. Every web fetch was refused, so no source was spot-checked; the fix is in
     `agents/README.md`, "Critic spot-checks". Details: `agents/critic.md`, "Calibration runs".
+  - `cal2`, the "after" run for the agent output change (#103), the same day: 3 of 4 verdicts, the critic
+    spot-checked sources this time, $1.44 in 4.9 minutes (`agents/critic.md`, "cal2 notes").
   - Scout `pilot1` (PR #98, closed: it was dispatched with the placeholder niche) and `pilot2` (PR #101, still open):
     0 briefs each. #101 is read and closed with the main session ([queue](zach-queue.md) B13).
   - The run workflow, the OIDC sign-in and `run_status` worked in a real run. The Dec 17 budget step is proposed for

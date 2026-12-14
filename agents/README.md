@@ -171,10 +171,10 @@ apply after a prompt change is merged, or the agents run the old prompt.
 ### What the first runs tested
 
 The workflow was written against Anthropic's docs and unit-tested without the network. The first real runs on
-2026-12-14 (critic `cal1`, scout `pilot1` and `pilot2`) exercised the OIDC exchange under the lab's federation rules,
-session creation, `run_status`, the output download, `check-briefs` and the calibration report (`critic.md`, "cal1
-notes"). If a step fails, the job log says which call failed and with what status; the session itself is in the
-Console.
+2026-12-14 (critic `cal1` and `cal2`, scout `pilot1` and `pilot2`) exercised the OIDC exchange under the lab's
+federation rules, session creation, `run_status`, the output download, `check-briefs` and the calibration report
+(`critic.md`, "cal1 notes" and "cal2 notes"). If a step fails, the job log says which call failed and with what
+status; the session itself is in the Console.
 
 ## How the workflow runs a session
 

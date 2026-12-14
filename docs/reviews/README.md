@@ -7,7 +7,7 @@ Reviews aren't edited after they merge; what is still open from each is in [Zach
 | Review | Covers | Its asks, as of 2026-12-14 |
 |---|---|---|
 | [Design review](2026-12-07-design-review.md), 2026-12-07 | The lab's design and every decision up to Dec 7 | Not tracked finding by finding. Still open, per the cleanup review: Gate 1 restated (D3), repos and lists (D6), the legal gate (D7), the whiteboard (D9), Zach's hours (D10), Resend plan (G4), early access (G7), Workers Paid (G8), the federation rule (B14), Counterlot questions (C10, parked). Answered: agent outreach (D11), Counterlot's pass mark (D12). |
-| [Weak points](2026-12-14-weak-points.md), 2026-12-14 | A skeptical outside read of the lab ten days in | Not decided. Feeds D3, D4, D5, D10, B3, E3, E4 and the six "proposed to drop" items. |
+| [Weak points](2026-12-14-weak-points.md), 2026-12-14 | A skeptical outside read of the lab ten days in | Not decided. Feeds D3, D4, D5, D10, B3, E4 and the six "proposed to drop" items. |
 | [App-first plan](2026-12-14-app-first-plan.md), 2026-12-14 | Working first versions before each test's outreach, at Zach's request | Not decided: D1 (with G1 and G7). Zach's request itself is recorded in `decisions.md` (wording to confirm). |
 | [Outreach effectiveness](2026-12-14-outreach-effectiveness.md), 2026-12-14 | The lab's outreach, as a cold-outreach specialist would review it | Not decided: D2. The O1 checklist is on hold for it. |
 | [Live-app operations](2026-12-14-live-app-ops.md), 2026-12-14 | Whether the lab can run apps real people depend on | Not decided: G1–G9, B5. |

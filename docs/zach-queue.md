@@ -64,9 +64,8 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| E3 | Rerun `cal1` once the critic can open the briefs' URLs (the fix is merged) | A calibration that checks sources | Weak points 6; [`agents/README.md`](../agents/README.md), "Critic spot-checks" |
 | E4 | Hand-score five more briefs (30 minutes) | A calibration set with more than one non-drop | Weak points 6 |
-| E6 | Apply the agent Terraform after each merged prompt change (the sanitizer's prompt edits are merged) | Agents running the merged prompt | [`infra/anthropic/README.md`](../infra/anthropic/README.md), "Later prompt changes" |
+| E6 | Apply the agent Terraform after each merged prompt change. `cal2` ran as the "after" run for the sanitizer's prompt edits, which suggests they were applied; confirm. | Agents running the merged prompt | [`infra/anthropic/README.md`](../infra/anthropic/README.md), "Later prompt changes" |
 
 ## G. Live-app operations
 
@@ -123,3 +122,4 @@ Kept for a month so nobody asks again, then removed.
 | D11 | Should agents ever send outreach | **Answered** 2026-12-10 by the outreach autonomy plan. |
 | D12 | Counterlot's pass mark | **Answered** 2026-12-07. |
 | E1 | Read `cal1` and have it recorded | **Done** 2026-12-14, in `agents/critic.md` and `decisions.md`. |
+| E3 | Rerun `cal1` once the critic can open the briefs' URLs | **Done** 2026-12-14: `cal2` (#107) spot-checked sources; verdicts as in `cal1`. |
