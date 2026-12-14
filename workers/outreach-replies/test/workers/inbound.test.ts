@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 
 import { handleEmail } from "../../src/index";
 import { inboundMessage, send, suppression } from "../../src/schema";
-import { db } from "../../src/store";
-import { makeMessage, plainEmail } from "./helpers";
+import { db, recordInbound } from "../../src/store";
+import { parseInbound } from "../../src/parse";
+import { makeMessage, passingAuth, plainEmail } from "./helpers";
 
 const database = db(env.DB);
 const now = new Date("2027-01-06T15:00:00Z");
@@ -41,6 +42,7 @@ describe("email handler", () => {
       contactEmail: "owner@pawsco.example",
       snippet: "We use a paper list.",
       digestedAt: null,
+      senderVerified: true,
     });
     expect(rows[0]?.receivedAt.getTime()).toBe(now.getTime());
     expect(await database.select().from(suppression)).toHaveLength(0);
@@ -63,6 +65,7 @@ describe("email handler", () => {
   it("suppresses the failed recipient of a bounce, not the mailer-daemon", async () => {
     await seedSend("gone@sitter.example");
     const raw = [
+      passingAuth("mailer-daemon@googlemail.com"),
       "From: Mail Delivery Subsystem <mailer-daemon@googlemail.com>",
       "To: zach@hello.autoshed.app",
       "Subject: Delivery Status Notification (Failure)",
@@ -124,5 +127,117 @@ describe("email handler", () => {
     await expect(handleEmail(message, looping, now)).rejects.toThrow(/loop/);
     expect(forward).not.toHaveBeenCalled();
     expect(await database.select().from(inboundMessage)).toHaveLength(1);
+  });
+
+  describe("sender authentication", () => {
+    const forgedFail = "Authentication-Results: mx.cloudflare.net; spf=pass smtp.mailfrom=evil.example; dkim=none; dmarc=fail header.from=sitter.example";
+
+    it("does not suppress a forged opt-out, but logs it as unverified and forwards it", async () => {
+      await seedSend("busy@sitter.example");
+      const { message, forward } = makeMessage({
+        from: "attacker@evil.example",
+        to: "hello@hello.autoshed.app",
+        raw: plainEmail({ from: "busy@sitter.example", subject: "unsubscribe", body: "unsubscribe", authResults: forgedFail }),
+      });
+
+      await handleEmail(message, env, now);
+
+      expect(forward).toHaveBeenCalledOnce();
+      expect(await database.select().from(suppression)).toHaveLength(0);
+      const [row] = await database.select().from(inboundMessage);
+      expect(row).toMatchObject({ label: "opt_out", senderVerified: false, testId: null });
+    });
+
+    it("does not count a forged reply towards the contact's test", async () => {
+      await seedSend("owner@pawsco.example");
+      const { message } = makeMessage({
+        from: "attacker@evil.example",
+        to: "zach@hello.autoshed.app",
+        raw: plainEmail({ from: "owner@pawsco.example", subject: "Re: slots", body: "Yes please", authResults: null }),
+      });
+      await handleEmail(message, env, now);
+      const [row] = await database.select().from(inboundMessage);
+      expect(row).toMatchObject({ label: "reply", senderVerified: false, testId: null, contactEmail: "owner@pawsco.example" });
+    });
+
+    it("ignores a Cloudflare-looking field the sender wrote below the real one", async () => {
+      await seedSend("busy@sitter.example");
+      const { message } = makeMessage({
+        from: "attacker@evil.example",
+        to: "hello@hello.autoshed.app",
+        raw: plainEmail({
+          from: "busy@sitter.example",
+          subject: "unsubscribe",
+          body: "unsubscribe",
+          authResults: `${forgedFail}\nAuthentication-Results: mx.cloudflare.net; dmarc=pass header.from=sitter.example`,
+        }),
+      });
+      await handleEmail(message, env, now);
+      expect(await database.select().from(suppression)).toHaveLength(0);
+    });
+
+    it("does not suppress from a forged bounce", async () => {
+      await seedSend("victim@sitter.example");
+      const raw = [
+        "From: Mail Delivery Subsystem <mailer-daemon@googlemail.com>",
+        "To: hello@hello.autoshed.app",
+        "Subject: Delivery Status Notification (Failure)",
+        "X-Failed-Recipients: victim@sitter.example",
+        "",
+        "Address not found.",
+      ].join("\n");
+      const { message } = makeMessage({ from: "", to: "hello@hello.autoshed.app", raw });
+      await handleEmail(message, env, now);
+      expect(await database.select().from(suppression)).toHaveLength(0);
+      const [row] = await database.select().from(inboundMessage);
+      expect(row).toMatchObject({ label: "bounce", senderVerified: false, testId: null });
+    });
+
+    it("does not suppress a bounce for an address we never wrote to", async () => {
+      const raw = [
+        passingAuth("mailer-daemon@evil.example"),
+        "From: <mailer-daemon@evil.example>",
+        "To: hello@hello.autoshed.app",
+        "Subject: Undeliverable",
+        "X-Failed-Recipients: stranger@sitter.example",
+        "",
+        "Address not found.",
+      ].join("\n");
+      const { message } = makeMessage({ from: "", to: "hello@hello.autoshed.app", raw });
+      await handleEmail(message, env, now);
+      expect(await database.select().from(suppression)).toHaveLength(0);
+    });
+  });
+
+  it("stops logging at the daily cap but still forwards", async () => {
+    const cap = 3;
+    for (let i = 0; i < cap + 2; i++) {
+      const { message } = makeMessage({
+        from: "a@b.example",
+        to: "hello@hello.autoshed.app",
+        raw: plainEmail({ from: "a@b.example", subject: `n${i}`, body: "hi", messageId: `<cap-${i}@b.example>` }),
+      });
+      const result = await recordInbound(database, await parseInbound(message), now, cap);
+      expect(result.capped).toBe(i >= cap);
+    }
+    expect(await database.select().from(inboundMessage)).toHaveLength(cap);
+
+    // The cap is per UTC day.
+    const { message } = makeMessage({ from: "a@b.example", to: "hello@hello.autoshed.app", raw: plainEmail({ from: "a@b.example", subject: "next", body: "hi" }) });
+    const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    expect((await recordInbound(database, await parseInbound(message), tomorrow, cap)).inserted).toBe(true);
+  });
+
+  it("still logs a verified reply from a contact past the daily cap", async () => {
+    await seedSend("owner@pawsco.example");
+    const cap = 1;
+    const junk = makeMessage({ from: "a@b.example", to: "hello@hello.autoshed.app", raw: plainEmail({ from: "a@b.example", subject: "junk", body: "hi", authResults: null }) });
+    await recordInbound(database, await parseInbound(junk.message), now, cap);
+    const reply = makeMessage({ from: "owner@pawsco.example", to: "zach@hello.autoshed.app", raw: plainEmail({ from: "owner@pawsco.example", subject: "Re: slots", body: "No thanks" }) });
+    const result = await recordInbound(database, await parseInbound(reply.message), now, cap);
+    expect(result).toMatchObject({ inserted: true, capped: false, suppressed: true });
+
+    const forged = makeMessage({ from: "x@evil.example", to: "zach@hello.autoshed.app", raw: plainEmail({ from: "owner@pawsco.example", subject: "Re: slots", body: "hi", authResults: null }) });
+    expect((await recordInbound(database, await parseInbound(forged.message), now, cap)).capped).toBe(true);
   });
 });

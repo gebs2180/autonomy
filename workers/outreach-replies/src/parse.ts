@@ -7,6 +7,8 @@
  */
 import PostalMime from "postal-mime";
 
+import { authenticateSender } from "./auth";
+
 import { makeSnippet, stripQuoted, triage } from "./triage";
 import type { Label } from "./schema";
 
@@ -29,6 +31,12 @@ export interface ParsedInbound {
   label: Label;
   /** The sender, or for a bounce the failed recipient if the report names one (else null). */
   contactEmail: string | null;
+  /**
+   * True when Email Routing's Authentication-Results show the From domain passed DMARC or aligned DKIM (src/auth.ts).
+   * Unverified mail is logged and forwarded but never suppresses an address or counts towards a test.
+   */
+  senderVerified: boolean;
+  authReason: string;
 }
 
 export async function parseInbound(message: InboundEnvelope): Promise<ParsedInbound> {
@@ -55,6 +63,7 @@ export async function parseInbound(message: InboundEnvelope): Promise<ParsedInbo
   const newText = stripQuoted(bodyText);
   const label = triage({ recipient, envelopeFrom, fromAddress, subject, headers, newText });
   const contactEmail = label === "bounce" ? failedRecipient(headers, rawText) : fromAddress || null;
+  const auth = authenticateSender(rawText, fromAddress);
 
   return {
     messageId,
@@ -65,6 +74,8 @@ export async function parseInbound(message: InboundEnvelope): Promise<ParsedInbo
     snippet: makeSnippet(label === "bounce" ? bodyText : newText),
     label,
     contactEmail,
+    senderVerified: auth.verified,
+    authReason: auth.reason,
   };
 }
 
