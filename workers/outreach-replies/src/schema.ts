@@ -40,14 +40,17 @@ export const inboundMessage = sqliteTable(
     label: text({ enum: LABELS }).notNull(),
     /** The contact this is about: the sender, or for a bounce the failed recipient when it can be read. */
     contactEmail: text(),
-    /** The test the contact was last sent for, from `send`. */
+    /** The test the contact was last sent for, from `send`. Only set when the sender is verified. */
     testId: text(),
+    /** The From domain passed DMARC or aligned DKIM in Email Routing's Authentication-Results (src/auth.ts). */
+    senderVerified: integer({ mode: "boolean" }).notNull().default(false),
     digestedAt: integer({ mode: "timestamp_ms" }),
   },
   (t) => [
     uniqueIndex("inbound_message_message_id_unique").on(t.messageId),
     index("inbound_message_digested_at_idx").on(t.digestedAt),
     index("inbound_message_contact_idx").on(t.contactEmail),
+    index("inbound_message_received_at_idx").on(t.receivedAt),
   ],
 );
 

@@ -21,7 +21,15 @@ export async function handleEmail(message: ForwardableMessage, env: Env, now: Da
   try {
     const parsed = await parseInbound(message);
     const result = await recordInbound(db(env.DB), parsed, now);
-    console.log("inbound.logged", { label: parsed.label, inserted: result.inserted, testId: result.testId, suppressed: result.suppressed });
+    if (result.capped) console.warn("inbound.daily_cap_reached", { label: parsed.label });
+    console.log("inbound.logged", {
+      label: parsed.label,
+      inserted: result.inserted,
+      senderVerified: parsed.senderVerified,
+      auth: parsed.authReason,
+      testId: result.testId,
+      suppressed: result.suppressed,
+    });
   } catch (error) {
     console.error("inbound.log_failed", { error: String(error) });
   }

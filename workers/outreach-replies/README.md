@@ -13,8 +13,24 @@ Setup, deploy and secrets are in Zach's [O1 setup checklist](../../docs/tests/ou
 
 | Handler | What happens |
 | --- | --- |
-| `email` | Reads the first 64 KiB of the message, labels it, writes `inbound_message` (unique per Message-ID, so retries log once), adds opt-outs and bounces to `suppression`, then forwards to `FORWARD_TO`. A logging error never stops the forward. A forward error is thrown, so the sender's server retries. |
-| `scheduled` (12:00 UTC daily) | Emails `DIGEST_TO`: new messages by label, each new message's sender, subject and snippet, and per-test totals (contacts, sends in 24 hours, reply, opt-out and bounce counts and rates). Marks the messages digested only after Resend accepts it. One digest a day, even if the cron retries. |
+| `email` | Reads the first 64 KiB of the message, checks the sender (below), labels it, writes `inbound_message` (unique per Message-ID, so retries log once), adds verified opt-outs and bounces to `suppression`, then forwards to `FORWARD_TO`. After 300 messages in a UTC day it forwards without logging. A logging error never stops the forward. A forward error is thrown, so the sender's server retries. |
+| `scheduled` (12:00 UTC daily) | Emails `DIGEST_TO`: new messages by label, the first 100 new messages' sender, subject and snippet ("and N more" past that), and per-test totals (contacts, sends in 24 hours, reply, opt-out and bounce counts and rates). Marks every counted message digested only after Resend accepts it. One digest a day, even if the cron retries. |
+
+## Sender authentication
+
+The From header is whatever the sender typed, so the Worker checks it before acting on it
+([src/auth.ts](src/auth.ts)). Email Routing checks SPF, DKIM and DMARC and prepends an `Authentication-Results` field
+with authserv-id `mx.cloudflare.net` before it calls the Worker
+([Cloudflare docs](https://developers.cloudflare.com/email-routing/email-workers/runtime-api/)). The Worker reads only
+the first such field in the raw message and calls the sender verified when DMARC passes for the From domain, or a DKIM
+signature passes whose domain is the From domain or a parent of it.
+
+Unverified mail is still logged (`sender_verified = 0`) and forwarded, but it is never matched to a test and never
+adds to `suppression`. The digest marks it `[UNVERIFIED sender]`; if it's real, add the address by hand (command
+below). A bounce suppresses its failed address only when the bounce itself is verified and the address is a contact
+in `send`. That still lets anyone with their own authenticated domain fake a delivery report about a contact; the
+worst it does is stop mail to that contact and raise the bounce rate (which pauses the test), both on the safe side.
+Logging stops at 300 messages a UTC day, except for verified replies from contacts in `send`.
 
 ## Triage labels
 
