@@ -243,6 +243,7 @@ the mean of critic minus Zach for evidence / willingness to pay / ease / risk (p
 | Date | Change | Verdicts match | Pairs in order | Bias | Spend |
 |---|---|---|---|---|---|
 | 2026-12-14 | Calibration run cal1 (critic pilot, no prompt change) | 3 of 4 | 5 of 5 | -0.25 / 0.00 / -1.00 / -1.50 | $0.87 |
+| 2026-12-14 | Calibration run cal2 (after #103: web-text rule, cited URLs in the task) | 3 of 4 | 5 of 6 | -0.25 / +0.75 / -1.25 / -1.50 | $1.44 |
 
 **cal1 notes (2026-12-14).** The first real run: workflow sign-in, session, `run_status`, `check-briefs` (passed, no
 retry) and the calibration report all worked; 3.3 minutes, $0.87 of the $5 cap ([run](https://github.com/gebs2180/autonomy/actions/runs/49200162797)).
@@ -250,6 +251,12 @@ The one verdict that differs is Counterlot: Zach test, critic hold (5 / 4 / 7 / 
 (mean -1.5) and ease (-1.0); with four briefs that's a direction, not a finding. Blind scores of the live tests for
 Gate 1: Counterlot hold (above); Tallybin 4 / 3 / 6 / 6, rank 2 of 5, hold (evidence plus willingness to pay is 7,
 under the bar of 8). Both are live tests, so their outreach results judge the critic at Gate 1.
+
+**cal2 notes (2026-12-14).** The "after" run for #103. The workflow listed 42 cited URLs and the critic spot-checked
+sources this time (for example "quotes checked" on the Tallybin brief); cal1 could open none. 4.9 minutes, $1.44 of
+$5 ([run](https://github.com/gebs2180/autonomy/actions/runs/49205366315)). Verdicts unchanged from cal1: Counterlot
+still hold against Zach's test, and Tallybin still hold (4 / 3 / 6 / 7). Willingness to pay moved softer (+0.75),
+risk and ease stay harsher; with four briefs, still a direction only.
 
 **Blind run, 2026-12-06,** on the three `2026-12-06-*` briefs. Zach and the critic each scored without seeing the
 other's scores. Scores are evidence / willingness to pay / ease / risk.
