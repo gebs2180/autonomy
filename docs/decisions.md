@@ -16,7 +16,8 @@ Newest first. Each entry says who decided and when.
   - `cal2`, the "after" run for the agent output change (#103), the same day: 3 of 4 verdicts, the critic
     spot-checked sources this time, $1.44 in 4.9 minutes (`agents/critic.md`, "cal2 notes").
   - Scout `pilot1` (PR #98, closed: it was dispatched with the placeholder niche) and `pilot2` (PR #101, still open):
-    0 briefs each. #101 is read and closed with the main session ([queue](zach-queue.md) B13).
+    `pilot1` filed 0 briefs ($0.22); `pilot2` (professional organizers) filed 1 brief ($3.14 of $8, 7.7 minutes).
+    #101 is read and closed with the main session ([queue](zach-queue.md) B13).
   - The run workflow, the OIDC sign-in and `run_status` worked in a real run. The Dec 17 budget step is proposed for
     dropping ([queue](zach-queue.md) E2).
 
