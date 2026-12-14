@@ -130,6 +130,52 @@ Set by Zach (2026-12-07) as proposed, before any note was sent. Never edited aft
   show the organizer's card details and the client's address. The landing page itself collects only a business email
   and one free-text answer.
 
+## More evidence
+
+Added by scout, run pilot2, on 2026-12-14. All pages below were read on 2026-12-14. Reddit wasn't read (see
+`docs/scout-brief.md`).
+
+**What changed:** a new entrant built by an organizer now does most of this brief's job. The brief's "0 new entrants"
+and "None tracks product bought for each client, its receipts and its returns" no longer hold.
+
+| Source | Date | What it shows |
+|---|---|---|
+| <https://getportara.com/features/receipts-expenses> | date not shown | Vendor page, so marketing. AI reads a receipt's line items; each goes "to a job, into stock, or back to the vendor", with a vendor return list. |
+| <https://getportara.com/features/inventory-purchasing> | date not shown (© 2026) | Vendor page. Per job: needed, filled from stock, left to buy; products can go to "a vendor return list without losing the product history." |
+| <https://getportara.com/industries/professional-organizers> | date not shown | Vendor page. "Built by an organizer, for organizers." Lists receipt scanning, stock and shopping lists, team scheduling. |
+| <https://getportara.com/> | date not shown | Vendor pricing: Solo $42 a month billed yearly ($504), with receipt scanning, stock and shopping lists; Teams $85 a month billed yearly ($1,020); 14-day free trial. The monthly-billed price wasn't in the page text. Also sold to home stagers, interior designers and other job-based trades. |
+| <https://getportara.com/guides/professional-organizer-software> | 2026-07-30 (shown as "Updated") | Vendor guide, the earliest date found on Portara's pages. Names the symptom: buy products, "save the receipt and update a cost spreadsheet later". |
+| <https://getportara.com/customer-stories/free-your-space-professional-organizing> | date not shown (© 2026) | A Los Angeles organizing firm's owner co-founded Portara after "a homemade mix of six tools". Her list of problems includes "Products were bought more than once." She co-owns the vendor, so this is marketing. |
+| <https://freeyourspacenow.com/professional-organizing-business-software/> | date not shown | The same owner on her firm's own site: under Square invoicing "products were left off invoices", and extras turned up later in a garage or storage unit. An organizer describing the pain outside Pro Organizer Studio, but not independent of the vendor. |
+| <https://www.organizedoasisaz.com/shop-po/inventory-for-professional-organizers> | date not shown (© 2022 footer) | A Phoenix organizer sells a $50 inventory spreadsheet to other organizers: product links, dimensions and prices, used while "creating your product and customer invoice". A seller's page; no sales count shown. |
+
+- **New entrants:** 1 for organizers since 2024-12:
+  [Portara](https://getportara.com/industries/professional-organizers). The earliest date on its pages is
+  2026-07-30; a launch date isn't shown. It was co-founded by a working
+  organizer and is sold as a paid product. It ties receipt lines to a client job, stock or a return list. I found no
+  mention of recording which card paid, or of store return deadlines, which are the parts of this brief it doesn't
+  show. No independent review of Portara was found. It is one entrant, so by the brief format's rule the gap isn't
+  yet "filling", but it is now occupied by an organizer-built tool.
+- **(a) The problem exists:** one more organizer voice (Free Your Space), but she co-owns the vendor, so it doesn't
+  count as independent. Still one independent outlet (Pro Organizer Studio) calling this a pain.
+- **(b) People build or look for a fix:** stronger. An organizer built Portara, and another sells a $50 spreadsheet
+  for the product side of the job.
+- **(c) Someone pays:** still not shown. Portara and Organized Oasis show prices, not buyers; no customer count,
+  review or named paying organizer other than the co-founder's own firm.
+- **Price:** the brief's $12 a month sits well under Portara Solo ($42 a month billed yearly), which also does
+  estimates, invoices and card payments. An organizer paying Project 2 Payment ($20) plus this app ($12) would pay $32
+  for two tools against $42 for one.
+- **For the running test (Zach's call):** a reply that names Portara says the organizer already pays for this job,
+  so such replies may be worth counting on their own.
+- **Searched this run:** GitHub's search API for repos created since 2025-12-01 ("organizer client purchases": 2,
+  neither relevant; "home organizing business": 7, organizers' marketing sites and unrelated tools) and since
+  2026-06-01 ("receipt job return organizer": 0; "professional organizer": 642, mostly file organizers and
+  organizers' marketing sites, none for this job; "organizing business": 692, none for organizers). Web searches for
+  Portara reviews, organizer software launched in 2026 and organizer inventory spreadsheets found only Portara's own
+  pages, the Free Your Space post and Organized Oasis. Found, not read: Portara's coming-soon page (the fetch tool
+  refused it), and the Speak Organized Podcast segment on product shopping and returns named in the deep check (still
+  no published transcript).
+
 ## Critic
 
 Filled in by the critic only.
