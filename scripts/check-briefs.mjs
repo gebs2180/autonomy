@@ -11,6 +11,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { findHiddenContent } from "./agent-text.mjs";
+
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 
@@ -253,6 +255,9 @@ export function checkBrief(file, text) {
   if (strict) checkNewEntrants(body, problems);
   const critic = parseCritic(sectionText(sections, "Critic"));
   if (critic) problems.push(...critic.problems);
+  // Hidden or disguised content (HTML comments, invisible characters, misleading links): agents/README.md, "Agent
+  // output is untrusted".
+  problems.push(...findHiddenContent(text));
   return problems;
 }
 

@@ -20,9 +20,10 @@ import { fileURLToPath } from "node:url";
 import { AnthropicApi } from "./anthropic-api.mjs";
 import {
   BRIEF_FILE, CALIBRATION_EXTRA_BRIEFS, RETRY_GRACE_MINUTES, REPO_MOUNT, assemblePrBody, branchName, calibrationAction,
-  centsToUsd, decideRetry, eventKey, roleConfig, latestOutputs, minutes, planOutputs, prTitle, reactions, resolveBatch, retryMessage,
+  centsToUsd, citedUrls, decideRetry, eventKey, roleConfig, latestOutputs, minutes, planOutputs, prTitle, reactions, resolveBatch, retryMessage,
   runStatus, stripSection, taskMessage, turnEnd, utcDate, validateInputs,
 } from "./agent-run-lib.mjs";
+import { sanitizeMarkdown } from "./agent-text.mjs";
 import { parseFrontMatter, parseSections, templateSections } from "./check-briefs.mjs";
 import { calibrationSet, resetCritic } from "./critic-calibration.mjs";
 
@@ -238,6 +239,9 @@ async function cmdRun() {
     if (r.problems.length) fail(`batch: ${r.problems.join("; ")}`);
     batch = r.names;
   }
+  // The critic's web fetch opens only URLs it was given in a message, so the batch's cited URLs go in the task message.
+  const cited = citedUrls(batch.map((n) => briefs[n]));
+  if (role === "critic") log(`Cited URLs listed for the critic: ${cited.urls.length}${cited.left ? ` (+${cited.left} cut)` : ""}.`);
   const date = env.RUN_DATE || utcDate(Date.now());
   const checkout = inputs.calibration
     ? { type: "branch", name: env.CHECKOUT_BRANCH }
@@ -267,7 +271,7 @@ async function cmdRun() {
     budget: { type: "limit", max_list_cost: { amount: String(inputs.budgetCents), currency: "USD" } },
     initial_events: [{
       type: "user.message",
-      content: [{ type: "text", text: taskMessage({ inputs, startedAtMs, baseSha, batch, date }) }],
+      content: [{ type: "text", text: taskMessage({ inputs, startedAtMs, baseSha, batch, cited, date }) }],
     }],
   });
   const consoleUrl = `https://platform.claude.com/workspaces/${config.workspaceId || "default"}`
@@ -381,7 +385,9 @@ function cmdCalibrationReport() {
   for (const name of CALIBRATION_EXTRA_BRIEFS) {
     const file = join(dir, "briefs", `${name}.md`);
     lines.push(`### Blind score, not calibration: ${name}`, "");
-    lines.push(existsSync(file) ? criticText(readFileSync(file, "utf8")) ?? "(no Critic section)" : "(not scored)", "");
+    // The critic's own words: shown as plain text, like the agent's part of a PR body.
+    const text = existsSync(file) ? criticText(readFileSync(file, "utf8")) : null;
+    lines.push(existsSync(file) ? text ? sanitizeMarkdown(text).text : "(no Critic section)" : "(not scored)", "");
   }
   lines.push(`check-briefs: ${result.check_passed ? "passed" : "failed"}${result.retried ? " (after a retry)" : ""}. `
     + `Spend $${result.spent_usd ?? "?"}, ${result.elapsed_minutes} minutes, session ${result.session_id}.`);
