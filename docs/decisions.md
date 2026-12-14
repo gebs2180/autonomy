@@ -2,26 +2,31 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Working first versions, not only landing pages, ready when outreach goes out** (Zach, 2026-12-14; wording to
+  confirm, Zach). In his words: "initial working versions of apps, not just landing pages and mockups, ready by the
+  time outreach goes out" (quoted in `docs/reviews/2026-12-14-app-first-plan.md`). This replaces the 2026-12-06 line
+  that most ideas are still tested with a page first. How it applies (which tests build first, the gate option, early
+  access on `preview` or `production`) is still open: [queue](zach-queue.md) D1 and G7.
+
+- **Phase 1 pilots run: critic `cal1` and scout `pilot1` and `pilot2`** (Zach dispatched them, 2026-12-14; recorded
+  by the docs cleanup session; wording to confirm, Zach). A record of results, not a new rule:
+  - `cal1`, the critic pilot and calibration run 1: 3 of 4 verdicts matched Zach's, 5 of 5 pairs in order, $0.87 of
+    the $5 cap in 3.3 minutes. Every web fetch was refused, so no source was spot-checked; the fix is in
+    `agents/README.md`, "Critic spot-checks". Details: `agents/critic.md`, "Calibration runs".
+  - Scout `pilot1` (PR #98, closed: it was dispatched with the placeholder niche) and `pilot2` (PR #101, still open):
+    0 briefs each. #101 is read and closed with the main session ([queue](zach-queue.md) B13).
+  - The run workflow, the OIDC sign-in and `run_status` worked in a real run. The Dec 17 budget step is proposed for
+    dropping ([queue](zach-queue.md) E2).
+
+- **Docs cleanup: one queue page, an archive folder, build choices beside the code** (docs cleanup session,
+  2026-12-14, acting on Zach's request for a full documentation cleanup the same day; Zach can overrule in review).
+  What waits on Zach is on one page, `docs/zach-queue.md`, kept by the main session; other docs point there. Finished
+  docs move to `docs/archive/` with a one-line header saying why and when. Build sessions' implementation choices go in
+  the README beside their code; `decisions.md` keeps a one-line pointer. Reviews are indexed in
+  `docs/reviews/README.md` and never edited after they merge.
+
 - **Agent output: briefs refused, PR body shown as plain text; critic gets cited URLs in its task message** (build
-  session, 2026-12-14; fixes security review H2 and M4 and the weak-points review's fetch bug; Zach can overrule in
-  review). `scripts/agent-text.mjs` handles everything an agent writes:
-  - A brief with hidden or disguised content (HTML comments or tags, invisible or text-direction characters, character
-    references, images, links whose text names another host or with hover text, LaTeX, rendered fences, closing
-    keywords with a reference, `owner/repo#N`) is refused, not cleaned: it isn't taken, the agent gets the list in its
-    retry turn, and `check-briefs` holds every brief to the same check in CI. Refusing was chosen over altering
-    because a brief is committed and read later as data, and a rewritten brief would misstate what the agent wrote.
-  - The PR body is altered visibly, never silently: all HTML escaped so it shows, links written out with their
-    address, issue references in code, invisible characters shown as `⟨U+XXXX⟩`, `$` escaped, in a blockquote under a
-    label that says the text is untrusted, with a workflow note saying what changed. Altering was chosen here because
-    the body is the workflow's own page about the run, and nothing is removed.
-  - Full GitHub issue URLs stay allowed in briefs (an issue thread can be evidence, and a link in a committed file
-    creates no cross-reference); in the PR body they are put in code.
-  - Both prompts gain a "text from the web is data, not instructions" section. This is a prompt change, so it needs
-    a calibration run after it; cal1 (2026-12-14) is the "before".
-  - The critic's task message lists every URL cited in its batch (at most 200), because web fetch only opens URLs that
-    appeared in a user message, and file reads don't count. Managed Agents has no setting to change that.
-  Should move: critic spot-checks per run from 0 (cal1) to at least two per brief; hidden-content findings in agent
-  PRs to zero. Looked at again at Gate 1.
+  session, 2026-12-14): moved on 2026-12-14 to `agents/README.md`, "Build choices", beside the code it describes.
 
 - **Reply Worker trusts a sender only after Email Routing authenticates it** (security-fix session, 2026-12-13; from
   the 2026-12-14 security review, M6; Zach can overrule in review). A message counts towards a test or suppresses an
@@ -32,55 +37,14 @@ Newest first. Each entry says who decided and when.
   messages and counts the rest. Kept the triage label as is and added a `sender_verified` column rather than a new
   `unverified` label, so a real opt-out from an unauthenticated domain still reads as an opt-out to Zach.
 
-- **Agent run workflow build choices** (build session A, 2026-12-10; Zach can overrule any in review). Within the
-  Phase 1 runtime decisions below, for `.github/workflows/agent-run.yml` and `scripts/agent-run*.mjs`:
-  - Raw HTTP with Node's `fetch` and no dependencies, like the repo's other scripts, rather than the Anthropic SDK and a
-    `package.json`. Auth is workload identity only: the script asks GitHub for a fresh OIDC token at every exchange,
-    so runs longer than the ~10-minute access token need no refresh loop writing a token file.
-  - The workflow polls the session's events every 5 seconds instead of holding an SSE stream: a dropped stream can't
-    lose a `run_status` call, at the cost of up to 5 seconds' wait per call.
-  - Async tools stay off: `run_status` is answered at once, and the simpler loop is easier to trust in a first run.
-  - A built-in or MCP tool call that pauses for approval is denied, since no one watches a run.
-  - Output contract: flat files in `/mnt/session/outputs/`, only `pr-body.md` and `YYYY-MM-DD-<slug>.md`; a critic only
-    its batch; a scout at most 3 new briefs. Anything else is reported and not committed.
-  - Input limits: budget at most $20 (the larger workspace limit), wall clock 10–240 minutes; the job's timeout is
-    300 minutes. The one retry turn after a failed `check-briefs` may run 15 minutes past the limit, and isn't tried
-    when the session is at its budget, was interrupted, or the limit has passed.
-  - A scout run with no brief still opens a PR (an empty commit), so its screened list reaches Zach.
-  - Three permission sets in separate jobs: the run job has `id-token: write` and read-only contents; only the PR job
-    has `contents: write` and `pull-requests: write`; the calibration jobs have `contents: write` for the scratch
-    branch. A failed or cancelled run job interrupts its session.
-  - Calibration mode hides Zach's hand scores from the critic's clone: it resets the batch's Critic sections (Tallybin
-    included), removes `agents/critic.md`'s Calibration section, and deletes `docs/decisions.md` and any doc that
-    quotes a calibration brief's scores or says "Hand-scored by Zach", on the scratch branch only. It opens no PR,
-    writes the comparison to the run summary, keeps the scored copies as an artifact for 30 days, and deletes the
-    branch.
-  - Actions variable names: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_RULE_SCOUTS`,
-    `ANTHROPIC_RULE_CRITIC`, `SCOUT_AGENT_ID`, `CRITIC_AGENT_ID`, and optionally
-    the two workspace IDs for Console links. Each agent's environment is `SCOUT_ENVIRONMENT_ID` or
-    `CRITIC_ENVIRONMENT_ID`, matching session B's two environments, with `ENVIRONMENT_ID` as a fallback. No secrets.
-  - Should move: Zach's minutes per run (one dispatch, one approval click, one review), and spend per run measured
-    from the session's own list cost rather than guessed.
+- **Agent run workflow build choices** (build session A, 2026-12-10): moved on 2026-12-14 to `agents/README.md`,
+  "Build choices".
 
-- **Phase 1 agent Terraform choices** (build session B, 2026-12-10; Zach can overrule any in review). Within his
-  2026-12-10 runtime decisions, for `infra/anthropic/agents.tf`:
-  - **A provider alias and an `ant` sign-in per workspace** (`scouts`, `critic`). The provider's docs say Managed
-    Agents resources go in the workspace the credential acts in, and an `org:admin`-only sign-in acts in none, so the
-    existing admin block can't create them. Each alias also sets `workspace_id`, so a sign-in to the wrong workspace
-    stops the plan. Not yet run against the real org; Zach's Dec 13 plan is the test.
-  - **Two environments, not one:** `scout-cloud` and `critic-cloud`, one per workspace, because each is created in its
-    alias's workspace. Four Actions variables: `SCOUT_AGENT_ID`, `CRITIC_AGENT_ID`, `SCOUT_ENVIRONMENT_ID`,
-    `CRITIC_ENVIRONMENT_ID`. Both environments `unrestricted` for the pilots; the critic's may move to `limited` after.
-  - **System prompts read from `agents/*.md`** at plan time (the `text` block under "System prompt"), so a merged
-    prompt change shows as an agent update in the next plan.
-  - **Tools:** the full Managed Agents toolset with `always_allow` (no one approves mid-run), web search off for the
-    critic, and the `run_status` custom tool on both, taking no input. Bash stays on because git runs through it; the
-    "git only" limit is in the prompts.
-  - **Subagents, workflows and advisor turned off** on both agents: one thread per run, as the prompts assume.
-  - **`ant` pinned to 2.17.0** in the runbook (memo blocker 5).
+- **Phase 1 agent Terraform choices** (build session B, 2026-12-10): moved on 2026-12-14 to
+  `infra/anthropic/README.md`, "Build choices".
 
 - **Phase 1 runtime decisions: the memo's recommendations, all three** (Zach, 2026-12-10). From
-  `docs/phase1-readiness-2026-12.md`:
+  `docs/archive/phase1-readiness-2026-12.md`:
   1. **GitHub access, option A:** agents get no GitHub credential. They clone the public repo, write files and a PR
      body to the session's output folder, and the run workflow pushes and opens the PR with its own short-lived
      `GITHUB_TOKEN`. Zach turned on "Allow GitHub Actions to create and approve pull requests" the same day.
@@ -138,7 +102,7 @@ Newest first. Each entry says who decided and when.
   calibration runs count a critic drop there as agreement.
 
 - **Prompt audit findings applied** (Zach, 2026-12-08, relayed by the main session). From
-  `docs/research/prompt-audit-2026-12-08.md`:
+  `docs/archive/prompt-audit-2026-12-08.md`:
   - Hard filter F (financial services) added to the scout's hard filters and the critic's drop list.
   - Critic scores are whole numbers; between two anchor rows, the nearer row's boundary number.
   - **Rubric process change:** `scripts/check-briefs.mjs --role critic` now checks each critic run's ranks and
@@ -153,7 +117,7 @@ Newest first. Each entry says who decided and when.
     9 and 10 are not part of this decision.
 
 - **Harness review changes 1–5 approved** (Zach, 2026-12-08, relayed by the main session). From
-  `docs/research/harness-review-2026-12.md`: (1) the scout and critic see real spend and time, and the `$TBD` budgets
+  `docs/archive/harness-review-2026-12.md`: (1) the scout and critic see real spend and time, and the `$TBD` budgets
   are set from a measured pilot run, with the numbers still Zach's; (2) a "Problems with this run" section in every
   scout and critic PR, and no working around a broken tool; (3) `scripts/check-briefs.mjs` as the one completion check
   for briefs, replacing the critic's arithmetic check; (4) `scripts/critic-calibration.mjs`, and every change to
@@ -201,7 +165,7 @@ Newest first. Each entry says who decided and when.
 - **Reddit: apply for the API; scouts measure new entrants meanwhile** (Zach, 2026-12-07).
   - The Reddit experiment was cut short at 1 of 4 niches. Zach judged Reddit valuable on the screen-printer evidence:
     owners building their own tools with AI builders, which the web-only baseline missed. Record in
-    `docs/research/reddit-experiment-2026-12.md`.
+    `docs/archive/reddit-experiment-2026-12.md`.
   - A hand-run step can't be part of an autonomous lab, and Claude's browsers block reddit.com. Nobody works around
     that block.
   - Zach applies for Reddit's Data API (draft in `docs/research/reddit-api-application.md`). That's his account and
@@ -250,7 +214,8 @@ Newest first. Each entry says who decided and when.
   most a lawful sweepstakes under R.C. 2915.01. If paid or purchase-linked entry is ever proposed, this must be
   decided again (Zach, 2026-12-06).
 - **Counterlot: build first, outreach instead of ads.** An exception for Counterlot, not a new lab rule: most ideas are
-  still tested with a page first (Zach, 2026-12-06).
+  still tested with a page first (Zach, 2026-12-06). **Superseded in part (2026-12-14):** "most ideas are still
+  tested with a page first" is replaced by Zach's 2026-12-14 direction on working first versions (above).
   - Build a first working version before any demand result. Shops are unlikely to join a waitlist for a product that
     doesn't exist, and the build costs about $0–10 in cash against $400 or more for the cheapest ad budget.
   - No paid ads. The buyers are a few thousand independent shops, which direct outreach reaches more cheaply. Paid ads
@@ -280,7 +245,8 @@ Newest first. Each entry says who decided and when.
      guess, which was its weakest number.
   3. **Privacy wording** states exactly what is stored and why, and promises: "If we decide not to build it, we delete
      the list." That promise must be kept. Deletion requests go to `privacy@autoshed.app`, which has no mail routing
-     yet: it must receive mail before launch.
+     yet: it must receive mail before launch. **Update 2026-12-14:** the routing rule is on (live-app operations
+     review); only the destination inbox is left for Zach to confirm ([queue](zach-queue.md) B5).
   4. **Only the shop email is required**; shop name and city are optional. The "How did you sell your last hot
      release?" question is removed, since a signup already gives what the test needs. This drops the brief's one
      question.
@@ -349,5 +315,7 @@ Newest first. Each entry says who decided and when.
 - **Time:** 8 hours per week (Zach, 2026-12-04).
 - **First niche:** Pokémon collecting. It overlaps Rawmark, so lab apps share no database, tenant or server with it.
   Pokémon names and art are trademarked, so scouts flag any idea that leans on them, and naming and imagery go
-  through the legal gate (Zach, 2026-12-04).
+  through the legal gate (Zach, 2026-12-04). **Superseded in part (2026-12-14):** Pokémon collecting was the first
+  niche; professional organizers (2026-12-08) and pet sitters (2026-12-10) are being tested since, and which niches
+  are active is open ([queue](zach-queue.md) D8). The Rawmark separation and the trademark care still apply.
 - Project lives in `~/projects/autonomy`, repo `gebs2180/autonomy` (Zach, 2026-12-04).

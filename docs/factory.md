@@ -8,6 +8,9 @@ Adopted 2026-12-10 (Zach), borrowing the five headings of Warp's Open Factory Sp
 governance, evaluation) without its file format or runtime. A change to how the lab works is a change to this file,
 made by PR with an entry in `decisions.md` (see [Changing the factory](#changing-the-factory)).
 
+**What waits on Zach** is on one page, [`zach-queue.md`](zach-queue.md), kept by the main session. Other docs point
+there instead of keeping their own lists.
+
 ## Agents and sessions
 
 | Who | Where defined | Job | Holds credentials? |
@@ -20,9 +23,11 @@ made by PR with an entry in `decisions.md` (see [Changing the factory](#changing
 | **Scout agent** | [`agents/scout.md`](../agents/scout.md) | Researches one niche, files 0–3 briefs | None (Phase 1 design: no GitHub credential) |
 | **Critic agent** | [`agents/critic.md`](../agents/critic.md) | Scores, ranks and gives verdicts on a batch of briefs | None |
 
-The scout and critic don't run yet; Phase 1's wiring decisions are in
-[`phase1-readiness-2026-12.md`](phase1-readiness-2026-12.md). Builder and ops agents are Phase 2 and 3 and aren't
-drafted.
+The scout and critic run when Zach dispatches `.github/workflows/agent-run.yml` by hand. They first ran on
+2026-12-14: the critic's calibration run `cal1` and two scout pilots, `pilot1` and `pilot2` (`decisions.md`). How to
+run them is in [`agents/README.md`](../agents/README.md); the wiring was decided on 2026-12-10 from the
+[Phase 1 readiness memo](archive/phase1-readiness-2026-12.md), now archived. Builder and ops agents are Phase 2 and 3
+and aren't drafted.
 
 ## Workflow
 
@@ -46,14 +51,15 @@ Outreach has its own staged path, O0–O3, in [`outreach-autonomy.md`](outreach-
 
 ## Automations
 
-**Running now:** none that starts work on its own. CI runs on every PR (`.github/workflows/ci.yml`); the outreach
-reply Worker, once Zach deploys it, logs replies and sends a daily digest. Neither creates work.
+**Running now:** none that starts work on its own. CI runs on every PR (`.github/workflows/ci.yml`). Scout and
+critic runs go through `.github/workflows/agent-run.yml`, started only by Zach's manual dispatch (live since
+2026-12-14). The outreach reply Worker, once Zach deploys it, logs replies and sends a daily digest. None of them
+creates work unasked.
 
 **Planned, each only after its gate** (`plan.md`: don't build automation for a later phase early):
 
 | Automation | Unlocked by |
 |---|---|
-| Scout and critic runs started by a workflow (`workflow_dispatch`) | Phase 1 decisions applied |
 | Scheduled scout runs | Zach says so, after Gate 1 |
 | Agent-sent outreach (`send_outreach`) | O1's gate |
 | Agents deploy and press go | Gate 2 (5 clean auto-deploys) |

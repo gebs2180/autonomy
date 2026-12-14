@@ -100,7 +100,8 @@ the 40 contacts and the daily cap, and he records them in the send log with `not
 
 ## Open before approval
 
-Zach decides each of these in the main session; the session that relays the answers updates this file.
+Zach decides each of these in the main session; the session that relays the answers updates this file. They are
+tracked in [Zach's queue](../zach-queue.md): 1 is A1, 2 is C3, 3 is C4, 4 is C5.
 
 1. **Postal address:** the virtual mailbox from the setup checklist (step 8). Written into the footer above.
 2. **Prediction and pass mark:** still "proposed, awaiting Zach" in the test plan. They are set before any note goes
@@ -108,11 +109,11 @@ Zach decides each of these in the main session; the session that relays the answ
 3. **App name and landing page:** the page must be live, page-checked ([page-check.md](page-check.md)) and match the
    note before the first send. The screenshot is taken from it.
 4. **The list:** approve the Columbus rows and add Cleveland or Cincinnati rows to reach 40.
-5. **The test plan's status line** still says "Not chosen" and "No session drafts or sends". The 2026-12-10 decision
-   made this the first O1 test, where an agent writes the drafts and Zach sends them. Update the plan when approving
-   this envelope.
-6. **Follow-up greeting:** keep the plan's text as is, or add `Hi {business},`.
-7. **Footer wording:** as in the plan, or changed before the first send.
+5. ~~**The test plan's status line** still says "Not chosen" and "No session drafts or sends".~~ Updated
+   2026-12-14: it now says the 2026-12-10 decision made this the first O1 test.
+6. ~~**Follow-up greeting:** keep the plan's text as is, or add `Hi {business},`.~~ Superseded by the outreach
+   review's rewritten notes (queue D2).
+7. ~~**Footer wording:** as in the plan, or changed before the first send.~~ Same.
 
 ## Draft log
 

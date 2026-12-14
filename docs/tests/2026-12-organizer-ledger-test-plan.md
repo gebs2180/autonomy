@@ -68,7 +68,8 @@ this test as Zach's override of a hold, not as a critic pick.
 3. **The landing page exists** on `tallybin.autoshed.app`, built from `gebs2180/app-template`: headline, what the
    ledger does, planned price, "not built yet", an early-list form (business email, optional business name and
    city, and the one question) and a privacy note. It collects nothing else. The code is ready; Zach's setup steps
-   are in [2026-12-tallybin-setup-checklist.md](2026-12-tallybin-setup-checklist.md). Zach deploys it.
+   are in [the setup checklist](../archive/2026-12-tallybin-setup-checklist.md) (archived; live since 2026-12-09).
+   Zach deploys it.
 4. **The page matches the note.** Read them together before sending.
 5. **The list exists** (Phase 2) and Zach has approved it.
 6. **The sending address** is one Zach owns, and he has picked who sends.
@@ -231,13 +232,15 @@ chosen name in Classes 9 and 42, and the App Store and Google Play by name.
 
 ## Checklist for Zach, in order
 
+What is still open is in [Zach's queue](../zach-queue.md): A2 (sending), C8 and C9 (drop proposed).
+
 Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
 | 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. A USPTO search on "Tallybin" (Classes 9 and 42) is still worth five minutes. | 5 min |
-| 3 | Phase 2 (a build session): landing page from `gebs2180/app-template` and an outreach list of 30 to 40 organizers. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
+| 3 | ~~Phase 2 (a build session): landing page from `gebs2180/app-template` and an outreach list of 30 to 40 organizers. Zach creates the repo and deploys.~~ Done: page live since 2026-12-09, list in this folder. | |
 | 4 | Approve the list (strike or add) and the note text. Pick who sends and the postal address. | 30 min |
 | 5 | Send the first batch, or approve an agent's first five before they go. | 1 hour by hand, or 15 min to approve |
 | 6 | Read replies as they come. Answer questions himself. | 10 min a day for about 2 weeks |

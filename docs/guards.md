@@ -2,14 +2,15 @@
 
 Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check and critic calibration added
 the same day. None changes a repository or a setting; the only file any of them writes is the calibration batch, in a
-folder outside `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in every
-app's CI (`scripts/check-banned-terms.mjs` there).
+folder outside `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
+(`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Tallybin were copied, so
+neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the template since then do.
 
 | Guard | Command | When |
 |---|---|---|
 | Template drift report | `node scripts/template-drift.mjs` | Before porting a fix between apps, and weekly |
 | Repository settings check | `node scripts/check-repo.mjs <repo>` | Right after Zach creates a repo, and after he changes its settings |
-| Home-folder commit guard | `.githooks/pre-commit` | On every commit, once turned on |
+| Home-folder commit guard | `.githooks/pre-commit` | On every commit, in a clone where it is turned on (on in `autonomy`) |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Before and after every change to a scout or critic prompt |
 
@@ -98,12 +99,14 @@ top level is the home folder is a different repository, with its own empty hooks
 catches the mistake only in a clone that someone set up, which is exactly where the mistake can't happen. On
 2026-12-08 `C:\Users\chief\.git` is an empty folder, which git doesn't treat as a repository.
 
-Proposed instead, both Zach's call:
+Two further steps were proposed, both Zach's:
 
-1. Set the user environment variable `GIT_CEILING_DIRECTORIES` to `C:\Users\chief`. Git then never walks up into the
-   home folder looking for a repository, so a command run in a project folder that isn't a repo fails with "not a git
-   repository" instead of finding a home-folder repo. A command run in the home folder itself still finds one.
-2. Delete the empty `C:\Users\chief\.git` folder, so an old leftover can't be mistaken for a repository later.
+1. **Done:** the user environment variable `GIT_CEILING_DIRECTORIES` is set to `C:\Users\chief`. Git then never walks
+   up into the home folder looking for a repository, so a command run in a project folder that isn't a repo fails with
+   "not a git repository" instead of finding a home-folder repo. A command run in the home folder itself still finds
+   one.
+2. **Open** ([queue](zach-queue.md) B7): delete the empty `C:\Users\chief\.git` folder, so an old leftover can't be
+   mistaken for a repository later.
 
 A global `core.hooksPath` pointing at this hook would cover the home folder too, but it would replace every other
 repo's own hooks (Rawmark's and Combpatible's included), so it isn't proposed.
@@ -156,9 +159,9 @@ or not, with the base.
   search" note, the other drop reasons) aren't checked (Zach, 2026-12-08).
 
 Exit 0 when everything passes, 1 with a list of problems per file, 2 on a bad option or a git error. CI's `briefs`
-job runs it, and its tests (`scripts/check-briefs.test.mjs`, `scripts/agent-text.test.mjs`), on every PR. Whether
-`briefs` becomes a required check is a ruleset setting, so Zach's call. How the agents' run workflow uses it is in
-`agents/README.md`, item 8.
+job runs it, and its tests (`scripts/check-briefs.test.mjs`, `scripts/agent-text.test.mjs`), on every PR, and
+`main`'s ruleset requires it. How the agents' run workflow uses it is in `agents/README.md`, "How the workflow runs a
+session".
 
 ## Critic calibration
 

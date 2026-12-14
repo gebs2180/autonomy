@@ -154,7 +154,7 @@ proofs were unread, so the proof evidence leans on sign and print forums.
 
 ## 6. Reddit, hand-run pass (2026-12-07)
 
-Part of the Reddit experiment (`docs/research/reddit-experiment-2026-12.md`). Claude's browsers block reddit.com, so
+Part of the Reddit experiment (`docs/archive/reddit-experiment-2026-12.md`). Claude's browsers block reddit.com, so
 Zach read three r/SCREENPRINTING threads himself and pasted them in; the main session scored them. Usernames aren't
 recorded. One thread's URL was kept; the other two were pasted as text only.
 

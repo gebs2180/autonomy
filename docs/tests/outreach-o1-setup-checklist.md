@@ -1,5 +1,9 @@
 # Outreach O1: setup checklist for Zach
 
+> **On hold (2026-12-14) until Zach decides the outreach route** ([queue](../zach-queue.md) D2). The outreach review
+> found that Resend's terms ban cold outreach, and steps 1, 6, 9 and 10 send through Resend. The only step that is safe
+> to do now is step 8, the virtual postal mailbox (queue A1). This checklist is rewritten once after that decision.
+
 Prepared 2026-12-10 by a build session for stage O1 of the [outreach autonomy plan](../outreach-autonomy.md). Every
 step that creates an account, a key, a DNS record or a Worker, or costs money, is Zach's. Sessions wrote the code and
 these steps and created nothing outside `gebs2180/autonomy`.

@@ -1,8 +1,8 @@
 # Scout brief format
 
 Each scout files one brief per idea. The critic ranks the briefs, I pick which ideas get a landing-page test, and the test's
-results are written back into the brief. Gate 1 asks whether the critic's picks match real signups, so every brief
-records a prediction before the test and the result after it.
+results are written back into the brief. Gate 1 asks whether the critic's picks match each test's own success
+measure (Zach, 2026-12-06), so every brief records a prediction before the test and the result after it.
 
 Briefs live in `briefs/` as `YYYY-MM-DD-<slug>.md`, one file per idea. A scout never edits another scout's brief. The
 critic adds only its own section, and the results section is filled in after the test.
@@ -24,7 +24,7 @@ critic adds only its own section, and the results section is filled in after the
   API. Until the lab has API access, scouts don't read Reddit and never work around the block: no old.reddit.com, no
   `.json` URLs, no mirrors, front-ends or search-engine caches. Say in the brief that Reddit wasn't read. The
   required New entrants block covers part of what Reddit showed in the December 2026 test
-  (`docs/research/reddit-experiment-2026-12.md`). Before a niche is picked, Zach skims its Reddit threads by hand.
+  (`docs/archive/reddit-experiment-2026-12.md`). Before a niche is picked, Zach skims its Reddit threads by hand.
 - Any other site that refuses automated reading: list it as "found, not read" and don't cite it.
 
 ## Template

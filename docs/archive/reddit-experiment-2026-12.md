@@ -1,5 +1,8 @@
 # Reddit experiment, December 2026: cut short at 1 of 4
 
+> **Archived 2026-12-14** (moved from `docs/research/`): closed by Zach's 2026-12-07 decision. The API application it
+> led to is queue F1.
+
 **Result: cut short at 1 of 4 niches, by hand. Zach judged Reddit valuable on the screen-printer evidence (Zach,
 2026-12-07).** Claude's browsers block reddit.com, so no session could run the design below. Zach then read threads
 himself and pasted them into the main session, which scored them against the pass mark. Screen printers met the mark;
