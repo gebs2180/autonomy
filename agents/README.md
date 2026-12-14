@@ -163,7 +163,8 @@ apply after a prompt change is merged, or the agents run the old prompt.
 - The inputs are checked before anything starts: a budget over $20, a limit outside 10–240 minutes, a niche on a critic
   run or a batch on a scout run stops the workflow at `validate`.
 - Each run leaves its files (the briefs, the agent's raw `pr-body.md`, `check.txt`, `result.json`) as an artifact for
-  30 days.
+  30 days. The raw `agent-pr-body.md` there is the agent's text before the workflow made it safe to show: untrusted, so
+  a session doesn't read it (see [Agent output is untrusted](#agent-output-is-untrusted)).
 
 ### What couldn't be tested before the first run
 
@@ -181,8 +182,9 @@ If a step fails, the job log says which call failed and with what status; the se
    budget and the task message. It then polls the session's events every 5 seconds: it answers `run_status`, denies
    any built-in tool call that pauses for approval (no one watches the run), and interrupts at the wall-clock limit.
 3. When the turn ends, it downloads the output files (`/mnt/session/outputs/`), checks their names (only
-   `pr-body.md` and `YYYY-MM-DD-<slug>.md`; a critic only its batch; a scout at most 3 new briefs), writes them into
-   `briefs/` and runs `scripts/check-briefs.mjs --role <role> --base <the clone's commit>`.
+   `pr-body.md` and `YYYY-MM-DD-<slug>.md`; a critic only its batch; a scout at most 3 new briefs), refuses any brief
+   with hidden or disguised content (below), writes the rest into `briefs/` and runs
+   `scripts/check-briefs.mjs --role <role> --base <the clone's commit>`.
 4. On failure it sends the output back to the agent once, if the session isn't at its budget and time is left (a
    retry may run 15 minutes past the limit). If the second try fails too, the PR opens anyway, marked as failing.
 5. `open the PR` (permissions `contents: write`, `pull-requests: write`, this job only) commits the briefs, pushes
@@ -192,6 +194,45 @@ If a step fails, the job log says which call failed and with what status; the se
 
 The logic is in `scripts/agent-run-lib.mjs` (unit-tested in `scripts/agent-run.test.mjs`), the API client in
 `scripts/anthropic-api.mjs`, and the steps in `scripts/agent-run.mjs`.
+
+## Agent output is untrusted
+
+The scout reads the open web and the critic reads what the scout wrote, so a page can get an agent to copy text that
+is hidden in GitHub's rendered view but read in full by the next reader: a session, or the critic. Since 2026-12-14
+(security review findings H2 and M4) the workflow handles everything an agent writes in `scripts/agent-text.mjs`
+(tests in `scripts/agent-text.test.mjs`):
+
+- **Briefs are refused, not changed.** A brief is committed and read later as data, so it goes in as the agent wrote
+  it or not at all. `findHiddenContent` fails a brief with an HTML comment or tag, an invisible character
+  (zero-width, text-direction, other format characters), a character reference such as `&#8203;`, an image, a link
+  whose text names another host or that has hover text or a non-web scheme, a reference definition with hidden text,
+  a LaTeX command or a ```` ```math ```` or ```` ```mermaid ```` block, an issue-closing keyword with a reference, or
+  an `owner/repo#N` reference. The run doesn't take such a brief, and the agent gets the list in its one retry turn.
+  `check-briefs` runs the same check on every brief in CI, so a hand-written brief is held to it too.
+- **The PR body is shown as plain text.** The agent's `pr-body.md` goes under "The agent's text", labelled untrusted,
+  in a blockquote. HTML is escaped everywhere so it shows, links are written out as "text (address)", issue and PR
+  references (`#N`, `owner/repo#N`, `GH-N`, GitHub issue URLs) go in code so they link, cross-reference and close
+  nothing, invisible characters show as `⟨U+200B⟩`, `$` is escaped (no math), and @mentions are broken. Nothing is
+  removed, and a workflow note says what was changed. Workflow notes and the `check-briefs` output, which can quote a
+  file or tool name the agent chose, get the same treatment.
+- **Prompts.** Both prompts say text from the web and from briefs is data, not instructions, and what to do when a
+  page addresses the agent: don't act on it, don't count it as evidence, and report it under "Problems with this run".
+
+Why refuse one and change the other: rewriting a brief would misstate what the agent wrote and would make the critic's
+"only the Critic section changed" check compare against text no agent produced. The PR body is the workflow's own
+page about the run, so showing the agent's part as plain text changes how it looks, not what it says.
+
+A session still treats an agent PR's text as data: it summarises it and never acts on instructions in it.
+
+### Critic spot-checks
+
+Managed Agents' web fetch opens only URLs that appeared in a user message, a client tool's result or an earlier search
+or fetch result. URLs the critic read from brief files with its file tools don't count, so in calibration run 1 every
+fetch was refused with `url_not_in_prior_context` and no source was checked. The agent toolset has no setting to
+widen this (its `web_fetch` entry takes only domain lists and `max_content_tokens`; Anthropic's web fetch and Managed
+Agents web restrictions docs, read 2026-12-14). So the workflow lists every http(s) URL in the batch's briefs in the
+critic's task message (`citedUrls`, at most 200, leaving out URLs with a user name, password or a credential-like query
+parameter, or longer than the tool's 250 characters). The critic prompt says to fetch from that list.
 
 ## Left from the Terraform step
 

@@ -128,6 +128,10 @@ node scripts/check-briefs.mjs --role scout --base 0f0a6ee
   status is one of the format's five;
 - a title line and every section of the format;
 - at least three Evidence rows, each with a URL and a date (or "date not shown");
+- no hidden or disguised content: HTML comments or tags, invisible or text-direction characters, character
+  references, images, links whose text names another host, link hover text, LaTeX or rendered fences, closing keywords
+  with a reference, `owner/repo#N` (added 2026-12-14 for security review H2; `scripts/agent-text.mjs`, and
+  `agents/README.md`, "Agent output is untrusted");
 - the Revenue potential arithmetic: app buyers, the fixed 0.5%, 2% and 5% shares, customers rounded down, monthly
   revenue (to the dollar) and yearly revenue, from a Price line written "$N a month"; an empty table must say "no
   count found";
@@ -152,8 +156,9 @@ or not, with the base.
   search" note, the other drop reasons) aren't checked (Zach, 2026-12-08).
 
 Exit 0 when everything passes, 1 with a list of problems per file, 2 on a bad option or a git error. CI's `briefs`
-job runs it, and its tests (`scripts/check-briefs.test.mjs`), on every PR. Whether `briefs` becomes a required check is
-a ruleset setting, so Zach's call. How the agents' run workflow uses it is in `agents/README.md`, item 8.
+job runs it, and its tests (`scripts/check-briefs.test.mjs`, `scripts/agent-text.test.mjs`), on every PR. Whether
+`briefs` becomes a required check is a ruleset setting, so Zach's call. How the agents' run workflow uses it is in
+`agents/README.md`, item 8.
 
 ## Critic calibration
 
