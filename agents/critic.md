@@ -224,7 +224,14 @@ the mean of critic minus Zach for evidence / willingness to pay / ease / risk (p
 
 | Date | Change | Verdicts match | Pairs in order | Bias | Spend |
 |---|---|---|---|---|---|
-| | No runs yet. | | | | |
+| 2026-12-14 | Calibration run cal1 (critic pilot, no prompt change) | 3 of 4 | 5 of 5 | -0.25 / 0.00 / -1.00 / -1.50 | $0.87 |
+
+**cal1 notes (2026-12-14).** The first real run: workflow sign-in, session, `run_status`, `check-briefs` (passed, no
+retry) and the calibration report all worked; 3.3 minutes, $0.87 of the $5 cap ([run](https://github.com/gebs2180/autonomy/actions/runs/49200162797)).
+The one verdict that differs is Counterlot: Zach test, critic hold (5 / 4 / 7 / 6). The critic is harsher on risk
+(mean -1.5) and ease (-1.0); with four briefs that's a direction, not a finding. Blind scores of the live tests for
+Gate 1: Counterlot hold (above); Tallybin 4 / 3 / 6 / 6, rank 2 of 5, hold (evidence plus willingness to pay is 7,
+under the bar of 8). Both are live tests, so their outreach results judge the critic at Gate 1.
 
 **Blind run, 2026-12-06,** on the three `2026-12-06-*` briefs. Zach and the critic each scored without seeing the
 other's scores. Scores are evidence / willingness to pay / ease / risk.
