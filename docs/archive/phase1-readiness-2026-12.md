@@ -1,5 +1,9 @@
 # Phase 1 readiness: what stands between today and the first scout and critic run
 
+> **Archived 2026-12-14** (moved from `docs/`): decided Dec 10, built Dec 10, piloted Dec 14 (`cal1`, scout `pilot1` and
+> `pilot2`). Its checklist steps 6 and 7 are [queue](../zach-queue.md) items E2 and E5, both proposed for dropping;
+> steps 8–10 follow from them and from Gate 1 (D3).
+
 Written 2026-12-09 for Zach, at the Autonomy main session's request, so the blockers can be cleared in one sitting.
 **Decided 2026-12-10 (Zach):** the three recommendations below, the workspace limits kept through the pilots, and
 Tallybin added to the calibration batch; see `docs/decisions.md`. The Actions PR setting is on. Nothing is applied yet.

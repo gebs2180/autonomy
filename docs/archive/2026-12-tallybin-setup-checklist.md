@@ -1,7 +1,11 @@
 # Tallybin: setup checklist for Zach
 
+> **Archived 2026-12-14** (moved from `docs/tests/`): every step done and the page live since 2026-12-09, except the
+> USPTO search (queue C9). "What is ready" describes a local-only copy that no longer exists.
+
 Prepared 2026-12-07 for the organizer test
-([plan](2026-12-organizer-ledger-test-plan.md), [list](2026-12-organizer-outreach-list-ohio.md)). Every step below
+([plan](../tests/2026-12-organizer-ledger-test-plan.md),
+[list](../tests/2026-12-organizer-outreach-list-ohio.md)). Every step below
 that creates or changes a repository, Cloudflare, a domain or email is Zach's. Sessions prepared the code and these
 steps, and created nothing outside `gebs2180/autonomy`.
 

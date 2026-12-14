@@ -1,0 +1,14 @@
+# Archive
+
+Docs whose work is finished: executed, decided or closed. Each starts with a line saying why and when it was archived.
+They are kept as the record; nothing here is current guidance. What is still open from any of them is in
+[Zach's queue](../zach-queue.md).
+
+| Doc | Archived | Why |
+|---|---|---|
+| [Phase 1 readiness memo](phase1-readiness-2026-12.md) | 2026-12-14 | Decided and built Dec 10, piloted Dec 14 |
+| [Plan: Gate 0 checklist, Day 1 steps, setup questions](2026-12-plan-gate0-and-day1.md) | 2026-12-14 | Every box ticked; Gate 0 passed Dec 6 |
+| [Tallybin setup checklist](2026-12-tallybin-setup-checklist.md) | 2026-12-14 | Done; page live since Dec 9 |
+| [Harness review](harness-review-2026-12.md) | 2026-12-14 | Changes 1–5 approved and applied Dec 8 |
+| [Prompt audit](prompt-audit-2026-12-08.md) | 2026-12-14 | Findings approved and applied Dec 8 |
+| [Reddit experiment](reddit-experiment-2026-12.md) | 2026-12-14 | Closed by Zach's Dec 7 decision |

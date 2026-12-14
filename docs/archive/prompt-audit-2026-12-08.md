@@ -1,5 +1,8 @@
 # Prompt audit, 2026-12-08
 
+> **Archived 2026-12-14** (moved from `docs/research/`): findings approved and applied on 2026-12-08
+> (`docs/decisions.md`).
+
 Harness review change 5, approved by Zach on 2026-12-08. **This is a report only.** It changes no prompt, no
 CLAUDE.md, no setting and no hook. Applying any finding is Zach's call, and every change to `agents/scout.md` or
 `agents/critic.md` needs a calibration run before and after it (`agents/critic.md`, "Calibration").

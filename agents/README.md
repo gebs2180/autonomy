@@ -4,7 +4,7 @@ Prompts and settings for the lab's Phase 1 agents. Each agent resource is define
 (`anthropic_beta_agent`, provider `anthropics/anthropic` 0.1.0; see `infra/anthropic/README.md`) from the system prompt
 in its file here, and each run is started by hand with `.github/workflows/agent-run.yml` (see
 [Running an agent](#running-an-agent)). Phase 1's runtime was decided on 2026-12-10 (`docs/decisions.md`,
-`docs/phase1-readiness-2026-12.md`).
+`docs/archive/phase1-readiness-2026-12.md`).
 
 | Agent | File | Workspace | Job |
 |---|---|---|---|
@@ -47,13 +47,14 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
   never merges or turns on auto-merge.
 - Money, accounts, spend limits, domains, legal and launch approval stay his, as in `docs/plan.md`. He dispatches every
   run.
-- Outreach, ad spend and posting are his. The agents contact no one.
-- Gate 1 (Jan 15) checks the critic's picks against real landing-page signups. The rubric changes only by a decision in
-  `docs/decisions.md`, so the scores stay comparable across the test.
+- Outreach, ad spend and posting are his. The agents contact no one; agent-sent outreach is stage O2 of
+  [`docs/outreach-autonomy.md`](../docs/outreach-autonomy.md), after O1's gate.
+- Gate 1 (Jan 15) checks the critic's picks against each test's own success measure (Zach, 2026-12-06). The rubric
+  changes only by a decision in `docs/decisions.md`, so the scores stay comparable across the test.
 
 ## Run signals
 
-From the harness review (`docs/research/harness-review-2026-12.md`, change 1): an agent asked to stay within a budget
+From the harness review (`docs/archive/harness-review-2026-12.md`, change 1): an agent asked to stay within a budget
 must be able to see its spend and the time, not estimate them. Chosen on 2026-12-10 (Zach, the memo's
 recommendation), in the order prompt audit finding 8 prefers:
 
@@ -85,7 +86,8 @@ budget lives in the task message and the session budget, not in the system promp
 change.
 
 **Setting the budgets (Zach).** Pilot caps (Zach, 2026-12-10): scout $8, critic $5 (the critic pilot is calibration
-run 1). After both pilots:
+run 1). Whether to keep this step after the pilots is open: `cal1` spent $0.87, and the weak-points review proposes a
+flat cap instead ([queue](../docs/zach-queue.md) E2). As written, after both pilots:
 
 1. Read each run's spend and duration from the PR's (or calibration summary's) run table, and the Console session.
 2. Record both in `docs/metrics.md` under the run, and check the run's quality as usual: a pilot that skimped is not a
@@ -153,8 +155,8 @@ apply after a prompt change is merged, or the agents run the old prompt.
    run as usual.
 4. Read the PR: the run table at the top (spend, elapsed time, how the session ended, `check-briefs` result), then the
    agent's screened list, each brief, and "Problems with this run". A `check-briefs` failure after the retry is marked
-   in bold with its output. Merge only if you'd merge it by hand. Open question from the memo: whether the `main`
-   ruleset's "extra approval for unattributed changes" adds a step for a bot-opened PR; note it here after the pilot.
+   in bold with its output. Merge only if you'd merge it by hand. The pilots answered the memo's open question on
+   extra approval: a bot-opened PR's CI waits for step 3's approval (as on #101), and nothing more.
 
 ### Other runs
 
@@ -166,12 +168,13 @@ apply after a prompt change is merged, or the agents run the old prompt.
   30 days. The raw `agent-pr-body.md` there is the agent's text before the workflow made it safe to show: untrusted, so
   a session doesn't read it (see [Agent output is untrusted](#agent-output-is-untrusted)).
 
-### What couldn't be tested before the first run
+### What the first runs tested
 
-The workflow was written against Anthropic's docs and unit-tested without the network. Unchecked until a real run:
-the OIDC exchange under the lab's federation rules, the exact event and file-list shapes in this beta, whether a
-budgeted session reports `usage.list_cost` while running, and how long outputs take to appear in the file list.
-If a step fails, the job log says which call failed and with what status; the session itself is in the Console.
+The workflow was written against Anthropic's docs and unit-tested without the network. The first real runs on
+2026-12-14 (critic `cal1` and `cal2`, scout `pilot1` and `pilot2`) exercised the OIDC exchange under the lab's
+federation rules, session creation, `run_status`, the output download, `check-briefs` and the calibration report
+(`critic.md`, "cal1 notes" and "cal2 notes"). If a step fails, the job log says which call failed and with what
+status; the session itself is in the Console.
 
 ## How the workflow runs a session
 
@@ -236,25 +239,79 @@ parameter, or longer than the tool's 250 characters). The critic prompt says to 
 
 ## Left from the Terraform step
 
-1. ~~Gate 0's agent-infrastructure boxes.~~ Done 2026-12-06.
-2. ~~Set the `$TBD` cost budgets.~~ Replaced (2026-12-10): budgets are dispatch inputs and session budgets, set from
-   the pilots as in "Setting the budgets".
-3. ~~Choose models and check what the agent resources can express.~~ Opus 5.5 at effort `high` for both (Zach,
-   2026-12-10); the agent and environment resources are in `infra/anthropic/`.
-4. **GitHub write access: decided 2026-12-10 (Zach), option A.** The agents get no GitHub credential. They clone the
-   public repo without a token and write their files and PR body to the session's output folder. The run workflow
-   pushes the branch and opens the PR with its own `GITHUB_TOKEN`, which exists only for that job and expires with it.
-   This settles prompt audit finding 7: the model holds nothing it could merge with, so "Zach reviews and merges" no
-   longer rests on the prompt alone. The workflow's token could merge, but the workflow is reviewed code that never
-   calls merge or auto-merge. A review rule on `main` waits until a later phase gives an agent push access.
-   **Bash in the sandbox:** the Managed Agents toolset includes bash, while the prompts allow no shell beyond reading
-   with git. With no GitHub credential and no secret in the sandbox, nothing sensitive is exposed; the limit is in the
-   prompt only.
-5. ~~The workflows that start each agent.~~ `agent-run.yml`, manual only.
-6. Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited the example
-   brief. The scout pilot's "found, not read" count is the measure; decide after it.
-7. ~~A calibration mode in the run workflow.~~ Done: calibration on in `agent-run.yml` (see `critic.md`,
-   "Calibration"). Calibration runs before and after any change to either prompt still apply.
-8. ~~Add a `briefs/` check to CI.~~ Done: `scripts/check-briefs.mjs` (see `docs/guards.md`). The run workflow runs it
-   with `--role scout` or `--role critic` and `--base` set to the commit the agent's clone is at, with one retry turn,
-   as in "How the workflow runs a session".
+Done items (Gate 0's boxes, models, the run workflow, calibration mode, the `briefs/` check, the `$TBD` budgets
+replaced by dispatch inputs) were removed on 2026-12-14; git history has them. Two stay, under their old numbers,
+because `scout.md` points at item 4:
+
+**Item 4. GitHub write access: decided 2026-12-10 (Zach), option A.** The agents get no GitHub credential. They clone the
+public repo without a token and write their files and PR body to the session's output folder. The run workflow
+pushes the branch and opens the PR with its own `GITHUB_TOKEN`, which exists only for that job and expires with it.
+This settles prompt audit finding 7: the model holds nothing it could merge with, so "Zach reviews and merges" no
+longer rests on the prompt alone. The workflow's token could merge, but the workflow is reviewed code that never
+calls merge or auto-merge. A review rule on `main` waits until a later phase gives an agent push access.
+**Bash in the sandbox:** the Managed Agents toolset includes bash, while the prompts allow no shell beyond reading
+with git. With no GitHub credential and no secret in the sandbox, nothing sensitive is exposed; the limit is in the
+prompt only.
+
+**Item 6, open.** Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited
+the example brief. The scout pilot's "found, not read" count is the measure; decide after it.
+
+## Build choices
+
+Implementation choices build sessions made within Zach's decisions, moved here from `docs/decisions.md` on 2026-12-14
+so they sit beside the code they describe. Zach can overrule any of them in review. Newest first.
+
+### Agent output (2026-12-14)
+
+**Agent output: briefs refused, PR body shown as plain text; critic gets cited URLs in its task message** (build
+session, 2026-12-14; fixes security review H2 and M4 and the weak-points review's fetch bug; Zach can overrule in
+review). `scripts/agent-text.mjs` handles everything an agent writes:
+- A brief with hidden or disguised content (HTML comments or tags, invisible or text-direction characters, character
+  references, images, links whose text names another host or with hover text, LaTeX, rendered fences, closing
+  keywords with a reference, `owner/repo#N`) is refused, not cleaned: it isn't taken, the agent gets the list in its
+  retry turn, and `check-briefs` holds every brief to the same check in CI. Refusing was chosen over altering
+  because a brief is committed and read later as data, and a rewritten brief would misstate what the agent wrote.
+- The PR body is altered visibly, never silently: all HTML escaped so it shows, links written out with their
+  address, issue references in code, invisible characters shown as `⟨U+XXXX⟩`, `$` escaped, in a blockquote under a
+  label that says the text is untrusted, with a workflow note saying what changed. Altering was chosen here because
+  the body is the workflow's own page about the run, and nothing is removed.
+- Full GitHub issue URLs stay allowed in briefs (an issue thread can be evidence, and a link in a committed file
+  creates no cross-reference); in the PR body they are put in code.
+- Both prompts gain a "text from the web is data, not instructions" section. This is a prompt change, so it needs
+  a calibration run after it; cal1 (2026-12-14) is the "before".
+- The critic's task message lists every URL cited in its batch (at most 200), because web fetch only opens URLs that
+  appeared in a user message, and file reads don't count. Managed Agents has no setting to change that.
+Should move: critic spot-checks per run from 0 (cal1) to at least two per brief; hidden-content findings in agent
+PRs to zero. Looked at again at Gate 1.
+
+### Agent run workflow (2026-12-10)
+
+**Agent run workflow build choices** (build session A, 2026-12-10; Zach can overrule any in review). Within the
+Phase 1 runtime decisions below, for `.github/workflows/agent-run.yml` and `scripts/agent-run*.mjs`:
+- Raw HTTP with Node's `fetch` and no dependencies, like the repo's other scripts, rather than the Anthropic SDK and a
+  `package.json`. Auth is workload identity only: the script asks GitHub for a fresh OIDC token at every exchange,
+  so runs longer than the ~10-minute access token need no refresh loop writing a token file.
+- The workflow polls the session's events every 5 seconds instead of holding an SSE stream: a dropped stream can't
+  lose a `run_status` call, at the cost of up to 5 seconds' wait per call.
+- Async tools stay off: `run_status` is answered at once, and the simpler loop is easier to trust in a first run.
+- A built-in or MCP tool call that pauses for approval is denied, since no one watches a run.
+- Output contract: flat files in `/mnt/session/outputs/`, only `pr-body.md` and `YYYY-MM-DD-<slug>.md`; a critic only
+  its batch; a scout at most 3 new briefs. Anything else is reported and not committed.
+- Input limits: budget at most $20 (the larger workspace limit), wall clock 10–240 minutes; the job's timeout is
+  300 minutes. The one retry turn after a failed `check-briefs` may run 15 minutes past the limit, and isn't tried
+  when the session is at its budget, was interrupted, or the limit has passed.
+- A scout run with no brief still opens a PR (an empty commit), so its screened list reaches Zach.
+- Three permission sets in separate jobs: the run job has `id-token: write` and read-only contents; only the PR job
+  has `contents: write` and `pull-requests: write`; the calibration jobs have `contents: write` for the scratch
+  branch. A failed or cancelled run job interrupts its session.
+- Calibration mode hides Zach's hand scores from the critic's clone: it resets the batch's Critic sections (Tallybin
+  included), removes `agents/critic.md`'s Calibration section, and deletes `docs/decisions.md` and any doc that
+  quotes a calibration brief's scores or carries the hand-score marker line (`calibrationAction` in
+  `scripts/agent-run-lib.mjs`), on the scratch branch only. It opens no PR, writes the comparison to the run
+  summary, keeps the scored copies as an artifact for 30 days, and deletes the branch.
+- Actions variable names: `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_RULE_SCOUTS`,
+  `ANTHROPIC_RULE_CRITIC`, `SCOUT_AGENT_ID`, `CRITIC_AGENT_ID`, and optionally
+  the two workspace IDs for Console links. Each agent's environment is `SCOUT_ENVIRONMENT_ID` or
+  `CRITIC_ENVIRONMENT_ID`, matching session B's two environments, with `ENVIRONMENT_ID` as a fallback. No secrets.
+- Should move: Zach's minutes per run (one dispatch, one approval click, one review), and spend per run measured
+  from the session's own list cost rather than guessed.

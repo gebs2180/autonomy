@@ -15,6 +15,9 @@ postal address.
 
 ## For Zach to decide before sending
 
+Tracked in [Zach's queue](../zach-queue.md): the postal address is A1; items 2–5 are C8, superseded if the notes are
+rewritten (D1, D2).
+
 1. **Postal address.** None of the six drafts has one yet. The plan requires it (CAN-SPAM). Add it under the
    signature.
 2. **"in Columbus" in the sender line.** The drafts say "building a small tool for professional organizers in

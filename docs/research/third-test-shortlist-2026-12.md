@@ -4,6 +4,9 @@ Deep checks run 2026-12-09 on the next tier of sourced niches, in the format of 
 professional organizers, landscapers). Each check is a `## Deep check (2026-12-09)` section in the niche's own file.
 This file ranks the five and recommends one. Zach picks; this is advice.
 
+**Status (2026-12-14):** Zach chose pet sitters on 2026-12-10 (`docs/decisions.md`). The tent-rental fallback check
+is proposed for dropping ([queue](../zach-queue.md) F3).
+
 ## How the five were picked
 
 Every niche file in `docs/research/niches/` without a deep check, ranked by its sourced total:

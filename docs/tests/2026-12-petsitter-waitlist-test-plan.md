@@ -1,6 +1,10 @@
 # Pet-sitter holiday waitlist demand test: outreach plan
 
-Draft for Zach, 2026-12-09. **Not chosen.** Zach hasn't picked this as the third test. This plan, the
+**Status (2026-12-14): chosen.** Zach made this the first O1 test, sending from Jan 5, on 2026-12-10
+(`docs/decisions.md`, outreach autonomy plan). Under O1 an agent drafts the notes and Zach sends them; the
+prediction, pass mark, name and list below are still his to set ([queue](../zach-queue.md) C3–C6).
+
+Draft for Zach, 2026-12-09. This plan, the
 [brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), the
 [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the
 [mockup](assets/2026-12-petsitter-app-mockup.html) exist so that, if he says yes, notes can go out while sitters are
@@ -315,13 +319,13 @@ Store and Google Play by name.
 
 ## Decisions for Zach
 
-In the order they block the launch:
+Tracked in [Zach's queue](../zach-queue.md) (C1–C7); this list keeps the detail. In the order they block the launch:
 
-1. **Run this as the third test, or not.** Tent rentals is the fallback (see the shortlist).
+1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
 2. **Prediction and pass mark:** keep the proposals above, or change them, before any note is sent.
 3. **Name:** one of the ideas above or his own, after a USPTO search.
-4. **Send window:** aim for Dec 10–18 (needs a go-ahead by about Dec 11), or wait and send from Jan 5 with the
-   look-back question.
+4. ~~**Send window:** aim for Dec 10–18 (needs a go-ahead by about Dec 11), or wait and send from Jan 5 with the
+   look-back question.~~ Jan 5: the December window has passed.
 5. **The list:** strike or add rows; several are booking forms or old sites.
 6. **Naming rival tools on the page** (Time To Pet, Precise Petcare): keep, or say "your booking tool" only.
 7. **Who sends** and the postal address, as for Tallybin.
@@ -340,7 +344,7 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | Decide whether this is the third test. | 10 min |
+| 1 | ~~Decide whether this is the third test.~~ Done 2026-12-10. | |
 | 2 | Set the prediction and pass mark. Pick a name and run the USPTO search. | 20 min |
 | 3 | A build session makes the landing page from `gebs2180/app-template`, as for Tallybin. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | Approve the list and the note text. Pick who sends and the postal address. | 30 min |

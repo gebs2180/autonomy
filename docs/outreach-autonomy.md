@@ -24,7 +24,7 @@ limits Zach sets".
 
 1. **Limits live in code, not in the prompt.** The agent never holds a sending key. It calls a `send_outreach` tool,
    and the tool checks the envelope (below) and refuses anything outside it. Same pattern as `run_status` in
-   `phase1-readiness-2026-12.md`.
+   `archive/phase1-readiness-2026-12.md`.
 2. **Zach approves the envelope, not each email.** Per test he approves the template, the list rules and the caps.
    Inside that, the agent acts.
 3. **Each stage is earned.** A stage starts only after the previous one's gate passes, with a `decisions.md` entry.

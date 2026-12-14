@@ -2,6 +2,7 @@
 
 Draft for Zach to check and submit himself (decided 2026-12-07; see `docs/decisions.md`). Nothing here has been sent.
 The account, the terms and any contract are Zach's.
+**Status (2026-12-14):** proposed for dropping, waiting on Zach's OK ([queue](../zach-queue.md) F1).
 
 ## Before applying
 
@@ -45,5 +46,5 @@ content, no posting, voting or messaging through the API, no advertising targeti
 ## After a reply
 
 - Approved: record the terms in `docs/decisions.md`, keep the credentials out of every session (Zach adds them as a
-  secret himself), and run the experiment design in `docs/research/reddit-experiment-2026-12.md` through the API.
+  secret himself), and run the experiment design in `docs/archive/reddit-experiment-2026-12.md` through the API.
 - Refused or priced too high: scouts keep the New entrants block, and Zach's hand skim at the niche pick stays.

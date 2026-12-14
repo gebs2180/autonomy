@@ -21,7 +21,8 @@ is counted was decided by Zach on 2026-12-04 (see `decisions.md`).
 | Brief | Stage | Cost (USD) | My hours | Build decided | Live | Days to live | Revenue | Deploys | Manual fixes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [card-shop-release-drawings](../briefs/2026-12-04-card-shop-release-drawings.md) (Counterlot) | testing (outreach sent 2026-12-07: 10 shops by email; follow-ups due 2026-12-14) | 0 | | 2026-12-06 | 2026-12-06 | 0 | none | | |
-| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Tallybin) | brief (prediction and pass mark set 2026-12-07; landing page and list in preparation) | 0 | | | | | | | |
+| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Tallybin) | brief (prediction and pass mark set 2026-12-07; landing page live at `tallybin.autoshed.app` since 2026-12-09; no note sent yet) | 0 | | | | | | | |
+| [petsitter-holiday-waitlist](../briefs/2026-12-09-petsitter-holiday-waitlist.md) | brief (first O1 test, sends from 2027-01-05 at the earliest; prediction, pass mark and name awaiting Zach) | 0 | | | | | | | |
 
 Stages: `brief` → `testing` (landing page) → `building` → `live` → `retired`. A retired app keeps its row.
 

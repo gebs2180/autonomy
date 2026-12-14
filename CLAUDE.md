@@ -17,8 +17,9 @@ research session brief starts from `docs/templates/session-brief.md`.
 - No long-lived keys for CI: use workload identity.
 - App stack: React Router v8 on Cloudflare Workers, shadcn/ui + Tailwind, D1 through Drizzle, Better Auth in the app,
   Stripe test mode. Use `npm.cmd` and `npx.cmd wrangler` on this computer.
-- First niche is Pokémon collecting. Lab apps share no database, tenant or server with Rawmark, and use no Pokémon
-  names, logos or card art without passing the legal gate.
+- Pokémon collecting was the first niche; professional organizers and pet sitters are being tested now. Lab apps
+  share no database, tenant or server with Rawmark, and use no Pokémon names, logos or card art without passing the
+  legal gate.
 
 ## Known pitfalls
 

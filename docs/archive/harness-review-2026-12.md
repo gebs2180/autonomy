@@ -1,5 +1,8 @@
 # Harness review: "Unhobbling agent harnesses" against our workflow (2026-12)
 
+> **Archived 2026-12-14** (moved from `docs/research/`): changes 1–5 approved and applied on 2026-12-08
+> (`docs/decisions.md`).
+
 Asked for by Zach on 2026-12-08 through the Autonomy main session. Nothing here is applied: every change below is a
 proposal, and Zach picks which ones happen. No CLAUDE.md, agent prompt, setting or hook was edited for this report.
 
