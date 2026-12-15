@@ -12,6 +12,7 @@ Reviews aren't edited after they merge; what is still open from each is in [Zach
 | [Outreach effectiveness](2026-12-14-outreach-effectiveness.md), 2026-12-14 | The lab's outreach, as a cold-outreach specialist would review it | Not decided: D2. The O1 checklist is on hold for it. |
 | [Live-app operations](2026-12-14-live-app-ops.md), 2026-12-14 | Whether the lab can run apps real people depend on | Not decided: G1–G9, B5. |
 | [Cleanup](2026-12-14-cleanup.md), 2026-12-14 | Docs, process, code, CI, git and the list of asks | Docs items done by the 2026-12-14 docs cleanup (the queue page, stale lines, archive). Items 7 and 9 wait on Zach; the rest are in the queue or with other sessions. |
+| [AutopilotKit](2026-12-15-autopilotkit.md), 2026-12-15 | A similar product's public docs, for ideas to borrow | Not decided: G10. |
 
 A private security report (2026-12-14) sits outside the repo in `~/projects/autoshed-private`; its asks are B2 and
 B4 in the queue.
