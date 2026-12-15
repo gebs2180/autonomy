@@ -80,6 +80,7 @@ link.
 | G7 | Early access on `preview` or `production`. Asked three times since Dec 7; decide once, with D1. | Tallybin's first version | Operations review 4; app-first review 6; design review C8 |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
+| G10 | Which AutopilotKit pointers to adopt: tracked links and stop rules (with D2), one pause switch for agent runs, daily caps (with E2). The fix-run and merge-by-risk ideas are later phase. | The outreach funnel's attribution; a one-step stop | [AutopilotKit review](reviews/2026-12-15-autopilotkit.md) |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
