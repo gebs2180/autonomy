@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **One rules file for every coding tool: `AGENTS.md`** (Zach, 2026-12-15). Project rules move from `CLAUDE.md` to
+  `AGENTS.md`, which Codex reads directly; `CLAUDE.md` becomes `@AGENTS.md` plus anything only Claude Code needs.
+  Global rules: `~/.codex/AGENTS.md`, imported by `~/.claude/CLAUDE.md`. The app repos follow in their own PRs.
+
 - **Packaging the lab as a product: an open question, not now** (Zach, 2026-12-15). Revisit after Gate 1 passes once
   and each stage has run more than once without rescue. Until then, keep settings in config and the template and
   prompts apart from his own data. Details: `plan.md`, "Later: packaging the lab".
