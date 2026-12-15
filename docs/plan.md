@@ -44,6 +44,18 @@ The whole pipeline on one page, with each stage's gate, approver, check and metr
 Staged from "agents draft, I send" to "agents send within limits I set", with a gate at each step:
 [`outreach-autonomy.md`](outreach-autonomy.md). Approved 2026-12-10, without paid ads; O1 setup first.
 
+## Later: packaging the lab (open question)
+
+Whether to package the lab (scout, critic, demand tests and gates, template, ops) as a product others can run, like
+AutopilotKit ([review](reviews/2026-12-15-autopilotkit.md)). Not now. Revisit only when both hold:
+
+- the lab has passed Gate 1 at least once;
+- scout, critic, build, test and ops have each run more than once without Zach rescuing them.
+
+Until then, keep the option cheap without building toward it: per-app and per-niche settings in config, not code; the
+template and agent prompts kept apart from Zach's own data and accounts; a record of every run, as a track record.
+Whether to sell it is Zach's call. Recorded at Zach's request (Zach, 2026-12-15).
+
 ## Always mine (human gate)
 
 - Money: Stripe, billing, spend caps.

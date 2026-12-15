@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Packaging the lab as a product: an open question, not now** (Zach, 2026-12-15). Revisit after Gate 1 passes once
+  and each stage has run more than once without rescue. Until then, keep settings in config and the template and
+  prompts apart from his own data. Details: `plan.md`, "Later: packaging the lab".
+
 - **Working first versions, not only landing pages, ready when outreach goes out** (Zach, 2026-12-14; wording to
   confirm, Zach). In his words: "initial working versions of apps, not just landing pages and mockups, ready by the
   time outreach goes out" (quoted in `docs/reviews/2026-12-14-app-first-plan.md`). This replaces the 2026-12-06 line
