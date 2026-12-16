@@ -27,7 +27,7 @@ before approval. Nothing else here changes with D1.
 | List rules | Business addresses published on the sitter's own site; independent in-home pet sitters in Columbus, then Cleveland, Cincinnati and Dayton, as the test plan says; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or association directories as a list source. No social routes (card shops only, D2). |
 | List | [2026-12-petsitter-outreach-list-columbus.md](2026-12-petsitter-outreach-list-columbus.md) (32 rows), plus rows from the other cities to reach 100 to 120, all approved by Zach |
 | Size | 100 to 120 contacts (D2) |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day. **Proposed; Zach sets them when he approves.** |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day. **Set by Zach, 2026-12-15.** |
 | Warm-up | 5 first notes a day in the mailbox's first sending week (Tue Jan 5 to Thu Jan 7, 2027) |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form sitter gets one follow-up by email if the site publishes an address, or none. |
 | Stop rules | The template's table, unchanged, plus the test plan's two additions (below) |
@@ -35,10 +35,10 @@ before approval. Nothing else here changes with D1.
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
-**The schedule at these caps** (a proposal): first notes 15 in the warm-up week (5 a day, Jan 5–7), 45 the week of
-Jan 12 (15 a day) and up to 45 the week of Jan 19 (15 a day), 105 in all. The last first notes (Thu Jan 21) get
-follow-up 1 on Tue Jan 26 and follow-up 2 on Tue Feb 2. Reaching 120 needs a fourth Tuesday-to-Thursday block (Jan
-26–28), which moves the last follow-up 2 to Feb 9.
+**The schedule at these caps** (accepted by Zach, 2026-12-15): first notes 15 in the warm-up week (5 a day, Jan
+5–7), 45 the week of Jan 12 (15 a day) and up to 45 the week of Jan 19 (15 a day), 105 in all. The last first notes
+(Thu Jan 21) get follow-up 1 on Tue Jan 26 and follow-up 2 on Tue Feb 2. Reaching 120 needs a fourth
+Tuesday-to-Thursday block (Jan 26–28), which moves the last follow-up 2 to Feb 9.
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 
@@ -171,10 +171,10 @@ tracked in [Zach's queue](../zach-queue.md).
 1. **D1:** page or working first version; delete the other set of notes.
 2. **Postal address** (A1): written into the footer.
 3. **The mailbox** (A4), the setup checklist done through the seed test.
-4. **Prediction and pass mark** (C3): proposed in the test plan as counts at this size, with the two counts.
+4. ~~**Prediction and pass mark** (C3).~~ Set 2026-12-15 in the test plan, as counts at this size.
 5. **App name and the page or demo:** live, page-checked ([page-check.md](page-check.md)) and matching the notes.
 6. **The list and openers:** approve the Columbus rows, the added cities' rows to reach 100 to 120, and each opener.
-7. **Caps and window:** the proposed 15 first notes and 30 sends a day, and the dates above.
+7. ~~**Caps and window.**~~ Set 2026-12-15: 15 first notes and 30 sends a day, and the dates above.
 
 Answered: the test plan's status line (2026-12-14); the follow-up greeting and footer wording, superseded by the
 rewritten notes (D2, 2026-12-15).
