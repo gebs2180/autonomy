@@ -16,7 +16,7 @@ there instead of keeping their own lists.
 | Who | Where defined | Job | Holds credentials? |
 |---|---|---|---|
 | **Zach** | — | Every decision in [Governance](#governance); sends outreach until O2 | Yes, the only one |
-| **Main session** | `CLAUDE.md` files | Talks with Zach, writes briefs for sessions, relays input both ways, reviews reports, quick fixes | GitHub through Zach's `gh` |
+| **Main session** | `AGENTS.md` files | Talks with Zach, writes briefs for sessions, relays input both ways, reviews reports, quick fixes | GitHub through Zach's `gh` |
 | **Build sessions** | A brief from [the template](templates/session-brief.md) | Code, Terraform, docs; one PR each with auto-merge | Same; never secrets |
 | **Research sessions** | Same template | Niche research, deep checks, test prep; docs PRs only | Same |
 | **App-template orchestrator** | Its own session in `~/projects/app-template` | Template changes and their build sessions | Same |
@@ -67,10 +67,10 @@ creates work unasked.
 
 ## Governance
 
-**Always Zach's** (`plan.md` "Always mine", `CLAUDE.md`): money, accounts, domains, legal, which ideas get built, launch
+**Always Zach's** (`plan.md` "Always mine", `AGENTS.md`): money, accounts, domains, legal, which ideas get built, launch
 approval and graduating winners, every command that changes a server, every secret.
 
-**Rules every session follows** (global and project `CLAUDE.md`):
+**Rules every session follows** (global and project `AGENTS.md`):
 
 - Secrets never pass through a session; `.env` files only with masked output; never a server's `.env`.
 - Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes.
