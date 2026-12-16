@@ -90,6 +90,9 @@ and sign-ups are reported beside it by channel, so the list's result stays compa
 From D2 and the [creator-channels research](../research/2026-12-creator-channels.md): warm channels first (week 0),
 the list second. Contacting anyone through a warm channel is Zach's, from his own accounts; agents draft.
 
+The free sheet: [`sitter-holiday-slot-planner.xlsx`](../outreach/free-tools/sitter-holiday-slot-planner.xlsx),
+described in the [free tools README](../outreach/free-tools/README.md).
+
 | # | Channel | When | What | Stop rule (G10, set now) |
 |---|---|---|---|---|
 | 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Week of Dec 28 or Jan 4 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
