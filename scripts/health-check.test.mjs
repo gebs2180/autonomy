@@ -7,6 +7,7 @@ import {
   checkDrift,
   checkPage,
   escapeCommand,
+  matchesAny,
   runAll,
   summaryMarkdown,
   validateConfig,
@@ -126,6 +127,42 @@ test("drift: a branch ahead within the grace period passes, past it fails", asyn
   const old = fakeFetch({ [compareUrl()]: compare("2026-12-10T12:00:00Z") });
   assert.equal((await checkDrift(app, "abc1234", { fetch: old.fetch, now, graceHours: 72 })).status, "fail");
   assert.equal((await checkDrift({ ...app, drift: "warn" }, "abc1234", { fetch: old.fetch, now, graceHours: 72 })).status, "warn");
+});
+
+test("drift: a branch ahead only by docs, tests and scripts passes, however old", async () => {
+  const ignore = ["*.md", "docs/", ".github/", "test/", "scripts/"];
+  const compare = (files) => () =>
+    json({
+      status: "ahead",
+      ahead_by: 3,
+      base_commit: { sha: "abc1234full" },
+      commits: [{ commit: { committer: { date: "2026-12-01T00:00:00Z" } }, parents: [{ sha: "abc1234full" }] }],
+      files: files.map((filename) => ({ filename })),
+    });
+  const docs = fakeFetch({ [compareUrl()]: compare(["docs/ops/runbook.md", "README.md", "test/node/x.test.ts", "scripts/new-app.ts"]) });
+  const pass = await checkDrift(app, "abc1234", { fetch: docs.fetch, now, graceHours: 72, ignore });
+  assert.equal(pass.status, "pass");
+  assert.match(pass.detail, /docs and tests only/);
+
+  const code = fakeFetch({ [compareUrl()]: compare(["docs/deploy.md", "app/routes/home.tsx"]) });
+  assert.equal((await checkDrift(app, "abc1234", { fetch: code.fetch, now, graceHours: 72, ignore })).status, "fail");
+
+  const moved = fakeFetch({
+    [compareUrl()]: () =>
+      json({ status: "ahead", ahead_by: 1, base_commit: { sha: "abc1234full" }, commits: [{ commit: { committer: { date: "2026-12-01T00:00:00Z" } }, parents: [{ sha: "abc1234full" }] }], files: [{ filename: "docs/old.ts", previous_filename: "app/lib/old.ts" }] }),
+  });
+  assert.equal((await checkDrift(app, "abc1234", { fetch: moved.fetch, now, graceHours: 72, ignore })).status, "fail", "a file moved out of app/ is a code change");
+
+  const many = fakeFetch({ [compareUrl()]: compare(Array.from({ length: 300 }, (_, i) => `docs/${i}.md`)) });
+  assert.equal((await checkDrift(app, "abc1234", { fetch: many.fetch, now, graceHours: 72, ignore })).status, "fail", "a cut-off list counts as code");
+});
+
+test("drift ignore patterns: folders, endings and exact paths", () => {
+  assert.ok(matchesAny("docs/a/b.md", ["docs/"]));
+  assert.ok(!matchesAny("app/docs/x.ts", ["docs/"]));
+  assert.ok(matchesAny("README.md", ["*.md"]));
+  assert.ok(matchesAny("LICENSE", ["LICENSE"]));
+  assert.ok(!matchesAny("wrangler.jsonc", ["*.md", "docs/"]));
 });
 
 test("drift: a commit off main or unknown to GitHub fails; an API error skips", async () => {

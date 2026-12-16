@@ -1,6 +1,7 @@
 {
   "$comment": "Every live host the scheduled health check reads (.github/workflows/live-health.yml, scripts/health-check.mjs). Add a host here when it goes live and remove it at teardown. Read-only GETs and HEADs only. See docs/guards.md, 'Live health check'.",
   "driftGraceHours": 72,
+  "driftIgnore": ["*.md", "docs/", ".github/", "test/", "scripts/"],
   "apps": [
     {
       "name": "tallybin",
