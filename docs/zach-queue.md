@@ -5,7 +5,7 @@ session keeps it. When Zach answers, the answer goes in `decisions.md` (or the d
 moves to [Closed](#closed). Other docs point here instead of keeping their own "waiting on Zach" lists.
 
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
-A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-15.
+A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-16.
 
 **One sitting unblocks most of it:** D1, D3 and D5, with G1 and G7 folded into D1. A1 comes first among the
 actions: every send by any test waits on it.
@@ -39,7 +39,9 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
-| C5 | Pet sitters: approve the list, grown to 100 to 120 contacts, and each opener (D2) | Sends from Jan 5 | Test plan 5; envelope 6 |
+| C5 | Pet sitters: approve the list (110 rows, #125) and the openers in `autoshed-private/2026-12-16-petsitter-openers.md`; yes or no on the 23 rows outside Ohio and the Ohio cities beyond Columbus, Cleveland, Cincinnati and Dayton; the eight likely-dead rows; the four "not taking clients" rows | Sends from Jan 5 | [List](tests/2026-12-petsitter-outreach-list-columbus.md); test plan 5 |
+| C11 | Organizers: approve the list (117 rows, 113 ready, #124) and the openers in `autoshed-private/2026-12-16-organizer-openers.md`; the four full-name businesses kept off the public list; rows 11, 33 and the paused one | Tallybin sends after the first 30 | [List](tests/2026-12-organizer-outreach-list-ohio.md) |
+| C12 | Warm-channel drafts (`autoshed-private/2026-12-16-warm-channel-drafts.md`): which mailbox sends them (Workspace suggested); attach the free tools now or later; the pet-sitter page name and campaign; group post timing; pitch the sitter podcast for an episode outright or not | Warm channels from Dec 29 | [Free tools](outreach/free-tools/README.md) |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 
@@ -69,14 +71,17 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | G1 | Do the first three operations gaps before Tallybin's first invite, or move its sends to Jan 5. Goes with D1. | A2 | [Operations review](reviews/2026-12-14-live-app-ops.md), decision 1 |
-| G2 | Sentry: shared account or a separate one; a project and DSN per app; an alert to his phone (20 minutes) | Knowing an app is down | Operations review |
-| G3 | `support@autoshed.app` routing, and the support promise (10 minutes) | A way for a user to reach a person | Operations review |
+| G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
+| G3 | `support@autoshed.app` Email Routing rule, and the support promise. App mail now sets Reply-To there, so until the rule exists replies are dropped. | A way for a user to reach a person | Operations review; runbook |
 | G4 | Check the Resend plan, usage and rates. Open since Dec 7. | The daily email limit all apps share; also feeds D2 | Operations review; design review, open question 4 |
-| G5 | One restore drill on the template's database (30 minutes, after a session writes the commands) | Holding a stranger's records | Operations review |
+| G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
 | G7 | Early access on `preview` or `production`. Asked three times since Dec 7; decide once, with D1. | Tallybin's first version | Operations review 4; app-first review 6; design review C8 |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
+| G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"); the `live-health` check now runs every 30 minutes (keep it or turn it off) | Hearing about a down app | [Guards](guards.md) |
+| G12 | Cron Trigger slots: deploying the template and Tallybin would use 5 of Workers Free's 5. Drop the template preview's daily trigger, or move to Workers Paid (G8). The template preview also needs Turnstile and `ADMIN_EMAILS` first (its `deploy.md` 3a and 6). | Deploying the ops kit | Ops session reports, 2026-12-16 |
+| G13 | Redeploy Tallybin and Counterlot to pick up the who-runs-this line, the new traffic sources and the ops kit (`npm.cmd run db:migrate:preview`, then `deploy:preview`, then the smoke script) | Live apps match `main`; the drift check stays green | Each app's `docs/deploy.md` |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
