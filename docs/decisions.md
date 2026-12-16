@@ -30,6 +30,13 @@ Newest first. Each entry says who decided and when.
     was given that line.
   - Not built, because each needs a paid plan or a new account: Cloudflare usage notifications, Resend usage alerts,
     Sentry's uptime monitor, a pager.
+- **The two free warm-channel tools: what they are and where they live** (build session, 2026-12-15, carrying out D2
+  and the outreach review's "give before asking"; Zach can overrule in review). An organizer returns tracker and a
+  sitter holiday slot planner, as `.xlsx` in [`outreach/free-tools`](outreach/free-tools/README.md), built by a
+  script and saved with values after an Excel recalculation so viewers that don't calculate still show results. The
+  planner's default rule is regulars first (100 points), then 10 points per year as a client up to 5 years, then
+  whoever asked first; each sitter changes the numbers. Until the test pages host them, Zach attaches them by hand.
+  The drafts that use them are in the private folder.
 - **What stays off the public organizer list** (build session, 2026-12-15; Zach can overrule). A business whose trade
   name or web address is a person's full name is left off the public
   [list](tests/2026-12-organizer-outreach-list-ohio.md) and noted in the private folder; a first name in a trade name
