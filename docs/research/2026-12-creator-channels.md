@@ -56,7 +56,7 @@ sitters) to match that list. Association figures cite their sources here.
 ([Feedspot list](https://videos.feedspot.com/organizing_youtube_channels/)). That is two to three orders of magnitude
 more than the business side. Those creators serve homeowners, not organizers.
 
-### Associations and venues
+### Organizer associations and venues
 
 | Venue | Size | Events | Vendor programme and public prices | Source |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ more than the business side. Those creators serve homeowners, not organizers.
 | POC (Canada) | About 400 organizers | Annual, virtual recently | Corporate partner $300 local or $500 national a year, with a yearly members e-blast | [2026 corporate PDF](https://organizersincanada.com/wp-content/uploads/2026/03/POC-Corporate-Membership-2026.pdf) |
 | APDO (UK) | Not published | Annual, March | Takes sponsorship; no rate card found | [about](https://apdo.co.uk/about-apdo) |
 
-### Verdict: thin
+### Organizers verdict: thin
 
 The business side of organizing is a few thousand people: NAPO has about 3,500 members, and the largest pro-only group
 has 17.5k. The best-known coach reaches hundreds to low thousands through a paid group. No creator in the 10k–100k
@@ -100,7 +100,7 @@ business with a waitlist. Not our buyer.
 **For scale, the consumer side:** the top dog-training YouTuber has 3.7M subscribers
 (private list; YouTube search).
 
-### Associations and venues
+### Sitter associations and venues
 
 | Venue | Size | Events | Vendor programme and public prices | Source |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ business with a waitlist. Not our buyer.
 | Owners' summit (P6's) | No attendance figure | Annual, in person | Not public | Aggregator listing only (in private list) |
 | NarpsUK | "UK's largest" (no figure) | — | Not checked | [membership](https://www.narpsuk.co.uk/membership-information) |
 
-### Verdict: thin
+### Sitters verdict: thin
 
 The sitters who run real businesses number a few thousand across PSI and NAPPS, and the same coaches appear on each
 other's shows. That makes a tight, warm network with no reach beyond it. No business-side creator is in the 10k–100k
