@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The `autoshed.app` site Worker: page, tracked links and how they count** (build session, 2026-12-15, carrying
+  out D2 and G10 P1; Zach can overrule in review). Links are `autoshed.app/go/<channel>/<campaign>`, one campaign per
+  test page, from an allow-list in code. Clicks are counted per day in D1 with no IP, user agent or cookie, bots
+  apart; no first-touch cookie, since `utm_source` and `utm_campaign` reach the page. DNS comes from the Worker's
+  custom domains, not Terraform. Contact address on the page: `hello@hello.autoshed.app` unless Zach picks another.
+  Details: [workers/autoshed-site](../workers/autoshed-site/README.md).
 - **Outreach (D2) and the AutopilotKit pointers (G10), as recommended** (Zach, 2026-12-15). From the
   [outreach review](reviews/2026-12-14-outreach-effectiveness.md), decisions 1 and 3–8 (2, Counterlot's follow-ups,
   was settled the day before):
