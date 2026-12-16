@@ -2,6 +2,19 @@
 
 Newest first. Each entry says who decided and when.
 
+- **How D2 is carried into the outreach docs** (build session, 2026-12-15, within D2 and G10; Zach can overrule in
+  review). Three choices D2 left open:
+  - **Mail flow:** the Workspace mailbox is `zach@hello.autoshed.app`, with `hello.autoshed.app` as the Workspace
+    primary domain and its MX at Google. Replies, bounces and auto-replies land in the mailbox; a Workspace routing
+    rule copies each inbound message to `log@in.hello.autoshed.app`, which Email Routing hands to the reply Worker,
+    now log-only. DMARC reports go straight to `dmarc@in.hello.autoshed.app`. The digest stays on Resend, from the
+    root domain. Chosen so Zach reads, answers and sees bounces in one place while the Worker still counts. Needs a
+    DNS and Worker change before setup steps 3–8 ([checklist](tests/outreach-o1-setup-checklist.md)). The primary
+    domain is hard to change later, so Zach confirms it at sign-up.
+  - **Stop rules per channel:** default counts and checkpoints for a three-week test in the
+    [envelope template](tests/envelope-template.md#stop-rules), approved or changed by Zach in each envelope.
+  - **Pause switch:** `AGENT_RUNS_PAUSED` (`agents/README.md`, "Pausing every run" and "Build choices").
+
 - **Outreach (D2) and the AutopilotKit pointers (G10), as recommended** (Zach, 2026-12-15). From the
   [outreach review](reviews/2026-12-14-outreach-effectiveness.md), decisions 1 and 3–8 (2, Counterlot's follow-ups,
   was settled the day before):

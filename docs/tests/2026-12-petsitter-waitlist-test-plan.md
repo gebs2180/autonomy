@@ -1,18 +1,24 @@
 # Pet-sitter holiday waitlist demand test: outreach plan
 
-**Status (2026-12-14): chosen.** Zach made this the first O1 test, sending from Jan 5, on 2026-12-10
-(`docs/decisions.md`, outreach autonomy plan). Under O1 an agent drafts the notes and Zach sends them; the
-prediction, pass mark, name and list below are still his to set ([queue](../zach-queue.md) C3–C6).
+**Status (2026-12-15): chosen, not started.** Zach made this the first O1 test, sending from Jan 5, on 2026-12-10
+(`docs/decisions.md`, outreach autonomy plan). D2 (Zach, 2026-12-15) changed how it is sent: a Google Workspace
+mailbox, the outreach review's notes, two follow-ups, an `{opener}` per sitter, 100 to 120 contacts with two counts,
+warm channels first and stop rules per channel. This plan and the [envelope](2026-12-petsitter-waitlist-envelope.md)
+are updated to match. The prediction, pass mark, name and list are still Zach's to set ([queue](../zach-queue.md)
+C3–C6).
+
+**Depends on D1, still open** ([queue](../zach-queue.md) D1): whether sitters get a landing page or a working first
+version before outreach. Where this plan differs by D1, it says so and keeps both; it doesn't choose.
 
 Draft for Zach, 2026-12-09. This plan, the
 [brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), the
 [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the
-[mockup](assets/2026-12-petsitter-app-mockup.html) exist so that, if he says yes, notes can go out while sitters are
-still in the holiday rush. Nothing is built, registered or sent, and no money is spent.
+[mockup](assets/2026-12-petsitter-app-mockup.html) exist so that notes can go out when Zach says. Nothing is built,
+registered or sent, and no money is spent.
 
 Modelled on Tallybin's plan ([2026-12-organizer-ledger-test-plan.md](2026-12-organizer-ledger-test-plan.md)), with
-the lab's lessons kept: no paid ads, no in-person outreach, no link in the first note, a mockup clearly labelled as not
-built, a postal address in each note, and no people-named emails in this public repo.
+the lab's lessons kept: no paid ads, no in-person outreach, no link in the first note, nothing shown as built that
+isn't, a postal address in each note, and no people-named emails in this public repo.
 
 ## Why this test
 
@@ -23,90 +29,108 @@ are sold to boarding facilities, not to in-home sitters. The test has to answer 
 
 1. Do sitters call "who gets a freed holiday slot" a problem in their own words, or is first come, first served fine?
 2. Will they give a business email for a tool that sits beside their main booking tool? Double entry is the main
-   reason a sitter might not pay, so the page and the note ask which tool they use.
+   reason a sitter might not pay, so the page and the notes ask which tool they use.
 
 ## The offer
 
-There is no working product. The offer is a place on the early list for a small holiday waitlist: one request page
-per sitter, a daily limit, an order rule (regulars first, then time of request), and an email offer to the next
-client when a slot frees. The page says plainly that it isn't built and shows the planned $8 a month. It promises
-nothing else: no import from Time To Pet or Precise Petcare, no payments, no keys or access codes.
+**If D1 keeps a page:** there is no working product. The offer is a place on the early list for a small holiday
+waitlist: one request page per sitter, a daily limit, an order rule (regulars first, then time of request), and an
+email offer to the next client when a slot frees. The page says plainly that it isn't built and shows the planned $8 a
+month. It promises nothing else: no import from Time To Pet or Precise Petcare, no payments, no keys or access codes.
+
+**If D1 builds first:** the same features, working, free through spring break for the first ten Ohio sitters, with a
+demo that opens without an account. The offer is to try it, not to join a list.
 
 ## The test
 
-Three counts, for sitters, not visitors:
+Four counts, for sitters, not visitors. D2 adds the interest count: with no link in the first note, a sign-up needs
+a reply, a second email and a form, so "yes" in a reply is the first signal and the page sign-up the stricter one.
 
 | Step | Counts a sitter when... |
 |---|---|
 | 1. **Contacted** | A note reached the sitter's public business email or contact form. A bounce or a form error is logged but doesn't count. |
-| 2. **Replied** | Any reply. A reply that answers the one question counts as evidence, whatever it says. |
-| 3. **Signed up** | The sitter joined the early list on the page with a business email. A "sounds interesting" in an email is not a sign-up. |
+| 2. **Replied** | Any reply. A reply that answers the one question counts as evidence, whatever it says; so does a letter from follow-up 2. |
+| 3. **Interest** | The sitter replied yes or asked for the page (or, with a first version, asked to be set up). |
+| 4. **Signed up** | The sitter joined the early list on the page with a business email (or, with a first version, started using it). A "sounds interesting" in an email is interest, not a sign-up. |
 
 - **Contacted → replied** with an answer: whether sitters recognise the problem. "First come, first served, it's
-  fine" is a real answer and counts against the idea.
-- **Replied → signed up:** whether they want a tool for it, free to join.
-- **The booking-tool answer** (a field on the page, and often in replies): how many would need it inside the tool
-  they already pay for. Not part of the pass mark; read it for the build decision.
-- Count each sitter once, at the furthest step reached.
+  fine" (letter A) is a real answer and counts against the idea.
+- **Replied → interest → signed up:** whether they want a tool for it.
+- **The booking-tool answer** (a field on the page, letter D, and often in replies): how many would need it inside the
+  tool they already pay for. Not part of the pass mark; read it for the build decision.
+- Count each sitter once, at the furthest step reached, and record the channel that reached them.
 
 ### Prediction (proposed, awaiting Zach)
 
-Not set. Zach sets it before any note is sent; then it is copied into the brief and never edited. Proposed, kept the
-same shape as Tallybin's so the two tests compare:
+Not set. Zach sets it before any note is sent; then it is copied into the brief and never edited. Proposed as counts
+at 110 contacts (D2), from the outreach review's ranges for hand-sent notes to owner-operators (section 2, a guess):
 
-- Of 30 sitters contacted: **about 6 reply, 3 sign up.** At least 2 replies describe deciding who gets a freed slot,
-  or turning regulars away, in their own words.
-- **Confidence:** low. The evidence is stronger than Tallybin's, but these notes land in sitters' busiest weeks, cold
-  notes from a stranger draw few replies, and one sitter moves a rate by over 3 points.
-- Fewer than 20 contacted means nothing yet.
+- Of about 110 sitters contacted from the list: **about 12 reply, 5 show interest, 2 sign up.** At least 3 replies
+  describe deciding who gets a freed slot, or turning regulars away, in their own words.
+- **Confidence:** low. The evidence is stronger than Tallybin's and January is quieter than the rush, but cold notes
+  from a stranger draw few replies and the page offers something unbuilt.
+- Fewer than 60 contacted means nothing yet.
 
 ### Pass mark (proposed, awaiting Zach)
 
 Gate 1's success measure, separate from the prediction. Unlike Tallybin, this would be a critic-style pick (the deep
-check said test), not an override of a hold.
+check said test), not an override of a hold. Counted on the list (cold email and forms); the warm channels' answers
+and sign-ups are reported beside it by channel, so the list's result stays comparable with other tests.
 
-- **Pass:** at least 3 sitters sign up **and** at least 2 replies describe the problem as their own.
-- **Drop:** no sitter signs up and no reply calls it a problem.
+- **Pass:** at least 5 sitters show interest, **and** at least 2 sign up, **and** at least 3 replies describe the
+  problem as their own.
+- **Drop:** at most 1 sitter shows interest and no reply calls it a problem.
 - **Anything in between:** read the replies, then Zach decides build, drop or retest.
-- **Not a pass condition, but read it:** if most sitters who answer say they'd only use it inside their main tool,
-  note that before any build. It points to an integration or to selling the idea to the vendor, not a stand-alone app.
+- **Not a pass condition, but read it:** if most sitters who answer pick D or say they'd only use it inside their main
+  tool, note that before any build. It points to an integration or to selling the idea to the vendor, not a
+  stand-alone app.
 
-## Timing: the holiday window
+## Channels, in order
 
-Today is 2026-12-09. Christmas is Friday 2026-12-25 and New Year's Day is Friday 2027-01-01.
+From D2 and the [creator-channels research](../research/2026-12-creator-channels.md): warm channels first (week 0),
+the list second. Contacting anyone through a warm channel is Zach's, from his own accounts; agents draft.
 
-- **Why now:** PSI's survey says 53% of sitters expect to be full 2–3 weeks before a holiday, so most sitters on the
-  list are full for Christmas right now and are turning requests away this week. The question is freshest now.
-- **Send window: Dec 10 to Dec 18.** After that, sitters are doing the visits, not reading email. A note sent
-  between Dec 19 and Jan 2 is likely to be lost, and it is rude to someone doing back-to-back visits.
-- **If the page can't be live by Dec 18:** don't send in the rush. Send from **Jan 5**, reworded to look back: "How
-  did you decide who got the slots that opened up over the holidays?" The memory is still fresh, and sitters are
-  quieter.
-- **Follow-up:** one, after a week. Notes sent Dec 10–18 get their follow-up on **Jan 5–8**, not over Christmas. Notes
-  sent in January get theirs a week later as usual.
-- **Next booking windows:** spring break and Easter (Easter is 2027-03-28), then summer. PSI says 53% of sitters
-  start taking holiday bookings six months ahead, so summer requests start arriving in January and February. A
-  January send still meets a booking season.
-- **Reading the result:** with a December send and January follow-ups, the earliest read is about **Jan 22, 2027**
-  (14 days after the last follow-up). A January-only send reads about Feb 2.
-- **How fast it can launch:** Tallybin's page went from go-ahead to live in about two days. If Zach says yes by Dec 11,
-  a Dec 14–16 send is realistic, leaving a few days of the window.
+| # | Channel | When | What | Stop rule (G10, set now) |
+|---|---|---|---|---|
+| 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Week of Dec 28 or Jan 4 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
+| 2 | **The dog-walker business group's admin** (P3) | Same week | Ask the admin first whether a "how do you handle holiday overflow?" question is welcome; post only with a yes, from Zach's own account | No admin answer in 7 days closes it. One post; answer comments for two days; no second post |
+| 3 | **Warm intros** | Any time | "Who's your pet sitter?" to friends and family; an introduced sitter gets a personal note, not the template | None needed: two or three asks, then stop |
+| 4 | **The list**: cold email and contact forms | Jan 5 to Jan 21, first notes | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
+
+Links carry the channel: `direct-note` for the list, `host`, `group` and `intro` for the others. The per-channel
+tracked-link format is being built in another session (`autoshed.app/go/<channel>/<campaign>` proposed); until it is
+merged, the page's `utm_source` does this job. The outreach review advises no tracking redirects in cold mail, so which
+form the list's notes use is settled through the main session before the envelope is approved.
+
+## Timing
+
+- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, Jan 5 to Jan 21, 2027 (three weekly blocks). Follow-ups
+  three and then five business days later; the last follow-up 2 goes about Feb 2 (Feb 9 if a fourth block is needed
+  to reach 120). The envelope has the schedule.
+- **Why January still works:** the question looks back at the holidays while the memory is fresh, and sitters are
+  quieter. PSI says 53% of sitters start taking holiday bookings six months ahead, so summer requests start arriving
+  in January and February: the next booking windows are spring break and Easter (2027-03-28), then summer.
+- **Reading the result:** 14 days after the last follow-up 2, about **Feb 16, 2027** (Feb 23 with a fourth block).
 
 ## Before anything is sent
 
-1. **Go-ahead:** Zach picks this as the third test.
+1. **D1:** page or working first version; the envelope keeps one set of notes.
 2. **Prediction and pass mark:** set by Zach (proposals above).
 3. **Name:** chosen by Zach from the name ideas below or his own, after a USPTO search.
-4. **The landing page exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy below.
-   Zach creates the repo and deploys, as for Tallybin.
-5. **The page matches the note and the mockup.** Read them together before sending.
+4. **The page (or the demo) exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy
+   below. Zach creates the repo and deploys, as for Tallybin.
+5. **The page matches the notes and the mockup.** Read them together before sending.
    - **Page check passed:** the headline and blind test in [page-check.md](page-check.md).
-6. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md), striking or adding.
-7. **The sending address** is one Zach owns, and he has picked who sends.
+   - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page (D2).
+6. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the added cities'
+   rows to reach 100 to 120, with an opener for each.
+7. **The mailbox** ([queue](../zach-queue.md) A4) is set up and the seed test passed, per the
+   [setup checklist](outreach-o1-setup-checklist.md), and the postal address (A1) is in the footer.
+8. **The envelope** is approved.
 
 ## Landing-page copy
 
-Draft for the page, in the order it appears. `[Name]` stands for the chosen app name.
+For the "page" option of D1. Draft for the page, in the order it appears. `[Name]` stands for the chosen app name.
 
 **Headline:** Your holiday waitlist: regulars first, cancellations offered in order, automatically.
 
@@ -141,14 +165,18 @@ purpose: the answers tell us whether that's a deal-breaker.)
   (optional, free text)
 - Button: Join the list
 
+**Who's behind this** (D2): one line under the form naming Zach as the developer in Columbus who runs it, linking the
+`autoshed.app` page.
+
 **Privacy:** We store your business email and the answers you give here, to tell you when [Name] is ready and to
 learn how sitters handle holiday bookings. Nothing else, no tracking pixels, and we never share it. Ask us to delete
 it any time at [privacy email].
 
 Notes for whoever builds the page:
 
-- Same build as Tallybin's: app template, preview environment, `noindex`, Turnstile and a honeypot, `utm_source`
-  recorded so `direct-note` sign-ups can be counted.
+- Same build as Tallybin's: app template, preview environment, Turnstile and a honeypot, `utm_source` recorded so
+  sign-ups can be counted by channel. Whether the page stays `noindex` while the test runs is open (the review notes a
+  search for the name finds nothing).
 - Naming Time To Pet and Precise Petcare is plain description of what a sitter already uses, with no logos and no
   claimed link. Whether to name them is Zach's call (see the brief's flags).
 - The page promises what the mockup shows: daily limit, open and full days shown to clients, regulars-first order,
@@ -158,7 +186,8 @@ Notes for whoever builds the page:
 
 [assets/2026-12-petsitter-app-mockup.html](assets/2026-12-petsitter-app-mockup.html), rendered the same way as
 Tallybin's (headless Edge at 1040×720). It carries the banner "Mockup of the planned app: not built yet. Sample data."
-and shows `[App name]` until a name is chosen. Clients are "Client 11" and so on, with no names.
+and shows `[App name]` until a name is chosen. Clients are "Client 11" and so on, with no names. Under D2 it appears
+on the page only, not in any note.
 
 What it shows, each tied to a line of the page copy:
 
@@ -175,112 +204,55 @@ without the other.
 
 ## How sitters are reached
 
-- **Sitters' own websites only.** List: 32 independent in-home sitters in and around Columbus in
+- **Sitters' own websites only,** for the list. Today: 32 independent in-home sitters in and around Columbus in
   [2026-12-petsitter-outreach-list-columbus.md](2026-12-petsitter-outreach-list-columbus.md), ranked by what each site
-  says about holidays and capacity. Record only the public business email or contact form, the business name, area
-  and website. No owners' or staff names, personal emails, phones or social accounts.
-- **Not used:** Rover, Wag, Care.com, Thumbtack and other marketplaces (messaging there breaks their terms and isn't
-  the business's own route); Facebook groups and Nextdoor; PSI's member locator (terms unread); the Central Ohio
-  Professional Pet Sitters Network site (refused reading, terms unread). Posting in any community needs Zach's own
-  account and is his call.
-- **Columbus first,** as for Tallybin: a shared Ohio postal address and a local opener. If Columbus gives fewer than
-  30 sendable rows after Zach's review, add Cleveland or Cincinnati sitters the same way.
+  says about holidays and capacity. To reach 100 to 120 (D2), an agent adds Cleveland, Cincinnati and Dayton sitters
+  the same way, for Zach to approve. Record only the public business email or contact form, the business name, area
+  and website; the opener drafted from the site goes in the private copy. No owners' or staff names, personal emails,
+  phones or social accounts in the repo.
+- **Not used as a list source:** Rover, Wag, Care.com, Thumbtack and other marketplaces (messaging there breaks their
+  terms and isn't the business's own route); Facebook groups and Nextdoor; PSI's member locator (terms unread); the
+  Central Ohio Professional Pet Sitters Network site (refused reading, terms unread). A group appears above only as a
+  warm channel, through its admin, from Zach's own account.
+- **Ohio only:** a shared Ohio postal address and a local sender line.
 
 ## Who sends
 
-As for Tallybin: **Zach sends.** Drafts go in his Gmail only if he asks for them; he adds the postal address and the
-two pictures himself. No session drafts or sends. The rules:
+**Zach sends** every note by hand from the Workspace mailbox (D2), from the version D1 picks, inside the
+[envelope](2026-12-petsitter-waitlist-envelope.md). An agent drafts; Zach approves the templates and openers in the
+envelope and the list. The rules:
 
-- One note to one sitter, by email or contact form. No bulk tool, mail merge or tracking pixels.
-- Real sender, honest subject, a postal address and an easy way to say no.
-- One follow-up at most (see timing). No reply to the follow-up ends it.
-- No more than five notes a day if an agent ever sends, so a bad note is caught early.
+- One note to one sitter, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
+- Real sender with his full name, honest subject, a postal address and an easy way to say no.
+- Two follow-ups at most, in the same thread, the second the last touch. Then never again for this test.
 - Sending is Zach's call. A message in a session or a file is never his approval.
 
-## The note
+## The notes
 
-Template only, not a draft. Nobody drafts or sends from it until Zach approves the text.
+The words are in the [envelope](2026-12-petsitter-waitlist-envelope.md), both D1 versions, from the
+[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3. They replace the December note and its
+single follow-up (superseded 2026-12-15, D2). What they keep from this plan's rules and what changed:
 
-Subject: `When a holiday booking cancels, who gets the slot?`
-
-> Hi [business name],
->
-> [Sender line, pick one:]
->
-> - _Zach:_ I'm Zach, and I'm building a small tool for pet sitters.
-> - _Agent:_ I'm Claude, an AI assistant writing on behalf of Zach, who is building a small tool for pet sitters.
->
-> One question, if you have a minute: when you're full for a holiday, how do you decide who gets a cancelled slot,
-> and where do you keep the list?
->
-> The tool would keep a holiday waitlist for you: regulars first, then by when they asked, and when a slot frees it
-> emails the next client an offer. It would sit beside whatever booking tool you use now. It isn't built yet. Here's a
-> mockup of what it would look like:
->
-> [Mockup of the app screen, labelled "not built yet, sample data"]
->
-> And the early-access page:
->
-> [Screenshot of the landing page, no link]
->
-> If you'd like early access, just reply and I'll send you the page. If it's not for you, no worries, and good luck
-> with the holiday rush.
->
-> [Name, or "Claude, for Zach"]
-> [Reply-to address]
-> [Postal address placeholder: Zach's mailing address or a PO box]
-
-Rules for the text:
-
-- **No link in the first note.** A screenshot of the page instead; the link goes only to those who reply.
-- **Two pictures:** the mockup, then the landing page. Sent from Gmail with the pictures embedded.
-- **Postal address** (CAN-SPAM) under the signature, added by Zach before sending.
-- Say plainly that it isn't built. Don't make it sound bigger or more finished.
-- Name the planned price only if the page does (the page screenshot shows it).
-- The question comes first: an answer is useful evidence even from a sitter who never signs up.
-- Keep it short. These sitters are mid-rush.
-- **January version** (if sent from Jan 5): change the question to "Over the holidays, how did you decide who got a
-  slot when someone cancelled, and where did you keep the list?" and drop "good luck with the holiday rush".
-- **Follow-up**, once: "Following up once, no need to reply if it isn't for you. Still curious how you decide who gets
-  a freed holiday slot." Then stop.
+- **Kept:** the question comes first; it says plainly what exists and what doesn't; the planned price only on the page.
+- **Changed:** plain text, under 80 words, no pictures; a first line about them (`{opener}`); a sender line that says
+  he is deciding whether to build; no early-access ask in the first note; the page link in follow-up 1; follow-up 2
+  answerable with one letter, with letter D counting the double-entry objection.
 
 ### Form text (for sitters reachable only by a contact form)
 
-A form can't carry the pictures, so the words describe the screen. Still no link, still says it isn't built, and no
-price. About 750 characters. Put the sender's own name, email and phone in the form's own fields. If the form has a
-subject field, use the note's subject. On a client intake form (Time To Pet, MoeGo, "Book Now"), use it only if it has
-a free-text message field; answer only the fields that fit, and never invent pet or client details.
+The first note from the envelope, unchanged, without the 750-character description of the screen (the review: it
+turns a question into a brochure). Put the sender's own name, email and phone in the form's own fields. If the form
+has a subject field, use the note's subject. On a client intake form (Time To Pet, MoeGo, "Book Now"), use it only if
+it has a free-text message field; answer only the fields that fit, and never invent pet or client details.
 
-```text
-Hi [business name],
-
-I'm Zach, and I'm building a small tool for pet sitters.
-
-One question, if you have a minute: when you're full for a holiday, how do you decide who gets a cancelled slot,
-and where do you keep the list?
-
-The tool would keep a holiday waitlist for you. You'd set how many visits you can take each day. Clients would
-request dates on one page and see which days are full. Requests would line up with regulars first, then by when
-they asked, and when someone cancels, the next client would get an email offer. You'd approve every booking, and
-it would sit beside the booking tool you use now.
-
-It isn't built yet, and there's nothing to buy. If you'd like early access, just reply and I'll send you the page.
-If it's not for you, no worries.
-
-Zach
-[Reply-to address]
-[Postal address]
-```
-
-- When someone replies, send the page as `https://<name>.autoshed.app/?utm_source=direct-note`, so the sign-up is
-  counted as coming from a note.
+- When someone replies, send the page as `https://<name>.autoshed.app/?utm_source=direct-note` (or the tracked link,
+  once adopted), so the sign-up is counted as coming from the list.
 
 ## Log (one row per sitter)
 
-Kept in a private place, not this public repo: it holds business contacts and replies.
-
-| Business | Area | Date sent | Route (email, form) | Reply (none, no, answer, yes) | Their answer, in short | Booking tool | Signed up (date) | Follow-up sent | Notes |
-|---|---|---|---|---|---|---|---|---|---|
+Kept in the private send log, not this public repo: it holds business contacts and replies. Columns as in the
+[envelope template](envelope-template.md#send-log-private), plus for this test: booking tool named, and the sitter's
+answer in short.
 
 Quote answers in the result without the sitter's name or business.
 
@@ -288,14 +260,15 @@ Quote answers in the result without the sitter's name or business.
 
 Read it **once**, on the earlier of:
 
-- every sitter on the list has been contacted, one follow-up has been sent, and 14 days have passed since the last
-  follow-up; or
-- Zach decides to stop.
+- every sitter on the list has had the first note and both follow-ups (or a stop rule ended them), and 14 days have
+  passed since the last follow-up 2; or
+- Zach decides to stop, or a test-level stop rule stops it.
 
-Report contacted, replied and signed-up counts; the answers to the question, grouped by what they say; the booking
-tools named; and how the counts compare with the prediction and the pass mark. Write it into the brief's **Results**
-section (dates, counts, matched or not, Zach's decision with his name and date). Don't edit the prediction. If replies
-give new outlets for the pain, add them to the niche file as new evidence.
+Report, by channel: contacted, delivered, replied by touch, interest, signed up, bounces and opt-outs, as counts with
+ranges; the letters from follow-up 2; the answers to the question, grouped by what they say; the booking tools named;
+and how the list's counts compare with the prediction and the pass mark. Write it into the brief's **Results** section
+(dates, counts, matched or not, Zach's decision with his name and date). Don't edit the prediction. If replies give
+new outlets for the pain, add them to the niche file as new evidence.
 
 ## Name ideas
 
@@ -319,23 +292,28 @@ Store and Google Play by name.
 
 ## Decisions for Zach
 
-Tracked in [Zach's queue](../zach-queue.md) (C1–C7); this list keeps the detail. In the order they block the launch:
+Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the order they block the launch:
 
 1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
-2. **Prediction and pass mark:** keep the proposals above, or change them, before any note is sent.
-3. **Name:** one of the ideas above or his own, after a USPTO search.
-4. ~~**Send window:** aim for Dec 10–18 (needs a go-ahead by about Dec 11), or wait and send from Jan 5 with the
-   look-back question.~~ Jan 5: the December window has passed.
-5. **The list:** strike or add rows; several are booking forms or old sites.
-6. **Naming rival tools on the page** (Time To Pet, Precise Petcare): keep, or say "your booking tool" only.
-7. **Who sends** and the postal address, as for Tallybin.
+2. **D1:** a page or a working first version before outreach.
+3. **Prediction and pass mark:** keep the proposals above (counts at about 110, D2), or change them, before any note
+   is sent.
+4. **Name:** one of the ideas above or his own, after a USPTO search.
+5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Jan 21 for first notes.
+6. **The list and openers:** strike or add rows, approve the added cities' rows and each opener.
+7. **Naming rival tools on the page** (Time To Pet, Precise Petcare): keep, or say "your booking tool" only.
+8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
+9. **The warm channels' first notes** (the podcast guest form, the group admin): approve the drafts and send them from
+   his own accounts.
+10. **Caps and window** in the envelope.
 
 ## Entry for `docs/metrics.md`
 
 Not added: that is for after Zach's go-ahead.
 
 - **Stage:** `brief` once chosen; `testing` when the page is live and the first note is sent.
-- **Cost (USD):** cash for this idea only; expected near zero (no ads).
+- **Cost (USD):** cash for this idea only; expected near zero (no ads). The mailbox and postal address are shared
+  costs.
 - **My hours:** Zach's hours on approving, sending and replies, to the nearest quarter hour.
 
 ## Checklist for Zach, in order
@@ -345,12 +323,14 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Decide whether this is the third test.~~ Done 2026-12-10. | |
-| 2 | Set the prediction and pass mark. Pick a name and run the USPTO search. | 20 min |
-| 3 | A build session makes the landing page from `gebs2180/app-template`, as for Tallybin. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
-| 4 | Approve the list and the note text. Pick who sends and the postal address. | 30 min |
-| 5 | Send, inside the window (Dec 10–18, or from Jan 5). | 1 hour by hand |
-| 6 | Read replies as they come. Answer questions himself. | 10 min a day for about 2 weeks |
-| 7 | Send follow-ups (Jan 5–8 for December notes). | 30 min |
-| 8 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
+| 2 | Decide D1. Set the prediction and pass mark. Pick a name and run the USPTO search. | 30 min |
+| 3 | A build session makes the page (or first version) from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
+| 4 | Set up the mailbox and the postal address ([checklist](outreach-o1-setup-checklist.md)). | about 2.5 hours, once |
+| 5 | Approve the list, the openers and the envelope. | 45 min |
+| 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts; ask for intros. | 30 min |
+| 7 | Send first notes Tuesday to Thursday mornings, Jan 5 to 21; follow-ups as they fall due. | about 20 min a sending day |
+| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
+| 9 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 3 to 4 hours over four to six weeks, because of the holiday gap.
+Total hands-on time for Zach: about 8 to 10 hours over six to seven weeks, plus the one-time mailbox setup. More than
+the December plan's 3 to 4, because the list is three times longer and has two follow-ups.

@@ -52,12 +52,12 @@ workflow loads; the agent can't edit it.
 | Field | Example |
 |---|---|
 | Test | `2026-12-petsitter-waitlist` |
-| From | `zach@hello.autoshed.app`, display name "Zach" |
-| Templates | First note and one follow-up, word for word, with only `{first_name}`, `{business}` and `{city}` filled in |
+| From | `zach@hello.autoshed.app`, display name Zach's first and last name |
+| Templates | First note and two follow-ups, word for word, plain text, with only `{first_name}`, `{business}`, `{city}` and `{opener}` filled in (D2) |
 | List rules | Business addresses published on the business's own site; the niche and cities in the brief; no personal webmail unless it is the business's listed contact; no one already contacted for any test |
-| Caps | 40 contacts per test, 10 sends a day, weekdays 9:00–16:00 recipient time |
-| Follow-up | One, 5 business days after the first note, only if no reply |
-| Stop rules | Stop for a contact on any reply, opt-out, bounce or complaint. Stop the test at 2 complaints or a 5% bounce rate |
+| Caps | 100 to 120 contacts per test (D2); sends a day; first notes Tuesday to Thursday, 9 to 11 AM recipient time |
+| Follow-ups | Two, only if no reply: 3 business days after the first note (with the link), then 5 business days after that, the last touch |
+| Stop rules | Per contact, per test and per channel, set before sending ([template](tests/envelope-template.md#stop-rules)) |
 | Window | Start and end dates, e.g. Jan 5–Jan 23 |
 | Kill switch | `OUTREACH_ENABLED` in the sending Worker; Zach sets it to `false` to stop everything at once |
 
@@ -68,15 +68,16 @@ replies (with the triage label), bounces and opt-outs.
 
 1. **Sending subdomain:** `hello.autoshed.app`. The root domain's reputation stays clean for the apps. SPF, DKIM and
    DMARC records go on the subdomain (Terraform prepared by a session, applied by Zach).
-2. **Sending:** Resend, already a shared account. One API key scoped to sending from the subdomain, stored as a
-   Worker secret by Zach. The agent never sees it.
-3. **Replies:** Cloudflare Email Routing on the subdomain, into a small Worker that logs each reply to D1 for the
-   digest and forwards it to Zach. Nothing new to pay for. (Alternative: a Google Workspace mailbox at about $7 a
-   month, read through the Gmail API. Simpler to read by hand, but it's one more account and one more key.)
+2. **Sending:** a Google Workspace mailbox on the subdomain, about $7 a month (D2, Zach, 2026-12-15). Not Resend:
+   its acceptable-use policy bans cold outreach, and the account is shared with Rawmark and Combpatible. Resend keeps
+   the digest and the apps' own mail. How O2 sends (the mailbox's API or one-click drafts) is decided at O1's gate.
+3. **Replies:** land in the mailbox. A Workspace routing rule delivers a copy to a small Worker (through Cloudflare
+   Email Routing on `in.hello.autoshed.app`) that logs each message to D1 for the digest. Details in the
+   [setup checklist](tests/outreach-o1-setup-checklist.md).
 4. **Postal address:** a virtual mailbox (about $10 a month) for the CAN-SPAM footer, so no email waits on an address
    again.
-5. **Warm-up:** O1 sends start at 5 a day for the first week from the new subdomain, so it isn't flagged as a new bulk
-   sender.
+5. **Warm-up:** genuine conversations from the mailbox until the first test, then 5 first notes a day in the first
+   sending week.
 
 Sessions write the Worker, the tool and the Terraform; Zach creates the accounts, pastes the keys and applies.
 
@@ -97,8 +98,8 @@ check. Zach confirms the footer wording before O1.
 
 These are independent of the stages and can start in O1:
 
-- **Larger samples:** 40 contacts per test across two or three cities, instead of 6–10, so a pass or fail means
-  something. Pass marks get restated as rates.
+- **Larger samples:** 100 to 120 contacts per test not yet started, with pass marks as counts at that size and two
+  counts: interest (replied yes or asked for the page) and page sign-ups (D2, 2026-12-15).
 - **Associations and groups:** chapter directories and member boards (organizer and pet-sitter associations). One
   approved post reaches more people than 40 emails. Each post is Zach-approved until O3.
 - **Paid ads: left out** to keep costs down (Zach, 2026-12-10). Revisit only with a new decision.
@@ -118,7 +119,8 @@ the rest:
 
 1. The plan is approved.
 2. Sending subdomain: `hello.autoshed.app`.
-3. Replies: Cloudflare Email Routing into a Worker.
+3. Replies: Cloudflare Email Routing into a Worker. (Changed by D2, 2026-12-15: replies land in a Workspace mailbox,
+   and the Worker gets a copy.)
 4. Postal address: a virtual mailbox (about $10 a month), set up by Zach.
 5. First test under O1: pet sitters, from Jan 5.
 6. Paid ads: none.
@@ -126,6 +128,7 @@ the rest:
 
 Build order:
 - **Now, for O1:** the reply Worker and digest, the Terraform for the DNS records, the envelope template and Zach's
-  setup checklist. In O1, Zach sends by hand from the subdomain through Gmail's "Send mail as" with Resend's SMTP.
+  setup checklist. In O1, Zach sends by hand from the Workspace mailbox on the subdomain (D2; the December plan's
+  Gmail "Send mail as" through Resend's SMTP is dropped).
 - **After O1's gate:** the sending Worker and the `send_outreach` tool. Building them earlier would be later-phase
   automation.

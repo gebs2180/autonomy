@@ -168,6 +168,41 @@ apply after a prompt change is merged, or the agents run the old prompt.
   30 days. The raw `agent-pr-body.md` there is the agent's text before the workflow made it safe to show: untrusted, so
   a session doesn't read it (see [Agent output is untrusted](#agent-output-is-untrusted)).
 
+### Pausing every run
+
+One switch stops every agent run before it starts: the repository variable `AGENT_RUNS_PAUSED` (AutopilotKit pointer
+P3, adopted with D2 on 2026-12-15). Unset, empty or `false` means runs go ahead; any other value pauses them. A paused
+dispatch shows only a `paused` job with a notice; `validate` and everything after it are skipped, so there is no
+checkout, no branch, no Anthropic call and no spend. The `run` job repeats the check, but a pause set after a run
+has started is only sure to stop it if the run is cancelled (below).
+
+Pause:
+
+```powershell
+gh variable set AGENT_RUNS_PAUSED --body true --repo gebs2180/autonomy
+```
+
+Resume:
+
+```powershell
+gh variable set AGENT_RUNS_PAUSED --body false --repo gebs2180/autonomy
+```
+
+Check:
+
+```powershell
+gh variable get AGENT_RUNS_PAUSED --repo gebs2180/autonomy
+```
+
+The switch doesn't stop a session that is already running. To stop those too, cancel the runs in progress; the
+cancelled `run` job interrupts its session:
+
+```powershell
+gh run list --workflow agent-run.yml --status in_progress --repo gebs2180/autonomy --json databaseId --jq ".[].databaseId" | ForEach-Object { gh run cancel $_ --repo gebs2180/autonomy }
+```
+
+Scheduled runs, when Zach allows them after Gate 1, go through the same workflow and so obey the same switch.
+
 ### What the first runs tested
 
 The workflow was written against Anthropic's docs and unit-tested without the network. The first real runs on
@@ -178,7 +213,8 @@ status; the session itself is in the Console.
 
 ## How the workflow runs a session
 
-1. `validate` checks the inputs. In calibration mode, `calibration branch` builds the blind batch
+1. Unless `AGENT_RUNS_PAUSED` pauses the run ([Pausing every run](#pausing-every-run)), `validate` checks the
+   inputs. In calibration mode, `calibration branch` builds the blind batch
    (`scripts/agent-run.mjs prepare-calibration`) and pushes `cal/<date>-<run id>`.
 2. `run` (permissions `contents: read`, `id-token: write`) creates the session with the agent, the environment, the
    public repo mounted at `/workspace/autonomy` (at the dispatched commit, or the calibration branch), the session
@@ -260,6 +296,15 @@ the example brief. The scout pilot's "found, not read" count is the measure; dec
 
 Implementation choices build sessions made within Zach's decisions, moved here from `docs/decisions.md` on 2026-12-14
 so they sit beside the code they describe. Zach can overrule any of them in review. Newest first.
+
+### Pause switch (2026-12-15)
+
+**`AGENT_RUNS_PAUSED`, a repository variable read by the workflow itself** (build session, 2026-12-15, within G10;
+Zach can overrule in review). A variable rather than a file in the repo, so pausing needs no PR and takes effect for the
+next dispatch. Fail-safe reading: only unset, empty or `false` (compared case-insensitively, as GitHub expressions
+do) lets a run go ahead, so a typo pauses rather than runs. The check sits in job `if:` conditions, which GitHub
+evaluates before a runner starts, so a paused run uses no runner minutes beyond the short `paused` job. Should move:
+the time from "stop everything" to nothing running, from a hunt through the Console to one command.
 
 ### Agent output (2026-12-14)
 

@@ -1,10 +1,18 @@
 # Organizer purchase ledger demand test: outreach plan
 
 Draft for Zach, 2026-12-08; prediction, pass mark, name and outreach set by Zach on 2026-12-07 (relayed by the main
-session). Status on 2026-12-09: nothing is sent and no money is spent. The page is live at `tallybin.autoshed.app`,
-six Columbus notes wait as drafts in Zach's Gmail, and the pre-send check is in
-[2026-12-tallybin-validation.md](2026-12-tallybin-validation.md). Zach approves the list and the note text before
-anything goes out. The app is **Tallybin**.
+session). The app is **Tallybin**; the page is live at `tallybin.autoshed.app` (since 2026-12-09).
+
+**Status (2026-12-15): nothing is sent and no money is spent.** D2 (`decisions.md`, Zach, 2026-12-15) changed how it
+is sent: a Google Workspace mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organizer, two
+counts, warm channels first and stop rules per channel. **The prediction and pass mark stay exactly as Zach set them
+on 2026-12-07** (D2). The six Columbus drafts in Zach's Gmail follow the December note and are redrafted from the new
+text before anything goes ([queue](../zach-queue.md) A2); the pre-send check of the page is in
+[2026-12-tallybin-validation.md](2026-12-tallybin-validation.md). Zach approves the list, the openers and the note
+text before anything goes out.
+
+**Depends on D1, still open** ([queue](../zach-queue.md) D1, A2): whether Tallybin gets a working first version
+before outreach. The notes below come in both versions; D1 picks one. Nothing else here changes with D1.
 
 Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
 Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
@@ -21,26 +29,29 @@ answer two questions the research couldn't:
 
 ## The offer
 
-Unlike Counterlot, there is no working product. The offer is a place on the early list for a ledger that tracks, for
-each client: what was bought, where, what it cost, which card paid, the receipt, and what is still to be returned. The
-page says plainly that it isn't built yet and shows the planned $12 a month. It promises nothing else.
+Unlike Counterlot, there is no working product today. The offer is a place on the early list for a ledger that
+tracks, for each client: what was bought, where, what it cost, which card paid, the receipt, and what is still to be
+returned. The page says plainly that it isn't built yet and shows the planned $12 a month. It promises nothing else.
+If D1 builds a first version first, the offer becomes "try it", free for the first ten Ohio organizers, with a demo
+that opens without an account.
 
 ## The test
 
-Three counts, for organizers, not visitors:
+Three counts set on 2026-12-07, for organizers, not visitors, plus the interest count D2 adds beside them:
 
 | Step | Counts an organizer when... |
 |---|---|
 | 1. **Contacted** | A note reached the organizer's public business email or contact form. A bounce or an unread form is logged but doesn't count. |
-| 2. **Replied** | Any reply. A reply that answers the one question counts as evidence, whatever it says. |
+| 2. **Replied** | Any reply. A reply that answers the one question counts as evidence, whatever it says; so does a letter from follow-up 2. |
+| — **Interest** (D2, recorded beside) | The organizer replied yes or asked for the page. Not part of the pass mark below, which stays as set; reported with it. |
 | 3. **Signed up** | The organizer joined the early list on the page with a business email. A "sounds interesting" in an email is not a sign-up. |
 
 What each step says:
 
 - **Contacted → replied** with an answer to the question: whether organizers recognise the problem. This is what the
-  deep check lacked. "I just use a spreadsheet and it's fine" is a real answer and counts against the idea.
+  deep check lacked. "I just use a spreadsheet and it's fine" (letter A) is a real answer and counts against the idea.
 - **Replied → signed up:** whether they want a tool for it, free to join.
-- Count each organizer once, at the furthest step reached.
+- Count each organizer once, at the furthest step reached, and record the channel that reached them.
 
 ### Prediction (set by Zach, 2026-12-07; never edited)
 
@@ -61,24 +72,55 @@ this test as Zach's override of a hold, not as a critic pick.
 - **Drop:** no organizer signs up and no reply calls it a problem.
 - **Anything in between:** read the replies, then Zach decides build, drop or retest.
 
+The outreach review expects this to land "in between" (section 2) and the replies to carry the evidence.
+
+### Size: open
+
+D2 sets 100 to 120 contacts for tests not yet started and keeps this test's prediction and pass mark as written. The
+list holds 37 organizers today. Whether it grows to 100 to 120 is not settled ([queue](../zach-queue.md) A2). The pass
+mark is in counts, so a longer list makes it easier to reach: if the list grows, the result reports the first 30
+contacted against the prediction as set, and the whole list beside it.
+
+## Channels, in order
+
+From D2 and the [creator-channels research](../research/2026-12-creator-channels.md): warm channels first, the list
+second. Contacting anyone through a warm channel is Zach's, from his own accounts; agents draft the notes and the free
+purchase-tracker sheet.
+
+| # | Channel | What | Stop rule (G10, set now) |
+|---|---|---|---|
+| 1 | **The host of the coach-run podcast that voiced the problem** (O1 in the research) | One note to the host's published contact route: "your episodes are why I'm looking at this; would you ask your members one question, or let me share a free tracker sheet?" | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
+| 2 | **The YouTube coach who reviews software and teaches "shopping, returns and inventory"** (O2) | Ask whether the returns problem is worth a video or a guest slot, with the free sheet as the demo. An affiliate or revenue-share ask is money: Zach's call | Same as 1 |
+| 3 | **NAPO-Ohio, by asking** | One note to the chapter's program or partner contact asking whether a member survey question is welcome. Never the member directory as a list; the paid partner membership is Zach's call | No answer in 14 days closes it |
+| 4 | **Warm intros** | "Have you hired an organizer?" to friends and family | Two or three asks, then stop |
+| 5 | **The list**: cold email and contact forms | The notes below, from the Workspace mailbox | The [envelope template's](envelope-template.md#stop-rules) stop rules: per contact, per test, the cold-email checkpoint and forms |
+
+Links carry the channel: `direct-note` for the list, `host`, `intro` and so on for the others, through the page's
+`utm_source` today. The per-channel tracked-link format is being built in another session
+(`autoshed.app/go/<channel>/<campaign>` proposed); the outreach review advises no tracking redirects in cold mail, so
+which form the list's notes use is settled through the main session first.
+
 ## Before anything is sent
 
 1. **Prediction and pass mark:** set (Zach, 2026-12-07).
 2. **Name and go-ahead:** Tallybin, Phase 2 approved (Zach, 2026-12-07).
 3. **The landing page exists** on `tallybin.autoshed.app`, built from `gebs2180/app-template`: headline, what the
    ledger does, planned price, "not built yet", an early-list form (business email, optional business name and
-   city, and the one question) and a privacy note. It collects nothing else. The code is ready; Zach's setup steps
-   are in [the setup checklist](../archive/2026-12-tallybin-setup-checklist.md) (archived; live since 2026-12-09).
-   Zach deploys it.
-4. **The page matches the note.** Read them together before sending.
-5. **The list exists** (Phase 2) and Zach has approved it.
-6. **The sending address** is one Zach owns, and he has picked who sends.
+   city, and the one question) and a privacy note. It collects nothing else. Live since 2026-12-09; the setup
+   checklist is [archived](../archive/2026-12-tallybin-setup-checklist.md). Add the "who's behind this" line (D2).
+4. **D1:** page or first version, which picks the notes.
+5. **The page matches the notes.** Read them together before sending.
+6. **The list and openers** are approved by Zach; the size is settled (above).
+7. **The mailbox** ([queue](../zach-queue.md) A4) is set up and its seed test passed
+   ([setup checklist](outreach-o1-setup-checklist.md)), and the postal address (A1) is in the footer.
+8. **An envelope** for this test, from the [template](envelope-template.md), is approved, with its stop rules.
 
 ## How organizers are reached
 
-- **Organizers' own websites only.** A web search for "professional organizer" plus a city gives business sites.
-  Record only the public business email or contact form the site publishes, the business name, city and website. No
-  owners' or staff names, personal emails or social accounts.
+- **Organizers' own websites only,** for the list. A web search for "professional organizer" plus a city gives
+  business sites. Record only the public business email or contact form the site publishes, the business name, city
+  and website; the opener drafted from the site goes in the private copy. No owners' or staff names, personal emails
+  or social accounts in the repo.
 - **NAPO chapter directories: not used for outreach.** NAPO-NY's directory "may not be used for any other purpose,
   including to market products or services" to members ([NAPO-NY](https://napo-ny.net/directory)). The NAPO-St. Louis
   FAQ says "solicitation via our website tool is strictly prohibited"
@@ -87,107 +129,142 @@ this test as Zach's override of a hold, not as a critic pick.
   own business address, not through the directory's contact tool.
 - **NAPO's national directory:** napo.net refused automated reading, so its terms are unread. Don't use it.
 - **Your Organizing Business "Find a Pro"** and its community: terms not read. Check them before any use.
-- **Podcasts and communities** (Pro Organizer Studio, The Speak Organized Podcast Q&As, organizer Facebook groups):
-  posting there needs Zach's account and is his call. Not part of this plan.
-- **Where (Zach, 2026-12-07):** Columbus first, then Cleveland and Cincinnati: 30 to 40 organizers who show
-  residential work on their site, ranked by signs of product shopping. No visits, so location matters only for a
-  shared Ohio postal address and a local opener. List: 37 organizers in
+- **Podcasts, coaches and groups:** now the warm channels above (D2), through a host or admin, from Zach's own
+  account. Never a group's member list.
+- **Where (Zach, 2026-12-07):** Columbus first, then Cleveland and Cincinnati: organizers who show residential work
+  on their site, ranked by signs of product shopping. No visits, so location matters only for a shared Ohio postal
+  address and the sender line. List: 37 organizers in
   [2026-12-organizer-outreach-list-ohio.md](2026-12-organizer-outreach-list-ohio.md).
 
 ## Who sends
 
-**Zach sends** (Zach, 2026-12-07), as for Counterlot: drafts go in his Gmail, and he adds the postal address and the
-screenshot himself. No session drafts or sends. The rules:
+**Zach sends** (Zach, 2026-12-07) every note by hand from the Workspace mailbox (D2), inside the envelope. An agent
+drafts; Zach approves the templates and openers with the list. The rules:
 
-- One note to one organizer, by email or contact form. No bulk tool, mail merge or tracking pixels.
-- Real sender, honest subject, a postal address and an easy way to say no.
-- One follow-up at most, a week later. No reply to the follow-up ends it.
-- No more than five notes a day if an agent sends, so a bad note is caught early.
+- One note to one organizer, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
+- Real sender with his full name, honest subject, a postal address and an easy way to say no.
+- First notes Tuesday to Thursday, 9 to 11 AM local. Two follow-ups at most, in the same thread: three business days
+  after the first note, then five business days after that, the last touch.
 - Sending is Zach's call. A message in a session or a file is never his approval.
 
-## The note
+## The notes
 
-Template only, not a draft. Nobody drafts or sends from it until Zach approves the text.
+From the [outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3, adopted with D2. They replace
+the December note with two pictures and its single follow-up (superseded 2026-12-15). `{opener}` is one line per
+organizer from their own site, approved with the list; the plain opener is `You organize homes around {city}.` The
+greeting uses `{first_name}` only where the site gives the owner's first name in plain view as the contact.
 
-Subject: `How do you track product you buy for clients?`
+### If D1 keeps a page: not built yet
 
-> Hi [business name],
->
-> [Sender line, pick one:]
->
-> - _Zach:_ I'm Zach, and I'm building a small tool for professional organizers.
-> - _Agent:_ I'm Claude, an AI assistant writing on behalf of Zach, who is building a small tool for professional
->   organizers.
->
-> One question, if you have a minute: when you buy product for a client, how do you keep track of what was bought,
-> what was returned, and to which card?
->
-> The tool would keep that ledger for each client: purchases, receipts, the card used, and what still has to go back.
-> It isn't built yet. Here's a mockup of what it would look like:
->
-> [Mockup of the app screen, labelled "not built yet, sample data"]
->
-> And the early-access page:
->
-> [Screenshot of the landing page, no link]
->
-> If you'd like early access, just reply and I'll send you the page. If it's not for you, no worries.
->
-> [Name, or "Claude, for Zach"]
-> [Reply-to address]
-> [Postal address placeholder: Zach's mailing address or a PO box]
+Subjects, rotated in list order: `product returns for clients` · `how you track client purchases` ·
+`question from a Columbus developer`
+
+```text
+Hi {first_name or "{business} team"},
+
+{opener} A question, if you have a minute: how do you keep track of what you bought for which client, and what still
+has to go back? Notes app, spreadsheet, memory?
+
+I'm a software developer in Columbus, deciding whether to build a small tool for exactly that. Nothing exists yet and
+there's nothing to buy. A one-line answer would really help.
+
+{Zach's first and last name}
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+Follow-up 1, three business days later, same thread:
+
+```text
+In case something concrete is easier to react to, this is what I'd build:
+https://tallybin.autoshed.app/?utm_source=direct-note
+
+It isn't built. The page has a list for early access if it looks useful. Does it miss anything you'd need?
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+Follow-up 2, five business days after that, same thread, then stop:
+
+```text
+Last note from me. If it's quicker, reply with one letter:
+
+A. A notes app or spreadsheet handles it fine
+B. It's a nuisance, but not one I'd pay to fix
+C. I'd try a tool for it
+
+Thanks either way.
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+The review's "good luck with the January rush" is dropped from follow-up 2 unless the sends fall in January.
+
+### If D1 builds first: a working first version
+
+Only once it's true. "The first ten" must be a real limit, and the demo must open without an account.
+
+Subjects: `product returns for clients` · `a returns tracker for organizers` · `question from a Columbus developer`
+
+```text
+Hi {first_name or "{business} team"},
+
+{opener} How do you keep track of what you bought for which client, and what still has to go back? Notes app,
+spreadsheet, memory?
+
+I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
+for the first ten Ohio organizers who'll tell me what's wrong with it.
+
+{Zach's first and last name}
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+Follow-up 1:
+
+```text
+Here it is, with sample data and no sign-up needed to look around: [demo link]
+
+If you'd try it on your next client shop, reply "yes" and I'll set you up myself.
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+Follow-up 2: the same three letters as above.
 
 Rules for the text:
 
-- **No link in the first note.** A screenshot of the page instead; the link goes only to those who reply.
-- **Two pictures** (Zach, 2026-12-09): a mockup of the planned app screen, then the landing page. The mockup carries
-  a "not built yet, sample data" banner; its source is
-  [assets/2026-12-tallybin-app-mockup.html](assets/2026-12-tallybin-app-mockup.html), rendered with headless Edge at
-  1040×720. The test stays a landing-page test: the pass mark and prediction are unchanged.
-- Sent from Gmail with the pictures embedded; Zach adds his postal address (CAN-SPAM) before sending.
-- Say plainly that it isn't built. Don't make it sound bigger or more finished.
-- Name the planned price only if the page does.
+- **No link in the first note.** The link goes in follow-up 1.
+- **No pictures.** The mockup ([assets/2026-12-tallybin-app-mockup.html](assets/2026-12-tallybin-app-mockup.html),
+  "not built yet, sample data") stays on the page.
+- Say plainly what exists. Don't make it sound bigger or more finished.
+- Name the planned price only on the page.
 - The question comes first: an answer is useful evidence even from an organizer who never signs up.
-- Follow-up, a week later, if no answer: "Following up once, no need to reply if it isn't for you. Still curious how
-  you track product you buy for clients." Then stop.
+- Every note carries the footer: full name, the postal address (CAN-SPAM) and the opt-out line.
 
 ### Form text (for organizers reachable only by a contact form)
 
-Drafted 2026-12-09 from the template above, for Zach to approve. A form can't carry the two pictures, so the words
-describe the screen instead. Still no link, still says it isn't built, and no price, because the page isn't shown. It
-is about 750 characters, which fits a typical message box. Put the sender's own name, email and phone in the form's
-own fields. If the form has a subject field, use the note's subject.
-
-```text
-Hi [business name],
-
-I'm Zach, and I'm building a small tool for professional organizers.
-
-One question, if you have a minute: when you buy product for a client, how do you keep track of what was bought,
-what was returned, and to which card?
-
-The tool would keep that ledger for each client. You'd log each purchase with its store, cost, the card that paid
-and a photo of the receipt. After the session you'd tick what the client kept, and the rest would land on a returns
-list. It would also add up what the client owes you for product, ready for your invoice.
-
-It isn't built yet, and there's nothing to buy. If you'd like early access, just reply and I'll send you the page.
-If it's not for you, no worries.
-
-Zach
-[Reply-to address]
-[Postal address]
-```
+The first note above, unchanged: a form goes straight to the owner at most solo businesses, so it's often the better
+route. The December form text, which described the screen in 750 characters, is superseded (the review: it turns a
+question into a brochure). Put the sender's own name, email and phone in the form's own fields. If the form has a
+subject field, use the note's subject. A form can't thread: one follow-up by email if the site publishes an address,
+or none.
 
 - A form's message box often strips line breaks. The text reads fine as one block.
-- When someone replies, send the page as `https://tallybin.autoshed.app/?utm_source=direct-note`, so their sign-up
-  is counted as coming from a note. Without the tag the page records it as "none".
+- When someone replies, send the page as `https://tallybin.autoshed.app/?utm_source=direct-note` (or the tracked
+  link, once adopted), so their sign-up is counted as coming from the list. Without the tag the page records it as
+  "none".
 
 ## Log (one row per organizer)
 
-Kept in a private place, not this public repo: it holds business contacts and replies.
-
-| Business | City | Date sent | Route (email, form) | Reply (none, no, answer, yes) | Their answer, in short | Signed up (date) | Follow-up sent | Notes |
-|---|---|---|---|---|---|---|---|---|
+Kept in the private send log, not this public repo: it holds business contacts and replies. Columns as in the
+[envelope template](envelope-template.md#send-log-private), plus the organizer's answer in short.
 
 Quote answers in the result without the organizer's name or business.
 
@@ -195,14 +272,15 @@ Quote answers in the result without the organizer's name or business.
 
 Read it **once**, on the earlier of:
 
-- every organizer on the list has been contacted, one follow-up has been sent, and 14 days have passed since the last
-  first note; or
-- Zach decides to stop.
+- every organizer on the list has had the first note and both follow-ups (or a stop rule ended them), and 14 days
+  have passed since the last follow-up 2; or
+- Zach decides to stop, or a test-level stop rule stops it.
 
-Report contacted, replied and signed-up counts, the answers to the question grouped by what they say, and how they
-compare with the prediction and the pass mark. Write it into the brief's **Results** section (dates, counts, matched or
-not, Zach's decision with his name and date). Don't edit the prediction. If replies give a second outlet for the pain,
-add them to the research file's deep check as new evidence.
+Report, by channel: contacted, replied by touch, interest, signed up, bounces and opt-outs, as counts with ranges; the
+letters from follow-up 2; the answers to the question grouped by what they say; and how the list's counts compare
+with the prediction and the pass mark (the first 30 contacted, if the list grew). Write it into the brief's
+**Results** section (dates, counts, matched or not, Zach's decision with his name and date). Don't edit the
+prediction. If replies give a second outlet for the pain, add them to the research file's deep check as new evidence.
 
 ## Name ideas
 
@@ -226,13 +304,14 @@ chosen name in Classes 9 and 42, and the App Store and Google Play by name.
 ## Entry for `docs/metrics.md`
 
 - **Stage:** `brief` now; `testing` when the page is live and the first note is sent.
-- **Cost (USD):** cash for this idea only; expected near zero (no ads).
+- **Cost (USD):** cash for this idea only; expected near zero (no ads). The mailbox and postal address are shared
+  costs.
 - **My hours:** Zach's hours on approving, sending and replies, to the nearest quarter hour; agent sending logged
   separately.
 
 ## Checklist for Zach, in order
 
-What is still open is in [Zach's queue](../zach-queue.md): A2 (sending), C8 and C9 (drop proposed).
+What is still open is in [Zach's queue](../zach-queue.md): D1, A1, A2, A4.
 
 Times are estimates.
 
@@ -240,11 +319,14 @@ Times are estimates.
 |---|---|---|
 | 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
 | 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. A USPTO search on "Tallybin" (Classes 9 and 42) is still worth five minutes. | 5 min |
-| 3 | ~~Phase 2 (a build session): landing page from `gebs2180/app-template` and an outreach list of 30 to 40 organizers. Zach creates the repo and deploys.~~ Done: page live since 2026-12-09, list in this folder. | |
-| 4 | Approve the list (strike or add) and the note text. Pick who sends and the postal address. | 30 min |
-| 5 | Send the first batch, or approve an agent's first five before they go. | 1 hour by hand, or 15 min to approve |
-| 6 | Read replies as they come. Answer questions himself. | 10 min a day for about 2 weeks |
-| 7 | Send follow-ups a week after each first note. | 30 min |
-| 8 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
+| 3 | ~~Phase 2: landing page and an outreach list.~~ Done: page live since 2026-12-09, list in this folder. | |
+| 4 | Decide D1, and whether the list grows to 100 to 120. | with D1 |
+| 5 | Set up the mailbox and the postal address ([checklist](outreach-o1-setup-checklist.md)). | about 2.5 hours, once |
+| 6 | Approve the list, the openers and the envelope; the six Gmail drafts are redrafted from the new notes. | 45 min |
+| 7 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, intros, from his own accounts. | 45 min |
+| 8 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
+| 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about three weeks |
+| 10 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 3 to 4 hours over two to three weeks.
+Total hands-on time for Zach: about 5 to 8 hours over three to five weeks, depending on the list's size, plus the
+one-time mailbox setup.
