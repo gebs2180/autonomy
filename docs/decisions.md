@@ -25,6 +25,9 @@ Newest first. Each entry says who decided and when.
   - **G10, adopt now:** a tracked link per channel and the stop rules, with the outreach work; one pause switch for
     agent runs. **With E2:** daily caps with an 80% alert. **Later phase:** the error-triggered fix run and merge by
     risk. Details: [AutopilotKit review](reviews/2026-12-15-autopilotkit.md).
+- **One rules file for every coding tool: `AGENTS.md`** (Zach, 2026-12-15). Project rules move from `CLAUDE.md` to
+  `AGENTS.md`, which Codex reads directly; `CLAUDE.md` becomes `@AGENTS.md` plus anything only Claude Code needs.
+  Global rules: `~/.codex/AGENTS.md`, imported by `~/.claude/CLAUDE.md`. The app repos follow in their own PRs.
 
 - **Packaging the lab as a product: an open question, not now** (Zach, 2026-12-15). Revisit after Gate 1 passes once
   and each stage has run more than once without rescue. Until then, keep settings in config and the template and
