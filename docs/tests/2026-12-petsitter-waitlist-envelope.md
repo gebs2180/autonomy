@@ -1,8 +1,15 @@
 # Send envelope: pet-sitter holiday waitlist
 
 **Status: draft, awaiting Zach.** Written 2026-12-10 by a build session from the
-[envelope template](envelope-template.md). Nothing is sent from it until Zach approves it in a PR. The first test
-under O1 of the [outreach autonomy plan](../outreach-autonomy.md) (Zach, 2026-12-10).
+[envelope template](envelope-template.md); rewritten 2026-12-15 for D2 (`decisions.md`, Zach, 2026-12-15): the
+mailbox, the outreach review's notes, two follow-ups, `{opener}`, 100 to 120 contacts and stop rules per channel.
+Nothing is sent from it until Zach approves it in a PR. The first test under O1 of the
+[outreach autonomy plan](../outreach-autonomy.md) (Zach, 2026-12-10).
+
+**Depends on D1, still open** ([queue](../zach-queue.md) D1): whether sitters get a page or a working first version
+before outreach. The notes below come in both versions from the
+[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3. D1 picks one; the other is deleted
+before approval. Nothing else here changes with D1.
 
 ## Fields
 
@@ -10,112 +17,170 @@ under O1 of the [outreach autonomy plan](../outreach-autonomy.md) (Zach, 2026-12
 | --- | --- |
 | Test | `2026-12-petsitter-waitlist` |
 | Brief and test plan | [brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), [test plan](2026-12-petsitter-waitlist-test-plan.md) |
-| From | `zach@hello.autoshed.app`, display name "Zach" |
+| From | `zach@hello.autoshed.app` (the Google Workspace mailbox, [queue](../zach-queue.md) A4), display name Zach's first and last name |
 | Reply-to | `zach@hello.autoshed.app` |
-| Templates | First note and one follow-up, below: the test plan's January version, word for word. Only `{business}` is filled in. Anything else changed counts as an edit. |
-| Attachments | Two pictures embedded in the first note: the mockup ([assets/2026-12-petsitter-app-mockup.html](assets/2026-12-petsitter-app-mockup.html), rendered at 1040×720 and labelled "not built yet, sample data") and a screenshot of the landing page. No link. |
-| List rules | Business addresses published on the sitter's own site; independent in-home pet sitters in Columbus, then Cleveland or Cincinnati, as the test plan says; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or association directories. |
-| List | [2026-12-petsitter-outreach-list-columbus.md](2026-12-petsitter-outreach-list-columbus.md) (32 rows), plus Cleveland or Cincinnati rows to reach 40, all approved by Zach |
-| Caps | 40 contacts. 10 sends a day, follow-ups included. Weekdays only, 9:00–16:00 Eastern. |
-| Warm-up | 5 sends a day in the first week from the new subdomain (Tue Jan 5 to Fri Jan 8, 2027) |
-| Follow-up | One, 5 business days after the first note, only if no reply, in the same thread. A follow-up that would push a day over its cap waits for the next weekday. |
-| Stop rules | Stop for a contact on any reply, opt-out, bounce or complaint. Stop the test at 2 complaints or a 5% bounce rate (2 bounces at 40 contacts). |
-| Window | Tue 2027-01-05 to Fri 2027-01-22 |
+| Templates | First note, follow-up 1 and follow-up 2, below, word for word, plain text. Only `{first_name}`, `{business}`, `{city}` and `{opener}` are filled in. Anything else changed counts as an edit. |
+| Openers | One line per sitter from the sitter's own site (holiday policy, regulars first, capacity, cancellations), drafted by an agent and approved by Zach with the list. Plain opener for rows with no signal: `You look after pets around {city}.` No opener states something the site doesn't say. |
+| Attachments | None. The mockup is on the page follow-up 1 links to. |
+| Link | Follow-up 1 only: the test plan's page link, recording `direct-note` as the source |
+| Channels | Cold email and contact forms, under this envelope. The warm channels (the sitter podcast's guest form, the dog-walker group's admin) are Zach's own messages and are in the test plan. |
+| List rules | Business addresses published on the sitter's own site; independent in-home pet sitters in Columbus, then Cleveland, Cincinnati and Dayton, as the test plan says; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or association directories as a list source. No social routes (card shops only, D2). |
+| List | [2026-12-petsitter-outreach-list-columbus.md](2026-12-petsitter-outreach-list-columbus.md) (32 rows), plus rows from the other cities to reach 100 to 120, all approved by Zach |
+| Size | 100 to 120 contacts (D2) |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day. **Proposed; Zach sets them when he approves.** |
+| Warm-up | 5 first notes a day in the mailbox's first sending week (Tue Jan 5 to Thu Jan 7, 2027) |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form sitter gets one follow-up by email if the site publishes an address, or none. |
+| Stop rules | The template's table, unchanged, plus the test plan's two additions (below) |
+| Window | First notes Tue 2027-01-05 to Thu 2027-01-21; last follow-up 2 by Tue 2027-02-02 |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
-| Footer | The CAN-SPAM footer below, under both emails |
+| Footer | The CAN-SPAM footer below, under every email |
 
-At these caps the 40 first notes take 6 weekdays (20 in the warm-up week, then 10 a day) and the follow-ups follow
-5 business days behind, inside the window.
+**The schedule at these caps** (a proposal): first notes 15 in the warm-up week (5 a day, Jan 5–7), 45 the week of
+Jan 12 (15 a day) and up to 45 the week of Jan 19 (15 a day), 105 in all. The last first notes (Thu Jan 21) get
+follow-up 1 on Tue Jan 26 and follow-up 2 on Tue Feb 2. Reaching 120 needs a fourth Tuesday-to-Thursday block (Jan
+26–28), which moves the last follow-up 2 to Feb 9.
+
+**Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
+
+- The cold-email checkpoint falls around Jan 15 (the first 30 first notes have had follow-up 1). If no sitter has
+  replied at all by then, the Jan 19 block waits for Zach.
+- A sitter who answers letter D ("only inside the tool I already use") is a reply, not an opt-out: no further touch,
+  no stop.
 
 ## Footer (CAN-SPAM)
 
-From the plan's Compliance section. Zach confirms the wording before the first O1 send.
+From the plan's Compliance section; full name per D2. Zach confirms the wording before the first O1 send.
 
 ```text
-Zach
+{Zach's first and last name}
 Autoshed · [postal address]
 Reply "no thanks" and I won't write again.
 ```
 
-## First note
+## Notes: not built yet (if D1 keeps a page)
 
-Subject: `When a holiday booking cancels, who gets the slot?`
+From the outreach review, section 3, "Pet sitters, not built yet (January)", word for word except the footer lines
+written out and the link named.
+
+Subjects, rotated in list order: `holiday cancellations` · `who got your freed Christmas slots` ·
+`question from a Columbus developer`
+
+### First note: page
 
 ```text
-Hi {business},
+Hi {first_name or "{business} team"},
 
-I'm Zach, and I'm building a small tool for pet sitters.
+{opener} A question now that the rush is over: when someone cancelled over Christmas, how did you decide who got
+the slot? A list, texts, whoever asked first?
 
-One question, if you have a minute: over the holidays, how did you decide who got a slot when someone cancelled, and
-where did you keep the list?
+I'm a software developer in Columbus, deciding whether to build a small holiday waitlist for sitters: regulars first,
+and a freed slot offered to the next client automatically. Nothing exists yet and there's nothing to buy. A one-line
+answer would really help.
 
-The tool would keep a holiday waitlist for you: regulars first, then by when they asked, and when a slot frees it
-emails the next client an offer. It would sit beside whatever booking tool you use now. It isn't built yet. Here's a
-mockup of what it would look like:
-
-[Mockup of the app screen, labelled "not built yet, sample data"]
-
-And the early-access page:
-
-[Screenshot of the landing page, no link]
-
-If you'd like early access, just reply and I'll send you the page. If it's not for you, no worries.
-
-Zach
+{Zach's first and last name}
 Autoshed · [postal address]
 Reply "no thanks" and I won't write again.
 ```
 
-How this was put together from the test plan's "The note", with nothing else changed:
+### Follow-up 1: page
 
-- The Zach sender line, not the agent one: Zach sends in O1.
-- The January version: the question is the plan's look-back wording ("Over the holidays, how did you decide who got a
-  slot when someone cancelled, and where did you keep the list?"), with its first letter lowercased after the colon,
-  and "and good luck with the holiday rush" dropped.
-- `[business name]` became `{business}`.
-- The signature block (`[Name]`, `[Reply-to address]`, `[Postal address]`) became the footer. The reply-to address is
-  the From address, so it isn't repeated.
-
-## Follow-up
-
-Subject: `Re: When a holiday booking cancels, who gets the slot?`, in the same thread.
+Three business days later, same thread.
 
 ```text
-Following up once, no need to reply if it isn't for you. Still curious how you decide who gets a freed holiday slot.
+In case something concrete is easier to react to, this is what I'd build:
+[page link from the test plan]
+
+It isn't built, and it would sit beside your booking tool, not replace it. The page has an early-access list. Which
+booking tool do you use? That decides what I'd build first.
 
 Zach
 Autoshed · [postal address]
 Reply "no thanks" and I won't write again.
 ```
 
-The test plan's follow-up, word for word, plus the footer. It has no greeting; adding `Hi {business},` is Zach's
-call (decision 6 below).
+### Follow-up 2: page
+
+Five business days after follow-up 1, same thread, then stop.
+
+```text
+Last note from me. If it's quicker, reply with one letter:
+
+A. First come, first served works fine for me
+B. It's a headache at the holidays, but not one I'd pay to fix
+C. I'd try a waitlist tool, if it worked beside my booking tool
+D. Only if it were built into the tool I already use
+
+Thanks either way.
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+## Notes: working first version (if D1 builds first)
+
+From the review, "Pet sitters, if a working first version exists". Only once it's true: "the first ten" must be a real
+limit, and the demo must open without an account.
+
+Subjects: `holiday cancellations` · `a holiday waitlist for sitters` · `question from a Columbus developer`
+
+### First note: first version
+
+```text
+Hi {first_name or "{business} team"},
+
+{opener} When someone cancelled over Christmas, how did you decide who got the slot?
+
+I'm a software developer in Columbus and I built a small holiday waitlist for sitters: regulars first, and a freed
+slot offered to the next client automatically. It's new, and free through spring break for the first ten Ohio
+sitters who'll tell me what's wrong with it.
+
+{Zach's first and last name}
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+### Follow-up 1: first version
+
+```text
+Here it is, with sample data and no sign-up needed to look around: [demo link from the test plan]
+
+If you'd try it for spring break, reply "yes" and I'll set up your list with you.
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+### Follow-up 2: first version
+
+The same letters as the page version above.
 
 ## Contact-form sitters
 
-Some rows are reachable only by a contact form. A form isn't email: it isn't sent from the subdomain, the reply Worker
-never sees the form, and replies come to whatever address Zach types in the form's own fields. In O1 Zach submits
-these by hand with the test plan's "Form text", adding the January question and the opt-out line. They count toward
-the 40 contacts and the daily cap, and he records them in the send log with `notes = form`.
+A form goes straight to the owner at most solo businesses, so it is often the better route, not the fallback. Same
+note, same length, from the version D1 picks; the sender's own name, email and phone go in the form's own fields, and
+the opt-out line stays. A form can't thread: one follow-up by email if the site publishes an address, or none. Forms
+count toward the size and the daily caps, and are recorded with `channel = form`.
 
 ## Open before approval
 
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
-tracked in [Zach's queue](../zach-queue.md): 1 is A1, 2 is C3, 3 is C4, 4 is C5.
+tracked in [Zach's queue](../zach-queue.md).
 
-1. **Postal address:** the virtual mailbox from the setup checklist (step 8). Written into the footer above.
-2. **Prediction and pass mark:** still "proposed, awaiting Zach" in the test plan. They are set before any note goes
-   out, and restated as rates for 40 contacts if he wants (the plan's "Larger samples").
-3. **App name and landing page:** the page must be live, page-checked ([page-check.md](page-check.md)) and match the
-   note before the first send. The screenshot is taken from it.
-4. **The list:** approve the Columbus rows and add Cleveland or Cincinnati rows to reach 40.
-5. ~~**The test plan's status line** still says "Not chosen" and "No session drafts or sends".~~ Updated
-   2026-12-14: it now says the 2026-12-10 decision made this the first O1 test.
-6. ~~**Follow-up greeting:** keep the plan's text as is, or add `Hi {business},`.~~ Superseded by the outreach
-   review's rewritten notes (queue D2).
-7. ~~**Footer wording:** as in the plan, or changed before the first send.~~ Same.
+1. **D1:** page or working first version; delete the other set of notes.
+2. **Postal address** (A1): written into the footer.
+3. **The mailbox** (A4), the setup checklist done through the seed test.
+4. **Prediction and pass mark** (C3): proposed in the test plan as counts at this size, with the two counts.
+5. **App name and the page or demo:** live, page-checked ([page-check.md](page-check.md)) and matching the notes.
+6. **The list and openers:** approve the Columbus rows, the added cities' rows to reach 100 to 120, and each opener.
+7. **Caps and window:** the proposed 15 first notes and 30 sends a day, and the dates above.
+
+Answered: the test plan's status line (2026-12-14); the follow-up greeting and footer wording, superseded by the
+rewritten notes (D2, 2026-12-15).
 
 ## Draft log
 
 Per the [template](envelope-template.md#draft-log-o1-gate): each draft is marked `none`, `greeting`, `beyond` or
-`error` in the private send log. This test is the first of the two O1 needs for its gate.
+`error` in the private send log; a rewritten opener is `beyond`, an opener the site doesn't support is `error`. This
+test is the first of the two O1 needs for its gate.

@@ -7,6 +7,10 @@ the [brief](../../briefs/2026-12-08-organizer-client-purchase-ledger.md), the ni
 the live page at <https://tallybin.autoshed.app/>. Nothing was sent, submitted or signed up, and the page, the
 Tallybin repo and Cloudflare were not changed.
 
+> **Notes superseded (2026-12-15, D2).** The six drafts checked here follow the December note, which D2 replaced with
+> the outreach review's rewritten notes and two follow-ups ([test plan](2026-12-organizer-ledger-test-plan.md), "The
+> notes"). The drafts are redrafted before sending. The page and mockup checks below still hold.
+
 ## Verdict
 
 Safe to send once Zach adds his postal address to each draft. No claim on the page or in the mockup goes beyond the

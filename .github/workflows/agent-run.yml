@@ -8,6 +8,12 @@ name: Agent run
 # auto-merge. Anthropic access is by workload identity (the job's OIDC token), with no stored key.
 #
 # Inputs reach scripts only through env, never interpolated into a shell line.
+#
+# Pause switch (AutopilotKit pointer P3, adopted with D2 on 2026-12-15): the repository variable AGENT_RUNS_PAUSED.
+# Unset, empty or "false" means runs go ahead; any other value pauses every run. It is checked before anything else:
+# `paused` reports it, `validate` doesn't start, and so nothing after it runs (no checkout, no branch, no Anthropic
+# call, no spend). `run` repeats the check, which catches a pause set mid-run if GitHub re-reads the variable when
+# that job starts; cancelling the run is the sure stop. How Zach flips it: agents/README.md.
 
 on:
   workflow_dispatch:
@@ -50,8 +56,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Runs only when paused: no checkout and no permissions, just a line in the run's summary.
+  paused:
+    name: paused
+    if: vars.AGENT_RUNS_PAUSED != '' && vars.AGENT_RUNS_PAUSED != 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Report the pause
+        env:
+          PAUSED_VALUE: ${{ vars.AGENT_RUNS_PAUSED }}
+        run: |
+          echo "::notice title=Agent runs paused::AGENT_RUNS_PAUSED is set. Nothing ran and nothing was spent."
+          {
+            echo "## Agent runs are paused"
+            echo
+            echo "The repository variable \`AGENT_RUNS_PAUSED\` is \`$PAUSED_VALUE\`, so this run stopped before any"
+            echo "checkout, branch or Anthropic call. To resume, see agents/README.md, \"Pausing every run\"."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   validate:
     name: validate
+    # The pause switch, checked before anything starts. Every later job needs this one, so they are skipped too.
+    if: vars.AGENT_RUNS_PAUSED == '' || vars.AGENT_RUNS_PAUSED == 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -124,9 +152,11 @@ jobs:
   run:
     name: run
     needs: [validate, calibration-branch]
+    # The pause switch again: catches a pause set after the run started only if GitHub re-reads vars for this job.
     if: >-
       always() && needs.validate.result == 'success' &&
-      (needs.calibration-branch.result == 'success' || needs.calibration-branch.result == 'skipped')
+      (needs.calibration-branch.result == 'success' || needs.calibration-branch.result == 'skipped') &&
+      (vars.AGENT_RUNS_PAUSED == '' || vars.AGENT_RUNS_PAUSED == 'false')
     runs-on: ubuntu-24.04
     # Above the 240-minute input cap plus the 15-minute retry allowance and the download and check steps.
     timeout-minutes: 300

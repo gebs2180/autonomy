@@ -1,68 +1,96 @@
 # Outreach O1: setup checklist for Zach
 
-> **On hold (2026-12-14) until Zach decides the outreach route** ([queue](../zach-queue.md) D2). The outreach review
-> found that Resend's terms ban cold outreach, and steps 1, 6, 9 and 10 send through Resend. The only step that is safe
-> to do now is step 8, the virtual postal mailbox (queue A1). This checklist is rewritten once after that decision.
+Rewritten 2026-12-15 for D2 (`decisions.md`, Zach, 2026-12-15): outreach goes from a Google Workspace mailbox on the
+outreach subdomain, not through Resend, whose acceptable-use policy bans cold outreach
+([outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 6). First written 2026-12-10 by a build
+session for stage O1 of the [outreach autonomy plan](../outreach-autonomy.md).
 
-Prepared 2026-12-10 by a build session for stage O1 of the [outreach autonomy plan](../outreach-autonomy.md). Every
-step that creates an account, a key, a DNS record or a Worker, or costs money, is Zach's. Sessions wrote the code and
-these steps and created nothing outside `gebs2180/autonomy`.
+Every step that creates an account, a key, a DNS record or a Worker, or costs money, is Zach's. Sessions write the code
+and these steps, and create nothing outside `gebs2180/autonomy`. Keys and passwords are typed only into hidden prompts,
+dashboards or the password manager, never into a Claude session or a file in the repo.
 
-Keys are pasted only into hidden prompts or dashboards, never into a Claude session or a file in the repo.
+## Before you start
 
-## What is ready
+- **Step 9, the postal mailbox ([queue](../zach-queue.md) A1), can be done now** and has the longest wait. Do it first.
+- **Steps 3 to 8 wait on one code change:** the DNS Terraform and the reply Worker still describe the Resend route.
+  A build session changes them to the mail flow below (the main session briefs it). Until that PR is merged, the
+  Terraform would create the wrong records. The variable names in step 5 are the ones that change is asked to use; if
+  it names them differently, it updates this file in the same PR.
+- **Steps 1 and 2 can be done now.** They create the mailbox and copy public DNS values; nothing is sent.
 
-- **DNS:** [infra/outreach-dns](../../infra/outreach-dns/README.md) (Terraform, `cloudflare/cloudflare` pinned at `5.30.0`):
-  Resend's DKIM and return-path records, DMARC at `p=none`, Email Routing for `hello.autoshed.app` and three routing
-  rules into the reply Worker. `fmt` and `validate` pass; it has never been planned or applied.
-- **Reply Worker:** [workers/outreach-replies](../../workers/outreach-replies/README.md): logs replies to D1 with a
-  triage label, keeps the suppression list, forwards to you, and emails a daily digest. Typecheck and tests pass in
-  CI. Not deployed.
-- **Envelope:** the [template](envelope-template.md) and the
-  [pet-sitter draft](2026-12-petsitter-waitlist-envelope.md), awaiting you.
-- **Not built, on purpose:** the sending Worker and `send_outreach`. They wait for O1's gate.
+## How mail flows after D2
 
-## Order, and why it differs slightly from the plan's list
+| Mail | Path |
+|---|---|
+| **Outreach** (first notes, follow-ups) | Written and sent by hand in the Workspace mailbox `zach@hello.autoshed.app`, From your full name. Google signs it with DKIM as `hello.autoshed.app`; SPF passes for Google's servers. |
+| **Replies, bounces, auto-replies** | Land in the Workspace inbox (`hello.autoshed.app`'s MX points at Google). You read and answer them there. Delivery failures come back here as Google's bounce messages, not to a dashboard. |
+| **The reply Worker's copy** | A Workspace routing rule also delivers a copy of every inbound message to `log@in.hello.autoshed.app`. Cloudflare Email Routing on `in.hello.autoshed.app` hands it to the reply Worker, which logs it with a triage label (bounces included), keeps the suppression list and counts it in the digest. It no longer forwards anything: you already have the message. |
+| **DMARC reports** | `rua=mailto:dmarc@in.hello.autoshed.app`, straight to the Worker (label `report`). |
+| **The daily digest** | Still Resend, to you only (transactional mail, which Resend allows), from `digest@autoshed.app`, the root domain the apps already send from. Nothing about Resend remains on `hello.autoshed.app`. |
 
-The routing rules name the Worker, so the Worker is deployed before the Terraform apply. Resend's records are copied
-first, because the Terraform needs them.
+Why a copy instead of moving the Worker in front of the mailbox: with Google as the MX you read, reply and see
+bounces in one place, and threads stay intact. The Worker only counts. A copy loses the original SPF result, so the
+Worker's sender check (DMARC or an aligned DKIM pass, `decisions.md` 2026-12-13) relies on the sender's DKIM
+signature, which survives an unchanged copy. Most business mail is DKIM-signed; the rest shows as unverified in the
+digest, as today.
 
-| # | Step | Time |
-|---|---|---|
-| 1 | Add the subdomain in Resend, copy its records, create two sending keys | 10 min |
-| 2 | Create the D1 database, run migrations, set the secrets, deploy the Worker | 20 min |
-| 3 | Create a Cloudflare token for the DNS config | 5 min |
-| 4 | Apply the Terraform | 15 min |
-| 5 | Check Email Routing for the subdomain, add and verify the destination address | 10 min |
-| 6 | Verify the domain in Resend | 5 min |
-| 7 | Test the inbound path | 5 min |
-| 8 | Set up the virtual postal mailbox (you pick and pay) | 30 min plus the provider's wait |
-| 9 | Add Gmail "Send mail as" through Resend's SMTP | 10 min |
-| 10 | Send a test and check SPF, DKIM and DMARC in "Show original" | 10 min |
-| 11 | Approve the envelope; follow the warm-up schedule from Jan 5 | ongoing |
+## Order
 
-About two hours in all, plus the mailbox provider's verification time. Do step 8 early: it has the longest wait.
+| # | Step | Time | Waits on |
+|---|---|---|---|
+| 1 | Sign up for Google Workspace on `hello.autoshed.app`; create the mailbox | 20 min, about $7 a month | — |
+| 2 | Copy Google's domain-verification and DKIM values | 5 min | 1 |
+| 3 | Resend: one key for the digest | 5 min | — |
+| 4 | The reply Worker: database, secrets, deploy | 20 min | the code change |
+| 5 | Apply the Terraform (Cloudflare token first) | 20 min | 2, 4 |
+| 6 | Verify the domain and turn on DKIM in Workspace | 10 min | 5 |
+| 7 | Add the Workspace routing copy to the Worker | 10 min | 5 |
+| 8 | Test the inbound path | 5 min | 6, 7 |
+| 9 | Set up the virtual postal mailbox (you pick and pay) | 30 min plus the provider's wait | — |
+| 10 | Seed test: four mailboxes, folders and headers | 15 min | 6, 9 |
+| 11 | Warm-up, then sending under an approved envelope | ongoing | 10 |
 
-## 1. Resend: add the subdomain and create keys
+About two and a half hours in all, plus the postal mailbox's verification time.
 
-1. Sign in to [resend.com](https://resend.com) with the shared account. **Domains > Add domain**. Name
-   `hello.autoshed.app`. Region: the one `autoshed.app` uses (North Virginia, `us-east-1`, unless you chose
-   otherwise). Add.
-2. Leave the page on **Records**. Do not add them in Cloudflare by hand: Terraform does it in step 4. Copy two values
-   into a scratch note (they are public, not secrets):
-   - the **TXT** record `resend._domainkey…`: its whole value, starting `p=`;
-   - the **MX** record `send…`: its mail server, for example `feedback-smtp.us-east-1.amazonses.com`.
-   - Check the **TXT** record `send…` reads `v=spf1 include:amazonses.com ~all`. If it differs, copy it too.
-   - **If Resend shows CNAME records instead of these, stop** and ask in the main session.
-3. **API Keys > Create API key**, twice. Both: Permission **Sending access**, Domain **hello.autoshed.app**.
-   - `outreach-gmail-smtp-2026-12`: the password Gmail uses to send (step 9).
-   - `outreach-digest-worker-2026-12`: the Worker's digest key (step 2).
-   Each is shown once: save both in your password manager. Two keys, so either can be revoked without breaking the
-   other. Note a rotation date (90 days: 2027-03-10).
+## 1. Google Workspace on the outreach subdomain
 
-## 2. The reply Worker: database, secrets, deploy
+The outreach domain stays `hello.autoshed.app`, the subdomain every outreach doc already uses, so the root domain's
+reputation stays apart from cold mail. Google allows a subdomain as the primary domain
+([Google: choose your primary domain](https://support.google.com/a/answer/182080)), and it is hard to change later,
+so confirm it before you start. If you'd rather use a different domain, say so in the main session first: the DNS
+change and every outreach doc follow it.
 
-In a PowerShell window, in `~\projects\autonomy` on an up-to-date `main`:
+1. Sign up for **Google Workspace Business Starter** with your own Google identity as the admin. Domain: "I have a
+   domain", `hello.autoshed.app`. Don't buy a domain through Google.
+2. Create the user `zach@hello.autoshed.app` with your **first and last name** (D2: full name as sender). Turn on
+   2-step verification for it, and keep its password in your password manager.
+3. Gmail settings for that user: **Signature** off (the envelope's footer is pasted in each note); **Images** "Ask
+   before displaying external images"; leave smart features at your preference. No mail-merge add-ons, ever.
+4. The sign-up asks to verify the domain and to set MX records. **Don't add DNS records in Cloudflare by hand**:
+   Terraform does it in step 5. Leave the verification page open or come back to it (Admin console > **Account >
+   Domains > Manage domains**).
+
+## 2. Copy two public values
+
+Both are public DNS values, not secrets. Copy them into a scratch note:
+
+- **Domain verification:** the TXT value Google shows, starting `google-site-verification=`.
+- **DKIM:** Admin console > **Apps > Google Workspace > Gmail > Authenticate email**, domain `hello.autoshed.app` >
+  **Generate new record**, key length 2048, prefix `google`. Copy the TXT value, starting `v=DKIM1;`. Don't press
+  "Start authentication" yet (step 6).
+
+## 3. Resend: one key for the digest
+
+The shared Resend account now sends only the digest from this setup. In [resend.com](https://resend.com): **API
+Keys > Create API key**, name `outreach-digest-worker-2026-12`, permission **Sending access**, domain
+**autoshed.app** (already verified for the apps). Save it in your password manager; it is shown once. Rotation date:
+2027-03-15.
+
+No Resend domain for `hello.autoshed.app` and no SMTP key: outreach never touches Resend.
+
+## 4. The reply Worker: database, secrets, deploy
+
+After the code change is merged. In a PowerShell window, in `~\projects\autonomy` on an up-to-date `main`:
 
 ```powershell
 git switch main; git pull
@@ -96,15 +124,10 @@ deployed.
 npm.cmd run db:migrate:production
 ```
 
-Set the three secrets. Each command asks for the value at a prompt:
+Set the two secrets. Each command asks for the value at a prompt:
 
-- `FORWARD_TO`: the inbox replies go to (your Gmail). It must not be on `hello.autoshed.app`; the Worker refuses that.
-- `DIGEST_TO`: where the daily digest goes, usually the same inbox.
-- `RESEND_API_KEY`: the `outreach-digest-worker` key from step 1.
-
-```powershell
-npx.cmd wrangler secret put FORWARD_TO --env production
-```
+- `DIGEST_TO`: where the daily digest goes (your personal inbox or the Workspace mailbox).
+- `RESEND_API_KEY`: the `outreach-digest-worker` key from step 3.
 
 ```powershell
 npx.cmd wrangler secret put DIGEST_TO --env production
@@ -123,19 +146,12 @@ npm.cmd run deploy:production
 The output should list the Worker `outreach-replies`, the `DB` binding, `OUTREACH_ENABLED ("false")` and the cron
 `0 12 * * *`. No URL: the Worker has no web address.
 
-## 3. A Cloudflare token for the DNS config
+## 5. Apply the Terraform
 
-Cloudflare dashboard > **My Profile > API Tokens > Create Token > Custom token**:
-
-- Name `terraform-outreach-dns`.
-- Permissions: **Zone · DNS · Edit**, **Zone · Email Routing Rules · Edit**, **Zone · Zone Settings · Edit**.
-- Zone Resources: **Include · Specific zone · autoshed.app**.
-- TTL: an end date a year out; note it.
-
-Save it in your password manager. If step 4's apply is refused for permissions on `cloudflare_email_routing_dns`, the
-token is the first thing to check.
-
-## 4. Apply the Terraform
+**A Cloudflare token first.** Dashboard > **My Profile > API Tokens > Create Token > Custom token**: name
+`terraform-outreach-dns`; permissions **Zone · DNS · Edit**, **Zone · Email Routing Rules · Edit**, **Zone · Zone
+Settings · Edit**; zone resources **Include · Specific zone · autoshed.app**; an end date a year out. Save it in your
+password manager.
 
 In `~\projects\autonomy\infra\outreach-dns`:
 
@@ -143,8 +159,9 @@ In `~\projects\autonomy\infra\outreach-dns`:
 Copy-Item terraform.tfvars.example terraform.tfvars; Copy-Item backend.hcl.example backend.hcl
 ```
 
-Edit `terraform.tfvars`: `zone_id` (dashboard > autoshed.app > Overview, "Zone ID") and the two Resend values from
-step 1. Edit `backend.hcl`: the lab account ID, as for `infra/anthropic`. Both files are gitignored.
+Edit `terraform.tfvars`: `zone_id` (dashboard > autoshed.app > Overview, "Zone ID"), `google_site_verification` and
+`google_dkim_value` from step 2. Edit `backend.hcl`: the lab account ID, as for `infra/anthropic`. Both files are
+gitignored.
 
 Credentials, typed at hidden prompts (the R2 keys are the same bucket token `infra/anthropic` uses):
 
@@ -170,24 +187,22 @@ terraform init "-backend-config=backend.hcl"
 terraform plan "-out=tfplan"
 ```
 
-Read the plan before applying:
+Read the plan before applying. Every name ends in `hello.autoshed.app`; nothing touches `autoshed.app` itself, and
+nothing says **destroy** or **replace**. It should hold:
 
-- `Plan: 8 to add, 0 to change, 0 to destroy.`
-- 4 × `cloudflare_dns_record`: `resend._domainkey.hello.autoshed.app` (TXT, your `p=` value),
-  `send.hello.autoshed.app` (MX 10 and TXT), `_dmarc.hello.autoshed.app` (TXT
-  `v=DMARC1; p=none; rua=mailto:dmarc@hello.autoshed.app; fo=1`). Every name ends in `hello.autoshed.app`; nothing
-  touches `autoshed.app` itself.
-- 1 × `cloudflare_email_routing_dns.subdomain[0]` with `name = "hello.autoshed.app"`.
-- 3 × `cloudflare_email_routing_rule.to_reply_worker[...]`: `zach@`, `hello@` and `dmarc@hello.autoshed.app`, each
-  with `type = "worker"` and `value = ["outreach-replies"]`.
+- On `hello.autoshed.app`: MX `smtp.google.com` (priority 1); TXT `v=spf1 include:_spf.google.com ~all`; TXT
+  `google-site-verification=…`.
+- TXT `google._domainkey.hello.autoshed.app`: your `v=DKIM1;` value.
+- TXT `_dmarc.hello.autoshed.app`: `v=DMARC1; p=none; rua=mailto:dmarc@in.hello.autoshed.app; fo=1`.
+- Email Routing for `in.hello.autoshed.app`, with two rules, `log@` and `dmarc@in.hello.autoshed.app`, each "Send to
+  a Worker: outreach-replies".
+
+The code change's README gives the exact count. If the plan differs from the list above, stop and ask in the main
+session.
 
 ```powershell
 terraform apply tfplan
 ```
-
-**If the apply fails on `cloudflare_email_routing_dns`** (for example, Email Routing isn't on for the zone yet): the
-records already made stay. Do step 5's fallback in the dashboard, then set `manage_email_routing_dns = false` in
-`terraform.tfvars`, plan again (3 rules to add) and apply.
 
 Then plan once more; it should say `No changes.` Clean up:
 
@@ -195,40 +210,45 @@ Then plan once more; it should say `No changes.` Clean up:
 Remove-Item tfplan; Remove-Item Env:CLOUDFLARE_API_TOKEN, Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY
 ```
 
-## 5. Email Routing: check the subdomain, verify the destination
+## 6. Verify the domain and turn on DKIM
 
-Cloudflare dashboard > **autoshed.app > Email > Email Routing** (in newer dashboards: **Compute > Email Service >
-Email Routing**, then pick `autoshed.app`).
+1. Workspace sign-up or Admin console > **Account > Domains > Manage domains**: **Verify** `hello.autoshed.app`.
+   DNS can take up to an hour; Google says up to 72 hours.
+2. Admin console > **Apps > Google Workspace > Gmail > Authenticate email** > **Start authentication**. It should
+   read "Authenticating email with DKIM". If it says the record wasn't found, wait an hour and try again.
+3. Cloudflare dashboard > **autoshed.app > Email > Email Routing > Settings > Subdomains**: `in.hello.autoshed.app`
+   is listed and its records show as configured. Routing rules: the two addresses, each to the Worker. Catch-all
+   stays off. No destination address is needed: the Worker doesn't forward.
 
-1. **Settings > Subdomains:** `hello.autoshed.app` is listed and its records show as configured.
-   - **Fallback** (only if step 4 failed there): enter `hello.autoshed.app` in the Subdomains form and submit; Cloudflare
-     adds the records. If the dashboard first asks to turn on Email Routing for `autoshed.app` itself, that adds MX and
-     SPF records on the root. It is harmless here (no rules on the root, so its mail is refused), but **stop and ask**
-     if it warns about existing MX records.
-2. **Routing rules:** three custom addresses, each "Send to a Worker: outreach-replies". Catch-all stays off.
-3. **Destination addresses > Add destination address:** the same inbox as `FORWARD_TO`. Cloudflare emails a link;
-   click it. Until it is verified, the Worker logs each message but the forward fails, and the sender's server retries
-   (normally for days), so nothing is lost.
+## 7. The routing copy to the Worker
 
-## 6. Verify the domain in Resend
+Admin console > **Apps > Google Workspace > Gmail > Routing > Routing > Configure**:
 
-Resend > **Domains > hello.autoshed.app > Verify DNS records** (or "Restart verification"). It usually turns
-**Verified** within 15 minutes; DNS can take up to 72 hours.
+- Description `copy to reply worker`.
+- Email messages to affect: **Inbound** only.
+- For the above types of messages: **Modify message**; under Envelope recipient, **Add more recipients** >
+  `log@in.hello.autoshed.app` (Basic).
+- Leave every other option off; save.
 
-## 7. Test the inbound path
+Google's wording on this page changes from time to time. The aim is one thing: every message that reaches the
+mailbox is also delivered, unchanged, to `log@in.hello.autoshed.app`. If the page doesn't offer that, stop and ask in
+the main session rather than using a user-level forward (a forward can rewrite the message and break the Worker's
+DKIM check).
 
-From your Gmail, write to `hello@hello.autoshed.app` with the subject `inbound test`. Within a minute it should arrive
-back in your inbox (forwarded). Then:
+## 8. Test the inbound path
+
+From your personal Gmail, write to `zach@hello.autoshed.app` with the subject `inbound test`. It should land in the
+Workspace inbox within a minute. Then, in `workers\outreach-replies`:
 
 ```powershell
-npx.cmd wrangler d1 execute DB --remote --env production --command "SELECT label, recipient, subject FROM inbound_message ORDER BY id DESC LIMIT 5"
+npx.cmd wrangler d1 execute DB --remote --env production --command "SELECT label, sender_verified, subject FROM inbound_message ORDER BY id DESC LIMIT 5"
 ```
 
-It should show `reply`, `hello@hello.autoshed.app`, `inbound test`. This is also the only end-to-end check that the
-Worker forwards after reading the message; if the row is there but the mail never arrives, say so in the main
-session. The next morning's digest (12:00 UTC, 7:00 in Ohio) lists it; that checks the cron and the Resend key.
+It should show `reply`, `1`, `inbound test`. A `0` means the Worker couldn't verify the copy: paste the row (not the
+message) into the main session. The next morning's digest (12:00 UTC, 7:00 in Ohio) lists it; that checks the cron and
+the Resend key.
 
-## 8. Virtual postal mailbox (you pick and pay)
+## 9. Virtual postal mailbox (you pick and pay)
 
 CAN-SPAM needs a valid postal address in every email: a street address, a USPS PO box, or a private mailbox at a
 commercial mail receiving agency. The plan budgets about $10 a month. An Ohio address fits the Columbus opener.
@@ -241,71 +261,68 @@ Options, with prices to check on each site (they change):
 
 Virtual and UPS Store mailboxes need USPS Form 1583 signed and notarized (most providers offer online notarization)
 before the address is active, which can take a few days. Once it is, give the address to the main session; a session
-writes it into the envelope's footer. Note the monthly cost in `docs/metrics.md` as a shared cost, outside per-idea
-cost.
+writes it into the envelope's footer. Note the monthly cost, and the Workspace subscription's, in `docs/metrics.md` as
+shared costs, outside per-idea cost.
 
-## 9. Gmail "Send mail as" through Resend
+## 10. Seed test: four mailboxes
 
-Needs steps 5 and 6 done: Gmail mails a confirmation code to `zach@hello.autoshed.app`, which the Worker forwards to
-you.
+Send from the Workspace mailbox to four mailboxes of your own, one each at **Gmail, Outlook.com, Yahoo and iCloud**
+(free accounts; creating any you don't have is yours to do). Subject `header test`, one plain-text line, the footer.
+In each, check two things:
 
-Gmail > gear > **See all settings > Accounts and Import > Send mail as > Add another email address**:
+- **The folder:** inbox, not spam or junk (Outlook's "Other" tab is fine; note it).
+- **The headers** ("Show original" in Gmail, "View message source" in Outlook.com, "View raw message" in Yahoo,
+  "Show all headers" or View > Message > Raw Source in iCloud): **SPF pass** for `hello.autoshed.app`, **DKIM pass**
+  with `d=hello.autoshed.app`, **DMARC pass**.
 
-1. Name `Zach`. Email `zach@hello.autoshed.app`. Leave **Treat as an alias** ticked. Next step.
-2. SMTP Server `smtp.resend.com`. Port **465** (SSL). Username `resend`. Password: the `outreach-gmail-smtp` key
-   from step 1. Choose **Secured connection using SSL**. Add account. (Port 587 with TLS also works.)
-3. The confirmation email arrives forwarded; enter its code, or click its link.
-4. Back in **Accounts and Import**, under "When replying to a message", choose **Reply from the same address the
-   message was sent to**, so replies to sitters go from the subdomain.
+If any lands in spam or shows a fail, don't send outreach yet; paste the three result lines (not the whole header) and
+the folder into the main session.
 
-The confirmation email is logged by the Worker too (labelled `auto_reply`); ignore it in the first digest.
-
-## 10. Send a test and read the headers
-
-From Gmail, compose with **From: Zach <zach@hello.autoshed.app>** to an address of yours outside this Gmail account
-(another mailbox), subject `header test`, one line of text. In that mailbox, open the message > **Show original**
-(Gmail) or "View source" elsewhere. Check:
-
-- **SPF: PASS**, with the domain `send.hello.autoshed.app`.
-- **DKIM: PASS**, with `d=hello.autoshed.app`.
-- **DMARC: PASS**.
-
-If any says FAIL or NEUTRAL, don't send outreach yet; paste the three result lines (not the whole header) into the main
-session.
+**Repeat before each test's first send** with that test's real first note (merge fields filled with a made-up
+business), to the same four mailboxes. Record the folders in the test plan's log.
 
 ## 11. Warm-up and sending
 
-New subdomains are watched by inbox providers, so volume rises slowly:
+The outreach review's changes to the warm-up are in: the December phase is real, not optional.
 
-| When | Most sends a day | Notes |
+| When | Most first notes a day | Notes |
 |---|---|---|
-| Dec 14 to Jan 4 | 0 to 2 | Optional: a few real messages to people you know, from the subdomain, so it has some history. No outreach. |
-| Week 1: Tue Jan 5 to Fri Jan 8 | 5 | The pet-sitter test's first notes. |
-| From Mon Jan 11 | 10 | The envelope's cap, follow-ups included. |
-| Throughout | — | Stop a test at 2 complaints or a 5% bounce rate. Read the digest each morning, and the Resend dashboard's bounced and complained emails before each batch: most bounces only show there. |
+| From setup to Jan 4 | 0 | Two or three genuine conversations a day from the mailbox with people who will reply, across Gmail, Outlook, Yahoo and iCloud. Replies are what count. No outreach. |
+| The first sending week | 5 | Tuesday to Thursday, 9 to 11 AM recipient time (D2). |
+| After that | the envelope's cap | Follow-ups may go any weekday, 9:00–16:00 recipient time. |
+| Throughout | — | The envelope's stop rules: per contact, per test and per channel. |
 
-Before each batch, check the suppression list and the digest, as the
-[envelope template](envelope-template.md#before-each-batch-o1-zach) says. After each batch, add the rows to your
-private send log (a CSV outside the repo, columns
-`test_id,contact_email,business,template,sent_at,edited,notes`) and record them:
+**Bounces** now come back to the Workspace inbox as Google's delivery-failure messages, and the Worker's copy labels
+them `bounce`. A verified bounce for a contact in `send` goes onto the suppression list automatically. Check the
+digest's bounce count before each batch.
+
+Before each batch, follow the [envelope template](envelope-template.md#before-each-batch-o1-zach). After each batch,
+add the rows to your private send log (a CSV outside the repo; columns in the envelope template) and record them:
 
 ```powershell
-node scripts\record-sends.mjs C:\path\to\sends.csv > sends-2027-01-05.sql
+node scripts\record-sends.mjs C:\Users\chief\projects\autoshed-private\sends.csv > sends-batch.sql
 ```
 
 ```powershell
-npx.cmd wrangler d1 execute DB --remote --env production --file sends-2027-01-05.sql
+npx.cmd wrangler d1 execute DB --remote --env production --file sends-batch.sql
 ```
 
-Both run in `workers\outreach-replies`; `*.csv` and `sends-*.sql` are gitignored there.
+Both run in `workers\outreach-replies`; `*.csv` and `sends-*.sql` are gitignored there. The first command assumes the
+send log is at `autoshed-private\sends.csv`; if you keep it elsewhere, tell the main session and this line is changed.
 
-**DMARC:** reports arrive forwarded as zipped XML attachments (the digest only counts them). After two weeks of
-reports showing only Resend sending and passing, decide whether to move
-to `p=quarantine`: set `dmarc_policy = "quarantine"` in `terraform.tfvars`, plan (1 to change) and apply. Your call,
-recorded in `decisions.md`.
+**DMARC:** reports reach the Worker, and the digest counts them. After two weeks of reports showing only Google
+sending for `hello.autoshed.app`, all passing, decide whether to move to `p=quarantine`: set
+`dmarc_policy = "quarantine"` in `terraform.tfvars`, plan (1 to change) and apply. Your call, recorded in
+`decisions.md`.
+
+**Before O2:** read Google Workspace's own rules for bulk and automated mail. How O2 sends (the Gmail API or one-click
+drafts) is decided at O1's gate (D2). A `List-Unsubscribe` header can't be set from the Gmail screen and isn't required
+at this volume; add it when an agent sends through an API.
 
 ## Rotation
 
-- Resend keys: every 90 days (next 2027-03-10). Create the new key, update the Gmail password or
-  `wrangler secret put RESEND_API_KEY --env production`, send a test, then delete the old key.
-- The Cloudflare DNS token: at the date set in step 3.
+- Resend digest key: every 90 days (next 2027-03-15). Create the new key, run
+  `npx.cmd wrangler secret put RESEND_API_KEY --env production`, check the next digest arrives, then delete the old
+  key.
+- The Cloudflare DNS token: at the date set in step 5.
+- The Workspace password and 2-step: your usual practice; no key of the mailbox is stored anywhere in the lab.
