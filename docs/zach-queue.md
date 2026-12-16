@@ -5,9 +5,9 @@ session keeps it. When Zach answers, the answer goes in `decisions.md` (or the d
 moves to [Closed](#closed). Other docs point here instead of keeping their own "waiting on Zach" lists.
 
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
-A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-14.
+A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-15.
 
-**One sitting unblocks most of it:** D1, D2, D3 and D5, with G1 and G7 folded into D1. A1 comes first among the
+**One sitting unblocks most of it:** D1, D3 and D5, with G1 and G7 folded into D1. A1 comes first among the
 actions: every send by any test waits on it.
 
 The private security report lives in `~/projects/autoshed-private`, outside the repo; rows that point there have no
@@ -20,12 +20,12 @@ link.
 | A1 | Buy the virtual postal mailbox (O1 step 8, on its own). **First.** | Every send by any test | [O1 checklist](tests/outreach-o1-setup-checklist.md), step 8 |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1 (the app-first review says hold and rewrite them). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone. Form text is in the private folder. | Counterlot's result | `gebs2180/counterlot` `docs/demand-test-plan.md`; [outreach review](reviews/2026-12-14-outreach-effectiveness.md) |
+| A4 | Set up the Google Workspace mailbox on the outreach domain (about $7 a month), replacing the Resend route (D2, 2026-12-15) | Every cold send after A3 | [Outreach review](reviews/2026-12-14-outreach-effectiveness.md), section 6 |
 
 ## B. Accounts, servers and settings
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| B1 | Deploy Tallybin and Counterlot from current `main` (one merged CSV fix each isn't live). Batch with the security fixes. | Live apps match reviewed code | [Cleanup review](reviews/2026-12-14-cleanup.md), item 3 |
 | B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | Auto-merge can't pass a failing job | Security report (M9, L2); cleanup review, item 11 |
 | B3 | Dependabot: approve "minor and patch merge on green"; turn on alerts in the four repos | Nine open PRs and every later one | [Weak points](reviews/2026-12-14-weak-points.md) 5; cleanup review, item 4 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
@@ -39,9 +39,9 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C3 | Pet sitters: prediction and pass mark. Changes with D1 and D2 (test size, what counts as a sign-up). | The envelope's approval | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md), "Decisions for Zach" 2; [envelope](tests/2026-12-petsitter-waitlist-envelope.md) 2 |
+| C3 | Pet sitters: prediction and pass mark, set as counts at 100 to 120 contacts with the two counts D2 settled. Changes with D1. | The envelope's approval | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md), "Decisions for Zach" 2; [envelope](tests/2026-12-petsitter-waitlist-envelope.md) 2 |
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
-| C5 | Pet sitters: approve the list and add two cities to reach 40. Size depends on D2. | Sends from Jan 5 | Test plan 5; envelope 4 |
+| C5 | Pet sitters: approve the list, grown to 100 to 120 contacts (D2). | Sends from Jan 5 | Test plan 5; envelope 4 |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 
@@ -50,7 +50,6 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | D1 | First versions before outreach: the four-part rule; gate option A, B or C; build Tallybin now; pet sitters built or a page; whether early access is a launch; which template additions. One sitting. | Two build sessions; A2 | [App-first review](reviews/2026-12-14-app-first-plan.md), decisions 1–7 |
-| D2 | Outreach: stop the Resend route and pick a mailbox; the rewritten notes and two follow-ups; test size; first warm channel; a "who runs this" page; social pages as a contact route. One sitting. | C3, C5, the O1 checklist, every send after A3 | [Outreach review](reviews/2026-12-14-outreach-effectiveness.md), decisions 1–8 |
 | D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D5 | The process cuts | About two hours of his setup time | Weak points 7; cleanup review, "Process: what to drop or defer" |
@@ -80,7 +79,6 @@ link.
 | G7 | Early access on `preview` or `production`. Asked three times since Dec 7; decide once, with D1. | Tallybin's first version | Operations review 4; app-first review 6; design review C8 |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
-| G10 | Which AutopilotKit pointers to adopt: tracked links and stop rules (with D2), one pause switch for agent runs, daily caps (with E2). The fix-run and merge-by-risk ideas are later phase. | The outreach funnel's attribution; a one-step stop | [AutopilotKit review](reviews/2026-12-15-autopilotkit.md) |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -111,6 +109,9 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| B1 | Deploy Tallybin and Counterlot from current `main` | **Done** 2026-12-15, with the redirect fix; checked by signing in through a bad `redirectTo`. |
+| D2 | Outreach: Resend route, notes, follow-ups, test size, warm channel, who-runs-this page, social routes | **Answered** 2026-12-15, as recommended (`decisions.md`). |
+| G10 | Which AutopilotKit pointers to adopt | **Answered** 2026-12-15: tracked links, stop rules and the pause switch now; daily caps with E2; the rest later (`decisions.md`). |
 | B8 | Set `GIT_CEILING_DIRECTORIES` | **Done.** Set at user level. |
 | B9 | Turn on the pre-commit hook in each clone | **Done** in `autonomy`; not needed elsewhere once B7 is done. |
 | B10 | Turn on "Allow GitHub Actions to create pull requests" | **Done** 2026-12-10. |
