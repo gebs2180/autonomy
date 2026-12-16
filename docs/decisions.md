@@ -6,6 +6,14 @@ Newest first. Each entry says who decided and when.
   name or web address is a person's full name is left off the public
   [list](tests/2026-12-organizer-outreach-list-ohio.md) and noted in the private folder; a first name in a trade name
   is fine, as before. A business whose site says sessions are paused is listed as held.
+- **The live health check: what it checks and when it fails** (build session, 2026-12-15, ops kit item A of the
+  [live-app ops review](reviews/2026-12-14-live-app-ops.md); Zach can overrule in review, and whether a schedule
+  that runs on its own is OK before Gate 1 is still his, queue G9). A GitHub Actions workflow every 30 minutes, in
+  `autonomy`, reading the hosts in `scripts/live-hosts.json`: the apps' smoke checks, the `autoshed.app` pages, and
+  deploy drift through GitHub's public compare API (no token). Drift fails only 72 hours after the first undeployed
+  merge, so a merge doesn't page Zach before he could deploy it; the template's preview only warns. The checks are a
+  copy of the smoke script's, not a run of it, so a check added to an app's `main` doesn't fail before it is deployed.
+  Failed runs reach Zach by GitHub's failed-workflow email. Details: [guards](guards.md#live-health-check).
 - **How D2 is carried into the outreach docs** (build session, 2026-12-15, within D2 and G10; Zach can overrule in
   review). Three choices D2 left open:
   - **Mail flow:** the Workspace mailbox is `zach@hello.autoshed.app`, with `hello.autoshed.app` as the Workspace

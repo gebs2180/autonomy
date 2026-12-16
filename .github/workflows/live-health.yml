@@ -1,0 +1,39 @@
+name: live-health
+
+# Checks every live host in scripts/live-hosts.json: the apps' smoke checks, deploy drift against each app repo's
+# main, and the autoshed.app pages. Read-only (GET and HEAD only), no secrets: the automatic GITHUB_TOKEN is used
+# only for GitHub's compare API rate limit. A failed run is Zach's signal that something is down; GitHub emails the
+# failure (setup in docs/guards.md, "Live health check"). It starts no work and fixes nothing (Phase 1 rule).
+# Its own file so it doesn't collide with edits to ci.yml.
+
+on:
+  schedule:
+    # Every 30 minutes, off the top of the hour (GitHub delays or drops runs at busy minutes).
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-health
+  cancel-in-progress: false
+
+jobs:
+  live-health:
+    name: live-health
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: check live hosts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/health-check.mjs
