@@ -1,0 +1,41 @@
+name: autoshed-site
+
+# The autoshed.app site Worker (workers/autoshed-site): typecheck and tests in workerd with a local D1. No deploy from
+# CI: Zach deploys by hand. Its own file so it doesn't collide with edits to ci.yml or agent-run.yml.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autoshed-site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  autoshed-site:
+    name: autoshed-site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: workers/autoshed-site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: workers/autoshed-site/.nvmrc
+          cache: npm
+          cache-dependency-path: workers/autoshed-site/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test

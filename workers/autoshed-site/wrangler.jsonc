@@ -1,0 +1,60 @@
+/**
+ * The autoshed.app site Worker (README.md): the plain "who runs this" page at the root, the tracked outreach links
+ * at /go/<channel>/<campaign>, and a redirect from hello.autoshed.app to the root.
+ *
+ * Environments
+ * - Top level = local development and tests. Never deploy it.
+ * - env.production = the one deployed Worker, script name "autoshed-site", on the custom domains below.
+ *
+ * Bindings, vars and routes are NOT inherited by environments: repeat them in every env block.
+ * After changing them, run `npm.cmd run typegen`.
+ *
+ * The allow-list of channels and campaigns is in src/config.ts, not here: it is code, so tests check every entry.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "autoshed-site-local",
+  "main": "./src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Never deploy the top level; if it happens by mistake, it gets no public URL.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // ---------------------------------------------------------------- local (top level)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "autoshed-site-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+
+  "env": {
+    // -------------------------------------------------------------- production
+    "production": {
+      "name": "autoshed-site",
+      // The Autoshed lab account (`npx.cmd wrangler whoami`), as in app-template and outreach-replies. Not a secret.
+      "account_id": "5e36ff3b0d724c5ae832f7c8b4886076",
+      // Served only on its own domains.
+      "workers_dev": false,
+      "preview_urls": false,
+      // Custom domains: wrangler creates the proxied DNS records and certificates on deploy. hello.autoshed.app keeps
+      // its Email Routing MX and TXT records (infra/outreach-dns); a custom domain adds only the web record beside them.
+      "routes": [
+        { "pattern": "autoshed.app", "custom_domain": true },
+        { "pattern": "hello.autoshed.app", "custom_domain": true },
+      ],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "autoshed-site",
+          // Filled in by the create command in README.md ("First deploy", step 1).
+          "database_id": "REPLACE_WITH_DATABASE_ID",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+  },
+}

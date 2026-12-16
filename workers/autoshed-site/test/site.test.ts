@@ -1,0 +1,225 @@
+import { createExecutionContext, waitOnExecutionContext } from "cloudflare:test";
+import { env } from "cloudflare:workers";
+import { describe, expect, it } from "vitest";
+
+import { CAMPAIGNS, CHANNELS, CONTACT_EMAIL, DAILY_CLICK_CAP, NAME_MAX_LENGTH, NAME_PATTERN, OWNER_NAME, OWNER_PLACE } from "../src/config";
+import { handleRequest } from "../src/index";
+import { isAllowedDestination, resolveLink } from "../src/links";
+
+const BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
+const now = new Date("2027-01-06T15:00:00Z");
+
+async function get(url: string, init: RequestInit = {}) {
+  const ctx = createExecutionContext();
+  const headers = new Headers(init.headers);
+  if (!headers.has("user-agent")) headers.set("user-agent", BROWSER);
+  const response = await handleRequest(new Request(url, { ...init, headers }), env, ctx, now);
+  await waitOnExecutionContext(ctx);
+  return response;
+}
+
+async function counts() {
+  const { results } = await env.DB.prepare(
+    "SELECT day, channel, campaign, clicks, bot_clicks FROM link_click ORDER BY channel, campaign",
+  ).all();
+  return results;
+}
+
+describe("root page", () => {
+  it("serves the page with who runs it, how to reach him and how to opt out", async () => {
+    const response = await get("https://autoshed.app/");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("text/html; charset=utf-8");
+    const html = await response.text();
+    expect(html).toContain(OWNER_NAME);
+    expect(html).toContain(OWNER_PLACE);
+    expect(html).toContain(`mailto:${CONTACT_EMAIL}`);
+    expect(html).toMatch(/no thanks/i);
+    expect(html).toContain('<html lang="en">');
+  });
+
+  it("has no scripts, external resources or noindex", async () => {
+    const html = await (await get("https://autoshed.app/")).text();
+    expect(html).not.toMatch(/<script|<iframe|<img|<link rel="stylesheet"|@import|noindex/i);
+    // The only absolute URL is its own canonical link.
+    const urls = html.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
+    expect(urls).toEqual(["https://autoshed.app/"]);
+  });
+
+  it("sends the security headers", async () => {
+    const response = await get("https://autoshed.app/");
+    expect(response.headers.get("content-security-policy")).toContain("default-src 'none'");
+    expect(response.headers.get("content-security-policy")).not.toContain("script-src");
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(response.headers.get("set-cookie")).toBeNull();
+  });
+
+  it("answers HEAD without a body", async () => {
+    const response = await get("https://autoshed.app/", { method: "HEAD" });
+    expect(response.status).toBe(200);
+    expect(response.body).toBeNull();
+  });
+
+  it("refuses other methods", async () => {
+    const response = await get("https://autoshed.app/", { method: "POST", body: "x" });
+    expect(response.status).toBe(405);
+    expect(response.headers.get("allow")).toBe("GET, HEAD");
+  });
+
+  it("serves robots.txt that keeps crawlers off /go/", async () => {
+    const response = await get("https://autoshed.app/robots.txt");
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain("Disallow: /go/");
+  });
+
+  it.each(["/index.html", "/favicon.ico", "/go", "/go/", "/admin", "//evil.example", "/%2F%2Fevil.example"])(
+    "404s %s",
+    async (path) => {
+      const response = await get(`https://autoshed.app${path}`);
+      expect(response.status).toBe(404);
+      expect(response.headers.get("location")).toBeNull();
+    },
+  );
+});
+
+describe("hello.autoshed.app", () => {
+  it.each(["/", "/go/direct-note/tallybin", "/anything?x=https://evil.example"])("redirects %s to the root page", async (path) => {
+    const response = await get(`https://hello.autoshed.app${path}`);
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe("https://autoshed.app/");
+  });
+});
+
+describe("tracked links", () => {
+  it("redirects to the allow-listed page with utm_source and utm_campaign, and counts the click", async () => {
+    const response = await get("https://autoshed.app/go/direct-note/tallybin");
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(
+      "https://tallybin.autoshed.app/?utm_source=direct-note&utm_campaign=tallybin",
+    );
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("set-cookie")).toBeNull();
+    expect(await counts()).toEqual([
+      { day: "2027-01-06", channel: "direct-note", campaign: "tallybin", clicks: 1, bot_clicks: 0 },
+    ]);
+  });
+
+  it("accepts one trailing slash", async () => {
+    const response = await get("https://autoshed.app/go/host/tallybin/");
+    expect(response.status).toBe(302);
+  });
+
+  it("ignores the request's query string and never forwards it", async () => {
+    const response = await get("https://autoshed.app/go/group/tallybin?utm_source=ads&next=https://evil.example");
+    expect(response.headers.get("location")).toBe("https://tallybin.autoshed.app/?utm_source=group&utm_campaign=tallybin");
+  });
+
+  it("adds up clicks per day, channel and campaign", async () => {
+    await get("https://autoshed.app/go/intro/tallybin");
+    await get("https://autoshed.app/go/intro/tallybin");
+    await get("https://autoshed.app/go/social/tallybin");
+    expect(await counts()).toEqual([
+      { day: "2027-01-06", channel: "intro", campaign: "tallybin", clicks: 2, bot_clicks: 0 },
+      { day: "2027-01-06", channel: "social", campaign: "tallybin", clicks: 1, bot_clicks: 0 },
+    ]);
+  });
+
+  it.each([
+    ["no user agent", { "user-agent": "" }, "GET"],
+    ["a link previewer", { "user-agent": "facebookexternalhit/1.1" }, "GET"],
+    ["a crawler", { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" }, "GET"],
+    ["a HEAD request", {}, "HEAD"],
+  ])("counts %s as a bot click, and still redirects", async (_name, headers, method) => {
+    const response = await get("https://autoshed.app/go/direct-note/tallybin", { headers, method });
+    expect(response.status).toBe(302);
+    expect(await counts()).toEqual([
+      { day: "2027-01-06", channel: "direct-note", campaign: "tallybin", clicks: 0, bot_clicks: 1 },
+    ]);
+  });
+
+  it("stops counting a link at the daily cap but keeps redirecting", async () => {
+    await env.DB.prepare(
+      "INSERT INTO link_click (day, channel, campaign, clicks, bot_clicks) VALUES ('2027-01-06', 'host', 'tallybin', ?1, 0)",
+    )
+      .bind(DAILY_CLICK_CAP)
+      .run();
+    const response = await get("https://autoshed.app/go/host/tallybin");
+    expect(response.status).toBe(302);
+    expect(await counts()).toEqual([
+      { day: "2027-01-06", channel: "host", campaign: "tallybin", clicks: DAILY_CLICK_CAP, bot_clicks: 0 },
+    ]);
+  });
+
+  it.each([
+    "/go/email/tallybin", // unknown channel
+    "/go/direct-note/counterlot", // unknown campaign
+    "/go/Direct-Note/tallybin", // names are lowercase
+    "/go/direct-note/constructor", // not an own key
+    "/go/direct-note/__proto__",
+    "/go/direct-note/tallybin/extra",
+    "/go/direct-note//tallybin",
+    "/go/direct-note/tallybin//",
+    "/go/direct-note/tallybin%2F",
+    "/go/direct-note/%74allybin",
+    "/go/direct-note/https:%2F%2Fevil.example",
+    "/go/direct-note",
+  ])("404s %s without counting", async (path) => {
+    const response = await get(`https://autoshed.app${path}`);
+    expect(response.status).toBe(404);
+    expect(response.headers.get("location")).toBeNull();
+    expect(await counts()).toEqual([]);
+  });
+
+  it("still redirects when counting fails", async () => {
+    const broken = { ...env, DB: { prepare: () => { throw new Error("D1 down"); } } as unknown as D1Database };
+    const ctx = createExecutionContext();
+    const response = await handleRequest(
+      new Request("https://autoshed.app/go/direct-note/tallybin", { headers: { "user-agent": BROWSER } }),
+      broken,
+      ctx,
+      now,
+    );
+    await waitOnExecutionContext(ctx);
+    expect(response.status).toBe(302);
+  });
+});
+
+describe("allow-list", () => {
+  it("has the five channels decided on 2026-12-15", () => {
+    expect([...CHANNELS].sort()).toEqual(["direct-note", "group", "host", "intro", "social"]);
+  });
+
+  it("names every channel and campaign in the URL-safe shape", () => {
+    for (const name of [...CHANNELS, ...CAMPAIGNS.keys()]) {
+      expect(name.length).toBeLessThanOrEqual(NAME_MAX_LENGTH);
+      expect(name).toMatch(NAME_PATTERN);
+    }
+  });
+
+  it("sends every campaign only to https on a subdomain of autoshed.app", () => {
+    expect(CAMPAIGNS.size).toBeGreaterThan(0);
+    for (const [campaign, destination] of CAMPAIGNS) {
+      expect(isAllowedDestination(destination), `${campaign}: ${destination}`).toBe(true);
+      expect(new URL(destination).searchParams.has("utm_source")).toBe(false);
+      expect(resolveLink(`/go/direct-note/${campaign}`)?.location.startsWith(destination)).toBe(true);
+    }
+  });
+
+  it.each([
+    "http://tallybin.autoshed.app/",
+    "https://autoshed.app.evil.example/",
+    "https://evilautoshed.app/",
+    "https://user:pass@tallybin.autoshed.app/",
+    "https://tallybin.autoshed.app:8443/",
+    "javascript:alert(1)",
+    "//tallybin.autoshed.app/",
+  ])("rejects %s as a destination", (destination) => {
+    expect(isAllowedDestination(destination)).toBe(false);
+  });
+
+  it("keeps HTML-special characters out of the page's config values", () => {
+    for (const value of [OWNER_NAME, OWNER_PLACE, CONTACT_EMAIL]) {
+      expect(value).not.toMatch(/[<>&"']/);
+    }
+  });
+});
