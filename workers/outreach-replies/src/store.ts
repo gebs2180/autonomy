@@ -10,7 +10,7 @@ export function db(d1: D1Database) {
 export type Db = ReturnType<typeof db>;
 
 /**
- * Most messages logged per UTC day. Past it a message is still forwarded but not logged, so a flood can't fill D1
+ * Most messages logged per UTC day. Past it a message is not logged (the original is still in the mailbox), so a flood can't fill D1
  * or the digest. Verified replies from contacts in `send` are exempt, so a flood can't hide them.
  */
 export const DAILY_LOG_CAP = 300;

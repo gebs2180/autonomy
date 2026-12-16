@@ -39,9 +39,10 @@ How each is counted:
   the digest counts it. Opt-outs are their own column.
 - **Sign-up rate:** contacts who joined the test's early list, divided by contacts. From the app's admin page.
 - **Opt-outs:** distinct contacts, from the reply Worker's labels (checked by hand for mislabels).
-- **Bounces:** distinct contacts, from the Resend dashboard (most bounces go to Resend's return path, not the
-  Worker) plus any the Worker labelled.
-- **Complaints:** spam complaints shown in the Resend dashboard for the subdomain.
+- **Bounces:** distinct contacts the reply Worker labelled `bounce`. Since D2 (2026-12-15) delivery failures come
+  back to the Workspace mailbox, and the Worker gets a copy of each.
+- **Complaints:** replies that complain, and any complaint a provider reports, added to the suppression list by hand
+  as `complaint`. A mailbox shows no spam-button counts at this volume.
 - **Draft edit rate:** drafts marked `beyond` or `error` in the private send log, divided by drafts sent. The O1 gate
   is 10% or fewer, with no `error`, for two tests in a row.
 - **Zach's minutes:** his time on the test's outreach (approving, sending, recording, reading replies), as a count.

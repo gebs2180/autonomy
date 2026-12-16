@@ -131,7 +131,7 @@ describe("loadDigestData and runDigest", () => {
     expect(headers.get("Authorization")).toBe("Bearer re_testOnly");
     expect(headers.get("Idempotency-Key")).toBe("outreach-digest/2027-01-07");
     const body = JSON.parse(init?.body as string) as { from: string; to: string[]; subject: string };
-    expect(body.from).toBe("Outreach digest <digest@hello.autoshed.app>");
+    expect(body.from).toBe("Outreach digest <digest@autoshed.app>");
     expect(body.to).toEqual(["inbox@example.test"]);
     expect(body.subject).toContain("4 new");
 
@@ -154,8 +154,8 @@ describe("loadDigestData and runDigest", () => {
     expect(await database.select().from(digest)).toHaveLength(0);
   });
 
-  it("refuses a digest address on the outreach subdomain", async () => {
-    const config = { ...env, RESEND_API_KEY: "re_testOnly", DIGEST_TO: "zach@hello.autoshed.app" };
+  it("refuses a digest address on the Worker's inbound subdomain", async () => {
+    const config = { ...env, RESEND_API_KEY: "re_testOnly", DIGEST_TO: "log@in.hello.autoshed.app" };
     await expect(runDigest(config, database, now, vi.fn<typeof fetch>())).rejects.toThrow(/loop/);
   });
 

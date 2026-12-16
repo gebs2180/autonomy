@@ -8,9 +8,12 @@ Newest first. Each entry says who decided and when.
     primary domain and its MX at Google. Replies, bounces and auto-replies land in the mailbox; a Workspace routing
     rule copies each inbound message to `log@in.hello.autoshed.app`, which Email Routing hands to the reply Worker,
     now log-only. DMARC reports go straight to `dmarc@in.hello.autoshed.app`. The digest stays on Resend, from the
-    root domain. Chosen so Zach reads, answers and sees bounces in one place while the Worker still counts. Needs a
-    DNS and Worker change before setup steps 3–8 ([checklist](tests/outreach-o1-setup-checklist.md)). The primary
-    domain is hard to change later, so Zach confirms it at sign-up.
+    root domain. Chosen so Zach reads, answers and sees bounces in one place while the Worker still counts. A routing
+    rule rather than Gmail forwarding: no confirmation code mailed to a log-only address, it can't be switched off
+    from the mailbox, and Gmail forwarding skips spam, where an opt-out or a bounce might land. Zach confirmed
+    `hello.autoshed.app` as the Workspace domain, in a separate Workspace account, the same day (relayed by the main
+    session); the Terraform and Worker were changed to match the same day
+    ([infra/outreach-dns](../infra/outreach-dns/README.md)).
   - **Stop rules per channel:** default counts and checkpoints for a three-week test in the
     [envelope template](tests/envelope-template.md#stop-rules), approved or changed by Zach in each envelope.
   - **Pause switch:** `AGENT_RUNS_PAUSED` (`agents/README.md`, "Pausing every run" and "Build choices").

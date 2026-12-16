@@ -9,7 +9,7 @@ variable "zone_id" {
 }
 
 variable "sending_subdomain" {
-  description = "The outreach subdomain, verified in Resend and routed by Cloudflare Email Routing."
+  description = "The outreach subdomain: the Google Workspace domain. The reply Worker's inbound subdomain is in.<this>."
   type        = string
   default     = "hello.autoshed.app"
 
@@ -19,51 +19,28 @@ variable "sending_subdomain" {
   }
 }
 
-variable "resend_dkim_value" {
+variable "google_dkim_value" {
   description = <<-EOT
-    The DKIM public key Resend shows for the subdomain (Resend > Domains > hello.autoshed.app > Records, the TXT
-    record named resend._domainkey). Paste the whole value, starting with "p=". A public key, not a secret.
+    The DKIM record Google generates for the subdomain (Admin console > Apps > Google Workspace > Gmail >
+    Authenticate email > hello.autoshed.app > Generate new record, 2048 bits, prefix "google"). Paste the whole TXT
+    value, starting "v=DKIM1;". A public key, not a secret.
   EOT
   type        = string
 
   validation {
-    condition     = startswith(var.resend_dkim_value, "p=") && length(var.resend_dkim_value) > 100
-    error_message = "Paste the full DKIM value from Resend; it starts with \"p=\"."
-  }
-}
-
-variable "resend_return_path_mx" {
-  description = <<-EOT
-    Mail server of the MX record Resend shows for the return path (name "send"). Region-dependent, for example
-    feedback-smtp.us-east-1.amazonses.com. Copy it exactly from the Records tab.
-  EOT
-  type        = string
-
-  validation {
-    condition     = can(regex("^feedback-smtp\\.[a-z0-9-]+\\.amazon(ses|aws)\\.com$", var.resend_return_path_mx))
-    error_message = "Expected Resend's return-path host, like feedback-smtp.us-east-1.amazonses.com."
-  }
-}
-
-variable "resend_return_path_spf" {
-  description = "SPF value Resend shows for the return path's TXT record (name \"send\"). Its documented default is below."
-  type        = string
-  default     = "v=spf1 include:amazonses.com ~all"
-
-  validation {
-    condition     = startswith(var.resend_return_path_spf, "v=spf1 ")
-    error_message = "An SPF record starts with \"v=spf1 \"."
+    condition     = startswith(var.google_dkim_value, "v=DKIM1;") && can(regex("p=[A-Za-z0-9+/=]{200,}", var.google_dkim_value))
+    error_message = "Paste the full DKIM value from Google; it starts with \"v=DKIM1;\" and holds a long p= key."
   }
 }
 
 variable "dmarc_rua" {
   description = <<-EOT
-    Where aggregate DMARC reports go, as a mailto: URI. The default is a mailbox on the subdomain itself, routed to
-    the reply Worker (which labels it "report" and forwards it), so no personal address goes in the repo and no
-    cross-domain authorization record is needed.
+    Where aggregate DMARC reports go, as a mailto: URI. The default is on the reply Worker's inbound subdomain, which
+    labels it "report" and logs it, so no personal address goes in the repo. It is under the same organizational
+    domain, so no cross-domain authorization record is needed.
   EOT
   type        = string
-  default     = "mailto:dmarc@hello.autoshed.app"
+  default     = "mailto:dmarc@in.hello.autoshed.app"
 
   validation {
     condition     = can(regex("^mailto:[^@\\s;,]+@[^@\\s;,]+$", var.dmarc_rua))
@@ -84,7 +61,7 @@ variable "dmarc_policy" {
 
 variable "manage_email_routing_dns" {
   description = <<-EOT
-    Turn on Email Routing for the subdomain from Terraform; Cloudflare then adds its MX and SPF records itself. Set
+    Turn on Email Routing for in.<subdomain> from Terraform; Cloudflare then adds its MX and SPF records itself. Set
     false if the apply fails here (for example because the zone's Email Routing isn't on yet) and use the dashboard
     instead, as the setup checklist describes.
   EOT
@@ -99,9 +76,9 @@ variable "reply_worker_name" {
 }
 
 variable "routed_local_parts" {
-  description = "Mailboxes on the subdomain that go to the reply Worker. Anything else is not accepted."
+  description = "Mailboxes on in.<subdomain> that go to the reply Worker: the Workspace copy and DMARC reports."
   type        = set(string)
-  default     = ["zach", "hello", "dmarc"]
+  default     = ["log", "dmarc"]
 
   validation {
     condition     = alltrue([for p in var.routed_local_parts : can(regex("^[a-z0-9._-]+$", p))])

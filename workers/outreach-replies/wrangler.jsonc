@@ -1,7 +1,8 @@
 /**
  * Reply Worker for outreach O1 (docs/outreach-autonomy.md). Cloudflare Email Routing sends mail for
- * zach@, hello@ and dmarc@hello.autoshed.app here (rules in infra/outreach-dns). Each message is logged to D1 with a
- * triage label, then forwarded to FORWARD_TO. A daily Cron Trigger emails DIGEST_TO a summary through Resend.
+ * log@ and dmarc@in.hello.autoshed.app here (rules in infra/outreach-dns): log@ receives a Google Workspace routing
+ * copy of everything that reaches zach@hello.autoshed.app. Each message is logged to D1 with a triage label and not
+ * forwarded. A daily Cron Trigger emails DIGEST_TO a summary through Resend, from the root domain autoshed.app.
  *
  * Environments
  * - Top level = local development and tests. Never deploy it.
@@ -10,7 +11,7 @@
  * Bindings, vars, secrets and triggers are NOT inherited by environments: repeat them in every env block.
  * After changing them, run `npm.cmd run typegen`.
  *
- * No email address of Zach's goes in this file: FORWARD_TO and DIGEST_TO are secrets, set with
+ * No email address of Zach's goes in this file: DIGEST_TO is a secret, set with
  * `npx.cmd wrangler secret put <NAME> --env production`.
  */
 {
@@ -26,12 +27,12 @@
     // Stub for the later sending Worker (stage O2). Nothing reads it to send yet; the digest reports it.
     // Only Zach sets it to "true", and only after O1's gate passes.
     "OUTREACH_ENABLED": "false",
-    "DIGEST_FROM": "Outreach digest <digest@hello.autoshed.app>",
-    "MAIL_DOMAIN": "hello.autoshed.app",
+    "DIGEST_FROM": "Outreach digest <digest@autoshed.app>",
+    "MAIL_DOMAIN": "in.hello.autoshed.app",
   },
   // Names only. Values go in .dev.vars (local) or `wrangler secret put --env production` (deployed).
   "secrets": {
-    "required": ["FORWARD_TO", "DIGEST_TO", "RESEND_API_KEY"],
+    "required": ["DIGEST_TO", "RESEND_API_KEY"],
   },
   "d1_databases": [
     {
@@ -55,11 +56,11 @@
       "preview_urls": false,
       "vars": {
         "OUTREACH_ENABLED": "false",
-        "DIGEST_FROM": "Outreach digest <digest@hello.autoshed.app>",
-        "MAIL_DOMAIN": "hello.autoshed.app",
+        "DIGEST_FROM": "Outreach digest <digest@autoshed.app>",
+        "MAIL_DOMAIN": "in.hello.autoshed.app",
       },
       "secrets": {
-        "required": ["FORWARD_TO", "DIGEST_TO", "RESEND_API_KEY"],
+        "required": ["DIGEST_TO", "RESEND_API_KEY"],
       },
       "d1_databases": [
         {

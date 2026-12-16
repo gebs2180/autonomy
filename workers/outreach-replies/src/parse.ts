@@ -1,6 +1,6 @@
 /**
  * Turns an inbound message into the fields the log needs. Never throws: a message that can't be parsed is still
- * logged (with what the envelope and headers give) and still forwarded.
+ * logged (with what the envelope and headers give).
  *
  * Only the first RAW_LIMIT bytes are read. That bounds CPU time (Workers Free allows 10 ms of CPU per invocation)
  * and is plenty for headers and the start of the text. Attachments past the limit are never read.
@@ -33,7 +33,7 @@ export interface ParsedInbound {
   contactEmail: string | null;
   /**
    * True when Email Routing's Authentication-Results show the From domain passed DMARC or aligned DKIM (src/auth.ts).
-   * Unverified mail is logged and forwarded but never suppresses an address or counts towards a test.
+   * Unverified mail is logged but never suppresses an address or counts towards a test.
    */
   senderVerified: boolean;
   authReason: string;
@@ -93,7 +93,7 @@ export async function readCapped(stream: ReadableStream<Uint8Array>, limit: numb
       total += take.length;
     }
   } finally {
-    // Release rather than cancel: the rest is simply left unread, and forward() works from the runtime's own copy.
+    // Release rather than cancel: the rest is simply left unread.
     reader.releaseLock();
   }
   const out = new Uint8Array(total);

@@ -198,7 +198,7 @@ export function buildDigest(data: DigestData): { subject: string; text: string }
   for (const label of LABELS) lines.push(`  ${LABEL_NAMES[label]}: ${data.newCounts[label]}`);
   if (data.unverified > 0) {
     lines.push(
-      `  ${plural(data.unverified, "message")} from unverified senders: not matched to a test and not suppressed. Check the forwarded copy; suppress by hand if it is real.`,
+      `  ${plural(data.unverified, "message")} from unverified senders: not matched to a test and not suppressed. Check it in the mailbox; suppress by hand if it is real.`,
     );
   }
   lines.push("");
@@ -231,9 +231,9 @@ export function buildDigest(data: DigestData): { subject: string; text: string }
 
   lines.push(`Suppression list: ${plural(data.suppressionTotal, "address")}. Check it before every batch.`);
   if (data.unmatchedBounces > 0) {
-    lines.push(`${plural(data.unmatchedBounces, "bounce")} since the last digest named no address: check the forwarded copy and add it by hand.`);
+    lines.push(`${plural(data.unmatchedBounces, "bounce")} since the last digest named no address: check it in the mailbox and add it by hand.`);
   }
-  lines.push("Most bounces and all complaints show only in the Resend dashboard: check it and add them to the suppression list.");
+  lines.push("Bounces are counted above. Complaints never reach this Worker: add any you see to the suppression list by hand.");
   lines.push("Sign-ups come from each app's own admin page.");
 
   return { subject, text: lines.join("\n") };
