@@ -1,3 +1,5 @@
+# Claude Code
+
 @AGENTS.md
 
 Claude Code reads the project rules from `AGENTS.md`, imported above, which every coding tool shares. Put
