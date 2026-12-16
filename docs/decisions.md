@@ -2,6 +2,30 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Outreach (D2) and the AutopilotKit pointers (G10), as recommended** (Zach, 2026-12-15). From the
+  [outreach review](reviews/2026-12-14-outreach-effectiveness.md), decisions 1 and 3–8 (2, Counterlot's follow-ups,
+  was settled the day before):
+  - **No cold outreach through Resend.** Its terms ban it, and the account is shared with Rawmark and Combpatible.
+    Outreach goes from a Google Workspace mailbox on the outreach domain, about $7 a month; Zach sets it up. Resend
+    stays for the digest and the apps' own mail. How O2 sends (mailbox API or one-click drafts) is decided at O1's
+    gate.
+  - **Notes and rhythm:** the review's rewritten notes. First note Tuesday to Thursday, 9 to 11 AM local; follow-up 1
+    three business days later, with the link; follow-up 2 five business days after that, the last touch.
+  - **`{opener}`** becomes a fourth merge field: one line per business, drafted from its own site, approved with the
+    list. No opener states something the site doesn't say. An opener Zach rewrites counts as an edit toward O1's gate.
+  - **Test size:** 100 to 120 contacts for tests not yet started, pass marks set as counts at that size. Two counts:
+    "replied yes or asked for the page" (interest) and page sign-ups (stricter). Tallybin's prediction and pass mark
+    (2026-12-07) stay as written.
+  - **First warm channels:** organizers, the host of the podcast that voiced the problem; pet sitters, that
+    podcast's guest form, then the admin of the large dog-walker Facebook group. Zach sends from his own accounts.
+    Backed by the [creator-channels research](research/2026-12-creator-channels.md).
+  - **Who runs this:** a plain page at `autoshed.app`, one line on each test page, and Zach's full name as sender.
+  - **Social routes:** a card shop's own social page or Discord may be recorded as a contact route, messaged by hand.
+    Not for the other niches.
+  - **G10, adopt now:** a tracked link per channel and the stop rules, with the outreach work; one pause switch for
+    agent runs. **With E2:** daily caps with an 80% alert. **Later phase:** the error-triggered fix run and merge by
+    risk. Details: [AutopilotKit review](reviews/2026-12-15-autopilotkit.md).
+
 - **Packaging the lab as a product: an open question, not now** (Zach, 2026-12-15). Revisit after Gate 1 passes once
   and each stage has run more than once without rescue. Until then, keep settings in config and the template and
   prompts apart from his own data. Details: `plan.md`, "Later: packaging the lab".
