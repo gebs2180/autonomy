@@ -214,7 +214,10 @@ The workflow [live-health](../.github/workflows/live-health.yml) runs `scripts/h
 - **Deploy drift**: the commit `/healthz` reports, compared with the app repo's `main` through GitHub's public compare
   API (the repos are public, so no token is needed; the run's own `GITHUB_TOKEN` only raises the rate limit). `main`
   ahead of the deployed commit passes for 72 hours from the first undeployed merge (`driftGraceHours`), then fails:
-  a merged fix that isn't live. A deployed commit that isn't on `main`, or that GitHub doesn't know, fails at once.
+  a merged fix that isn't live. If every file changed since the deployed commit is one that never reaches the Worker
+  (`driftIgnore`: Markdown, `docs/`, `.github/`, `test/`, `scripts/`), drift passes however old it is, so a docs PR
+  doesn't call for a deploy. Once a code file changes, the 72 hours count from the first undeployed merge, docs
+  included. A deployed commit that isn't on `main`, or that GitHub doesn't know, fails at once.
   If GitHub's API doesn't answer, or `/healthz` failed, the drift check is skipped, not failed. The template's
   preview is set to `warn`: it holds no users, so its drift shows in the run's summary without failing it.
 - **The `autoshed.app` pages**: the home page answers 200 with HTML, the tracked link

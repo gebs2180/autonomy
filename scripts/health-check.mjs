@@ -32,6 +32,9 @@ export function validateConfig(config) {
   if (!Number.isFinite(config.driftGraceHours) || config.driftGraceHours < 0) {
     problems.push("driftGraceHours must be a number of hours");
   }
+  if (!Array.isArray(config.driftIgnore) || !config.driftIgnore.every((p) => typeof p === "string" && p.length > 1)) {
+    problems.push("driftIgnore must be a list of patterns");
+  }
   for (const app of config.apps ?? []) {
     if (!app.name || !/^https:\/\//.test(app.url ?? "")) problems.push(`app ${app.name ?? "?"}: needs a name and an https url`);
     if (!/^[\w.-]+\/[\w.-]+$/.test(app.repo ?? "")) problems.push(`app ${app.name}: repo must be owner/name`);
@@ -146,14 +149,26 @@ export async function checkApp(app, options) {
 }
 
 /**
+ * True when `file` matches one of the driftIgnore patterns: "dir/" (a folder and everything under it), "*.ext" (a
+ * file name ending) or an exact path.
+ */
+export function matchesAny(file, patterns) {
+  return patterns.some((pattern) => {
+    if (pattern.endsWith("/")) return file.startsWith(pattern);
+    if (pattern.startsWith("*")) return file.endsWith(pattern.slice(1));
+    return file === pattern;
+  });
+}
+
+/**
  * Compares the deployed commit with the app repo's branch through GitHub's public compare API.
- * - identical: pass.
+ * - identical, or the branch is ahead only by files that never reach the Worker (driftIgnore): pass.
  * - the branch is ahead: pass while the oldest undeployed merge is younger than the grace period, then the app's
  *   drift mode (fail or warn). The age counts from the first commit on the branch after the deployed one.
  * - the deployed commit isn't on the branch (behind or diverged), or GitHub doesn't know it: the drift mode.
  * - GitHub can't answer (rate limit, outage): skip, so an API hiccup never pages anyone.
  */
-export async function checkDrift(app, commit, { fetch, now, graceHours, token }) {
+export async function checkDrift(app, commit, { fetch, now, graceHours, token, ignore = [] }) {
   const base = { host: app.name, check: `deployed commit matches ${app.branch}` };
   if (app.drift === "off") return { ...base, status: "skip", detail: "drift check off for this host" };
   const miss = app.drift === "warn" ? "warn" : "fail";
@@ -181,6 +196,12 @@ export async function checkDrift(app, commit, { fetch, now, graceHours, token })
   if (compare.status === "identical") return { ...base, status: "pass", detail: `${commit} is the tip of ${app.branch}` };
   if (compare.status !== "ahead") {
     return { ...base, status: miss, detail: `deployed commit ${commit} is not on ${app.branch} (${compare.status})` };
+  }
+  // A renamed file counts by both paths: moving app/x.ts to docs/ changes the Worker.
+  const files = (compare.files ?? []).flatMap((f) => [f.filename, f.previous_filename].filter(Boolean));
+  // The compare API lists at most 300 files; a longer list may hide a code change, so it counts as one.
+  if (files.length > 0 && files.length < 300 && files.every((file) => matchesAny(file, ignore))) {
+    return { ...base, status: "pass", detail: `${app.branch} is ${compare.ahead_by} commit(s) ahead of deployed ${commit}, docs and tests only` };
   }
   const commits = compare.commits ?? [];
   const next = commits.find((c) => c.parents?.[0]?.sha === compare.base_commit?.sha) ?? commits[0];
@@ -216,7 +237,7 @@ export async function runAll(config, { fetch = globalThis.fetch, now = new Date(
     const { results: smoke, commit } = await checkApp(app, options);
     const drift =
       smoke[0].status === "pass"
-        ? await checkDrift(app, commit, { fetch, now, graceHours: config.driftGraceHours, token })
+        ? await checkDrift(app, commit, { fetch, now, graceHours: config.driftGraceHours, token, ignore: config.driftIgnore })
         : { host: app.name, check: `deployed commit matches ${app.branch}`, status: "skip", detail: "/healthz failed" };
     return [...smoke, drift];
   });
