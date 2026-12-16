@@ -40,7 +40,8 @@ copy and refuses anything outside it; the agent can't edit that copy. How O2 sen
 Set in the envelope before the first send, never loosened after it (AutopilotKit pointer P2, adopted with D2 as G10;
 [review](../reviews/2026-12-15-autopilotkit.md)). Theirs run for 28 and 56 days; a test here runs about three weeks,
 so the rules are counts and checkpoints inside the window. The defaults below were proposed on 2026-12-15 by the
-session that rewrote this template; Zach approves or changes them in each envelope's PR.
+session that rewrote this template and accepted by Zach on 2026-12-15 as the defaults; an envelope may tighten them in
+its PR, never loosen them.
 
 | Level | Stop when | Then |
 |---|---|---|

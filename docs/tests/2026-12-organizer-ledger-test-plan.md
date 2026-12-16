@@ -74,12 +74,11 @@ this test as Zach's override of a hold, not as a critic pick.
 
 The outreach review expects this to land "in between" (section 2) and the replies to carry the evidence.
 
-### Size: open
+### Size: grows to 100 to 120 (Zach, 2026-12-15)
 
-D2 sets 100 to 120 contacts for tests not yet started and keeps this test's prediction and pass mark as written. The
-list holds 37 organizers today. Whether it grows to 100 to 120 is not settled ([queue](../zach-queue.md) A2). The pass
-mark is in counts, so a longer list makes it easier to reach: if the list grows, the result reports the first 30
-contacted against the prediction as set, and the whole list beside it.
+The list grows from 37 to 100 to 120 organizers. The prediction and pass mark stay as written and are judged on the
+**first 30 organizers contacted**, the size they were set for; the whole list is reported beside them as a separate
+count, so the larger sample can't make the original test easier to pass.
 
 ## Channels, in order
 
@@ -110,7 +109,7 @@ which form the list's notes use is settled through the main session first.
    checklist is [archived](../archive/2026-12-tallybin-setup-checklist.md). Add the "who's behind this" line (D2).
 4. **D1:** page or first version, which picks the notes.
 5. **The page matches the notes.** Read them together before sending.
-6. **The list and openers** are approved by Zach; the size is settled (above).
+6. **The list and openers** are approved by Zach; the size is set (above).
 7. **The mailbox** ([queue](../zach-queue.md) A4) is set up and its seed test passed
    ([setup checklist](outreach-o1-setup-checklist.md)), and the postal address (A1) is in the footer.
 8. **An envelope** for this test, from the [template](envelope-template.md), is approved, with its stop rules.

@@ -60,9 +60,9 @@ a reply, a second email and a form, so "yes" in a reply is the first signal and 
   tool they already pay for. Not part of the pass mark; read it for the build decision.
 - Count each sitter once, at the furthest step reached, and record the channel that reached them.
 
-### Prediction (proposed, awaiting Zach)
+### Prediction (set by Zach, 2026-12-15; never edited)
 
-Not set. Zach sets it before any note is sent; then it is copied into the brief and never edited. Proposed as counts
+Zach accepted it as proposed. It is copied into the brief and never edited. Set as counts
 at 110 contacts (D2), from the outreach review's ranges for hand-sent notes to owner-operators (section 2, a guess):
 
 - Of about 110 sitters contacted from the list: **about 12 reply, 5 show interest, 2 sign up.** At least 3 replies
@@ -71,7 +71,7 @@ at 110 contacts (D2), from the outreach review's ranges for hand-sent notes to o
   from a stranger draw few replies and the page offers something unbuilt.
 - Fewer than 60 contacted means nothing yet.
 
-### Pass mark (proposed, awaiting Zach)
+### Pass mark (set by Zach, 2026-12-15, before any note was sent)
 
 Gate 1's success measure, separate from the prediction. Unlike Tallybin, this would be a critic-style pick (the deep
 check said test), not an override of a hold. Counted on the list (cold email and forms); the warm channels' answers
@@ -115,7 +115,7 @@ form the list's notes use is settled through the main session before the envelop
 ## Before anything is sent
 
 1. **D1:** page or working first version; the envelope keeps one set of notes.
-2. **Prediction and pass mark:** set by Zach (proposals above).
+2. ~~**Prediction and pass mark.**~~ Set by Zach, 2026-12-15 (above).
 3. **Name:** chosen by Zach from the name ideas below or his own, after a USPTO search.
 4. **The page (or the demo) exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy
    below. Zach creates the repo and deploys, as for Tallybin.
@@ -296,8 +296,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 
 1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
 2. **D1:** a page or a working first version before outreach.
-3. **Prediction and pass mark:** keep the proposals above (counts at about 110, D2), or change them, before any note
-   is sent.
+3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
 4. **Name:** one of the ideas above or his own, after a USPTO search.
 5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Jan 21 for first notes.
 6. **The list and openers:** strike or add rows, approve the added cities' rows and each opener.

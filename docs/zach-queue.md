@@ -17,10 +17,10 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| A1 | Buy the virtual postal mailbox (O1 step 8, on its own). **First.** | Every send by any test | [O1 checklist](tests/outreach-o1-setup-checklist.md), step 8 |
-| A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1 (the app-first review says hold and rewrite them). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
+| A1 | Buy the virtual postal mailbox (O1 step 9, on its own). **First.** | Every send by any test | [O1 checklist](tests/outreach-o1-setup-checklist.md), step 9 |
+| A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1, A4 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone. Form text is in the private folder. | Counterlot's result | `gebs2180/counterlot` `docs/demand-test-plan.md`; [outreach review](reviews/2026-12-14-outreach-effectiveness.md) |
-| A4 | Set up the Google Workspace mailbox on the outreach domain (about $7 a month), replacing the Resend route (D2, 2026-12-15) | Every cold send after A3 | [Outreach review](reviews/2026-12-14-outreach-effectiveness.md), section 6 |
+| A4 | Finish the outreach mail setup: O1 checklist steps 3–8 (Resend digest key, reply Worker deploy, Terraform apply, DKIM, routing copy, inbound test). Workspace signup, verification, DKIM value and alias are done (2026-12-15). Also deploy the `autoshed.app` site (`workers/autoshed-site` README). | Every cold send after A3 | [O1 checklist](tests/outreach-o1-setup-checklist.md), steps 3–8 |
 
 ## B. Accounts, servers and settings
 
@@ -39,9 +39,8 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C3 | Pet sitters: prediction and pass mark, set as counts at 100 to 120 contacts with the two counts D2 settled. Changes with D1. | The envelope's approval | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md), "Decisions for Zach" 2; [envelope](tests/2026-12-petsitter-waitlist-envelope.md) 2 |
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
-| C5 | Pet sitters: approve the list, grown to 100 to 120 contacts (D2). | Sends from Jan 5 | Test plan 5; envelope 4 |
+| C5 | Pet sitters: approve the list, grown to 100 to 120 contacts, and each opener (D2) | Sends from Jan 5 | Test plan 5; envelope 6 |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 
@@ -112,11 +111,12 @@ Kept for a month so nobody asks again, then removed.
 | B1 | Deploy Tallybin and Counterlot from current `main` | **Done** 2026-12-15, with the redirect fix; checked by signing in through a bad `redirectTo`. |
 | D2 | Outreach: Resend route, notes, follow-ups, test size, warm channel, who-runs-this page, social routes | **Answered** 2026-12-15, as recommended (`decisions.md`). |
 | G10 | Which AutopilotKit pointers to adopt | **Answered** 2026-12-15: tracked links, stop rules and the pause switch now; daily caps with E2; the rest later (`decisions.md`). |
+| C3 | Pet sitters: prediction and pass mark | **Answered** 2026-12-15: accepted as proposed (counts at about 110), with the caps, window and default stop rules. |
 | B8 | Set `GIT_CEILING_DIRECTORIES` | **Done.** Set at user level. |
 | B9 | Turn on the pre-commit hook in each clone | **Done** in `autonomy`; not needed elsewhere once B7 is done. |
 | B10 | Turn on "Allow GitHub Actions to create pull requests" | **Done** 2026-12-10. |
 | B11 | Make `briefs` a required check | **Done.** `main`'s ruleset requires it. |
-| B12 | The 11-step O1 setup | **Superseded** as written: four steps send through Resend. Only A1 is safe now; the rest follows D2. The checklist carries a banner. |
+| B12 | The 11-step O1 setup | **Rewritten** 2026-12-15 for the Workspace mailbox (#116, #117); what's left is A4 and A1. |
 | C1 | Pet sitters: run it as the third test, or not | **Answered** 2026-12-10: the first O1 test, from Jan 5 (`decisions.md`). |
 | C2 | Pet sitters: send window, Dec 10–18 or Jan 5 | **Superseded:** the December window has passed. |
 | C7 | Pet sitters: footer wording, follow-up greeting | **Superseded** by the outreach review's rewritten notes (D2). |
