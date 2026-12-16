@@ -2,6 +2,34 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Ops kit items B and E in the apps: how they are built** (build session, 2026-12-16, items B and E of the
+  [live-app ops review](reviews/2026-12-14-live-app-ops.md); Zach can overrule in review. Which Sentry account and
+  the support promise stay his, queue G2 and G3). Built in `app-template`, `tallybin` and `counterlot`, one PR per
+  repo for B and E together, since both touch the same files. Each app's `docs/ops/monitoring.md` has the commands.
+  - **Sentry:** `@sentry/cloudflare`, pinned exactly. It runs only when the Worker has a `SENTRY_DSN` secret;
+    without one the handlers run unwrapped and nothing is sent. All data collection is off, with no breadcrumbs or
+    tracing, and every string is scrubbed of addresses and tokens before it leaves. Sentry must be named on each
+    app's privacy note before its DSN is set.
+  - **Two optional secrets outside `secrets.required`:** `SENTRY_DSN` and `MAINTENANCE_BANNER`. Wrangler refuses to
+    deploy while a required secret is unset, and these must be able to stay unset. An exception to the
+    2026-12-04 rule that every secret is listed.
+  - **The banner is a secret, not a var:** `wrangler secret put` / `delete` changes it in seconds with no code deploy.
+    A var would need a merged PR and a deploy. Text past 300 characters is cut, never a config error, so a banner set
+    in an incident can't take the pages down.
+  - **Support address:** the `SUPPORT_EMAIL` var, default `support@autoshed.app`, is Reply-To on all app mail and the
+    footer's Help link. It needs an Email Routing rule before the first deploy that carries it.
+  - **Alerts on Resend, to `ADMIN_EMAILS`:** a request 5xx (per route), a failed send and a failed cron run, at most
+    once an hour per kind and 10 an hour in all. Each is claimed atomically and recorded in `ops_failure`. A cap,
+    because Resend's free 100 a day are shared by every app on the account. In Counterlot, the existing draw and
+    email job alerts stay outside the cap, so request noise never hides a failed draw.
+  - **Email counter:** sends per UTC day in `email_send_count`, one warning a day at `EMAIL_DAILY_ALERT_AT` (80).
+  - **Daily summary on a Cron Trigger at 08:00 UTC:** new in the template and Tallybin; Counterlot already had one.
+    That brings the account to 5 of the 5 Cron Triggers Workers Free allows, once both deploy (queue: Zach to check).
+  - **Migration guard in CI:** fails on a drop, a rename, or a `NOT NULL` column without a default, unless the
+    migration has a `-- migration-guard: <reason>` line. Counterlot's `0003_drop_last_release.sql`, already applied,
+    was given that line.
+  - Not built, because each needs a paid plan or a new account: Cloudflare usage notifications, Resend usage alerts,
+    Sentry's uptime monitor, a pager.
 - **What stays off the public organizer list** (build session, 2026-12-15; Zach can overrule). A business whose trade
   name or web address is a person's full name is left off the public
   [list](tests/2026-12-organizer-outreach-list-ohio.md) and noted in the private folder; a first name in a trade name
