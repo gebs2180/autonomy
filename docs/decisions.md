@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **What stays off the public organizer list** (build session, 2026-12-15; Zach can overrule). A business whose trade
+  name or web address is a person's full name is left off the public
+  [list](tests/2026-12-organizer-outreach-list-ohio.md) and noted in the private folder; a first name in a trade name
+  is fine, as before. A business whose site says sessions are paused is listed as held.
 - **The live health check: what it checks and when it fails** (build session, 2026-12-15, ops kit item A of the
   [live-app ops review](reviews/2026-12-14-live-app-ops.md); Zach can overrule in review, and whether a schedule
   that runs on its own is OK before Gate 1 is still his, queue G9). A GitHub Actions workflow every 30 minutes, in
