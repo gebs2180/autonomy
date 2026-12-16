@@ -2,6 +2,34 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Ops kit items B and E in the apps: how they are built** (build session, 2026-12-16, items B and E of the
+  [live-app ops review](reviews/2026-12-14-live-app-ops.md); Zach can overrule in review. Which Sentry account and
+  the support promise stay his, queue G2 and G3). Built in `app-template`, `tallybin` and `counterlot`, one PR per
+  repo for B and E together, since both touch the same files. Each app's `docs/ops/monitoring.md` has the commands.
+  - **Sentry:** `@sentry/cloudflare`, pinned exactly. It runs only when the Worker has a `SENTRY_DSN` secret;
+    without one the handlers run unwrapped and nothing is sent. All data collection is off, with no breadcrumbs or
+    tracing, and every string is scrubbed of addresses and tokens before it leaves. Sentry must be named on each
+    app's privacy note before its DSN is set.
+  - **Two optional secrets outside `secrets.required`:** `SENTRY_DSN` and `MAINTENANCE_BANNER`. Wrangler refuses to
+    deploy while a required secret is unset, and these must be able to stay unset. An exception to the
+    2026-12-04 rule that every secret is listed.
+  - **The banner is a secret, not a var:** `wrangler secret put` / `delete` changes it in seconds with no code deploy.
+    A var would need a merged PR and a deploy. Text past 300 characters is cut, never a config error, so a banner set
+    in an incident can't take the pages down.
+  - **Support address:** the `SUPPORT_EMAIL` var, default `support@autoshed.app`, is Reply-To on all app mail and the
+    footer's Help link. It needs an Email Routing rule before the first deploy that carries it.
+  - **Alerts on Resend, to `ADMIN_EMAILS`:** a request 5xx (per route), a failed send and a failed cron run, at most
+    once an hour per kind and 10 an hour in all. Each is claimed atomically and recorded in `ops_failure`. A cap,
+    because Resend's free 100 a day are shared by every app on the account. In Counterlot, the existing draw and
+    email job alerts stay outside the cap, so request noise never hides a failed draw.
+  - **Email counter:** sends per UTC day in `email_send_count`, one warning a day at `EMAIL_DAILY_ALERT_AT` (80).
+  - **Daily summary on a Cron Trigger at 08:00 UTC:** new in the template and Tallybin; Counterlot already had one.
+    That brings the account to 5 of the 5 Cron Triggers Workers Free allows, once both deploy (queue: Zach to check).
+  - **Migration guard in CI:** fails on a drop, a rename, or a `NOT NULL` column without a default, unless the
+    migration has a `-- migration-guard: <reason>` line. Counterlot's `0003_drop_last_release.sql`, already applied,
+    was given that line.
+  - Not built, because each needs a paid plan or a new account: Cloudflare usage notifications, Resend usage alerts,
+    Sentry's uptime monitor, a pager.
 - **The two free warm-channel tools: what they are and where they live** (build session, 2026-12-15, carrying out D2
   and the outreach review's "give before asking"; Zach can overrule in review). An organizer returns tracker and a
   sitter holiday slot planner, as `.xlsx` in [`outreach/free-tools`](outreach/free-tools/README.md), built by a
@@ -9,6 +37,18 @@ Newest first. Each entry says who decided and when.
   planner's default rule is regulars first (100 points), then 10 points per year as a client up to 5 years, then
   whoever asked first; each sitter changes the numbers. Until the test pages host them, Zach attaches them by hand.
   The drafts that use them are in the private folder.
+- **What stays off the public organizer list** (build session, 2026-12-15; Zach can overrule). A business whose trade
+  name or web address is a person's full name is left off the public
+  [list](tests/2026-12-organizer-outreach-list-ohio.md) and noted in the private folder; a first name in a trade name
+  is fine, as before. A business whose site says sessions are paused is listed as held.
+- **The live health check: what it checks and when it fails** (build session, 2026-12-15, ops kit item A of the
+  [live-app ops review](reviews/2026-12-14-live-app-ops.md); Zach can overrule in review, and whether a schedule
+  that runs on its own is OK before Gate 1 is still his, queue G9). A GitHub Actions workflow every 30 minutes, in
+  `autonomy`, reading the hosts in `scripts/live-hosts.json`: the apps' smoke checks, the `autoshed.app` pages, and
+  deploy drift through GitHub's public compare API (no token). Drift fails only 72 hours after the first undeployed
+  merge, so a merge doesn't page Zach before he could deploy it; the template's preview only warns. The checks are a
+  copy of the smoke script's, not a run of it, so a check added to an app's `main` doesn't fail before it is deployed.
+  Failed runs reach Zach by GitHub's failed-workflow email. Details: [guards](guards.md#live-health-check).
 - **How D2 is carried into the outreach docs** (build session, 2026-12-15, within D2 and G10; Zach can overrule in
   review). Three choices D2 left open:
   - **Mail flow:** the Workspace mailbox is `zach@hello.autoshed.app`, with `hello.autoshed.app` as the Workspace

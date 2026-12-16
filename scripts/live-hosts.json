@@ -1,0 +1,51 @@
+{
+  "$comment": "Every live host the scheduled health check reads (.github/workflows/live-health.yml, scripts/health-check.mjs). Add a host here when it goes live and remove it at teardown. Read-only GETs and HEADs only. See docs/guards.md, 'Live health check'.",
+  "driftGraceHours": 72,
+  "driftIgnore": ["*.md", "docs/", ".github/", "test/", "scripts/"],
+  "apps": [
+    {
+      "name": "tallybin",
+      "url": "https://tallybin.autoshed.app",
+      "repo": "gebs2180/tallybin",
+      "branch": "main",
+      "drift": "fail"
+    },
+    {
+      "name": "counterlot",
+      "url": "https://counterlot.autoshed.app",
+      "repo": "gebs2180/counterlot",
+      "branch": "main",
+      "drift": "fail"
+    },
+    {
+      "name": "app-template",
+      "url": "https://template.autoshed.app",
+      "repo": "gebs2180/app-template",
+      "branch": "main",
+      "drift": "warn"
+    }
+  ],
+  "pages": [
+    {
+      "name": "autoshed.app home page",
+      "url": "https://autoshed.app/",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html"
+    },
+    {
+      "name": "autoshed.app tracked link to Tallybin",
+      "url": "https://autoshed.app/go/direct-note/tallybin",
+      "method": "HEAD",
+      "status": 302,
+      "location": "https://tallybin.autoshed.app/?utm_source=direct-note&utm_campaign=tallybin"
+    },
+    {
+      "name": "hello.autoshed.app redirect",
+      "url": "https://hello.autoshed.app/",
+      "method": "GET",
+      "status": 302,
+      "location": "https://autoshed.app/"
+    }
+  ]
+}

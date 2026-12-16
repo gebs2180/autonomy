@@ -86,6 +86,9 @@ From D2 and the [creator-channels research](../research/2026-12-creator-channels
 second. Contacting anyone through a warm channel is Zach's, from his own accounts; agents draft the notes and the free
 purchase-tracker sheet.
 
+The free sheet: [`organizer-returns-tracker.xlsx`](../outreach/free-tools/organizer-returns-tracker.xlsx), described in
+the [free tools README](../outreach/free-tools/README.md).
+
 | # | Channel | What | Stop rule (G10, set now) |
 |---|---|---|---|
 | 1 | **The host of the coach-run podcast that voiced the problem** (O1 in the research) | One note to the host's published contact route: "your episodes are why I'm looking at this; would you ask your members one question, or let me share a free tracker sheet?" | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
