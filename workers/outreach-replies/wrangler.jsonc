@@ -67,7 +67,7 @@
           "binding": "DB",
           "database_name": "outreach-replies",
           // From `npx.cmd wrangler d1 create outreach-replies`.
-          "database_id": "REPLACE_WITH_DATABASE_ID",
+          "database_id": "d6d8a6cf-ed62-487b-be55-cd4e8d293c5a",
           "migrations_dir": "migrations",
         },
       ],
