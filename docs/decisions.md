@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **What stays off the public organizer list** (build session, 2026-12-15; Zach can overrule). A business whose trade
+  name or web address is a person's full name is left off the public
+  [list](tests/2026-12-organizer-outreach-list-ohio.md) and noted in the private folder; a first name in a trade name
+  is fine, as before. A business whose site says sessions are paused is listed as held.
 - **How D2 is carried into the outreach docs** (build session, 2026-12-15, within D2 and G10; Zach can overrule in
   review). Three choices D2 left open:
   - **Mail flow:** the Workspace mailbox is `zach@hello.autoshed.app`, with `hello.autoshed.app` as the Workspace
