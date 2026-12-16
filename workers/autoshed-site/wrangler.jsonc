@@ -51,7 +51,7 @@
           "binding": "DB",
           "database_name": "autoshed-site",
           // Filled in by the create command in README.md ("First deploy", step 1).
-          "database_id": "REPLACE_WITH_DATABASE_ID",
+          "database_id": "595c5c47-3d93-4e5c-9a00-3dd507148689",
           "migrations_dir": "migrations",
         },
       ],
