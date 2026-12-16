@@ -36,9 +36,9 @@ before approval. Nothing else here changes with D1.
 | Footer | The CAN-SPAM footer below, under every email |
 
 **The schedule at these caps** (accepted by Zach, 2026-12-15): first notes 15 in the warm-up week (5 a day, Jan
-5–7), 45 the week of Jan 12 (15 a day) and up to 45 the week of Jan 19 (15 a day), 105 in all. The last first notes (Thu Jan 21) get
-follow-up 1 on Tue Jan 26 and follow-up 2 on Tue Feb 2. Reaching 120 needs a fourth Tuesday-to-Thursday block (Jan
-26–28), which moves the last follow-up 2 to Feb 9.
+5–7), 45 the week of Jan 12 (15 a day) and up to 45 the week of Jan 19 (15 a day), 105 in all. The last first notes
+(Thu Jan 21) get follow-up 1 on Tue Jan 26 and follow-up 2 on Tue Feb 2. Reaching 120 needs a fourth
+Tuesday-to-Thursday block (Jan 26–28), which moves the last follow-up 2 to Feb 9.
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 
