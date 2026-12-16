@@ -15,7 +15,7 @@ async function seedSend(contactEmail: string, testId = "2026-12-petsitter-waitli
 }
 
 describe("email handler", () => {
-  it("logs a reply with its test, then forwards it", async () => {
+  it("logs a reply with its test and forwards nothing", async () => {
     await seedSend("owner@pawsco.example");
     const { message, forward } = makeMessage({
       from: "owner@pawsco.example",
@@ -30,7 +30,7 @@ describe("email handler", () => {
 
     await handleEmail(message, env, now);
 
-    expect(forward).toHaveBeenCalledExactlyOnceWith("inbox@example.test");
+    expect(forward).not.toHaveBeenCalled();
     const rows = await database.select().from(inboundMessage);
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
@@ -80,19 +80,19 @@ describe("email handler", () => {
 
     await handleEmail(message, env, now);
 
-    expect(forward).toHaveBeenCalledOnce();
+    expect(forward).not.toHaveBeenCalled();
     const [logged] = await database.select().from(inboundMessage);
     expect(logged).toMatchObject({ label: "bounce", contactEmail: "gone@sitter.example", testId: "2026-12-petsitter-waitlist" });
     const [suppressed] = await database.select().from(suppression);
     expect(suppressed).toMatchObject({ email: "gone@sitter.example", reason: "bounce" });
   });
 
-  it("logs a retried message once and still forwards it", async () => {
+  it("logs a redelivered copy once", async () => {
     const raw = plainEmail({ from: "a@b.example", subject: "Hello", body: "Hi", messageId: "<same@b.example>" });
     for (let i = 0; i < 2; i++) {
       const { message, forward } = makeMessage({ from: "a@b.example", to: "hello@hello.autoshed.app", raw });
       await handleEmail(message, env, now);
-      expect(forward).toHaveBeenCalledOnce();
+      expect(forward).not.toHaveBeenCalled();
     }
     expect(await database.select().from(inboundMessage)).toHaveLength(1);
   });
@@ -106,33 +106,55 @@ describe("email handler", () => {
     expect(row?.testId).toBeNull();
   });
 
-  it("still forwards when logging fails", async () => {
+  it("never throws when logging fails", async () => {
     const broken = { ...env, DB: { prepare: () => { throw new Error("D1 down"); } } as unknown as D1Database };
     const { message, forward } = makeMessage({
       from: "a@b.example",
       to: "zach@hello.autoshed.app",
       raw: plainEmail({ from: "a@b.example", subject: "hi", body: "hello" }),
     });
-    await handleEmail(message, broken, now);
-    expect(forward).toHaveBeenCalledOnce();
+    await expect(handleEmail(message, broken, now)).resolves.toBeUndefined();
+    expect(forward).not.toHaveBeenCalled();
   });
 
-  it("refuses to forward into its own subdomain, after logging", async () => {
-    const looping = { ...env, FORWARD_TO: "zach@hello.autoshed.app" };
+  it("skips its own digest when it comes back as a copy", async () => {
     const { message, forward } = makeMessage({
-      from: "a@b.example",
-      to: "zach@hello.autoshed.app",
-      raw: plainEmail({ from: "a@b.example", subject: "hi", body: "hello" }),
+      from: "digest@autoshed.app",
+      to: "log@in.hello.autoshed.app",
+      raw: plainEmail({ from: "Outreach digest <digest@autoshed.app>", subject: "Outreach digest", body: "counts" }),
     });
-    await expect(handleEmail(message, looping, now)).rejects.toThrow(/loop/);
+    await handleEmail(message, env, now);
     expect(forward).not.toHaveBeenCalled();
-    expect(await database.select().from(inboundMessage)).toHaveLength(1);
+    expect(await database.select().from(inboundMessage)).toHaveLength(0);
+  });
+
+  it("logs an unverified message that claims to be the digest", async () => {
+    const { message } = makeMessage({
+      from: "attacker@evil.example",
+      to: "log@in.hello.autoshed.app",
+      raw: plainEmail({ from: "digest@autoshed.app", subject: "Outreach digest", body: "x", authResults: null }),
+    });
+    await handleEmail(message, env, now);
+    const [row] = await database.select().from(inboundMessage);
+    expect(row).toMatchObject({ fromAddress: "digest@autoshed.app", senderVerified: false });
+  });
+
+  it("labels a DMARC report sent to the inbound subdomain", async () => {
+    const { message, forward } = makeMessage({
+      from: "noreply-dmarc-support@google.com",
+      to: "dmarc@in.hello.autoshed.app",
+      raw: plainEmail({ from: "noreply-dmarc-support@google.com", subject: "Report domain: hello.autoshed.app", body: "zip" }),
+    });
+    await handleEmail(message, env, now);
+    expect(forward).not.toHaveBeenCalled();
+    const [row] = await database.select().from(inboundMessage);
+    expect(row).toMatchObject({ label: "report", recipient: "dmarc@in.hello.autoshed.app" });
   });
 
   describe("sender authentication", () => {
     const forgedFail = "Authentication-Results: mx.cloudflare.net; spf=pass smtp.mailfrom=evil.example; dkim=none; dmarc=fail header.from=sitter.example";
 
-    it("does not suppress a forged opt-out, but logs it as unverified and forwards it", async () => {
+    it("does not suppress a forged opt-out, but logs it as unverified", async () => {
       await seedSend("busy@sitter.example");
       const { message, forward } = makeMessage({
         from: "attacker@evil.example",
@@ -142,7 +164,7 @@ describe("email handler", () => {
 
       await handleEmail(message, env, now);
 
-      expect(forward).toHaveBeenCalledOnce();
+      expect(forward).not.toHaveBeenCalled();
       expect(await database.select().from(suppression)).toHaveLength(0);
       const [row] = await database.select().from(inboundMessage);
       expect(row).toMatchObject({ label: "opt_out", senderVerified: false, testId: null });

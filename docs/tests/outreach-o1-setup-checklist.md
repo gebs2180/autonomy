@@ -12,11 +12,11 @@ dashboards or the password manager, never into a Claude session or a file in the
 ## Before you start
 
 - **Step 9, the postal mailbox ([queue](../zach-queue.md) A1), can be done now** and has the longest wait. Do it first.
-- **Steps 3 to 8 wait on one code change:** the DNS Terraform and the reply Worker still describe the Resend route.
-  A build session changes them to the mail flow below (the main session briefs it). Until that PR is merged, the
-  Terraform would create the wrong records. The variable names in step 5 are the ones that change is asked to use; if
-  it names them differently, it updates this file in the same PR.
-- **Steps 1 and 2 can be done now.** They create the mailbox and copy public DNS values; nothing is sent.
+- **Steps 1 and 2 can be done now.** They create the mailbox, add Google's verification record by hand and copy the
+  DKIM value; nothing is sent. The Workspace account is the lab's own, not part of Rawmark's or Combpatible's.
+- **Steps 3 to 8** use the DNS Terraform in [infra/outreach-dns](../../infra/outreach-dns/README.md) and the reply
+  Worker in [workers/outreach-replies](../../workers/outreach-replies/README.md), both written for this mail flow
+  (2026-12-15). Do them on an up-to-date `main`.
 
 ## How mail flows after D2
 
@@ -29,19 +29,22 @@ dashboards or the password manager, never into a Claude session or a file in the
 | **The daily digest** | Still Resend, to you only (transactional mail, which Resend allows), from `digest@autoshed.app`, the root domain the apps already send from. Nothing about Resend remains on `hello.autoshed.app`. |
 
 Why a copy instead of moving the Worker in front of the mailbox: with Google as the MX you read, reply and see
-bounces in one place, and threads stay intact. The Worker only counts. A copy loses the original SPF result, so the
-Worker's sender check (DMARC or an aligned DKIM pass, `decisions.md` 2026-12-13) relies on the sender's DKIM
-signature, which survives an unchanged copy. Most business mail is DKIM-signed; the rest shows as unverified in the
-digest, as today.
+bounces in one place, and threads stay intact. The Worker only counts. Why an admin routing rule rather than the
+mailbox's own Gmail forwarding: no confirmation code mailed to a log-only address, it can't be switched off from the
+mailbox, and Gmail forwarding skips anything filed as spam, where an opt-out or a bounce might land
+([infra/outreach-dns README](../../infra/outreach-dns/README.md#how-replies-reach-the-reply-worker)). A copy loses the
+original SPF result, so the Worker's sender check (DMARC or an aligned DKIM pass, `decisions.md` 2026-12-13) relies on
+the sender's DKIM signature, which survives an unchanged copy. Most business mail is DKIM-signed; the rest shows as
+unverified in the digest, as today.
 
 ## Order
 
 | # | Step | Time | Waits on |
 |---|---|---|---|
-| 1 | Sign up for Google Workspace on `hello.autoshed.app`; create the mailbox | 20 min, about $7 a month | — |
-| 2 | Copy Google's domain-verification and DKIM values | 5 min | 1 |
+| 1 | Sign up for Google Workspace on `hello.autoshed.app`; create the mailbox; add the verification record by hand | 25 min, about $7 a month | — |
+| 2 | Copy Google's DKIM value | 5 min | 1 |
 | 3 | Resend: one key for the digest | 5 min | — |
-| 4 | The reply Worker: database, secrets, deploy | 20 min | the code change |
+| 4 | The reply Worker: database, secrets, deploy | 20 min | — |
 | 5 | Apply the Terraform (Cloudflare token first) | 20 min | 2, 4 |
 | 6 | Verify the domain and turn on DKIM in Workspace | 10 min | 5 |
 | 7 | Add the Workspace routing copy to the Worker | 10 min | 5 |
@@ -60,21 +63,24 @@ reputation stays apart from cold mail. Google allows a subdomain as the primary 
 so confirm it before you start. If you'd rather use a different domain, say so in the main session first: the DNS
 change and every outreach doc follow it.
 
-1. Sign up for **Google Workspace Business Starter** with your own Google identity as the admin. Domain: "I have a
-   domain", `hello.autoshed.app`. Don't buy a domain through Google.
+1. Sign up for **Google Workspace Business Starter** (Flexible plan) as a new account of its own, not under
+   Rawmark's. Domain: "I have a domain", `hello.autoshed.app`. Don't buy a domain through Google.
 2. Create the user `zach@hello.autoshed.app` with your **first and last name** (D2: full name as sender). Turn on
    2-step verification for it, and keep its password in your password manager.
 3. Gmail settings for that user: **Signature** off (the envelope's footer is pasted in each note); **Images** "Ask
    before displaying external images"; leave smart features at your preference. No mail-merge add-ons, ever.
-4. The sign-up asks to verify the domain and to set MX records. **Don't add DNS records in Cloudflare by hand**:
-   Terraform does it in step 5. Leave the verification page open or come back to it (Admin console > **Account >
-   Domains > Manage domains**).
+4. Add the alias `hello@hello.autoshed.app` to the user (Admin console > **Directory > Users** > the user > **User
+   information > Alternate email addresses**). The `autoshed.app` page gives it as the contact address.
+5. **Domain verification, by hand:** the sign-up shows a TXT value starting `google-site-verification=`. Add it in the
+   Cloudflare dashboard (**autoshed.app > DNS > Records > Add record**: type TXT, name `hello`, content the value,
+   TTL Auto) and verify. Terraform doesn't manage this record.
+6. **Stop there.** The sign-up also asks for MX records: skip that. Terraform adds MX, SPF, DKIM and DMARC in step 5,
+   after the reply Worker is deployed.
 
-## 2. Copy two public values
+## 2. Copy the DKIM value
 
-Both are public DNS values, not secrets. Copy them into a scratch note:
+A public DNS value, not a secret. Copy it into a scratch note:
 
-- **Domain verification:** the TXT value Google shows, starting `google-site-verification=`.
 - **DKIM:** Admin console > **Apps > Google Workspace > Gmail > Authenticate email**, domain `hello.autoshed.app` >
   **Generate new record**, key length 2048, prefix `google`. Copy the TXT value, starting `v=DKIM1;`. Don't press
   "Start authentication" yet (step 6).
@@ -90,7 +96,7 @@ No Resend domain for `hello.autoshed.app` and no SMTP key: outreach never touche
 
 ## 4. The reply Worker: database, secrets, deploy
 
-After the code change is merged. In a PowerShell window, in `~\projects\autonomy` on an up-to-date `main`:
+In a PowerShell window, in `~\projects\autonomy` on an up-to-date `main`:
 
 ```powershell
 git switch main; git pull
@@ -126,7 +132,8 @@ npm.cmd run db:migrate:production
 
 Set the two secrets. Each command asks for the value at a prompt:
 
-- `DIGEST_TO`: where the daily digest goes (your personal inbox or the Workspace mailbox).
+- `DIGEST_TO`: where the daily digest goes: your personal inbox, or the Workspace mailbox (the Worker skips its
+  own digest when the routing copy brings it back).
 - `RESEND_API_KEY`: the `outreach-digest-worker` key from step 3.
 
 ```powershell
@@ -159,8 +166,8 @@ In `~\projects\autonomy\infra\outreach-dns`:
 Copy-Item terraform.tfvars.example terraform.tfvars; Copy-Item backend.hcl.example backend.hcl
 ```
 
-Edit `terraform.tfvars`: `zone_id` (dashboard > autoshed.app > Overview, "Zone ID"), `google_site_verification` and
-`google_dkim_value` from step 2. Edit `backend.hcl`: the lab account ID, as for `infra/anthropic`. Both files are
+Edit `terraform.tfvars`: `zone_id` (dashboard > autoshed.app > Overview, "Zone ID") and `google_dkim_value` from
+step 2. Edit `backend.hcl`: the lab account ID, as for `infra/anthropic`. Both files are
 gitignored.
 
 Credentials, typed at hidden prompts (the R2 keys are the same bucket token `infra/anthropic` uses):
@@ -187,24 +194,29 @@ terraform init "-backend-config=backend.hcl"
 terraform plan "-out=tfplan"
 ```
 
-Read the plan before applying. Every name ends in `hello.autoshed.app`; nothing touches `autoshed.app` itself, and
-nothing says **destroy** or **replace**. It should hold:
+Read the plan before applying: `Plan: 7 to add, 0 to change, 0 to destroy.` Every name ends in
+`hello.autoshed.app`; nothing touches `autoshed.app` itself (its Email Routing for `privacy@` and `support@` stays),
+and nothing says **destroy** or **replace**. It should hold:
 
-- On `hello.autoshed.app`: MX `smtp.google.com` (priority 1); TXT `v=spf1 include:_spf.google.com ~all`; TXT
-  `google-site-verification=…`.
+- On `hello.autoshed.app`: MX `smtp.google.com` (priority 1); TXT `v=spf1 include:_spf.google.com ~all`.
 - TXT `google._domainkey.hello.autoshed.app`: your `v=DKIM1;` value.
 - TXT `_dmarc.hello.autoshed.app`: `v=DMARC1; p=none; rua=mailto:dmarc@in.hello.autoshed.app; fo=1`.
 - Email Routing for `in.hello.autoshed.app`, with two rules, `log@` and `dmarc@in.hello.autoshed.app`, each "Send to
   a Worker: outreach-replies".
 
-The code change's README gives the exact count. If the plan differs from the list above, stop and ask in the main
-session.
+If the plan differs from the list above, stop and ask in the main session.
+
+**If the apply fails on `cloudflare_email_routing_dns`** (for example, Email Routing needs a dashboard step first): the
+records already made stay. In the dashboard, **autoshed.app > Email > Email Routing > Settings > Subdomains**, add
+`in.hello.autoshed.app`; then set `manage_email_routing_dns = false` in `terraform.tfvars`, plan again (2 rules to
+add) and apply. If the dashboard warns about existing MX records, stop and ask.
 
 ```powershell
 terraform apply tfplan
 ```
 
-Then plan once more; it should say `No changes.` Clean up:
+Then plan once more; it should say `No changes.` (If it shows the DKIM record changing, see the
+[Terraform README](../../infra/outreach-dns/README.md#notes), "Long DKIM value".) Clean up:
 
 ```powershell
 Remove-Item tfplan; Remove-Item Env:CLOUDFLARE_API_TOKEN, Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY
@@ -212,8 +224,8 @@ Remove-Item tfplan; Remove-Item Env:CLOUDFLARE_API_TOKEN, Env:AWS_ACCESS_KEY_ID,
 
 ## 6. Verify the domain and turn on DKIM
 
-1. Workspace sign-up or Admin console > **Account > Domains > Manage domains**: **Verify** `hello.autoshed.app`.
-   DNS can take up to an hour; Google says up to 72 hours.
+1. Admin console > **Account > Domains > Manage domains**: `hello.autoshed.app` shows as verified (step 1) and, once
+   the MX record has spread, Gmail as active. DNS can take up to an hour; Google says up to 72 hours.
 2. Admin console > **Apps > Google Workspace > Gmail > Authenticate email** > **Start authentication**. It should
    read "Authenticating email with DKIM". If it says the record wasn't found, wait an hour and try again.
 3. Cloudflare dashboard > **autoshed.app > Email > Email Routing > Settings > Subdomains**: `in.hello.autoshed.app`
@@ -245,8 +257,9 @@ npx.cmd wrangler d1 execute DB --remote --env production --command "SELECT label
 ```
 
 It should show `reply`, `1`, `inbound test`. A `0` means the Worker couldn't verify the copy: paste the row (not the
-message) into the main session. The next morning's digest (12:00 UTC, 7:00 in Ohio) lists it; that checks the cron and
-the Resend key.
+message) into the main session. The next morning's digest (12:00 UTC, 7:00 in Ohio) lists it; that checks the cron
+and the Resend key. If a later message lands in the mailbox's Spam folder, run the same query to check it was logged
+too; if it wasn't, say so in the main session.
 
 ## 9. Virtual postal mailbox (you pick and pay)
 

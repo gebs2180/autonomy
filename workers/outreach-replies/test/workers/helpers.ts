@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-import type { ForwardableMessage } from "../../src/index";
+import type { InboundEnvelope } from "../../src/parse";
 
 /** A message as Email Routing would hand it over, built from raw MIME text. */
 export function makeMessage(options: { from: string; to: string; raw: string }) {
@@ -20,7 +20,8 @@ export function makeMessage(options: { from: string; to: string; raw: string }) 
 
   const bytes = new TextEncoder().encode(options.raw.replace(/\r?\n/g, "\r\n"));
   const forward = vi.fn<(rcptTo: string, headers?: Headers) => Promise<unknown>>(() => Promise.resolve({}));
-  const message: ForwardableMessage = {
+  // forward is a spy only: the Worker must never call it (log-only since D2).
+  const message: InboundEnvelope & { forward: typeof forward } = {
     from: options.from,
     to: options.to,
     headers,

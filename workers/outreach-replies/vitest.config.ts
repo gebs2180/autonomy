@@ -6,7 +6,6 @@ import { defineConfig } from "vitest/config";
  * reaches Resend: digest tests pass their own fetch stub.
  */
 const TEST_SECRETS = {
-  FORWARD_TO: "inbox@example.test",
   DIGEST_TO: "inbox@example.test",
   RESEND_API_KEY: "",
 };
