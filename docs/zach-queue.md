@@ -20,7 +20,6 @@ link.
 | A1 | Buy the virtual postal mailbox (O1 step 9, on its own). **First.** | Every send by any test | [O1 checklist](tests/outreach-o1-setup-checklist.md), step 9 |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1, A4 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone. Form text is in the private folder. | Counterlot's result | `gebs2180/counterlot` `docs/demand-test-plan.md`; [outreach review](reviews/2026-12-14-outreach-effectiveness.md) |
-| A4 | Finish the outreach mail setup: O1 checklist steps 3–8 (Resend digest key, reply Worker deploy, Terraform apply, DKIM, routing copy, inbound test). Workspace signup, verification, DKIM value and alias are done (2026-12-15). Also deploy the `autoshed.app` site (`workers/autoshed-site` README). | Every cold send after A3 | [O1 checklist](tests/outreach-o1-setup-checklist.md), steps 3–8 |
 
 ## B. Accounts, servers and settings
 
@@ -112,6 +111,7 @@ Kept for a month so nobody asks again, then removed.
 | D2 | Outreach: Resend route, notes, follow-ups, test size, warm channel, who-runs-this page, social routes | **Answered** 2026-12-15, as recommended (`decisions.md`). |
 | G10 | Which AutopilotKit pointers to adopt | **Answered** 2026-12-15: tracked links, stop rules and the pause switch now; daily caps with E2; the rest later (`decisions.md`). |
 | C3 | Pet sitters: prediction and pass mark | **Answered** 2026-12-15: accepted as proposed (counts at about 110), with the caps, window and default stop rules. |
+| A4 | Outreach mail setup (Workspace, O1 steps 1–8) and the `autoshed.app` site | **Done** 2026-12-15: reply Worker and site deployed, Terraform applied, DKIM on, routing copy set; `inbound test 3` logged as a verified reply. Next: A1 (step 9), then the seed test (step 10). |
 | B8 | Set `GIT_CEILING_DIRECTORIES` | **Done.** Set at user level. |
 | B9 | Turn on the pre-commit hook in each clone | **Done** in `autonomy`; not needed elsewhere once B7 is done. |
 | B10 | Turn on "Allow GitHub Actions to create pull requests" | **Done** 2026-12-10. |
