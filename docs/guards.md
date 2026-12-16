@@ -13,6 +13,7 @@ neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the 
 | Home-folder commit guard | `.githooks/pre-commit` | On every commit, in a clone where it is turned on (on in `autonomy`) |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Before and after every change to a scout or critic prompt |
+| Live health check | `node scripts/health-check.mjs` | Every 30 minutes on GitHub Actions; by hand after a deploy or an alert |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
 
@@ -195,3 +196,68 @@ doc that quotes a calibration brief's scores.
 
 Exit 0 when it prints a report, 2 on a bad option or when the run's briefs can't be read. It only writes in `prepare`,
 and only to the `--out` folder, which may not be `briefs/`.
+
+## Live health check
+
+Added 2026-12-15 as item A of the operations review's ops kit
+([live-app ops review](reviews/2026-12-14-live-app-ops.md), "A minimal ops kit for the first live version"). Before
+it, nothing told Zach a live app was down or behind `main`.
+
+The workflow [live-health](../.github/workflows/live-health.yml) runs `scripts/health-check.mjs` every 30 minutes (at
+:07 and :37) and on demand (**Actions > live-health > Run workflow**). It reads every host in
+[scripts/live-hosts.json](../scripts/live-hosts.json), the one list of live hosts:
+
+- **Each app** (Tallybin, Counterlot, the template's preview): the four checks of the apps' own smoke script
+  (`scripts/smoke.ts`, identical in all three): `/healthz` answers ok, the home page has its security headers,
+  `/dashboard` sends anonymous visitors to sign-in, and `GET /api/stripe/webhook` is refused. Network errors and 5xx
+  answers are retried twice, 5 seconds apart.
+- **Deploy drift**: the commit `/healthz` reports, compared with the app repo's `main` through GitHub's public compare
+  API (the repos are public, so no token is needed; the run's own `GITHUB_TOKEN` only raises the rate limit). `main`
+  ahead of the deployed commit passes for 72 hours from the first undeployed merge (`driftGraceHours`), then fails:
+  a merged fix that isn't live. A deployed commit that isn't on `main`, or that GitHub doesn't know, fails at once.
+  If GitHub's API doesn't answer, or `/healthz` failed, the drift check is skipped, not failed. The template's
+  preview is set to `warn`: it holds no users, so its drift shows in the run's summary without failing it.
+- **The `autoshed.app` pages**: the home page answers 200 with HTML, the tracked link
+  `/go/direct-note/tallybin` answers 302 to Tallybin's page with its UTM tags, and `hello.autoshed.app` answers 302
+  to `https://autoshed.app/`. The site Worker has no `/healthz`, so its drift isn't checked.
+
+It only sends GET and HEAD requests and stores nothing. Its User-Agent starts with `smoke-test/`, so the apps don't
+count its visits as page views. One side effect: the tracked-link check is a HEAD request, which
+the site Worker counts as a **bot click** (48 a day in `link_click.bot_clicks` for `direct-note`/`tallybin`). Human
+`clicks` aren't touched, and bot clicks are kept apart for this reason. A run starts no work and fixes nothing.
+
+Each run's page shows a table of every check (the job summary), and each failure or warning is an annotation. Exit 0
+when nothing failed, 1 when a check failed, 2 on a bad `live-hosts.json`. Tests:
+`node --test scripts/health-check.test.mjs` (in CI, job `agent-run-scripts`).
+
+### Getting a failed run to Zach's phone
+
+GitHub sends a scheduled workflow's run notifications to the user who added the workflow, or who last changed its
+`cron` line (or who re-enabled it after it was turned off). Those PRs are merged from Zach's account, so that is
+Zach. A run started by hand notifies whoever started it. Zach turns on (5 minutes, once):
+
+1. **GitHub, on the web:** profile picture > **Settings > Notifications**. Under **System**, **Actions**: open the
+   dropdown (it may say "Don't notify") and tick **Email** and **On GitHub**, then tick **Only notify for failed
+   workflows**, and **Save**. Check that the default notification email under **Default notifications email** is an
+   inbox that reaches his phone.
+2. **Watching:** `gebs2180/autonomy` must be watched (**Watch** at the top of the repo: "All Activity" or "Participating
+   and @mentions" both work for Actions). The owner watches his repositories by default; check it once.
+3. **Phone:** GitHub Mobile doesn't send push notifications for workflow runs (its push list is mentions, assignments,
+   review and deployment requests), but failed runs appear in its **Inbox**. The push that reaches the phone is the
+   **email**: make sure the mail app on the phone notifies for mail from `notifications@github.com` (in Gmail: a
+   filter on that sender with "Always mark it as important", and the Gmail app's notifications set to "High priority
+   only" or "All").
+4. **Test it:** after the PR merges, start the workflow by hand (**Actions > live-health > Run workflow**). A green
+   run sends nothing. To see a failure reach the phone, ask a session to open a PR that points one `url` in
+   `live-hosts.json` at a host that doesn't exist, and run the workflow on that branch from **Run workflow**'s branch
+   picker; don't merge it.
+
+**Limits.** GitHub's scheduled runs can start late at busy times and are skipped now and then; this is a floor, not a
+pager. In a public repository, scheduled workflows are turned off after 60 days with no activity in the repository:
+GitHub emails a warning first, and **Actions > live-health > Enable workflow** turns it back on (Zach then gets its
+notifications). A failure emails once per failed run, so an outage that lasts an evening sends one email every 30
+minutes until it is fixed or the workflow is disabled from the same page.
+
+**Adding or removing a host:** edit `scripts/live-hosts.json` by PR when an app goes live or is torn down (the
+teardown in each app's `docs/deploy.md` says so). What to do when a check fails is in each app's
+`docs/ops/runbook.md`.

@@ -129,6 +129,10 @@ jobs:
       - name: script tests
         run: node --test scripts/agent-run.test.mjs
 
+      # The live health check's script (.github/workflows/live-health.yml), against a fake fetch: no network.
+      - name: health check tests
+        run: node --test scripts/health-check.test.mjs
+
   markdown:
     name: markdown
     runs-on: ubuntu-24.04
