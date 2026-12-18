@@ -150,13 +150,14 @@ apply after a prompt change is merged, or the agents run the old prompt.
    wall-clock limit `120`, calibration off.
 2. When the run ends, the `open the PR` job opens `Scout run <date>: <n> brief(s) for <niche>` from branch
    `scout/<date>-pilot1`.
-3. **Approve its CI:** the PR shows "workflows awaiting approval", because `GITHUB_TOKEN` opened it. Open the PR's
-   Checks (or Actions) tab and choose **Approve workflows to run**. The `briefs`, `markdown` and `terraform` checks then
-   run as usual.
+3. **Its CI starts by itself:** `GITHUB_TOKEN` opened the PR, so GitHub starts no `pull_request` run for it. The
+   `start CI on the PR` job dispatches `ci.yml` on the PR's branch instead, and the `briefs`, `markdown` and
+   `terraform` checks appear on the PR from that run (event `workflow_dispatch`). If they don't, or that job
+   failed, close and reopen the PR to start CI by hand, as on #101, #133, #136 and #140 before this job existed.
 4. Read the PR: the run table at the top (spend, elapsed time, how the session ended, `check-briefs` result), then the
    agent's screened list, each brief, and "Problems with this run". A `check-briefs` failure after the retry is marked
    in bold with its output. Merge only if you'd merge it by hand. The pilots answered the memo's open question on
-   extra approval: a bot-opened PR's CI waits for step 3's approval (as on #101), and nothing more.
+   extra approval: a bot-opened PR needs nothing beyond its CI (step 3).
 
 ### Other runs
 
@@ -227,7 +228,8 @@ status; the session itself is in the Console.
 4. On failure it sends the output back to the agent once, if the session isn't at its budget and time is left (a
    retry may run 15 minutes past the limit). If the second try fails too, the PR opens anyway, marked as failing.
 5. `open the PR` (permissions `contents: write`, `pull-requests: write`, this job only) commits the briefs, pushes
-   `scout/…` or `critic/…` and opens the PR with the run table above the agent's body. It never merges. In
+   `scout/…` or `critic/…` and opens the PR with the run table above the agent's body. It never merges. Then
+   `start CI on the PR` (permission `actions: write` only, no checkout) dispatches `ci.yml` on that branch. In
    calibration mode, `calibration report` runs `scripts/critic-calibration.mjs compare` instead and deletes the
    scratch branch.
 
@@ -346,9 +348,13 @@ Phase 1 runtime decisions below, for `.github/workflows/agent-run.yml` and `scri
   300 minutes. The one retry turn after a failed `check-briefs` may run 15 minutes past the limit, and isn't tried
   when the session is at its budget, was interrupted, or the limit has passed.
 - A scout run with no brief still opens a PR (an empty commit), so its screened list reaches Zach.
-- Three permission sets in separate jobs: the run job has `id-token: write` and read-only contents; only the PR job
-  has `contents: write` and `pull-requests: write`; the calibration jobs have `contents: write` for the scratch
-  branch. A failed or cancelled run job interrupts its session.
+- Separate permission sets per job: the run job has `id-token: write` and read-only contents; only the PR job has
+  `contents: write` and `pull-requests: write`; `start CI on the PR` has only `actions: write`; the calibration jobs
+  have `contents: write` for the scratch branch. A failed or cancelled run job interrupts its session.
+- CI on the agent's PR: `GITHUB_TOKEN` events start no `pull_request` run, so a separate job dispatches `ci.yml` on
+  the PR's branch, `workflow_dispatch` being the event that token can start. Chosen over a GitHub App, whose private
+  key would be a long-lived CI secret (Zach, 2026-12-18). The dispatched run tests the branch as it is, not its merge
+  with `main`.
 - Calibration mode hides Zach's hand scores from the critic's clone: it resets the batch's Critic sections (Tallybin
   included), removes `agents/critic.md`'s Calibration section, and deletes `docs/decisions.md` and any doc that
   quotes a calibration brief's scores or carries the hand-score marker line (`calibrationAction` in

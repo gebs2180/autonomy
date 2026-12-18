@@ -232,6 +232,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    outputs:
+      branch: ${{ steps.files.outputs.branch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -251,8 +253,9 @@ jobs:
         id: files
         run: node scripts/agent-run.mjs publish --dir "$RUNNER_TEMP/agent-run"
 
-      # Pushes the branch and opens the PR. No `gh pr merge` and no auto-merge: Zach reviews and merges. CI on this PR
-      # waits for Zach's "Approve workflows to run", because GITHUB_TOKEN opened it.
+      # Pushes the branch and opens the PR. No `gh pr merge` and no auto-merge: Zach reviews and merges. Because
+      # GITHUB_TOKEN pushed the branch and opened the PR, GitHub starts no `push` or `pull_request` run for it; the next
+      # `ci` job below (start CI on the PR) dispatches CI instead.
       - name: Commit, push and open the PR
         env:
           GH_TOKEN: ${{ github.token }}
@@ -269,6 +272,26 @@ jobs:
           git commit --allow-empty -m "$TITLE" -m "Agent run $RUN_ID, session $SESSION_ID, committed by the agent-run workflow."
           git push origin "HEAD:refs/heads/$BRANCH"
           gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/agent-run/pr-body.md"
+
+  # workflow_dispatch is the one event GITHUB_TOKEN can start (with repository_dispatch). CI runs on the branch's head
+  # commit, the PR's head, so its terraform, markdown and briefs checks show on the PR and count as the required checks.
+  # Its own job, so `actions: write` sits on a token with nothing else and no checkout. ci.yml only: autoshed-site.yml
+  # isn't required, and agent PRs touch only briefs/. If this job fails, the PR is still open: close and reopen it to
+  # start CI by hand. Decided by Zach on 2026-12-18, over a GitHub App whose private key would be a long-lived secret.
+  ci:
+    name: start CI on the PR
+    needs: [publish]
+    if: always() && needs.publish.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch ci.yml on the PR's branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.publish.outputs.branch }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
 
   calibration-report:
     name: calibration report

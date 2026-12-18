@@ -4,6 +4,11 @@ on:
   pull_request:
   push:
     branches: [main]
+  # For PRs opened by agent-run.yml: GITHUB_TOKEN's PR doesn't start `pull_request` runs, so that workflow
+  # dispatches this one on the PR's branch. The check runs land on the branch's head commit, which is the PR's head,
+  # under the same job names, so they count as the required checks. No job here reads the pull_request event. Unlike a
+  # pull_request run, which tests the merge with main, a dispatched run tests the branch as it is.
+  workflow_dispatch:
 
 permissions:
   contents: read
