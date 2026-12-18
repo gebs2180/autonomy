@@ -300,4 +300,11 @@ these rules are the only deterministic guard, and the classifier the backstop.
 
 **Changing them is Zach's edit.** Sessions propose a rule in a PR description or a message; Zach edits the file.
 Claude Code reloads settings while a session runs, but a session that started before the file existed may not pick
-it up: start a new session after changing it, and check it with the three commands in its PR.
+it up: start a new session after changing it, and check it with the commands in its PR.
+
+**They stay after Gate 2** (Zach, 2026-12-17). When agents start deploying on their own ([plan](plan.md), "Hosting
+autonomy" steps 2 and 3), the deploy runs in a CI job on merge to `main`, with a scoped Cloudflare token kept in a
+GitHub environment that only `main` can use, followed by the smoke check and auto-rollback. What changes at the gate is
+who approves the merge, not where the deploy runs: no session deploys, migrates or rolls back from a laptop, so these
+rules are never removed to make room for autonomy. If an ops agent needs read-only production data, give it a
+read-only script or token rather than loosening the remote D1 rule.
