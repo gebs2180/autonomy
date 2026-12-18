@@ -2,6 +2,17 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Max-plan pilot passed; the scout moves to the Max plan, on demand** (Zach, 2026-12-18; relayed by the main
+  session). `pilot4` (scheduled task) against `pilot3` (API), both from `f44f180`, read out in
+  [metrics](metrics.md#agent-runs-on-the-max-plan). The Max run used almost none of Zach's windows, took 7.5 minutes
+  against 12.3, hit no permission prompts and stayed in bounds. Both runs found the same solo-sitter backup lead; the
+  API run filed it and the Max run dropped it as covered, and Zach judged dropping it the better call. From now on,
+  scout runs are the `scout-max-pilot` task (renamed or copied per niche) started with Run now; `agent-run.yml` stays
+  for calibration and as the fallback. Found in the pilot: the pause check can't read `AGENT_RUNS_PAUSED` through
+  the cloud proxy (403), so the task's on/off switch is the only kill switch. Whether a scheduled run can open its
+  own PR is still untested. Next: the same pilot for the critic on a real batch. Should move: API dollars per scout
+  run to zero, with brief quality and Zach's minutes no worse.
+
 - **Max-plan pilot approved; back to the API at $200 a month** (Zach, 2026-12-18; relayed by the main session). The
   [proposal](proposals/2026-12-max-subscription-agents.md)'s pilot is approved as written: scheduled scout `pilot4`
   against API scout `pilot3` on pet sitters, same commit, scored blind by the API critic, with the proposal's pass
