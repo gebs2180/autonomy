@@ -72,7 +72,7 @@ link.
 |---|---|---|---|
 | G1 | Do the first three operations gaps before Tallybin's first invite, or move its sends to Jan 5. Goes with D1. | A2 | [Operations review](reviews/2026-12-14-live-app-ops.md), decision 1 |
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
-| G3 | `support@autoshed.app` Email Routing rule, and the support promise. App mail now sets Reply-To there, so until the rule exists replies are dropped. | A way for a user to reach a person | Operations review; runbook |
+| G3 | The support promise: how soon a message to `support@autoshed.app` gets an answer. The routing rule is done (see Closed). | What the apps tell users about support | Operations review; runbook |
 | G4 | Check the Resend plan, usage and rates. Open since Dec 7. | The daily email limit all apps share; also feeds D2 | Operations review; design review, open question 4 |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
@@ -112,6 +112,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| G3 (routing) | `support@autoshed.app` Email Routing rule | **Done** 2026-12-18: forwards to the same inbox as `privacy@`; a test from another address arrived. Replies to app mail now reach Zach. |
 | B1 | Deploy Tallybin and Counterlot from current `main` | **Done** 2026-12-15, with the redirect fix; checked by signing in through a bad `redirectTo`. |
 | D2 | Outreach: Resend route, notes, follow-ups, test size, warm channel, who-runs-this page, social routes | **Answered** 2026-12-15, as recommended (`decisions.md`). |
 | G10 | Which AutopilotKit pointers to adopt | **Answered** 2026-12-15: tracked links, stop rules and the pause switch now; daily caps with E2; the rest later (`decisions.md`). |
