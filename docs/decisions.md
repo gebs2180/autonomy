@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Counterlot parked; it comes back with a wider net** (Zach, 2026-12-18; relayed by the main session). No
+  follow-ups to the ten card shops emailed on 2026-12-07, and no separate sends to the six never contacted. When
+  Counterlot returns, it gets a larger outreach list run through the same envelope process as the other tests, rather
+  than more touches on a small subset. The app stays live as it is; its redeploy (queue G13) and its open questions
+  (C10) wait until then. Should move: shops reached per test, toward a list big enough to read a result from.
+
 - **The support promise: an answer within 2 business days, later from the ops agent** (Zach, 2026-12-18; relayed by
   the main session). Mail to `support@autoshed.app` (routed to Zach's inbox since today, queue G3) gets an answer
   within 2 business days. Zach answers it until the ops agent exists; at Hosting autonomy step 3 ([plan](plan.md))
