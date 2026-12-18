@@ -143,6 +143,26 @@ they don't.
 
 Filled in by the critic only.
 
+Scored by the critic agent, run critic-api3, 2026-12-18.
+
+- **Score:** evidence 6, willingness to pay 4, ease of building from the template 7, risk 7.
+  - Evidence: PSI's survey (53% fully booked 2–3 weeks out) and the RNZ sitter show the problem, and sitters on
+    Precise Petcare's board ask for per-sitter daily limits and visible open slots, but nobody asks for the waitlist
+    or the freed-slot step; the Columbus pages and Time To Pet's article show practice or come from a vendor. All nine
+    cited pages read and checked; quotes hold.
+  - Willingness to pay: sitters pay $25–72 for Time To Pet's in-home plans, none of which sells this job; waitlists are
+    paid for only by facilities, inside larger plans; the $8 price is admitted to be a guess, and Time To Pet's
+    notes-and-tasks workaround costs nothing extra. New entrants: 1, partial (Precise Petcare's capacity alert), so
+    not filling.
+  - Ease: accounts, a client request page, a daily limit and an admin screen, with one non-trivial piece: the
+    regulars-first order and the emailed offer passing to the next client, which probably needs a timed expiry.
+  - Risk: one flag (personal data): adult clients' names, emails, pets and travel dates, with no keys or codes. Open
+    questions: who controls the clients' data, how long to keep travel dates (they show when a home is empty), and
+    naming Time To Pet on the page (Zach's call).
+- **Rank:** 1 of 1.
+- **Verdict:** test. The problem is measured and sitters are asking for capacity limits, so a page is worth putting up;
+  it should settle whether sitters will pay $8 a month beside their main tool, rather than keep a list in notes.
+
 ## Results
 
 Filled in after the test.
