@@ -14,6 +14,7 @@ neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the 
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Before and after every change to a scout or critic prompt |
 | Live health check | `node scripts/health-check.mjs` | Every 30 minutes on GitHub Actions; by hand after a deploy or an alert |
+| Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
 
@@ -264,3 +265,39 @@ minutes until it is fixed or the workflow is disabled from the same page.
 **Adding or removing a host:** edit `scripts/live-hosts.json` by PR when an app goes live or is torn down (the
 teardown in each app's `docs/deploy.md` says so). What to do when a check fails is in each app's
 `docs/ops/runbook.md`.
+
+## Claude Code deny rules
+
+Added 2026-12-17 ([decision](decisions.md)). `.claude/settings.json` holds `permissions.deny` rules that Claude Code
+checks before a tool call runs, in every permission mode and before the auto-mode classifier. They turn two prose
+rules into guards: sessions don't read secret files, and Zach runs every command that changes a server, account, DNS
+record or deploy.
+
+**What they cover:**
+
+- **Secret files** (Read, which also blocks Edit and Write, and `cat`/`head`/`tail`/`sed` in Bash): `.env` and
+  `.env.*` except `.env.example`, `.dev.vars*` except `.dev.vars.example`, `*.tfvars`, `*.tfvars.json`,
+  `backend.hcl`, `*.tfstate*`, `tfplan`, `*.tfplan` and `.terraform/`, at any depth.
+- **Server, account and deploy commands** (Bash and PowerShell): `wrangler` deploys, versions, rollbacks, secrets,
+  remote D1 commands, R2 and KV writes and deletes, typed as `wrangler`, `npx wrangler` or `npx.cmd wrangler`; the
+  `deploy:production` and `db:migrate:production` npm scripts; `npm publish`; Terraform `apply`, `destroy`,
+  `import`, `state rm|mv|push` and `force-unlock`, with or without `-chdir=`.
+- **Git and GitHub that can't be undone:** `git reset --hard`, `git clean`, `git checkout -- …`, `git restore`,
+  `git stash drop|clear`, force pushes, `gh pr merge --admin`, `gh api` merge and dispatch calls, starting the
+  agent-run workflow, `gh secret|variable set|delete` (so a session can't flip `AGENT_RUNS_PAUSED`) and
+  `gh repo edit|delete`. Plain `gh pr merge <n> --merge --auto` stays allowed.
+- **The file itself:** an Edit deny on `.claude/settings.json`, so a session can't loosen its own rules.
+
+**What they don't cover:** rules match the command's text, not what it does. A command spelled another way gets
+through and falls back on the classifier and the prose rules: `sh -c '…'`, `bash -c`, `powershell -c`, a script
+(`node`, `.ps1`, `.sh`) that runs the command or opens the file, `npm exec`, `npx --yes wrangler`, a full path to the
+binary, `terraform.exe`, `git -C <dir> …`, `npm --prefix <dir> run …`, PowerShell file cmdlets (`Get-Content .env`),
+`grep -r` over a folder, `gh workflow run` with the workflow's numeric ID, and removing `.claude/settings.json` with
+`rm`, `Remove-Item`, `git rm` or `git mv`. `gh api *merge*` also blocks read-only calls that mention merge
+(`--jq .mergeable`): use `gh pr view` for those. Cloudflare's new `cf` CLI
+isn't covered yet. Native Windows has no Claude Code sandbox, so nothing stops a command at the operating system:
+these rules are the only deterministic guard, and the classifier the backstop.
+
+**Changing them is Zach's edit.** Sessions propose a rule in a PR description or a message; Zach edits the file.
+Claude Code reloads settings while a session runs, but a session that started before the file existed may not pick
+it up: start a new session after changing it, and check it with the three commands in its PR.
