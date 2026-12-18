@@ -67,6 +67,18 @@ Added 2026-12-18 for the [Max-plan pilot](proposals/2026-12-max-subscription-age
 found the same lead and Zach judged the Max run's call to drop it the better one. Opening a PR from a scheduled run
 is still untested.
 
+Critic pilot, same day, both from `601b260`, scoring the Tallybin ledger and the pet-sitter waitlist briefs (a first
+try with batch `empty` matched no brief and scored nothing).
+
+| Run | Route | Sources read | Pet-sitter waitlist | Tallybin ledger | Cost | Wall time | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `critic-api2` | API, [PR #136](https://github.com/gebs2180/autonomy/pull/136) | 20 of 20 | evidence 2, WTP 5: drop (a cited quote isn't on `hcpetsit.com`) | 3, 3: drop | $1.06 of $5 | 4.2 min | PR got no CI (opened by the workflow token) |
+| `critic-max2` | Scheduled task, [PR #135](https://github.com/gebs2180/autonomy/pull/135) (closed) | about 10, two PSI pages refused (403) | 5, 4: test | 4, 3: hold | No change on the usage page | about 2 min | Opened its own PR; CI ran and passed |
+
+**Result: the critic stays on the API** (Zach, 2026-12-18). The Max run missed a failed spot-check because the cloud
+couldn't reach or didn't check the sources. A scheduled run can open its own PR, which closes the scout pilot's open
+question.
+
 ## Deploy log
 
 One row per agent deploy, from Phase 2 on.

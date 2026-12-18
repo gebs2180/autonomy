@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The critic stays on the API; the scout stays on the Max plan** (Zach, 2026-12-18; relayed by the main session).
+  The critic pilot scored the same two briefs both ways ([metrics](metrics.md#agent-runs-on-the-max-plan)). The Max
+  run cost nothing visible, opened its own PR and got CI, but cloud sessions are refused by more sites (Pet Sitters
+  International, Rover, Capterra returned 403) than the API agents' server-side fetch. The API critic read all 20
+  cited URLs and found a quote `hcpetsit.com` doesn't carry, which drops the pet-sitter brief's evidence to 2; the Max
+  critic never checked that page and scored 5. A critic has to verify the sources a brief cites, so it stays on
+  `agent-run.yml` (about $1 a run); the scout, which can route around a refused site, stays on the Max plan.
+  `critic-max-pilot` stays switched off. Should move: critic runs whose spot-checks miss a failing source, toward
+  zero.
+
 - **Max-plan pilot passed; the scout moves to the Max plan, on demand** (Zach, 2026-12-18; relayed by the main
   session). `pilot4` (scheduled task) against `pilot3` (API), both from `f44f180`, read out in
   [metrics](metrics.md#agent-runs-on-the-max-plan). The Max run used almost none of Zach's windows, took 7.5 minutes
