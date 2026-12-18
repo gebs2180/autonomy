@@ -53,6 +53,20 @@ How each is counted:
 
 Shared outreach costs (the virtual postal mailbox) are left out of per-idea cost, like the domain.
 
+## Agent runs on the Max plan
+
+Added 2026-12-18 for the [Max-plan pilot](proposals/2026-12-max-subscription-agents.md). Both runs started from
+`f44f180` on 2026-12-18 with the niche "pet sitters".
+
+| Run | Route | Screened / researched | Briefs | Cost | Wall time | Permission prompts | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `pilot3` | API (`agent-run.yml`), [PR #133](https://github.com/gebs2180/autonomy/pull/133) | 15 / several | 1 new, plus evidence added to the holiday-waitlist brief | $5.13 of $8 | 12.3 min | n/a | Wrote up the solo-sitter backup lead |
+| `pilot4` | Scheduled task | 12 / 3 | 0, so no PR | Barely moved the usage page (5-hour window still at 4% after) | 7.5 min | 0 | Dropped the same lead: vendors are building it and cheap check-in apps exist. Pause check got a 403 through the proxy; web search worked |
+
+**Result: pass** (Zach, 2026-12-18). Usage, wall time, prompts and bounds passed on the numbers. On quality, both runs
+found the same lead and Zach judged the Max run's call to drop it the better one. Opening a PR from a scheduled run
+is still untested.
+
 ## Deploy log
 
 One row per agent deploy, from Phase 2 on.
