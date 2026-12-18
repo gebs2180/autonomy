@@ -33,7 +33,9 @@ being tested now. Which niches are active is mine to pick ([queue](zach-queue.md
 0. Golden template, one host, budget caps.
 1. Pipeline: repo → CI → preview → smoke test + design audit → live (I press go).
 2. Agents press go: wildcard subdomains, auto-rollback, 30-day teardown of dead apps.
-3. Ops agent opens fixes as PRs.
+3. Ops agent opens fixes as PRs, and answers support mail on its own inside the support promise (an answer within 2
+   business days; Zach, 2026-12-18). It hands Zach anything about money, accounts, data deletion or legal, and any
+   bug it can't reproduce.
 
 ## The factory
 

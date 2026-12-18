@@ -64,6 +64,7 @@ creates work unasked.
 | Agent-sent outreach (`send_outreach`) | O1's gate |
 | Agents deploy and press go | Gate 2 (5 clean auto-deploys) |
 | Ops agent opens fixes as PRs | Hosting autonomy step 3 |
+| Ops agent answers support mail (within 2 business days) | Hosting autonomy step 3 |
 
 ## Governance
 

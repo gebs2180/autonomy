@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The support promise: an answer within 2 business days, later from the ops agent** (Zach, 2026-12-18; relayed by
+  the main session). Mail to `support@autoshed.app` (routed to Zach's inbox since today, queue G3) gets an answer
+  within 2 business days. Zach answers it until the ops agent exists; at Hosting autonomy step 3 ([plan](plan.md))
+  the ops agent answers it on its own inside that promise, handing Zach anything about money, accounts, data
+  deletion or legal, and any bug it can't reproduce. Nothing is built for it now: the ops agent is a later phase.
+  Should move: support mail answered inside 2 business days, toward all of it.
+
 - **The critic stays on the API; the scout stays on the Max plan** (Zach, 2026-12-18; relayed by the main session).
   The critic pilot scored the same two briefs both ways ([metrics](metrics.md#agent-runs-on-the-max-plan)). The Max
   run cost nothing visible, opened its own PR and got CI, but cloud sessions are refused by more sites (Pet Sitters
