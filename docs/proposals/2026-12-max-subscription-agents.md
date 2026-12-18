@@ -1,9 +1,10 @@
 # Proposal: scout and critic on the Max plan until the apps earn
 
 **Status:** scout pilot **passed** (Zach, 2026-12-18; [readout](../metrics.md#agent-runs-on-the-max-plan)). The scout
-runs on the Max plan, on demand; the critic pilot is next. Approved 2026-12-18 with decisions 1–4 and 6 as
-recommended below, and the revenue trigger set at **$200 a month** ([decisions](../decisions.md)). Written 2026-12-17
-by a build session from the main session's brief.
+runs on the Max plan, on demand. The critic pilot didn't pass: the critic stays on the API (Zach, 2026-12-18), because
+cloud sessions can't read some cited sources and the Max run missed a failed spot-check. Approved 2026-12-18 with
+decisions 1–4 and 6 as recommended below, and the revenue trigger set at **$200 a month**
+([decisions](../decisions.md)). Written 2026-12-17 by a build session from the main session's brief.
 
 **Direction** (Zach, 2026-12-17): until the apps bring in real revenue, run the scout and critic on Zach's Claude Max
 subscription instead of the API, then move back. This proposal says how: Claude Code **cloud scheduled tasks**
