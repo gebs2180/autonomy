@@ -2,6 +2,15 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Scout and critic on the Max plan until the apps earn** (Zach, 2026-12-17; relayed by the main session). Until the
+  apps bring in real revenue, the scout and critic run on Zach's Claude Max subscription instead of the API, then
+  move back. How, in the [proposal](proposals/2026-12-max-subscription-agents.md): Claude Code cloud scheduled tasks,
+  first-party features only, no subscription token in our own harness, the Agent SDK or GitHub secrets. **Pilot
+  pending Zach's approval:** one scout run as a scheduled task against one API run on the same niche, with pass marks
+  set in the proposal. Until it passes, runs stay on `agent-run.yml`, and the factory's gate stands: no scheduled
+  scout runs before Gate 1 unless Zach says so. Should move: API dollars per scout run toward zero, with brief quality
+  and Zach's minutes per run no worse.
+
 - **Deny rules and a review guide** (Zach, 2026-12-17), from Anthropic's "Rethinking Claude Code best practices"
   (claude.dev, 2026-12-16, <https://claude.dev/blog/rethinking-claude-code-best-practices/>):
   - **Deny rules:** a "never" written in `AGENTS.md` is still the model's call. A mistake that can't be undone is
