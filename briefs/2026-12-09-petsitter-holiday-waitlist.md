@@ -31,8 +31,10 @@ Pages read on 2026-12-09, by the deep check or by this session.
 | <https://www.rnz.co.nz/news/chinese/579059/holiday-pet-care-demand-soars-as-options-dry-up-before-christmas> | 2025-11-17 | A full-time sitter: "I've had to turn down many clients because their dates overlap." |
 | <https://help.timetopet.com/en/articles/11571027-best-practices-for-creating-a-waitlist> | 2025-11-12 | The largest sitter tool publishes a workaround (notes and tasks) for when a team is "at full capacity for the holidays". Vendor page. |
 | <https://columbusdogwalking.com/faq> | date not shown | A Columbus sitting company gives vacation visits and overnights only to clients on a recurring weekly schedule: regulars first, by rule. |
-| <https://www.capitalcitypetsitters.com/> | date not shown | A Columbus sitter: not accepting new dog-sitting clients; new clients get daily visits only, nothing overnight. |
-| <https://www.hcpetsit.com/> | date not shown | A Columbus-area cat sitter on spring break and summer: "reservations are filling up". |
+| <https://www.capitalcitypetsitters.com/> | date not shown | A Columbus sitter: "not accepting new dog sitting clients", too busy with cats and current dog clients. (Re-checked 2026-12-18; the earlier "daily visits only, nothing overnight" for new clients isn't on the page now, so it is left out.) |
+
+The row for `hcpetsit.com` (a cat sitter's "reservations are filling up") was removed on 2026-12-18: the live page no
+longer carries it, and no archived copy could be read, so it can't be confirmed (critic run `critic-api2`).
 
 **How often does it come up?** PSI's survey puts a share on it (53% full 2–3 weeks out), but no search volume or
 thread count was found. Sitters ask a vendor for the capacity half of the job (nine voters on one board post); nobody
