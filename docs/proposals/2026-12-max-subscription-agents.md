@@ -1,6 +1,8 @@
 # Proposal: scout and critic on the Max plan until the apps earn
 
-**Status:** proposed, awaiting Zach. Written 2026-12-17 by a build session from the main session's brief.
+**Status:** pilot approved (Zach, 2026-12-18): decisions 1–4 and 6 as recommended below, and the revenue trigger set
+at **$200 a month** ([decisions](../decisions.md)). Next: Zach's [steps](#7-steps-for-zach) 2, 4, 5 and 6. Written
+2026-12-17 by a build session from the main session's brief.
 
 **Direction** (Zach, 2026-12-17): until the apps bring in real revenue, run the scout and critic on Zach's Claude Max
 subscription instead of the API, then move back. This proposal says how: Claude Code **cloud scheduled tasks**
@@ -265,9 +267,9 @@ the API, with the reason recorded, and the task is switched off.
 
 ## 6. Switching back
 
-**Trigger, proposed for Zach to set:** move the agents back to the API when the lab's apps take **$100 of real
-(not test-mode) revenue in one calendar month**, counted as in `metrics.md` "Share of apps with any revenue". $100 a
-month covers the current API ceiling ($20 scouts + $10 critic) about three times over. Also move back, whatever the
+**Trigger** (Zach, 2026-12-18; $100 was proposed): move the agents back to the API when the lab's apps take **$200 of
+real (not test-mode) revenue in one calendar month**, counted as in `metrics.md` "Share of apps with any revenue". $200
+a month covers the current API ceiling ($20 scouts + $10 critic) about six times over. Also move back, whatever the
 revenue, if agent runs crowd out Zach's own work: two weekly-limit hits in a month where a run was the deciding share.
 
 **What moving back takes**, because nothing on the API side was taken down:
@@ -289,8 +291,8 @@ Only he can do these: they change his account. No session creates the environmen
 2. **GitHub App.** At <https://claude.ai/code>, connect GitHub if it isn't already, and limit the Claude GitHub App's
    repository access to `gebs2180/autonomy` (GitHub → Settings → Applications → Claude → Configure → Only select
    repositories).
-3. **Optional deny rules** (section 2): add `Bash(gh pr merge *)` and `Bash(gh pr review *)` to `.claude/settings.json`
-   by PR, with the `--auto` question settled.
+3. **Optional deny rules** (section 2): skipped for now (Zach, 2026-12-18). Revisit after the pilot shows whether the
+   proxy lets a merge through.
 4. **Cloud environment.** In claude.ai/code, create an environment named `autoshed-agents`: network **Full**, no
    environment variables, no network secrets, no setup script.
 5. **Scheduled task.** At <https://claude.ai/code/routines>, create a task named `scout-max-pilot`: repository
