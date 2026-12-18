@@ -25,7 +25,6 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | Auto-merge can't pass a failing job | Security report (M9, L2); cleanup review, item 11 |
 | B3 | Dependabot: approve "minor and patch merge on green"; turn on alerts in the four repos | Nine open PRs and every later one | [Weak points](reviews/2026-12-14-weak-points.md) 5; cleanup review, item 4 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
 | B5 | Confirm `privacy@autoshed.app` reaches him. The routing rule is on; only the destination inbox is his to check. | Both live pages promise deletion through it | [Operations review](reviews/2026-12-14-live-app-ops.md); `decisions.md`, Counterlot entry |
@@ -111,6 +110,8 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | **Done** 2026-12-18: `autonomy` requires `terraform`, `markdown`, `briefs`, `outreach-replies`, `agent-run-scripts` and `terraform-outreach-dns`; Tallybin has the pull-request rule and its checks pinned to GitHub Actions. Teaching `scripts/check-repo.mjs` to check rulesets is still open. |
+| — | Deny rules in the app repos | **Done** 2026-12-18: app-template#32, tallybin#10, counterlot#28 merged; a fresh session in each repo passed all six checks. |
 | G3 | `support@autoshed.app` Email Routing rule, and the support promise | **Done** 2026-12-18: forwards to the same inbox as `privacy@`, and a test from another address arrived. Promise: an answer within 2 business days, from the ops agent once it exists (`decisions.md`). |
 | B1 | Deploy Tallybin and Counterlot from current `main` | **Done** 2026-12-15, with the redirect fix; checked by signing in through a bad `redirectTo`. |
 | D2 | Outreach: Resend route, notes, follow-ups, test size, warm channel, who-runs-this page, social routes | **Answered** 2026-12-15, as recommended (`decisions.md`). |
