@@ -152,3 +152,25 @@ Filled in after the test.
 - **Visitors / signups / rate:**
 - **Matched prediction?** yes | no, and by how much.
 - **Decision (Zach, YYYY-MM-DD):** build | drop | retest.
+
+## More evidence
+
+Added by scout run pilot3 on 2026-12-18. All pages below were read on 2026-12-18. Most are vendor or content-site
+pages, so weigh them as marketing; none is a sitter asking for a waitlist.
+
+| Source | Date | What it shows |
+|---|---|---|
+| <https://www.timetopet.com/blog/product-updates/feature-recap-for-q3-of-2026> | 2026-11-04 | Time To Pet's latest quarterly recap lists no waitlist or capacity feature. The notes-and-tasks workaround is still its answer. Vendor page. |
+| <https://precisepetcare.canny.io/feedback?category=new-major-features> | date not shown | Precise Petcare's "Scheduling and Visit Management", in testing for its opt-in Labs: management can "approve the visits you can cover" and leave the rest pending. Partial approval, not a waitlist; no regulars-first order or offer to the next client. Vendor board. |
+| <https://anolla.com/en/pet-sitting-software> | date not shown | A general booking platform's pet-sitting page lists an "Automated Waitlist" that notifies customers when a slot frees. The page doesn't say which plan includes it. Vendor marketing. |
+| <https://koalendar.com/scheduling-software-for/pet-sitting> | date not shown | A general scheduler's pet-sitting page offers an appointment waitlist "for fully booked times or days" on its paid Business plan (the price text was garbled on the page read). Slot-based; no regulars-first rule. Vendor page. |
+| <https://dogwalkercentral.com/resources/pet-sitting-software-for-professional-pet-sitters-and-overnight-care-dog-walker-central> | 2026-05-13 | A sitter-software vendor with a free plan describes holiday requests "added to a waitlist and auto-notified". Its pricing page lists no waitlist, so this may be an illustration rather than a shipped feature. Marketing. |
+| <https://petsitterva.com/pet-sitting-booking-automation-holidays/> | 2026-08-14 | A virtual-assistant firm for sitters tells them to build a holiday waitlist, warning "a declined request just disappears", and sells setup. A paid service selling this job, though its own marketing. |
+| <https://pawbizworks.com/blog/blog/how-to-build-a-holiday-pet-sitting-coverage-plan> | 2026-11-08 | A content site advises keeping holiday overflow on a separate waitlist with a decision date for each family. Content marketing. |
+| <https://globalpetindustry.com/news/pet-sitting-businesses-report-revenue-growth-in-north-america/> | 2026-10-05 | Trade news on PSI's 2026 survey: 46% of respondents use dedicated pet-sitting software. More than half have no main tool for the add-on to sit beside. |
+
+What this adds, without settling it: the largest sitter tool still has no waitlist, and Precise Petcare is testing
+partial approval. Two general booking tools now market waitlists on pet-sitting pages and a free-plan sitter tool
+describes one; none shows a regulars-first order. That is cheap competition for the word "waitlist" and leaves the
+regulars-first rule as the difference. The 46% figure bears on the brief's "add-on beside the main tool" framing
+and on the test's question about which booking tool a sitter uses ("none" may be the commonest answer).
