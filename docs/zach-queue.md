@@ -19,7 +19,6 @@ link.
 |---|---|---|---|
 | A1 | Buy the virtual postal mailbox (O1 step 9, on its own). **First.** | Every send by any test | [O1 checklist](tests/outreach-o1-setup-checklist.md), step 9 |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1, A4 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
-| A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone. Form text is in the private folder. | Counterlot's result | `gebs2180/counterlot` `docs/demand-test-plan.md`; [outreach review](reviews/2026-12-14-outreach-effectiveness.md) |
 
 ## B. Accounts, servers and settings
 
@@ -79,7 +78,7 @@ link.
 | G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
 | G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"); the `live-health` check now runs every 30 minutes (keep it or turn it off) | Hearing about a down app | [Guards](guards.md) |
 | G12 | Cron Trigger slots: deploying the template and Tallybin would use 5 of Workers Free's 5. Drop the template preview's daily trigger, or move to Workers Paid (G8). The template preview also needs Turnstile and `ADMIN_EMAILS` first (its `deploy.md` 3a and 6). | Deploying the ops kit | Ops session reports, 2026-12-16 |
-| G13 | Redeploy Tallybin and Counterlot to pick up the who-runs-this line, the new traffic sources and the ops kit (`npm.cmd run db:migrate:preview`, then `deploy:preview`, then the smoke script) | Live apps match `main`; the drift check stays green | Each app's `docs/deploy.md` |
+| G13 | Redeploy Tallybin (Counterlot is parked, 2026-12-18) to pick up the who-runs-this line, the new traffic sources and the ops kit (`npm.cmd run db:migrate:preview`, then `deploy:preview`, then the smoke script) | Live apps match `main`; the drift check stays green | Each app's `docs/deploy.md` |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -110,6 +109,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone | **Parked** 2026-12-18: no follow-ups to the first ten shops; Counterlot comes back later with a wider outreach list (`decisions.md`). |
 | B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | **Done** 2026-12-18: `autonomy` requires `terraform`, `markdown`, `briefs`, `outreach-replies`, `agent-run-scripts` and `terraform-outreach-dns`; Tallybin has the pull-request rule and its checks pinned to GitHub Actions. Teaching `scripts/check-repo.mjs` to check rulesets is still open. |
 | — | Deny rules in the app repos | **Done** 2026-12-18: app-template#32, tallybin#10, counterlot#28 merged; a fresh session in each repo passed all six checks. |
 | G3 | `support@autoshed.app` Email Routing rule, and the support promise | **Done** 2026-12-18: forwards to the same inbox as `privacy@`, and a test from another address arrived. Promise: an answer within 2 business days, from the ops agent once it exists (`decisions.md`). |
