@@ -2,6 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Deny rules and a review guide** (Zach, 2026-12-17), from Anthropic's "Rethinking Claude Code best practices"
+  (claude.dev, 2026-12-16, <https://claude.dev/blog/rethinking-claude-code-best-practices/>):
+  - **Deny rules:** a "never" written in `AGENTS.md` is still the model's call. A mistake that can't be undone is
+    enforced as a permission deny rule in `.claude/settings.json`, which Claude Code checks before the auto-mode
+    classifier sees the call. This turns two prose rules into guards: "I run every command that changes a server"
+    and "secrets never pass through a session". This computer is native Windows, so the Claude Code sandbox isn't
+    available and the deny rules are the only deterministic guard. Only Zach edits the rules; what they cover is in
+    [guards](guards.md#claude-code-deny-rules).
+  - **`REVIEW.md`:** a short guide `/code-review` reads from the default branch: what failure means here, a file and
+    line for every behavior claim, skip what CI checks, at most five nits (uncapped nits caused 50+ review rounds in
+    the article).
+
 - **Ops kit items B and E in the apps: how they are built** (build session, 2026-12-16, items B and E of the
   [live-app ops review](reviews/2026-12-14-live-app-ops.md); Zach can overrule in review. Which Sentry account and
   the support promise stay his, queue G2 and G3). Built in `app-template`, `tallybin` and `counterlot`, one PR per
