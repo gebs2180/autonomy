@@ -141,8 +141,21 @@ they don't.
 
 Filled in by the critic only.
 
-- No critic run. The deep check (2026-12-09) estimated evidence 6, willingness to pay 5, ease 8, risk 8: a sum of 11,
-  over the test bar of 8, with the verdict test. The shortlist ranked it first of five.
+Scored by the critic agent, run critic-max2, 2026-12-18.
+
+- **Score:** evidence 5, willingness to pay 4, ease of building from the template 6, risk 6.
+  - Evidence: the RNZ sitter quote, Time To Pet's holiday workaround and sitters asking Precise Petcare for daily
+    limits all check out, but nobody asks for a waitlist, and the PSI survey behind the 53% couldn't be opened (403).
+  - Willingness to pay: facilities pay for waitlists inside larger plans, but nothing shows a sitter paying for this
+    job, and Time To Pet's free notes-and-tasks workaround sits in the tool they already pay for; New entrants count 1,
+    partial.
+  - Ease: a request page, a daily limit and a regulars-first order are simple, but offering a freed slot to the next
+    client in turn needs timed email offers, a scheduled job.
+  - Risk: one flag, personal data of the sitter's clients (names, emails, pets and the dates their homes are empty),
+    plus email sent to people who aren't the customer; no keys or codes in the first version.
+- **Rank:** 1 of 2.
+- **Verdict:** test. It clears every bar, and a landing page should settle whether sitters who are full for holidays
+  want a separate waitlist beside their main booking tool rather than its notes.
 
 ## Results
 

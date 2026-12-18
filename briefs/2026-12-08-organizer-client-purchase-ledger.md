@@ -134,8 +134,19 @@ Set by Zach (2026-12-07) as proposed, before any note was sent. Never edited aft
 
 Filled in by the critic only.
 
-- No critic run. The deep check (2026-12-08) estimated evidence 4 and willingness to pay 3, a sum of 7, under the test
-  bar of 8, and said hold. Zach chose to test it anyway on 2026-12-08 (see `docs/decisions.md`).
+Scored by the critic agent, run critic-max2, 2026-12-18.
+
+- **Score:** evidence 4, willingness to pay 3, ease of building from the template 6, risk 6.
+  - Evidence: quotes checked on Episodes 227, 249 and 256 and The Orderly Space, but the pain comes from one podcast's
+    coaching group, and nobody is shown asking for a tool for this job.
+  - Willingness to pay: organizers pay for general tools (Scanlily, Sortly, Project 2 Payment) not built for this job,
+    which caps this at 3; New entrants count 0, and the $12 price is admitted to be a guess.
+  - Ease: client and purchase records with return status are plain CRUD, but receipt photos add file handling.
+  - Risk: one flag, personal data: clients' home addresses and receipt photos that can show card details; the
+    card-nickname rule helps, but stored receipt images keep the exposure.
+- **Rank:** 2 of 2.
+- **Verdict:** hold. Evidence plus willingness to pay is 7, under the bar of 8; it needs a second outlet where
+  organizers voice the pain, or one organizer shown paying for this job.
 
 ## Results
 
