@@ -141,8 +141,23 @@ they don't.
 
 Filled in by the critic only.
 
-- No critic run. The deep check (2026-12-09) estimated evidence 6, willingness to pay 5, ease 8, risk 8: a sum of 11,
-  over the test bar of 8, with the verdict test. The shortlist ranked it first of five.
+Scored by the critic agent, run critic-api2, 2026-12-18.
+
+- **Score:** evidence 2, willingness to pay 5, ease of building from the template 7, risk 7.
+  - Evidence: a failed spot-check. The hcpetsit.com home page doesn't contain "reservations are filling up" or any
+    spring-break or summer note, and the capitalcitypetsitters.com home page says only that it isn't taking new
+    dog-sitting clients, not that new clients get daily visits only. The rest checks out: PSI's 53% full 2–3 weeks out
+    and 85% referring, 9 voters on the Precise Petcare board, the RNZ quote. Without the failure this would be 6.
+  - Willingness to pay: sitters pay $25–79 a month for Time To Pet (checked), which has no waitlist, and facilities
+    pay for waitlists inside larger plans such as Goose, a nearby buyer group; $8 sits sensibly among them, but no
+    sitter is shown paying for this job. New entrants count 1, partial (Precise Petcare's capacity alert).
+  - Ease: a request page, a daily limit, a regulars-first ordering rule and an email offer on cancellation: one
+    non-trivial piece of logic.
+  - Risk: one flag, personal data: sitters' clients' names, emails, pets and travel dates (when a home is empty),
+    and emails to those clients. No keys or alarm codes are stored, and the test page collects only a business email.
+- **Rank:** 1 of 2.
+- **Verdict:** drop. Two cited sitter pages don't say what the brief says; the PSI and vendor-board evidence holds up,
+  so a scout re-check of those two rows could bring it back at evidence about 6.
 
 ## Results
 

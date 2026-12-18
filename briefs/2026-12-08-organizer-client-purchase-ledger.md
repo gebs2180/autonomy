@@ -134,8 +134,22 @@ Set by Zach (2026-12-07) as proposed, before any note was sent. Never edited aft
 
 Filled in by the critic only.
 
-- No critic run. The deep check (2026-12-08) estimated evidence 4 and willingness to pay 3, a sum of 7, under the test
-  bar of 8, and said hold. Zach chose to test it anyway on 2026-12-08 (see `docs/decisions.md`).
+Scored by the critic agent, run critic-api2, 2026-12-18.
+
+- **Score:** evidence 3, willingness to pay 3, ease of building from the template 6, risk 6.
+  - Evidence: the pain is voiced in one outlet only (three Pro Organizer Studio episodes; the quotes are exact), The
+    Orderly Space shows a firm tracking its own stock rather than client purchases, and the third source is a comment
+    about markup; nobody asks for a tool. Episode 227 is overstated: only one speaker logs bought products (in
+    Scanlily), the others use Notes, Keep and Sortly for client notes and moves.
+  - Willingness to pay: Project 2 Payment ($20 a month, checked), Scanlily and StashDog are general tools not built
+    for this job, so 3 at most; the $12 price is admitted to be a guess; New entrants count 0.
+  - Ease: accounts, a client ledger and email are routine, but "snap the receipt" means photo upload and storage.
+  - Risk: one flag, personal data: clients' names, home addresses and receipt photos that can show card digits and
+    addresses; storing a card nickname is a guardrail, but nothing is said about photos. The Tallybin name was checked
+    by web search and RDAP only, not USPTO.
+- **Rank:** 2 of 2.
+- **Verdict:** drop. Evidence 3: the pain comes from one podcast's coaching group, and nobody is shown wanting or paying
+  for a tool; Zach has already chosen to test it, and the outreach result will settle it.
 
 ## Results
 
