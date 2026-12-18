@@ -2,6 +2,15 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Max-plan pilot approved; back to the API at $200 a month** (Zach, 2026-12-18; relayed by the main session). The
+  [proposal](proposals/2026-12-max-subscription-agents.md)'s pilot is approved as written: scheduled scout `pilot4`
+  against API scout `pilot3` on pet sitters, same commit, scored blind by the API critic, with the proposal's pass
+  marks. Runs stay on demand (Run now) until Gate 1. A run may take at most 10% of the weekly limit and half of one
+  5-hour window, to be reset after the pilot shows the real share. No `gh pr merge` deny rule yet: it would block
+  `--auto`, and the pilot shows whether the cloud proxy allows a merge at all. The agents move back to the API when
+  the apps take **$200 of real revenue in one calendar month**. Should move: API dollars per scout run toward zero,
+  with brief quality and Zach's minutes per run no worse.
+
 - **Scout and critic on the Max plan until the apps earn** (Zach, 2026-12-17; relayed by the main session). Until the
   apps bring in real revenue, the scout and critic run on Zach's Claude Max subscription instead of the API, then
   move back. How, in the [proposal](proposals/2026-12-max-subscription-agents.md): Claude Code cloud scheduled tasks,
