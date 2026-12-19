@@ -8,6 +8,7 @@
   "shared": [
     ".agents/**",
     ".claude/launch.json",
+    ".claude/settings.json",
     ".dev.vars.example",
     ".editorconfig",
     ".gitattributes",
@@ -31,6 +32,7 @@
     "public/_headers",
     "react-router.config.ts",
     "scripts/**",
+    "stryker.config.json",
     "test/**",
     "tsconfig*.json",
     "vite.config.ts",
@@ -49,8 +51,10 @@
     "wrangler.jsonc",
     "package-lock.json",
     "public/favicon.svg",
+    "AGENTS.md",
     "CLAUDE.md",
     "README.md",
+    "REVIEW.md",
     "DESIGN.md",
     "docs/**"
   ],
