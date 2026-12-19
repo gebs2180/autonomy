@@ -74,10 +74,11 @@ this test as Zach's override of a hold, not as a critic pick.
 
 The outreach review expects this to land "in between" (section 2) and the replies to carry the evidence.
 
-### Proposed for the first version (main session, 2026-12-18; awaiting Zach's yes)
+### First-version prediction and pass mark (set by Zach, 2026-12-18)
 
 Tallybin now gets a working first version before its sends (`decisions.md`, 2026-12-18), so the measure moves from
-sign-ups to use. Until Zach says yes, the prediction and pass mark above stand.
+sign-ups to use. Zach approved these on 2026-12-18, before any note was sent; they replace the 2026-12-07 prediction
+and pass mark above for this test, which stay as the record of what was set first.
 
 - **Prediction:** of the first 30 organizers contacted, about 6 reply, 3 create an account from the link in a reply
   or follow-up 1, and 2 enter at least one real client purchase within 14 days of creating it.
