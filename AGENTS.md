@@ -14,8 +14,12 @@ research session brief starts from `docs/templates/session-brief.md`.
 - Agents gain autonomy only after a gate passes (see `docs/plan.md`). Don't build automation for a later phase early.
 - Money, accounts, domains, legal, which ideas get built and launch approval are always Zach's. Sessions prepare them
   (Terraform plans, checklists) and never apply them.
+- Anything else that is reversible is the main session's call (Zach, 2026-12-18): it records the call in
+  `docs/decisions.md` and lists it in the weekly summary, and Zach can overturn it. Build sessions still ask the main
+  session, not Zach.
 - Pin every Terraform provider version. The Anthropic provider's source is `anthropics/anthropic`.
-- No long-lived keys for CI: use workload identity.
+- No long-lived keys for CI: use workload identity. One exception: each app repo's preview-deploy Cloudflare token,
+  scoped to Workers and D1, created by Zach (`docs/decisions.md`, 2026-12-18).
 - App stack: React Router v8 on Cloudflare Workers, shadcn/ui + Tailwind, D1 through Drizzle, Better Auth in the app,
   Stripe test mode. Use `npm.cmd` and `npx.cmd wrangler` on this computer.
 - Pokémon collecting was the first niche; professional organizers and pet sitters are being tested now. Lab apps

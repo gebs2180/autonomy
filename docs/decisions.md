@@ -2,6 +2,24 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Fewer manual steps for Zach until the builder agent runs** (Zach, 2026-12-18; relayed by the main session). He
+  has less time for the lab than planned, so four changes:
+  1. **The main session decides the small things.** Anything reversible that involves no money, accounts, domains,
+     legal, which ideas get built or launch approval is the main session's call. It records each call here and
+     lists them in a weekly summary (the weekly row from weak points 8: buyers contacted, replies, conversations,
+     tests read, Zach's hours, cash out). Zach can overturn any call, and keeps one 30-minute sitting a week for what
+     the rules keep his. In the same answer he accepted the queue's "proposed to drop" items (C9, E2, E5, F1–F3)
+     and D5's process cuts. Moved items are in the queue's [Delegated](zach-queue.md#delegated-to-the-main-session)
+     section.
+  2. **CI deploys each app to preview on merge** (Hosting autonomy step 1, preview only): migrations, deploy, smoke
+     test. Production stays Zach's button. Cloudflare offers no workload identity for GitHub Actions, so this is an
+     exception to "no long-lived keys for CI": one Cloudflare API token per app repo, as a GitHub secret, scoped to
+     that account's Workers and D1 and nothing else, created and pasted by Zach, with an expiry date in his calendar.
+  3. **A new app's setup becomes one `terraform apply`**: the repo, the preview database, the Turnstile widget and
+     the non-secret settings, written by a session and applied by Zach. Secrets are still pasted by Zach.
+  4. **Outreach drafts wait in the Workspace mailbox** for Zach to read and send; the send stays his. Set up in early
+     January, before the first send, since it needs a connector to that mailbox.
+  - Should move: Zach's hours per week (the weekly row), and his minutes per redeploy and per new app.
 - **First versions test by test, with an accurate preview as the fallback** (Zach, 2026-12-18; relayed by the main
   session). Answers [queue](zach-queue.md) D1 questions 1 and 2. This settles how the 2026-12-14 "working first
   versions" direction applies:
