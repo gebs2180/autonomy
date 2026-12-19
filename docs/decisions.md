@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin's first version: open items from its buyer-and-attacker read** (main session, 2026-12-19, under Zach's
+  delegation rule; Zach can overturn). tallybin#14, #15 and #16 built the ledger, and CI deployed it to preview with
+  Zach's new token.
+  - **No separate demo.** Follow-up 1 now carries a per-organizer invite link, and the account opens with sample
+    data, in place of the promised "no sign-up" demo. Changed in the test plan's follow-up 1.
+  - **The pass-mark count leaves out Zach's own accounts** and anything in `ADMIN_EMAILS`.
+  - **Accepted for now, while accounts are invite-only:** card numbers typed into fields other than the card label,
+    and no rate limit on ledger writes. Both are revisited before `production`.
+  - **Zach's:** the `/privacy` and `/terms` wording (legal), including the promise of 30 days' notice by email
+    before Tallybin stops; and whether the 15-character password minimum stays.
 - **First revenue: seven of the eight calls approved; production gets its own Cloudflare account** (Zach, 2026-12-19;
   relayed by the main session). From [the first-revenue plan](research/2027-01-first-revenue-plan.md), "Decisions for
   Zach", each as recommended:
