@@ -45,7 +45,7 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D1 | First versions before outreach: the four-part rule; gate option A, B or C; build Tallybin now; pet sitters built or a page; whether early access is a launch; which template additions. One sitting. | Two build sessions; A2 | [App-first review](reviews/2026-12-14-app-first-plan.md), decisions 1–7 |
+| D1 | First versions: the rule and gate are decided (test by test, option A, Tallybin builds now; 2026-12-18). Still open: Tallybin's cut list (receipt photos) and the six old drafts; whether early access is a launch (with G7); which template additions first; Tallybin's prediction and pass mark. Pet sitters wait with C4/C5. | Two build sessions; A2 | [App-first review](reviews/2026-12-14-app-first-plan.md), decisions 1–7 |
 | D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D5 | The process cuts | About two hours of his setup time | Weak points 7; cleanup review, "Process: what to drop or defer" |

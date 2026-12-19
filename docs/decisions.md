@@ -2,6 +2,26 @@
 
 Newest first. Each entry says who decided and when.
 
+- **First versions test by test, with an accurate preview as the fallback** (Zach, 2026-12-18; relayed by the main
+  session). Answers [queue](zach-queue.md) D1 questions 1 and 2. This settles how the 2026-12-14 "working first
+  versions" direction applies:
+  - A test gets a working first version before outreach when the app passes the four-part rule (one person can use
+    it alone on day one; at most three build sessions and a review; nothing on the never list; usable in the test
+    window) **and** the build doesn't delay a send. Otherwise the test gets an accurate preview: a clickable mockup
+    and a short video of the screens, labelled as a preview, on the landing page.
+  - Gate option A: first versions are Phase 1 test builds. Sessions build from a brief and Zach deploys; builder
+    agents and automatic deploys stay behind Gate 1.
+  - Outreach is unchanged: the first note is plain text with no link, and asks a question. The link to the app or the
+    preview goes in a reply or in follow-up 1.
+  - **Tallybin gets a build now.** It passes the rule, and no send can go out before Jan 5 anyway (Form 1583, the
+    warm-up), so the build delays nothing.
+  - Zach's reasoning: a working app lets a reader start using it from the link without writing back, but it costs
+    more of his hours and live customer data from day one. Running both kinds gives the lab its own numbers.
+  - Should move, compared between build tests and preview tests: after the link, the share of clicks that become an
+    account or sign-up and, for builds, a first real entry; and Zach's hours per test (builds expected near 7–9,
+    previews 3–4). Looked at again at Gate 1.
+  - Still open from D1: Tallybin's cut list and the six old drafts, whether early access is a launch (with G7), G1's
+    operations gaps, the template additions, and Tallybin's new prediction and pass mark.
 - **Counterlot parked; it comes back with a wider net** (Zach, 2026-12-18; relayed by the main session). No
   follow-ups to the ten card shops emailed on 2026-12-07, and no separate sends to the six never contacted. When
   Counterlot returns, it gets a larger outreach list run through the same envelope process as the other tests, rather
