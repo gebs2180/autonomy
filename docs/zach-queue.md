@@ -46,7 +46,6 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. **Draft for a yes (5 minutes), from the main session, 2026-12-19:** `plan.md`'s Gate 1 cell becomes "**Gate 1, when three tests have been read**: each against a pass mark set before its first send, at least one of them a critic *test* pick, and the critic's rank order agrees with the outcomes in at least two. Dated by that event, not by the calendar; Jan 15 is a progress check." On Jan 15 the main session reports where each test stands; nothing passes or fails that day, and Gate 2's date moves with Gate 1. Yes, no, or edit the wording. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D6 | Repos public or private; where outreach lists and research live. Open since Dec 7. | B6 | Design review R1; security report |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
@@ -108,6 +107,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| D3 | Restate Gate 1 as something countable | **Done** 2026-12-19: Zach approved the event wording; it is in `plan.md`. Jan 15 is a progress check. |
 | G13 | Redeploy Tallybin to match `main` | **Done** 2026-12-19: with Zach's preview-deploy token set, CI deploys Tallybin to preview on every merge; tallybin#14–#16 deployed and passed the smoke test. Counterlot is parked and stays on its Dec 15 build (its drift check is `warn`, #170). |
 | B13 | Read and close scout pilot PR #101 | **Closed** 2026-12-18. Its branch, `scout/2026-12-14-pilot2`, is still on the remote: deleting an unmerged branch needs Zach's OK, so it waits for the main session's next branch tidy-up. |
 | B5 | Confirm `privacy@autoshed.app` reaches him | **Done** 2026-12-19: a test arrived in his inbox. |
