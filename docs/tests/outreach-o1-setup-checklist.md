@@ -11,7 +11,8 @@ dashboards or the password manager, never into a Claude session or a file in the
 
 ## Before you start
 
-- **Step 9, the postal mailbox, is done** (2026-12-18): iPostal1, Columbus. The footer address is in
+- **Step 9, the postal mailbox, is bought** (2026-12-18): iPostal1, Columbus. Form 1583 is still open (queue A1),
+  and no send goes out until it is approved. The footer address is in
   `autoshed-private/outreach-postal-address.md`, outside this public repo; sessions drafting notes read it from there.
 - **Steps 1 and 2 can be done now.** They create the mailbox, add Google's verification record by hand and copy the
   DKIM value; nothing is sent. The Workspace account is the lab's own, not part of Rawmark's or Combpatible's.
