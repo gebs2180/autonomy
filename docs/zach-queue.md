@@ -73,7 +73,7 @@ link.
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
-| G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
+| G9 | Smaller operations calls: the teardown notice rule; a stored deploy token for CI later. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18.) | The operations kit's scope | Operations review 3, 7 and 9 |
 | G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"); the `live-health` check now runs every 30 minutes (keep it or turn it off) | Hearing about a down app | [Guards](guards.md) |
 | G13 | Redeploy Tallybin (Counterlot is parked, 2026-12-18) to pick up the who-runs-this line, the new traffic sources and the ops kit (`npm.cmd run db:migrate:preview`, then `deploy:preview`, then the smoke script) | Live apps match `main`; the drift check stays green | Each app's `docs/deploy.md` |
 
@@ -95,10 +95,10 @@ them in the weekly summary; Zach can overturn any of them.
 |---|---|---|
 | D1 (part) | Tallybin's cut list and the six old drafts; which template additions first; drafting Tallybin's prediction and pass mark for Zach's yes | Decided 2026-12-18 (`decisions.md`): photos out; drafts held; template additions 1, 2, 3 and 5 first; pass mark drafted in the test plan |
 | C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Approving each list as a whole and its openers stays Zach's. | When the pet-sitter test is unparked, and before Tallybin's sends |
-| D9 | Retire the whiteboard, or keep it in step with `plan.md` | To come |
-| G9 (part) | Cap of two apps in test; a scheduled health check before Gate 1. The teardown notice rule (a promise to users) stays Zach's. | To come |
+| D9 | Retire the whiteboard, or keep it in step with `plan.md` | Decided 2026-12-18 (`decisions.md`): retired; `plan.md` is the only plan, the board is left as a Dec 4 snapshot |
+| G9 (part) | Cap of two apps in test; a scheduled health check before Gate 1. The teardown notice rule (a promise to users) stays Zach's. | Decided 2026-12-18 (`decisions.md`): at most two apps with an open test window, parked apps not counted; the health check is already done (`live-health`, scheduled since Dec 15) |
 | G12 | Cron Trigger slots | Decided 2026-12-18: the template preview's daily trigger isn't deployed |
-| H1 | The three 2026-12-14 entries marked "wording to confirm" | Checked against the session transcripts, then the marker removed |
+| H1 | The three 2026-12-14 entries marked "wording to confirm" | Done 2026-12-18 (`decisions.md`): two matched; the first-versions entry now quotes Zach's own words, same meaning |
 
 **Dropped** (Zach accepted the proposals, 2026-12-18): C9 (Tallybin's USPTO search waits for a pass), E2 (a flat
 agent budget, no ceremony), E5 (no scout and critic cycle while tests wait to send), F1 and F2 (Reddit), F3
@@ -114,7 +114,7 @@ Kept for a month so nobody asks again, then removed.
 | D1 | First versions before outreach | **Answered** 2026-12-18: test by test with a preview fallback, gate option A, Tallybin builds now; the rest delegated; Tallybin's use-based pass mark set (`decisions.md`). |
 | G7 | Early access on `preview` or `production` | **Answered** 2026-12-18: invite-only free accounts on `preview` with an early-access banner; not a launch (`decisions.md`). |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone | **Parked** 2026-12-18: no follow-ups to the first ten shops; Counterlot comes back later with a wider outreach list (`decisions.md`). |
-| B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | **Done** 2026-12-18: `autonomy` requires `terraform`, `markdown`, `briefs`, `outreach-replies`, `agent-run-scripts` and `terraform-outreach-dns`; Tallybin has the pull-request rule and its checks pinned to GitHub Actions. Teaching `scripts/check-repo.mjs` to check rulesets is still open. |
+| B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | **Done** 2026-12-18: `autonomy` requires `terraform`, `markdown`, `briefs`, `outreach-replies`, `agent-run-scripts` and `terraform-outreach-dns`; Tallybin has the pull-request rule and its checks pinned to GitHub Actions. `scripts/check-repo.mjs` checks the pull-request rule and the pinned checks too (#160). |
 | — | Deny rules in the app repos | **Done** 2026-12-18: app-template#32, tallybin#10, counterlot#28 merged; a fresh session in each repo passed all six checks. |
 | G3 | `support@autoshed.app` Email Routing rule, and the support promise | **Done** 2026-12-18: forwards to the same inbox as `privacy@`, and a test from another address arrived. Promise: an answer within 2 business days, from the ops agent once it exists (`decisions.md`). |
 | B1 | Deploy Tallybin and Counterlot from current `main` | **Done** 2026-12-15, with the redirect fix; checked by signing in through a bad `redirectTo`. |

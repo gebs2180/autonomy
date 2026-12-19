@@ -18,6 +18,27 @@ Newest first. Each entry says who decided and when.
     assumed a preview-only token. Until production holds paying customers, the risk is accepted, pending Zach's
     answer in the morning summary.
   - Zach's eight decisions in that plan's "Decisions for Zach" section are his and still open (queue D13).
+- **Delegated calls: H1, D9, G9 in part** (main session, via the delegated-calls session, 2026-12-18; Zach can
+  overturn). From the [queue](zach-queue.md)'s "Delegated to the main session" table:
+  - **H1, the three 2026-12-14 entries marked "wording to confirm":** checked against the session transcripts. The
+    pilot runs entry matches what Zach asked for (he started the critic runs and named the scout's niche), so the
+    marker is gone. The docs cleanup entry already matched his request and had lost its marker. The first-versions
+    entry quoted the app-first review's restatement as his words; it now quotes what he wrote, with the same meaning.
+  - **D9, the whiteboard: retired.** `plan.md` is the only launch plan. The board (a claude.ai artifact) hasn't been
+    kept in step since 2026-12-04, and syncing it would cost Zach time for no reader; `plan.md`'s "keep the two in
+    step" line is gone and the README link is marked as a Dec 4 snapshot. The artifact itself is left as it is:
+    deleting it is Zach's, and nothing needs it gone.
+  - **G9, a cap of two apps in test at once.** At most two apps have an open test window (outreach sent, result not
+    yet read) at the same time. A third test's outreach waits until one of the two passes, is killed or is parked.
+    A parked app (Counterlot today) doesn't count, but stays on the health check until it is torn down. Why: the
+    [operations review](reviews/2026-12-14-live-app-ops.md) puts an app in active test at 2.5 to 4 hours of Zach's
+    week, so two already take most of his 8 hours. Today that is Tallybin and, from Jan 5, the pet-sitter test.
+  - **G9, a scheduled health check before Gate 1: already done.** The `live-health` workflow
+    ([guards](guards.md), "Live health check") has run on a schedule since 2026-12-15, and every scheduled run so far
+    passed. GitHub starts it every four to six hours rather than every 30 minutes as the cron asks, which is within
+    the "floor, not a pager" limit `guards.md` already states. The teardown notice rule (a promise to users) and a
+    stored deploy token for CI stay with Zach (queue G9).
+
 - **`/state-review`, a repeatable whole-lab review on Claude Fable** (asked for by Zach, 2026-12-18; how it is built
   decided by the build session the same day; Zach or the main session can overturn). The skill is in
   `.claude/skills/state-review/`; when to run it is in [`factory.md`](factory.md#state-review).
@@ -279,14 +300,17 @@ Newest first. Each entry says who decided and when.
   and each stage has run more than once without rescue. Until then, keep settings in config and the template and
   prompts apart from his own data. Details: `plan.md`, "Later: packaging the lab".
 
-- **Working first versions, not only landing pages, ready when outreach goes out** (Zach, 2026-12-14; wording to
-  confirm, Zach). In his words: "initial working versions of apps, not just landing pages and mockups, ready by the
-  time outreach goes out" (quoted in `docs/reviews/2026-12-14-app-first-plan.md`). This replaces the 2026-12-06 line
-  that most ideas are still tested with a page first. How it applies (which tests build first, the gate option, early
-  access on `preview` or `production`) is still open: [queue](zach-queue.md) D1 and G7.
+- **Working first versions, not only landing pages, ready when outreach goes out** (Zach, 2026-12-14). In his words,
+  asking for a Fable review of it: "plans to build out initial versions of apps instead of dashboards by the time we
+  do outreach". The [app-first review](reviews/2026-12-14-app-first-plan.md) restates this as "initial working
+  versions of apps, not just landing pages and mockups"; that line is the review's wording, not his. (Corrected
+  2026-12-18 against the session transcript by the delegated-calls session; the meaning is unchanged.) This replaces
+  the 2026-12-06 line that most ideas are still tested with a page first. How it applies was settled on 2026-12-18
+  (queue D1 and G7, entries above).
 
-- **Phase 1 pilots run: critic `cal1` and `cal2`, scout `pilot1` and `pilot2`** (Zach dispatched them, 2026-12-14; recorded
-  by the docs cleanup session; wording to confirm, Zach). A record of results, not a new rule:
+- **Phase 1 pilots run: critic `cal1` and `cal2`, scout `pilot1` and `pilot2`** (Zach dispatched them,
+  2026-12-14; recorded by the docs cleanup session; checked against the session transcript 2026-12-18). A record of
+  results, not a new rule:
   - `cal1`, the critic pilot and calibration run 1: 3 of 4 verdicts matched Zach's, 5 of 5 pairs in order, $0.87 of
     the $5 cap in 3.3 minutes. Every web fetch was refused, so no source was spot-checked; the fix is in
     `agents/README.md`, "Critic spot-checks". Details: `agents/critic.md`, "Calibration runs".
