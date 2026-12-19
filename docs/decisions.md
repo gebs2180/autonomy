@@ -2,6 +2,28 @@
 
 Newest first. Each entry says who decided and when.
 
+- **New-app Terraform: how it is built** (build session, 2026-12-18; Zach can overturn any in review). Item 3 of
+  the entry below, in [`infra/apps`](../infra/apps/README.md):
+  - **One config, one file per app.** `infra/apps` holds a module (`modules/lab-app`) and one `app-<slug>.tf` per
+    app, added by a session's PR; one state key, `apps/terraform.tfstate`, in the existing R2 bucket. Rejected: a
+    folder and state per app, which repeats the backend and providers for every app.
+  - **The new IDs reach `wrangler.jsonc` through Actions variables.** Terraform sets `PREVIEW_D1_DATABASE_ID`,
+    `PREVIEW_TURNSTILE_SITE_KEY`, `PREVIEW_D1_DATABASE_NAME` and `PREVIEW_HOST` on the new repository; the session
+    that runs `new-app` reads them with `gh variable list` and commits them in its rename PR. Zach copies nothing.
+    Rejected: Terraform committing to `wrangler.jsonc` (the ruleset blocks direct pushes, and it would rewrite a file
+    the template owns).
+  - **The Turnstile secret key stays in the Terraform state**, because the provider reads it back. Zach can pipe it
+    from `terraform output` into `wrangler secret put` without seeing it. This state, unlike the other two, holds
+    secrets; it is in the same private bucket.
+  - **Tokens:** a new Cloudflare token, `terraform-apps`, with only Account D1 Edit and Turnstile Edit on the lab
+    account; for GitHub, Zach's own `gh auth token`, in the shell for the apply only. A fine-grained GitHub token
+    would be narrower but is one more token to create and renew.
+  - **Safety:** the D1 database has `prevent_destroy`; the repository is archived, not deleted, if an app is removed,
+    and ignores changes to `template`, so nothing replaces it.
+  - **The lab account ID is a default in `variables.tf`**, not a tfvars file: it is already public in every app's
+    `wrangler.jsonc`, and this saves Zach a file.
+  - **Provider versions are pinned once**, in `infra/apps/versions.tf` (Cloudflare `5.30.0`, GitHub `6.13.0`); the
+    module names sources only, so a Dependabot bump is one change.
 - **Fewer manual steps for Zach until the builder agent runs** (Zach, 2026-12-18; relayed by the main session). He
   has less time for the lab than planned, so four changes:
   1. **The main session decides the small things.** Anything reversible that involves no money, accounts, domains,
