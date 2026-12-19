@@ -2,6 +2,15 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Early access is not a launch; Tallybin's use-based pass mark set** (Zach, 2026-12-18; relayed by the main
+  session). Answers queue G7 and the rest of D1.
+  - Early access means free, invite-only accounts for people who reply to outreach, on the `preview` environment,
+    with an early-access banner. Giving those accounts is not a launch. Zach's launch approval applies when an app
+    goes to `production` or charges money. Tallybin's access mode is `invite`. The invite code reaches organizers
+    in a reply or in follow-up 1's link, so nobody has to write back to get in.
+  - Tallybin's first-version prediction and pass mark, drafted by the main session, are approved as written
+    ([test plan](tests/2026-12-organizer-ledger-test-plan.md)). Pass: at least 2 organizers enter a real client
+    purchase within 14 days of their account, and at least 2 replies describe the problem as their own.
 - **Tallybin's first version and the template work before it** (main session, 2026-12-18, under Zach's delegation
   rule; Zach can overturn). Calls from [queue](zach-queue.md) D1's delegated part:
   - **Cut list:** receipt photos are out of Tallybin's first version (the app-first review's recommendation: storage,

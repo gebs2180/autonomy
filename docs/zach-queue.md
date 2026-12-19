@@ -48,7 +48,6 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D1 | First versions: the rule and gate are decided (test by test, option A, Tallybin builds now; 2026-12-18). Still Zach's: whether early access is a launch (with G7), and a yes on Tallybin's prediction and pass mark, which the main session drafts. The rest is [delegated](#delegated-to-the-main-session). | Two build sessions; A2 | [App-first review](reviews/2026-12-14-app-first-plan.md), decisions 1–7 |
 | D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D6 | Repos public or private; where outreach lists and research live. Open since Dec 7. | B6 | Design review R1; security report |
@@ -72,7 +71,6 @@ link.
 | G4 | Check the Resend plan, usage and rates. Open since Dec 7. | The daily email limit all apps share; also feeds D2 | Operations review; design review, open question 4 |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
-| G7 | Early access on `preview` or `production`. Asked three times since Dec 7; decide once, with D1. | Tallybin's first version | Operations review 4; app-first review 6; design review C8 |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
 | G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"); the `live-health` check now runs every 30 minutes (keep it or turn it off) | Hearing about a down app | [Guards](guards.md) |
@@ -112,6 +110,8 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| D1 | First versions before outreach | **Answered** 2026-12-18: test by test with a preview fallback, gate option A, Tallybin builds now; the rest delegated; Tallybin's use-based pass mark set (`decisions.md`). |
+| G7 | Early access on `preview` or `production` | **Answered** 2026-12-18: invite-only free accounts on `preview` with an early-access banner; not a launch (`decisions.md`). |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone | **Parked** 2026-12-18: no follow-ups to the first ten shops; Counterlot comes back later with a wider outreach list (`decisions.md`). |
 | B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | **Done** 2026-12-18: `autonomy` requires `terraform`, `markdown`, `briefs`, `outreach-replies`, `agent-run-scripts` and `terraform-outreach-dns`; Tallybin has the pull-request rule and its checks pinned to GitHub Actions. Teaching `scripts/check-repo.mjs` to check rulesets is still open. |
 | — | Deny rules in the app repos | **Done** 2026-12-18: app-template#32, tallybin#10, counterlot#28 merged; a fresh session in each repo passed all six checks. |
