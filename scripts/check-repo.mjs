@@ -2,7 +2,7 @@
 // Checks a lab app repository's settings against the lab's rules. Read-only: it only sends GET requests through
 // `gh api` and never changes a setting. Exit 0 when everything is in place, 1 when something is missing, 2 on error.
 // Usage: node scripts/check-repo.mjs [--checks=a,b] <repo> [<repo> ...]   (a bare name means gebs2180/<name>)
-// --checks replaces the required checks, for repos that aren't apps (autonomy: --checks=terraform,markdown).
+// --checks replaces the required checks, for repos that aren't apps (autonomy: see docs/guards.md).
 // See docs/guards.md.
 
 import { spawnSync } from "node:child_process";
@@ -11,6 +11,8 @@ import { resolve } from "node:path";
 
 export const OWNER = "gebs2180";
 export const REQUIRED_CHECKS = ["typecheck", "lint", "test", "build"];
+// The GitHub Actions app's integration id: required checks are pinned to it, so only a workflow run can satisfy them.
+export const GITHUB_ACTIONS_APP_ID = 15368;
 
 function ghGet(path) {
   // --method GET is explicit so a typo can never turn this into a write.
@@ -43,15 +45,30 @@ export function findProblems(repo, rules, requiredChecks = REQUIRED_CHECKS, rule
     problems.push(`no active ruleset applies to the default branch '${branch}'`);
     return problems;
   }
-  const required = new Set(
-    fromRuleset
-      .filter((r) => r.type === "required_status_checks")
-      .flatMap((r) => r.parameters?.required_status_checks ?? [])
-      .map((c) => c.context),
-  );
+  const requiredEntries = fromRuleset
+    .filter((r) => r.type === "required_status_checks")
+    .flatMap((r) => r.parameters?.required_status_checks ?? []);
+  const required = new Set(requiredEntries.map((c) => c.context));
   const missingChecks = requiredChecks.filter((c) => !required.has(c));
   if (missingChecks.length) {
     problems.push(`'${branch}' does not require the check(s): ${missingChecks.join(", ")}`);
+  }
+  // A check is pinned when some entry for it names GitHub Actions; an unpinned one passes for any app that posts a
+  // status with the same name.
+  const pinned = new Set(
+    requiredEntries.filter((c) => c.integration_id === GITHUB_ACTIONS_APP_ID).map((c) => c.context),
+  );
+  const unpinned = requiredChecks.filter((c) => required.has(c) && !pinned.has(c));
+  if (unpinned.length) {
+    problems.push(`'${branch}' does not pin the check(s) to GitHub Actions: ${unpinned.join(", ")}`);
+  }
+  const pullRequestRules = fromRuleset.filter((r) => r.type === "pull_request");
+  if (!pullRequestRules.length) {
+    problems.push(`'${branch}' does not require a pull request (ruleset rule "Require a pull request before merging")`);
+  } else if (
+    !pullRequestRules.every((r) => (r.parameters?.allowed_merge_methods ?? ["merge"]).includes("merge"))
+  ) {
+    problems.push(`'${branch}' does not allow merge commits, which \`gh pr merge --merge --auto\` needs`);
   }
   if (!fromRuleset.some((r) => r.type === "non_fast_forward")) {
     problems.push(`'${branch}' does not block force pushes (ruleset rule "Block force pushes")`);
@@ -92,8 +109,8 @@ function main() {
     try {
       const { full, problems } = checkRepo(name, checks);
       if (!problems.length) {
-        console.log(`${full}: OK (auto-merge, delete branch on merge, ruleset: ${checks.join(", ")},`
-          + " no force push, no deletion)");
+        console.log(`${full}: OK (auto-merge, delete branch on merge, ruleset: ${checks.join(", ")}`
+          + " pinned to GitHub Actions, pull request with merge commits, no force push, no deletion)");
         continue;
       }
       exit = Math.max(exit, 1);
