@@ -3,8 +3,8 @@
 Newest first. Each entry says who decided and when.
 
 - **State review follow-ups** (main session, via review-followups, 2026-12-19; Zach can overturn). From the
-  [2026-12-19 state review](reviews/2026-12-19-state-review.md), "Other actions for the main session", items 4, 5, 6
-  and 10:
+  [2026-12-19 state review](https://github.com/gebs2180/autonomy/pull/167), "Other actions for the main session",
+  items 4, 5, 6 and 10:
   - **The accepted process cuts are written into the docs (X2).** Zach accepted D5's cuts on 2026-12-18. Applied
     now: one calibration run after each scout or critic prompt change until the set has ten hand-scored briefs, then
     before and after again (`factory.md`, `guards.md`); the drift report runs before a port, not weekly; "Changing

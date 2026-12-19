@@ -6,7 +6,7 @@ moves to [Closed](#closed). Other docs point here instead of keeping their own "
 
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
 A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-19, after the
-[state review](reviews/2026-12-19-state-review.md).
+[state review](https://github.com/gebs2180/autonomy/pull/167).
 
 **Zach's time:** one 30-minute sitting a week (Sunday), with only what the rules keep his. Everything reversible that
 involves no money, accounts, domains, legal, which ideas get built or launch is the main session's call ([Delegated](#delegated-to-the-main-session)).
