@@ -19,6 +19,7 @@ link.
 |---|---|---|---|
 | A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Parked by Zach, 2026-12-18. | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
+| A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
 
 ## B. Accounts, servers and settings
 
@@ -67,6 +68,7 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | G1 | Do the first three operations gaps before Tallybin's first invite, or move its sends to Jan 5. Goes with D1. | A2 | [Operations review](reviews/2026-12-14-live-app-ops.md), decision 1 |
+| A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
 | G4 | Check the Resend plan, usage and rates. Open since Dec 7. | The daily email limit all apps share; also feeds D2 | Operations review; design review, open question 4 |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
