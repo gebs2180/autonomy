@@ -21,10 +21,32 @@ is counted was decided by Zach on 2026-12-04 (see `decisions.md`).
 | Brief | Stage | Cost (USD) | My hours | Build decided | Live | Days to live | Revenue | Deploys | Manual fixes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [card-shop-release-drawings](../briefs/2026-12-04-card-shop-release-drawings.md) (Counterlot) | parked 2026-12-18 (outreach sent 2026-12-07: 10 shops by email; no follow-ups; to return with a wider list) | 0 | | 2026-12-06 | 2026-12-06 | 0 | none | | |
-| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Tallybin) | brief (prediction and pass mark set 2026-12-07; landing page live at `tallybin.autoshed.app` since 2026-12-09; no note sent yet) | 0 | | | | | | | |
-| [petsitter-holiday-waitlist](../briefs/2026-12-09-petsitter-holiday-waitlist.md) | brief (first O1 test, sends from 2027-01-05 at the earliest; prediction, pass mark and name awaiting Zach) | 0 | | | | | | | |
+| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Tallybin) | testing (landing page live since 2026-12-09; first version on preview since 2026-12-19, invite-only early access; use-based pass mark set 2026-12-18; no note sent yet, sends from 2027-01-05 at the earliest) | 0.53 (half of `critic-api2`) | | 2026-12-18 | 2026-12-19 | 1 | none | | |
+| [petsitter-holiday-waitlist](../briefs/2026-12-09-petsitter-holiday-waitlist.md) | brief (first O1 test, sends from 2027-01-05 at the earliest; prediction and pass mark accepted 2026-12-15; the name awaits Zach, queue C4) | 5.66 (`pilot3` $5.13 and half of `critic-api2`) | | | | | | | |
 
 Stages: `brief` → `testing` (landing page) → `building` → `live` → `retired`. A retired app keeps its row.
+
+Cost is the API agent runs that worked on the brief, from the run tables below: a run that scored two briefs is split
+evenly between them. The critic calibration runs (`cal1` $0.87, `cal2` $1.44) score the calibration set, not an idea,
+and aren't counted per idea. The Max-plan runs show no cash cost. Cloudflare is on the free plan, so $0 per app. Hours
+stay blank until Zach's weekly line (queue D10).
+
+## Weekly
+
+Adopted 2026-12-18 (`decisions.md`; weak points 8), with "cash in" added by the first-revenue plan (section 5).
+Written by the main session each Sunday for the week ending that day. Blank means not known yet.
+
+- **Buyers contacted:** distinct businesses sent a first note that week, any test.
+- **Replies:** replies from buyers that week, not auto-replies or opt-outs.
+- **Conversations:** replies that went to a second exchange, a call or an account.
+- **Tests read:** test results read against their pass mark that week.
+- **Zach's hours:** his line for the week (queue D10).
+- **Cash out (USD):** what the lab paid that week, known items only, with the items named.
+- **Cash in (USD):** live-mode payments minus refunds.
+
+| Week ending | Buyers contacted | Replies | Conversations | Tests read | Zach's hours | Cash out (USD) | Cash in (USD) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | 0 | 0 | 0 | 0 | | at least 16.18: postal mailbox 9.99 (from 2026-12-18), API agent runs 6.19 (`pilot3` 5.13, `critic-api2` 1.06). Not known: the Max plan, the Workspace bill, Resend (queue G4) | 0 |
 
 ## Outreach (from O1)
 
@@ -94,7 +116,8 @@ One row per agent deploy, from Phase 2 on.
 
 ## Summary
 
-Updated at each gate.
+Updated when a gate is read on real results; until then it isn't promised at each gate (process cuts, Zach,
+2026-12-18).
 
 | As of | Ideas tested | Median cost per idea | Median days to live | Apps with revenue | Clean deploys in a row |
 | --- | --- | --- | --- | --- | --- |

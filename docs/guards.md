@@ -8,12 +8,12 @@ neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the 
 
 | Guard | Command | When |
 |---|---|---|
-| Template drift report | `node scripts/template-drift.mjs` | Before porting a fix between apps, and weekly |
+| Template drift report | `node scripts/template-drift.mjs` | Before porting a fix between apps (the weekly run was cut, Zach, 2026-12-18) |
 | Repository settings check | `node scripts/check-repo.mjs <repo>` | Right after Zach creates a repo, and after he changes its settings |
 | Home-folder commit guard | `.githooks/pre-commit` | On every commit, in a clone where it is turned on (on in `autonomy`) |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
-| Critic calibration | `node scripts/critic-calibration.mjs` | Before and after every change to a scout or critic prompt |
-| Live health check | `node scripts/health-check.mjs` | Every 30 minutes on GitHub Actions; by hand after a deploy or an alert |
+| Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
+| Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 3 to 7 hours in practice); by hand after a deploy or an alert |
 | Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
@@ -212,8 +212,11 @@ Added 2026-12-15 as item A of the operations review's ops kit
 ([live-app ops review](reviews/2026-12-14-live-app-ops.md), "A minimal ops kit for the first live version"). Before
 it, nothing told Zach a live app was down or behind `main`.
 
-The workflow [live-health](../.github/workflows/live-health.yml) runs `scripts/health-check.mjs` every 30 minutes (at
-:07 and :37) and on demand (**Actions > live-health > Run workflow**). It reads every host in
+The workflow [live-health](../.github/workflows/live-health.yml) runs `scripts/health-check.mjs` on a schedule and on
+demand (**Actions > live-health > Run workflow**). The cron asks for every 30 minutes (at :07 and :37), but GitHub
+starts scheduled runs far less often: 14 runs between 2026-12-16 and 12-19 came 3.2 to 7.4 hours apart, about every
+5.4 hours (state review 2026-12-19, O3), so an outage can go about seven hours before the first failed run. It reads
+every host in
 [scripts/live-hosts.json](../scripts/live-hosts.json), the one list of live hosts:
 
 - **Each app** (Tallybin, Counterlot, the template's preview): the four checks of the apps' own smoke script
@@ -267,8 +270,8 @@ Zach. A run started by hand notifies whoever started it. Zach turns on (5 minute
 **Limits.** GitHub's scheduled runs can start late at busy times and are skipped now and then; this is a floor, not a
 pager. In a public repository, scheduled workflows are turned off after 60 days with no activity in the repository:
 GitHub emails a warning first, and **Actions > live-health > Enable workflow** turns it back on (Zach then gets its
-notifications). A failure emails once per failed run, so an outage that lasts an evening sends one email every 30
-minutes until it is fixed or the workflow is disabled from the same page.
+notifications). A failure emails once per failed run, so an outage that lasts an evening sends one email per scheduled
+run (every few hours) until it is fixed or the workflow is disabled from the same page.
 
 **Adding or removing a host:** edit `scripts/live-hosts.json` by PR when an app goes live or is torn down (the
 teardown in each app's `docs/deploy.md` says so). What to do when a check fails is in each app's
