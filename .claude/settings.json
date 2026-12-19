@@ -232,7 +232,23 @@
       "PowerShell(gh variable set *)",
       "PowerShell(gh variable delete *)",
       "PowerShell(gh repo delete *)",
-      "PowerShell(gh repo edit *)"
+      "PowerShell(gh repo edit *)",
+      "Bash(cf)",
+      "Bash(cf *)",
+      "Bash(cloudflare)",
+      "Bash(cloudflare *)",
+      "Bash(npx cf *)",
+      "Bash(npx.cmd cf *)",
+      "Bash(npx cloudflare *)",
+      "Bash(npx.cmd cloudflare *)",
+      "PowerShell(cf)",
+      "PowerShell(cf *)",
+      "PowerShell(cloudflare)",
+      "PowerShell(cloudflare *)",
+      "PowerShell(npx cf *)",
+      "PowerShell(npx.cmd cf *)",
+      "PowerShell(npx cloudflare *)",
+      "PowerShell(npx.cmd cloudflare *)"
     ]
   }
 }
