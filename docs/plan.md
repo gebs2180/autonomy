@@ -2,7 +2,7 @@
 
 Copied from the "Autonomous App Lab — Launch Plan" whiteboard
 (https://claude.ai/artifact/1UHFFhBMbXqTSvXQv7XTyy) and the dementiaHelper "Project setup and initial steps" session,
-2026-12-04. The board stays the visual version; keep the two in step.
+2026-12-04. This file is the only launch plan: the board is a Dec 4 snapshot, retired on 2026-12-18 (`decisions.md`).
 
 A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so plan for half speed then.
 
