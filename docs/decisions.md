@@ -2,6 +2,22 @@
 
 Newest first. Each entry says who decided and when.
 
+- **First-revenue plan: the main session's calls** (main session, 2026-12-19, under Zach's delegation rule; Zach can
+  overturn). From the "Decided here" section of
+  [the first-revenue plan](research/2027-01-first-revenue-plan.md):
+  - First revenue means the first real payment from a business that isn't the lab, as section 1 of the plan
+    defines it.
+  - The founding-year offer goes on day 14 only to accounts with a real entry; inactive accounts get no offer.
+  - The Payment Link is limited to 20 payments, and the suggested card descriptor is `AUTOSHED TALLYBIN`.
+  - The main session matches payers to accounts by email, from Zach's weekly line.
+  - The `metrics.md` additions in section 5 are adopted. A  year counts as .25 a month, shown beside the cash.
+  - One plan, one user, no tiers.
+  - Added by the main session: before the first app goes to `production` and charges money, production moves to its
+    own Cloudflare account. Cloudflare can't limit a token to one Worker or database, so each app repo's preview-deploy
+    token can edit every Worker and database on the lab account, production included. The 2026-12-18 exception
+    assumed a preview-only token. Until production holds paying customers, the risk is accepted, pending Zach's
+    answer in the morning summary.
+  - Zach's eight decisions in that plan's "Decisions for Zach" section are his and still open (queue D13).
 - **`/state-review`, a repeatable whole-lab review on Claude Fable** (asked for by Zach, 2026-12-18; how it is built
   decided by the build session the same day; Zach or the main session can overturn). The skill is in
   `.claude/skills/state-review/`; when to run it is in [`factory.md`](factory.md#state-review).
