@@ -27,9 +27,7 @@ link.
 |---|---|---|---|
 | B3 | Dependabot: approve "minor and patch merge on green"; turn on alerts in the four repos | Nine open PRs and every later one | [Weak points](reviews/2026-12-14-weak-points.md) 5; cleanup review, item 4 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
-| B5 | Confirm `privacy@autoshed.app` reaches him. The routing rule is on; only the destination inbox is his to check. | Both live pages promise deletion through it | [Operations review](reviews/2026-12-14-live-app-ops.md); `decisions.md`, Counterlot entry |
 | B6 | Create a private repo for `autoshed-private` | A home for lists and private reports (goes with D6) | Cleanup review, item 17 |
-| B7 | Delete the empty `C:\Users\chief\.git` folder (1 minute) | Retiring the home-folder pitfall from every brief | [`guards.md`](guards.md), "Home-folder commit guard" |
 | B13 | Read and close scout pilot PR #101 with the main session, and delete its branch | Closing the pilots | [`agents/README.md`](../agents/README.md), "Scout pilot" |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
@@ -111,6 +109,8 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| B5 | Confirm `privacy@autoshed.app` reaches him | **Done** 2026-12-19: a test arrived in his inbox. |
+| B7 | Delete the empty `C:\Users\chief\.git` folder | **Done** 2026-12-19; the home-folder pitfall is retired from `AGENTS.md` and the brief template. |
 | D1 | First versions before outreach | **Answered** 2026-12-18: test by test with a preview fallback, gate option A, Tallybin builds now; the rest delegated; Tallybin's use-based pass mark set (`decisions.md`). |
 | G7 | Early access on `preview` or `production` | **Answered** 2026-12-18: invite-only free accounts on `preview` with an early-access banner; not a launch (`decisions.md`). |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone | **Parked** 2026-12-18: no follow-ups to the first ten shops; Counterlot comes back later with a wider outreach list (`decisions.md`). |

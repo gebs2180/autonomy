@@ -58,8 +58,6 @@ verdict and where it's written.>
 
 ## Known pitfalls (every brief, word for word)
 
-- The first `git init` for this repo ran in the home folder (`C:\Users\chief`). Check `git rev-parse --show-toplevel`
-  before staging anything.
 - This computer is Windows: use `npm.cmd`, `npx.cmd wrangler` and `.\gradlew.bat`. Write files with the Write tool,
   not Bash heredocs.
 - Docker Desktop must be running, or Testcontainers tests are skipped rather than failed.
