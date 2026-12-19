@@ -51,7 +51,12 @@ How each is counted:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `2026-12-petsitter-waitlist` | [draft, awaiting Zach](tests/2026-12-petsitter-waitlist-envelope.md) | | | | | | | | | |
 
-Shared outreach costs (the virtual postal mailbox) are left out of per-idea cost, like the domain.
+Shared outreach costs are left out of per-idea cost, like the domain:
+
+| Shared cost | Since | Per month (USD) |
+| --- | --- | --- |
+| Virtual postal mailbox (iPostal1, Columbus) | 2026-12-18 | 9.99 |
+| Google Workspace mailbox on `hello.autoshed.app` | 2026-12-15 | about 7 |
 
 ## Agent runs on the Max plan
 

@@ -7,8 +7,7 @@ moves to [Closed](#closed). Other docs point here instead of keeping their own "
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
 A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-16.
 
-**One sitting unblocks most of it:** D1, D3 and D5, with G1 and G7 folded into D1. A1 comes first among the
-actions: every send by any test waits on it.
+**One sitting unblocks most of it:** D1, D3 and D5, with G1 and G7 folded into D1.
 
 The private security report lives in `~/projects/autoshed-private`, outside the repo; rows that point there have no
 link.
@@ -17,8 +16,7 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| A1 | Buy the virtual postal mailbox (O1 step 9, on its own). **First.** | Every send by any test | [O1 checklist](tests/outreach-o1-setup-checklist.md), step 9 |
-| A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1, A4 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
+| A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A4 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 
 ## B. Accounts, servers and settings
 
@@ -109,6 +107,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| A1 | Virtual postal mailbox | **Done** 2026-12-18: iPostal1, Columbus, $9.99 a month, in Zach's name. The footer address is in `autoshed-private/outreach-postal-address.md`, kept out of this public repo. |
 | A3 | Counterlot: the follow-ups due Dec 14, the six shops never contacted, and whether to phone | **Parked** 2026-12-18: no follow-ups to the first ten shops; Counterlot comes back later with a wider outreach list (`decisions.md`). |
 | B2 | Rulesets: three more required checks on `autonomy`; a pull-request rule on Tallybin | **Done** 2026-12-18: `autonomy` requires `terraform`, `markdown`, `briefs`, `outreach-replies`, `agent-run-scripts` and `terraform-outreach-dns`; Tallybin has the pull-request rule and its checks pinned to GitHub Actions. Teaching `scripts/check-repo.mjs` to check rulesets is still open. |
 | — | Deny rules in the app repos | **Done** 2026-12-18: app-template#32, tallybin#10, counterlot#28 merged; a fresh session in each repo passed all six checks. |
