@@ -97,6 +97,21 @@ home-folder commit guard, the brief check, critic calibration, and the template'
 - **Gate 2 (Feb 26):** five clean auto-deploys in a row.
 - **Prompt changes:** `scripts/critic-calibration.mjs` before and after every scout or critic prompt change.
 
+### State review
+
+`/state-review` (the project skill in [`.claude/skills/state-review/`](../.claude/skills/state-review/SKILL.md))
+reviews the whole lab: architecture, security, operations, progress against the gates, process overhead,
+monetization readiness and improvements. It reads only, verifies every finding, and ends in one public report in
+[`reviews/`](reviews/README.md) (one PR, auto-merge), one private report in `~/projects/autoshed-private`, and five
+actions ranked by value per Zach-minute, sent to the main session.
+
+- **When:** monthly, and before each gate (Gate 1 on Jan 15, Gate 2 on Feb 26). Not more often: a review that lands
+  before the last one's actions are done mostly repeats it.
+- **On Claude Fable.** The skill's frontmatter sets `model: fable`, but Claude Code applies that only to the turn
+  that runs it, so Zach starts a new session in `~/projects/autonomy` with **Fable** picked in the model picker,
+  then types `/state-review` (optionally with a focus, e.g. `/state-review monetization`).
+- The main session moves its asks into the [queue](zach-queue.md); the skill itself edits nothing but its two reports.
+
 ## Changing the factory
 
 Any change to a stage, a gate, an agent's prompt or a rule above:

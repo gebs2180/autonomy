@@ -2,6 +2,22 @@
 
 Newest first. Each entry says who decided and when.
 
+- **`/state-review`, a repeatable whole-lab review on Claude Fable** (asked for by Zach, 2026-12-18; how it is built
+  decided by the build session the same day; Zach or the main session can overturn). The skill is in
+  `.claude/skills/state-review/`; when to run it is in [`factory.md`](factory.md#state-review).
+  - **Model:** frontmatter `model: fable`, the alias Claude Code's docs list (the exact id `claude-fable-5-2` isn't
+    in them). The docs say a skill's `model` applies only to the turn that runs it, so Zach also starts the session
+    with Fable picked.
+  - **Runs in the main conversation, not `context: fork`**, so Zach can watch it and it starts its own dimension
+    subagents. `disable-model-invocation: true`: only Zach starts it.
+  - **Tools:** `allowed-tools` only pre-approves read-only `git`, `gh` and the two guard scripts (the docs say it
+    doesn't restrict); `disallowed-tools` blocks workflow dispatches, reruns, PR and issue comments, rulesets and
+    `terraform plan` while it runs. The repo's deny rules still apply. `.claude/settings.json` is unchanged.
+  - **Caps:** at most 5 actions for Zach and 10 for the main session per report, and a findings cap per dimension
+    (weak points 7: reviews that produce dozens of asks).
+  - **Writes two files only:** the public report by PR, the private one in `autoshed-private`. The main session
+    moves its asks into the queue.
+
 - **Early access is not a launch; Tallybin's use-based pass mark set** (Zach, 2026-12-18; relayed by the main
   session). Answers queue G7 and the rest of D1.
   - Early access means free, invite-only accounts for people who reply to outreach, on the `preview` environment,
