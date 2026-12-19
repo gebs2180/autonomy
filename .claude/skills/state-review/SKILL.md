@@ -54,6 +54,22 @@ continue only if Zach confirms. Pass `model: fable` to each subagent you start i
 The skill runs in the main conversation, not in a forked context, so Zach can watch it and you can start the
 dimension subagents yourself.
 
+## Where to run it
+
+On **Zach's computer**, in a local Claude Code session (the desktop app's Code tab or `claude` in a terminal) in
+`~/projects/autonomy`. Not in a cloud session: the 2026-12-19 run was in one and couldn't reach the private folder,
+the live hosts, Actions secret names or `app-template`'s API (that review's I4). If you can see that you are in a
+cloud session, say so in one line at the start and continue only if Zach confirms; then use the fallbacks below and
+list everything they didn't cover in the report's "Not read" line.
+
+| Can't reach | Fallback |
+|---|---|
+| `~/projects/autoshed-private` | Skip the last private reports; say "not read". Send the private findings to the Autonomy main session in your step 5 message, under a "Private findings, for the private folder" heading, so it files them there. If no main session can be reached, give them to Zach in your final message instead. Never write them anywhere else. |
+| The live hosts (`node scripts/health-check.mjs` fails on every host at once) | Read the newest scheduled `live-health` run instead: `gh run list -R gebs2180/autonomy --workflow live-health.yml --limit 5`, then `gh run view <id> --log`. Say which run and its time. Don't report the apps as down from a local failure alone. |
+| Actions secret and variable names (`gh secret list` refused) | Read which secrets each workflow uses (`secrets.` in `.github/workflows/*.yml`) and whether recent runs' token-check steps passed (`gh run view <id> --json jobs`). Say the names were not listed. |
+| `gh api` calls with "merge" anywhere in the command (refused by the deny rule `gh api *merge*`, a path, field or `--jq` filter included) | Merged PRs: `gh pr list --state merged` or `gh pr view <n> --json mergedAt`, or `git log origin/main --merges`. Repo merge settings: `gh repo view gebs2180/<repo> --json squashMergeAllowed,rebaseMergeAllowed,mergeCommitAllowed`. Keep the word out of every `gh api` call. |
+| `gh pr merge <n> --merge --auto` refused (step 4) | Ask the main session to turn on auto-merge for the PR, and say so in your report. |
+
 ## Whose action it is
 
 - **Zach's:** money, accounts, domains, legal, which ideas get built, launch approval (an app going to `production`
@@ -180,6 +196,10 @@ minutes, no details.
 
 Same format, private findings only, plus the status of each item from the last private security report. That
 folder is not a repo: write the file, don't run git there.
+
+**Never write the private report, or any private finding, into a repo**: not `autonomy` (it is public), not another
+repo, not a branch, a commit, a PR body or a comment, and not into a scratchpad inside a clone. If the private folder
+can't be reached, use the fallback in [Where to run it](#where-to-run-it).
 
 ### The PR
 

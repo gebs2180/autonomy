@@ -5,7 +5,8 @@ session keeps it. When Zach answers, the answer goes in `decisions.md` (or the d
 moves to [Closed](#closed). Other docs point here instead of keeping their own "waiting on Zach" lists.
 
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
-A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-16.
+A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-19, after the
+[state review](https://github.com/gebs2180/autonomy/pull/167).
 
 **Zach's time:** one 30-minute sitting a week (Sunday), with only what the rules keep his. Everything reversible that
 involves no money, accounts, domains, legal, which ideas get built or launch is the main session's call ([Delegated](#delegated-to-the-main-session)).
@@ -28,7 +29,6 @@ link.
 | B3 | Dependabot: approve "minor and patch merge on green"; turn on alerts in the four repos | Nine open PRs and every later one | [Weak points](reviews/2026-12-14-weak-points.md) 5; cleanup review, item 4 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
 | B6 | Create a private repo for `autoshed-private` | A home for lists and private reports (goes with D6) | Cleanup review, item 17 |
-| B13 | Read and close scout pilot PR #101 with the main session, and delete its branch | Closing the pilots | [`agents/README.md`](../agents/README.md), "Scout pilot" |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
 ## C. The live tests
@@ -40,13 +40,13 @@ link.
 | C11 | Organizers: approve the list (117 rows, 113 ready, #124) and the openers in `autoshed-private/2026-12-16-organizer-openers.md`; the four full-name businesses kept off the public list; rows 11, 33 and the paused one | Tallybin sends after the first 30 | [List](tests/2026-12-organizer-outreach-list-ohio.md) |
 | C12 | Warm-channel drafts (`autoshed-private/2026-12-16-warm-channel-drafts.md`): which mailbox sends them (Workspace suggested); attach the free tools now or later; the pet-sitter page name and campaign; group post timing; pitch the sitter podcast for an episode outright or not | Warm channels from Dec 29 | [Free tools](outreach/free-tools/README.md) |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
-| C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
+| C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 
 ## D. How the lab works
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
+| D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. **Draft for a yes (5 minutes), from the main session, 2026-12-19:** `plan.md`'s Gate 1 cell becomes "**Gate 1, when three tests have been read**: each against a pass mark set before its first send, at least one of them a critic *test* pick, and the critic's rank order agrees with the outcomes in at least two. Dated by that event, not by the calendar; Jan 15 is a progress check." On Jan 15 the main session reports where each test stands; nothing passes or fails that day, and Gate 2's date moves with Gate 1. Yes, no, or edit the wording. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D6 | Repos public or private; where outreach lists and research live. Open since Dec 7. | B6 | Design review R1; security report |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
@@ -71,9 +71,8 @@ link.
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
-| G9 | Smaller operations calls: the teardown notice rule; a stored deploy token for CI later. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18.) | The operations kit's scope | Operations review 3, 7 and 9 |
-| G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"); the `live-health` check now runs every 30 minutes (keep it or turn it off) | Hearing about a down app | [Guards](guards.md) |
-| G13 | Redeploy Tallybin (Counterlot is parked, 2026-12-18) to pick up the who-runs-this line, the new traffic sources and the ops kit (`npm.cmd run db:migrate:preview`, then `deploy:preview`, then the smoke script) | Live apps match `main`; the drift check stays green | Each app's `docs/deploy.md` |
+| G9 | Smaller operations calls: the teardown notice rule. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
+| G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"). `live-health` runs about every 5 hours in practice, not every 30 minutes as its cron asks. Free test: the scheduled runs at 07:45 and 14:01 UTC on 2026-12-19 failed; did their emails arrive? | Hearing about a down app | [Guards](guards.md) |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -82,7 +81,7 @@ The operations review's 12 dashboard checks and its runbook are steps inside G2�
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | H2 | Put the expiry dates in a calendar: the Cloudflare deploy token and the R2 state token both expire 2027-12-06; the O1 keys, if created, rotate 2027-03-10 (2 minutes) | No surprise expiry | Cleanup review, item 26; [`plan.md`](plan.md), "Gate 0" |
-| H3 | Turn off unused GitHub features in the four repos (wikis, projects, squash and rebase merges). Low; do it with B2. | Less to check | Cleanup review, item 20 |
+| H3 | Turn off unused GitHub features in the four repos (wikis, projects, squash and rebase merges). Low, about 5 minutes, any sitting. B2 is done; on 2026-12-19 all four repos still had all four on. | Less to check | Cleanup review, item 20 |
 
 ## Delegated to the main session
 
@@ -101,7 +100,7 @@ them in the weekly summary; Zach can overturn any of them.
 **Dropped** (Zach accepted the proposals, 2026-12-18): C9 (Tallybin's USPTO search waits for a pass), E2 (a flat
 agent budget, no ceremony), E5 (no scout and critic cycle while tests wait to send), F1 and F2 (Reddit), F3
 (GoodEvent). **D5's process cuts** are accepted as listed in weak points 7 and the cleanup review's "Process: what to
-drop or defer"; the main session applies any not already done.
+drop or defer"; the main session applied the rest on 2026-12-19 (`decisions.md`).
 
 ## Closed
 
@@ -109,6 +108,8 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| G13 | Redeploy Tallybin to match `main` | **Done** 2026-12-19: with Zach's preview-deploy token set, CI deploys Tallybin to preview on every merge; tallybin#14–#16 deployed and passed the smoke test. Counterlot is parked and stays on its Dec 15 build (its drift check is `warn`, #170). |
+| B13 | Read and close scout pilot PR #101 | **Closed** 2026-12-18. Its branch, `scout/2026-12-14-pilot2`, is still on the remote: deleting an unmerged branch needs Zach's OK, so it waits for the main session's next branch tidy-up. |
 | B5 | Confirm `privacy@autoshed.app` reaches him | **Done** 2026-12-19: a test arrived in his inbox. |
 | B7 | Delete the empty `C:\Users\chief\.git` folder | **Done** 2026-12-19; the home-folder pitfall is retired from `AGENTS.md` and the brief template. |
 | D1 | First versions before outreach | **Answered** 2026-12-18: test by test with a preview fallback, gate option A, Tallybin builds now; the rest delegated; Tallybin's use-based pass mark set (`decisions.md`). |

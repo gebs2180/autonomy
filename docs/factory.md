@@ -15,8 +15,8 @@ there instead of keeping their own lists.
 
 | Who | Where defined | Job | Holds credentials? |
 |---|---|---|---|
-| **Zach** | — | Every decision in [Governance](#governance); sends outreach until O2 | Yes, the only one |
-| **Main session** | `AGENTS.md` files | Talks with Zach, writes briefs for sessions, relays input both ways, reviews reports, quick fixes | GitHub through Zach's `gh` |
+| **Zach** | — | The decisions [Governance](#governance) keeps his; sends outreach until O2 | Yes, the only one |
+| **Main session** | `AGENTS.md` files | Talks with Zach, decides reversible calls under the delegation rule, writes briefs for sessions, relays input both ways, reviews reports, quick fixes | GitHub through Zach's `gh` |
 | **Build sessions** | A brief from [the template](templates/session-brief.md) | Code, Terraform, docs; one PR each with auto-merge | Same; never secrets |
 | **Research sessions** | Same template | Niche research, deep checks, test prep; docs PRs only | Same |
 | **App-template orchestrator** | Its own session in `~/projects/app-template` | Template changes and their build sessions | Same |
@@ -41,7 +41,7 @@ checks the gate without anyone's judgment, where something does.
 | 3 | **Critic** | Critic agent / session | Scores, rank, verdict in each brief's Critic section | — | `check-briefs --role critic` (evidence ≤3 is drop) | Critic picks vs. results (Gate 1) |
 | 4 | **Deep check** | Research session | Sourced verdict test / hold / drop in `docs/research/` | Zach picks which to test | — | — |
 | 5 | **Test prep** | Research session | Test plan, outreach list, mockup in `docs/tests/`; build or preview, by the four-part rule (`decisions.md`, 2026-12-18) | Zach: go-ahead, prediction, pass mark, name (after his USPTO search), list | — | — |
-| 6 | **First version or preview page** | Build session from `gebs2180/app-template` | `<name>.autoshed.app` | Zach runs one `terraform apply` in [`infra/apps`](../infra/apps/README.md) (repo, ruleset, preview database, Turnstile widget), sets the secrets and deploys | Template CI (typecheck, lint, test, build, banned terms); smoke test; [page check](tests/page-check.md) | Days from decision to live |
+| 6 | **First version or preview page** | Build session from `gebs2180/app-template` | `<name>.autoshed.app` | Zach runs one `terraform apply` in [`infra/apps`](../infra/apps/README.md) (repo, ruleset, preview database, Turnstile widget) and sets the secrets, the preview-deploy token among them; CI then deploys preview on each merge | Template CI (typecheck, lint, test, build, banned terms); smoke test; [page check](tests/page-check.md) | Days from decision to live |
 | 7 | **Outreach** | Zach (O0–O1), agent within an envelope (O2+) | Sends, replies, sign-ups | Zach approves each test's [envelope](tests/envelope-template.md) | The envelope in code from O2; reply Worker's suppression list | Reply and sign-up rates, Zach's minutes |
 | 8 | **Read the result** | Main session drafts; Zach decides | Result against the pass mark, in the test plan and [`metrics.md`](metrics.md) | Zach: build, hold or drop | — | Critic agreement (Gate 1) |
 | 9 | **Build** (Phase 2) | Build sessions, later builder agents | MVP from the template | Zach approves which ideas get built | Template CI, smoke test, design audit | Days to live, manual fixes per deploy |
@@ -51,10 +51,12 @@ Outreach has its own staged path, O0–O3, in [`outreach-autonomy.md`](outreach-
 
 ## Automations
 
-**Running now:** none that starts work on its own. CI runs on every PR (`.github/workflows/ci.yml`). Scout and
-critic runs go through `.github/workflows/agent-run.yml`, started only by Zach's manual dispatch (live since
-2026-12-14). The outreach reply Worker, once Zach deploys it, logs replies and sends a daily digest. None of them
-creates work unasked.
+**Running now:** CI on every PR (`.github/workflows/ci.yml`). The `live-health` check on a schedule since
+2026-12-15: the cron asks for every 30 minutes, but GitHub starts it about every 3 to 7 hours ([guards](guards.md),
+"Live health check"). In Tallybin and `app-template`, CI deploys `main` to preview on every merge, with the smoke
+test, since 2026-12-19. The outreach reply Worker (deployed 2026-12-15) logs replies and sends a daily digest. Scout
+and critic runs go through `.github/workflows/agent-run.yml`, started only by Zach's manual dispatch (live since
+2026-12-14). None of them creates work unasked: the health check and the deploys only report.
 
 **Planned, each only after its gate** (`plan.md`: don't build automation for a later phase early):
 
@@ -70,6 +72,11 @@ creates work unasked.
 
 **Always Zach's** (`plan.md` "Always mine", `AGENTS.md`): money, accounts, domains, legal, which ideas get built, launch
 approval and graduating winners, every command that changes a server, every secret.
+
+**Everything else that is reversible is the main session's call** (Zach, 2026-12-18): it decides, records the call
+in `decisions.md`, lists it in the weekly summary, and Zach can overturn it. Build and research sessions ask the main
+session, not Zach; the main session asks Zach only for what the line above keeps his. Delegated items are in the
+queue's [Delegated](zach-queue.md#delegated-to-the-main-session) section.
 
 **Rules every session follows** (global and project `AGENTS.md`):
 
@@ -95,7 +102,8 @@ home-folder commit guard, the brief check, critic calibration, and the template'
   test.
 - **Gate 1 (Jan 15):** do the critic's picks match each test's agreed success measure?
 - **Gate 2 (Feb 26):** five clean auto-deploys in a row.
-- **Prompt changes:** `scripts/critic-calibration.mjs` before and after every scout or critic prompt change.
+- **Prompt changes:** one `scripts/critic-calibration.mjs` run after each scout or critic prompt change, until the
+  calibration set has ten hand-scored briefs; before and after from then on (process cuts, Zach, 2026-12-18).
 
 ### State review
 
@@ -107,6 +115,9 @@ actions ranked by value per Zach-minute, sent to the main session.
 
 - **When:** monthly, and before each gate (Gate 1 on Jan 15, Gate 2 on Feb 26). Not more often: a review that lands
   before the last one's actions are done mostly repeats it.
+- **On Zach's computer**, in a local Claude Code session in `~/projects/autonomy`, not a cloud session: a cloud
+  session can't reach the private folder, the live hosts or Actions secret names. The skill names fallbacks for
+  each, for a run that can't avoid them.
 - **On Claude Fable.** The skill's frontmatter sets `model: fable`, but Claude Code applies that only to the turn
   that runs it, so Zach starts a new session in `~/projects/autonomy` with **Fable** picked in the model picker,
   then types `/state-review` (optionally with a focus, e.g. `/state-review monetization`).
@@ -114,12 +125,12 @@ actions ranked by value per Zach-minute, sent to the main session.
 
 ## Changing the factory
 
-Any change to a stage, a gate, an agent's prompt or a rule above:
+Any change to a stage, a gate, an agent's prompt or a rule above is made by PR to this file (and the detailed doc it
+touches), with an entry in `decisions.md`.
 
-1. Is made by PR to this file (and the detailed doc it touches), with an entry in `decisions.md`.
-2. Says in that entry what it should move, in terms of the numbers under [Evaluation](#evaluation), for example
-   "page check: fewer tests sent with a page that misreads its buyer" or "shadow mode: Zach's minutes per test".
-3. Is looked at again at the next gate: did the number move? Kept, changed or dropped, recorded in `decisions.md`.
+Two further steps are deferred until a gate has passed on a real result (process cuts, Zach, 2026-12-18): saying in
+the entry which number under [Evaluation](#evaluation) the change should move, and checking at the next gate whether
+it moved. An entry may still name its number; none owes a follow-up until then.
 
 Briefs for build and research sessions start from [`templates/session-brief.md`](templates/session-brief.md), so the
 standing rules travel with every session instead of being retyped.

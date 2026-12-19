@@ -2,6 +2,37 @@
 
 Newest first. Each entry says who decided and when.
 
+- **State review follow-ups** (main session, via review-followups, 2026-12-19; Zach can overturn). From the
+  [2026-12-19 state review](https://github.com/gebs2180/autonomy/pull/167), "Other actions for the main session",
+  items 4, 5, 6 and 10:
+  - **The accepted process cuts are written into the docs (X2).** Zach accepted D5's cuts on 2026-12-18. Applied
+    now: one calibration run after each scout or critic prompt change until the set has ten hand-scored briefs, then
+    before and after again (`factory.md`, `guards.md`); the drift report runs before a port, not weekly; "Changing
+    the factory" steps 2 and 3 wait until a gate passes on a real result; `metrics.md`'s summary no longer promises
+    an update at each gate; the brief template drops Rawmark's `.\gradlew.bat` and Docker pitfalls, and sends
+    implementation choices to the PR body instead of here. `agents/critic.md` still says "before and after": it is
+    the critic's prompt, so its wording changes with the next real prompt change, which also needs Zach's apply
+    (queue E6). The cuts already done (no scout runs while tests wait, the reply Worker, no per-test validation doc)
+    needed no edit.
+  - **`factory.md` carries the delegation rule (X3)**, the main session's part in it, and a current "Running now":
+    the scheduled `live-health` check and the CI preview deploys in Tallybin and `app-template`.
+  - **The health check's real cadence is written down (O3)**: about every 5 hours, not every 30 minutes, in
+    `guards.md`, `factory.md` and queue G11. The cron line is unchanged.
+  - **Tallybin goes ahead despite the critic's "drop" as Zach's override (M1).** The rule "evidence 3 or lower means
+    drop" (2026-12-08) binds the critic's verdict, not which ideas Zach tests. He overrode the deep check's hold on
+    2026-12-08 and decided the build on 2026-12-18 after reading `critic-api2`'s drop (evidence 3). The brief's
+    verdict stays "drop"; the outreach result settles it.
+  - **The queue is tidied.** Header date; B13 and G13 to Closed (G13 done: CI deploys Tallybin on merge); the CI
+    token leaves G9; H3 no longer waits on B2; G11 states the real cadence; C10 gets the Counterlot re-base line (A1).
+  - **`metrics.md` (P4, O4):** Tallybin's row is `testing`, build decided 2026-12-18, first version live on preview
+    2026-12-19 (1 day); the pet-sitter row's pass mark is marked answered; per-idea cost counts the API agent runs
+    that worked on each brief; the weekly row starts, for the week ending 2026-12-20.
+  - **Gate 1 as an event (P1)** is drafted under queue D3 for Zach's yes. `plan.md` is unchanged until he answers.
+  - **`/state-review` runs on Zach's computer (I4).** The skill now says so, names fallbacks for the private folder,
+    the live hosts, Actions secret names and the `gh api` merge deny rule, and forbids writing the private report
+    into any repo.
+  - Also fixed: the first-revenue entry below had lost its dollar amounts ("a $99 year counts as $8.25 a month").
+
 - **Tallybin's first version: open items from its buyer-and-attacker read** (main session, 2026-12-19, under Zach's
   delegation rule; Zach can overturn). tallybin#14, #15 and #16 built the ledger, and CI deployed it to preview with
   Zach's new token.
@@ -39,7 +70,7 @@ Newest first. Each entry says who decided and when.
   - The founding-year offer goes on day 14 only to accounts with a real entry; inactive accounts get no offer.
   - The Payment Link is limited to 20 payments, and the suggested card descriptor is `AUTOSHED TALLYBIN`.
   - The main session matches payers to accounts by email, from Zach's weekly line.
-  - The `metrics.md` additions in section 5 are adopted. A  year counts as .25 a month, shown beside the cash.
+  - The `metrics.md` additions in section 5 are adopted. A $99 year counts as $8.25 a month, shown beside the cash.
   - One plan, one user, no tiers.
   - Added by the main session: before the first app goes to `production` and charges money, production moves to its
     own Cloudflare account. Cloudflare can't limit a token to one Worker or database, so each app repo's preview-deploy

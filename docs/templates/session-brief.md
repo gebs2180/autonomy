@@ -51,14 +51,14 @@ verdict and where it's written.>
   deploy; you prepare them (Terraform, checklists) and never apply them.
 - **Always Zach's:** money, accounts, domains, legal, which ideas get built, launch approval. Never send email or
   contact anyone.
-- **Decisions:** record any you make in `docs/decisions.md` with who made them and the date.
+- **Decisions:** a call that changes a plan, a rule, a test or what Zach sees goes in `docs/decisions.md`, with who
+  made it and the date. Implementation choices go in the PR body, not there.
 - **Docs for Zach:** a doc you point him to must be merged to `main` or sent as a file.
 - **Browsing:** don't open PDFs or file links in a browser (it prompts Zach to download); use web fetch or cite the
   search result. Don't script around sites that block automated reading (Reddit).
 
 ## Known pitfalls (every brief, word for word)
 
-- This computer is Windows: use `npm.cmd`, `npx.cmd wrangler` and `.\gradlew.bat`. Write files with the Write tool,
-  not Bash heredocs.
-- Docker Desktop must be running, or Testcontainers tests are skipped rather than failed.
+- This computer is Windows: use `npm.cmd` and `npx.cmd wrangler`. Write files with the Write tool, not Bash
+  heredocs.
 - <Any pitfall specific to this task's repo, for example the app's `wrangler.jsonc` being auto-edited by wrangler.>
