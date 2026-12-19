@@ -53,6 +53,7 @@ link.
 | D6 | Repos public or private; where outreach lists and research live. Open since Dec 7. | B6 | Design review R1; security report |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
 | D8 | Name the active niches (1 minute) | The next scout run; the niche lines in `CLAUDE.md`, `plan.md` and `niches.md` | [`niches.md`](niches.md) |
+| D13 | First revenue: the eight calls in the plan's "Decisions for Zach" (entity, Stripe, price, when to ask, launch, terms, the $200 rule, accountant), by Sun Jan 3 (15 minutes) | A first paying customer in late January or February | [First-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents
