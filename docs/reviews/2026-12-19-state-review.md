@@ -28,7 +28,7 @@ reach. Also not read: Zach's mailbox and the Anthropic, Cloudflare, Stripe, Rese
 
 | # | Action | Owner | Zach's minutes | Unlocks |
 |---|---|---|---|---|
-| 1 | Brief the Tallybin ledger build now, with deploy as an acceptance step (M2) | main session | 0 | The pass mark and the $99 offer both need a ledger by the Jan 5 sends |
+| 1 | Hold the Tallybin ledger build (session started today) to Jan 5, with deploy as an acceptance step (M2) | main session | 0 | The pass mark and the $99 offer both need a ledger by the Jan 5 sends |
 | 2 | Finish Form 1583 (queue A1); put it first in Sunday's sitting (P2, M3) | Zach | about 30 | The first send by any test, so Gate 1 and the first dollar |
 | 3 | Create the Tallybin preview-deploy token, stored as private finding S1 says; the main session prepares the PRs first (O1, S1) | Zach | about 20 | Live matches `main` on every merge; invite mode and the ops kit go live; G13 stops recurring |
 | 4 | Set Counterlot's drift check to `warn` while it is parked (O2) | main session | 0 | A red `live-health` run means an outage again |
@@ -254,14 +254,16 @@ grew from about 7,300 lines to about 10,300.**
   agree. No new ask.
 - **Owner and cost:** main session, 0 Zach-minutes
 
-**M2. Tallybin's ledger, which the pass mark and the $99 offer depend on, isn't on `main`, and no build is open.**
+**M2. Tallybin's ledger, which the pass mark and the $99 offer depend on, isn't on `main`; its build session started
+today and has no branch or PR yet.**
 
 - **Evidence:** `tallybin:app/routes/` holds only the template's routes; `tallybin:app/db/schema.ts` has no client
   or client-purchase table; the repo's only open PR is Dependabot's. `docs/decisions.md:150` decided the build on
-  Dec 18; sends start Jan 5.
+  Dec 18; a session titled "Tallybin first version: the purchase ledger" started at 17:10 UTC today; sends start
+  Jan 5.
 - **Why it matters:** 17 days over the holidays to build, review and deploy (and deploys are blocked, O1). If it
   slips, the day-14 offers and the first dollar leave January.
-- **Fix:** brief the build session now, deploy as an acceptance step, A2's two ports included.
+- **Fix:** add deploy as an acceptance step of that build, and A2's two ports; check its date weekly.
 - **Owner and cost:** main session, 0 Zach-minutes
 
 **M3. Form 1583 (queue A1) also gates the public address Stripe activation needs.** Evidence:
@@ -312,7 +314,7 @@ skill says to run on Zach's computer, or names these fallbacks. Owner: main sess
 
 Ten in all, counting top-5 actions 1 and 4 and the preparation for 3 and 5.
 
-1. M2: brief the Tallybin ledger build (top 5, action 1), with A2's ports.
+1. M2: hold the Tallybin ledger build to Jan 5 (top 5, action 1), with deploy and A2's ports in its brief.
 2. O2: Counterlot's drift check to `warn` (top 5, action 4).
 3. S1 and O1: prepare the workflow and Terraform PRs the private report describes, and rewrite G13 into one row.
 4. P1: draft Gate 1's event wording for Zach's yes.
