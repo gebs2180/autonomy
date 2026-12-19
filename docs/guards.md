@@ -115,8 +115,8 @@ Two further steps were proposed, both Zach's:
    up into the home folder looking for a repository, so a command run in a project folder that isn't a repo fails with
    "not a git repository" instead of finding a home-folder repo. A command run in the home folder itself still finds
    one.
-2. **Open** ([queue](zach-queue.md) B7): delete the empty `C:\Users\chief\.git` folder, so an old leftover can't be
-   mistaken for a repository later.
+2. **Done** (2026-12-19): the empty `C:\Users\chief\.git` folder is deleted, so no leftover can be mistaken for a
+   repository. The home-folder pitfall is retired from `AGENTS.md` and the session-brief template.
 
 A global `core.hooksPath` pointing at this hook would cover the home folder too, but it would replace every other
 repo's own hooks (Rawmark's and Combpatible's included), so it isn't proposed.

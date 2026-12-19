@@ -28,5 +28,4 @@ research session brief starts from `docs/templates/session-brief.md`.
 
 ## Known pitfalls
 
-- The first `git init` for this repo ran in the home folder (`C:\Users\chief`). Check `git rev-parse --show-toplevel`
-  before staging anything.
+None open. Retired 2026-12-19: the home-folder `git init` (the empty `C:\Users\chief\.git` is gone).
