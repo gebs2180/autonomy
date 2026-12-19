@@ -74,6 +74,19 @@ this test as Zach's override of a hold, not as a critic pick.
 
 The outreach review expects this to land "in between" (section 2) and the replies to carry the evidence.
 
+### Proposed for the first version (main session, 2026-12-18; awaiting Zach's yes)
+
+Tallybin now gets a working first version before its sends (`decisions.md`, 2026-12-18), so the measure moves from
+sign-ups to use. Until Zach says yes, the prediction and pass mark above stand.
+
+- **Prediction:** of the first 30 organizers contacted, about 6 reply, 3 create an account from the link in a reply
+  or follow-up 1, and 2 enter at least one real client purchase within 14 days of creating it.
+- **Pass:** at least 2 organizers enter a real client purchase within 14 days of their account **and** at least 2
+  replies describe the problem as their own.
+- **Drop:** no organizer creates an account and no reply calls it a problem.
+- **Anything in between:** read the replies and the admin counts, then Zach decides grow, hold or drop.
+- Counted from the admin page's usage counts (template addition 5), which show rows per account, never their content.
+
 ### Size: grows to 100 to 120 (Zach, 2026-12-15)
 
 The list grows from 37 to 100 to 120 organizers. The prediction and pass mark stay as written and are judged on the

@@ -2,6 +2,19 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin's first version and the template work before it** (main session, 2026-12-18, under Zach's delegation
+  rule; Zach can overturn). Calls from [queue](zach-queue.md) D1's delegated part:
+  - **Cut list:** receipt photos are out of Tallybin's first version (the app-first review's recommendation: storage,
+    and photos that can show card digits). They come back if the test passes.
+  - **The six old Columbus drafts** stay held. They are rewritten from D2's openers when Tallybin's sends are near,
+    with the link to the app in follow-up 1, not the first note.
+  - **Template additions first**, from the review's list (section 5): 1, the owner-scoped table helper and isolation
+    test; 2, access mode (closed, invite or open) with an invite-code sign-up; 3, the account page with export and
+    delete; 5, admin usage counts. Built in `app-template` through its orchestrator, after the CI preview deploy,
+    then ported to Tallybin before its build. The other six wait for an app that needs them.
+  - **G12:** the template preview's daily Cron Trigger isn't deployed, which keeps Workers Free's slots for the apps.
+  - **Tallybin's new prediction and pass mark** are drafted in its test plan for Zach's yes; the 2026-12-07 ones stay
+    as written until he answers.
 - **New-app Terraform: how it is built** (build session, 2026-12-18; Zach can overturn any in review). Item 3 of
   the entry below, in [`infra/apps`](../infra/apps/README.md):
   - **One config, one file per app.** `infra/apps` holds a module (`modules/lab-app`) and one `app-<slug>.tf` per
