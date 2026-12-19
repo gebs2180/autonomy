@@ -2,6 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Gate 1 is an event, not a date** (Zach, 2026-12-19). It passes when three tests have been read, each against a pass
+  mark set before its first send, at least one a critic *test* pick, and the critic's rank order agrees with the outcomes
+  in at least two. Jan 15 becomes a progress check: the main session reports where each test stands, and nothing passes
+  or fails that day. Gate 2's date moves with Gate 1. From the 2026-12-19 state review (P1, queue D3).
+
 - **State review follow-ups** (main session, via review-followups, 2026-12-19; Zach can overturn). From the
   [2026-12-19 state review](https://github.com/gebs2180/autonomy/pull/167), "Other actions for the main session",
   items 4, 5, 6 and 10:
