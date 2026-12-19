@@ -94,11 +94,11 @@ them in the weekly summary; Zach can overturn any of them.
 
 | # | Item | Main session's call |
 |---|---|---|
-| D1 (part) | Tallybin's cut list and the six old drafts; which template additions first; drafting Tallybin's prediction and pass mark for Zach's yes | To come with the Tallybin build brief |
+| D1 (part) | Tallybin's cut list and the six old drafts; which template additions first; drafting Tallybin's prediction and pass mark for Zach's yes | Decided 2026-12-18 (`decisions.md`): photos out; drafts held; template additions 1, 2, 3 and 5 first; pass mark drafted in the test plan |
 | C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Approving each list as a whole and its openers stays Zach's. | When the pet-sitter test is unparked, and before Tallybin's sends |
 | D9 | Retire the whiteboard, or keep it in step with `plan.md` | To come |
 | G9 (part) | Cap of two apps in test; a scheduled health check before Gate 1. The teardown notice rule (a promise to users) stays Zach's. | To come |
-| G12 | Cron Trigger slots | Don't deploy the template preview's daily trigger (the recommendation) |
+| G12 | Cron Trigger slots | Decided 2026-12-18: the template preview's daily trigger isn't deployed |
 | H1 | The three 2026-12-14 entries marked "wording to confirm" | Checked against the session transcripts, then the marker removed |
 
 **Dropped** (Zach accepted the proposals, 2026-12-18): C9 (Tallybin's USPTO search waits for a pass), E2 (a flat
