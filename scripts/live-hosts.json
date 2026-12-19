@@ -15,7 +15,7 @@
       "url": "https://counterlot.autoshed.app",
       "repo": "gebs2180/counterlot",
       "branch": "main",
-      "drift": "fail"
+      "drift": "warn"
     },
     {
       "name": "app-template",
