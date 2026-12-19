@@ -16,7 +16,9 @@ Newest first. Each entry says who decided and when.
      launch from Jan 17 once the terms page is live. Production follows in February.
   6. A short terms page and a 30-day full refund, drafted for his read on Jan 10.
   7. A yearly payment counts as one-twelfth a month toward the $200-a-month switch back to the API.
-  - Call 8, an hour with an accountant before the first sale, is still open. Zach asked why it's needed.
+  - Call 8, an hour with an accountant before the first sale, is skipped for now (Zach, 2026-12-19). At most 20
+    payments of $99 are at stake, and the vendor's license and trade-name questions are cheap to fix later. Revisit at
+    tax time, at $200 a month, or by using Ohio's free Small Business Development Center advising.
   - **Cloudflare preview-deploy tokens:** the risk that a preview token can reach production is accepted until the
     first app charges money from `production`. Before that, production moves to its own Cloudflare account.
 - **First-revenue plan: the main session's calls** (main session, 2026-12-19, under Zach's delegation rule; Zach can
