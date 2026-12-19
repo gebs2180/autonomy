@@ -169,6 +169,10 @@ jobs:
       - name: health check tests
         run: node --test scripts/health-check.test.mjs
 
+      # The repository settings check (scripts/check-repo.mjs), against canned API answers: no network.
+      - name: repo check tests
+        run: node --test scripts/check-repo.test.mjs
+
   markdown:
     name: markdown
     runs-on: ubuntu-24.04
