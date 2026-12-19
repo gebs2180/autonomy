@@ -22,6 +22,14 @@ updates:
     cooldown:
       default-days: 3
 
+  # The pins live in infra/apps/versions.tf only; modules/lab-app names the sources without versions.
+  - package-ecosystem: terraform
+    directory: /infra/apps
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+
   - package-ecosystem: npm
     directory: /workers/outreach-replies
     schedule:
