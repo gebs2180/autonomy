@@ -304,8 +304,8 @@ binary, `terraform.exe`, `git -C <dir> …`, `npm --prefix <dir> run …`, Power
 `rm`, `Remove-Item`, `git rm` or `git mv`. `gh api *merge*` also blocks read-only calls that mention merge
 (`--jq .mergeable`): use `gh pr view` for those. Cloudflare's `cf` CLI is denied outright, under both its names
 (`cf` and `cloudflare`, also through `npx`), because every API command hits the live account and its write verbs
-aren't all listed (Zach, 2026-12-19); sessions use `wrangler`. Native Windows has no Claude Code sandbox, so nothing stops a command at the operating system:
-these rules are the only deterministic guard, and the classifier the backstop.
+aren't all listed (Zach, 2026-12-19); sessions use `wrangler`. Native Windows has no Claude Code sandbox, so nothing
+stops a command at the operating system: these rules are the only deterministic guard, and the classifier the backstop.
 
 **Changing them is Zach's edit.** Sessions propose a rule in a PR description or a message; Zach edits the file.
 Claude Code reloads settings while a session runs, but a session that started before the file existed may not pick
