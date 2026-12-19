@@ -2,6 +2,23 @@
 
 Newest first. Each entry says who decided and when.
 
+- **First revenue: seven of the eight calls approved; production gets its own Cloudflare account** (Zach, 2026-12-19;
+  relayed by the main session). From [the first-revenue plan](research/2027-01-first-revenue-plan.md), "Decisions for
+  Zach", each as recommended:
+  1. Sell as a sole proprietor now. Revisit an Ohio LLC at $200 a month, a second paid app or a contract to sign.
+  2. Activate the lab's own Stripe account in live mode, with Managed Payments, the week of Jan 4. Zach does this
+     himself.
+  3. List price $12 a month or $120 a year. Founding members pay $99 for a year, once, with no auto-renewal, and
+     keep that price at renewal.
+  4. Offer the founding year on day 14 to each account with a real purchase. Early access stays free until
+     2027-03-31.
+  5. Charging through a Payment Link while Tallybin stays on `preview`, capped at 20 payments, is approved as a
+     launch from Jan 17 once the terms page is live. Production follows in February.
+  6. A short terms page and a 30-day full refund, drafted for his read on Jan 10.
+  7. A yearly payment counts as one-twelfth a month toward the $200-a-month switch back to the API.
+  - Call 8, an hour with an accountant before the first sale, is still open. Zach asked why it's needed.
+  - **Cloudflare preview-deploy tokens:** the risk that a preview token can reach production is accepted until the
+    first app charges money from `production`. Before that, production moves to its own Cloudflare account.
 - **First-revenue plan: the main session's calls** (main session, 2026-12-19, under Zach's delegation rule; Zach can
   overturn). From the "Decided here" section of
   [the first-revenue plan](research/2027-01-first-revenue-plan.md):
