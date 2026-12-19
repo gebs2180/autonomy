@@ -2,6 +2,44 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Fewer manual steps for Zach until the builder agent runs** (Zach, 2026-12-18; relayed by the main session). He
+  has less time for the lab than planned, so four changes:
+  1. **The main session decides the small things.** Anything reversible that involves no money, accounts, domains,
+     legal, which ideas get built or launch approval is the main session's call. It records each call here and
+     lists them in a weekly summary (the weekly row from weak points 8: buyers contacted, replies, conversations,
+     tests read, Zach's hours, cash out). Zach can overturn any call, and keeps one 30-minute sitting a week for what
+     the rules keep his. In the same answer he accepted the queue's "proposed to drop" items (C9, E2, E5, F1–F3)
+     and D5's process cuts. Moved items are in the queue's [Delegated](zach-queue.md#delegated-to-the-main-session)
+     section.
+  2. **CI deploys each app to preview on merge** (Hosting autonomy step 1, preview only): migrations, deploy, smoke
+     test. Production stays Zach's button. Cloudflare offers no workload identity for GitHub Actions, so this is an
+     exception to "no long-lived keys for CI": one Cloudflare API token per app repo, as a GitHub secret, scoped to
+     that account's Workers and D1 and nothing else, created and pasted by Zach, with an expiry date in his calendar.
+  3. **A new app's setup becomes one `terraform apply`**: the repo, the preview database, the Turnstile widget and
+     the non-secret settings, written by a session and applied by Zach. Secrets are still pasted by Zach.
+  4. **Outreach drafts wait in the Workspace mailbox** for Zach to read and send; the send stays his. Set up in early
+     January, before the first send, since it needs a connector to that mailbox.
+  - Should move: Zach's hours per week (the weekly row), and his minutes per redeploy and per new app.
+- **First versions test by test, with an accurate preview as the fallback** (Zach, 2026-12-18; relayed by the main
+  session). Answers [queue](zach-queue.md) D1 questions 1 and 2. This settles how the 2026-12-14 "working first
+  versions" direction applies:
+  - A test gets a working first version before outreach when the app passes the four-part rule (one person can use
+    it alone on day one; at most three build sessions and a review; nothing on the never list; usable in the test
+    window) **and** the build doesn't delay a send. Otherwise the test gets an accurate preview: a clickable mockup
+    and a short video of the screens, labelled as a preview, on the landing page.
+  - Gate option A: first versions are Phase 1 test builds. Sessions build from a brief and Zach deploys; builder
+    agents and automatic deploys stay behind Gate 1.
+  - Outreach is unchanged: the first note is plain text with no link, and asks a question. The link to the app or the
+    preview goes in a reply or in follow-up 1.
+  - **Tallybin gets a build now.** It passes the rule, and no send can go out before Jan 5 anyway (Form 1583, the
+    warm-up), so the build delays nothing.
+  - Zach's reasoning: a working app lets a reader start using it from the link without writing back, but it costs
+    more of his hours and live customer data from day one. Running both kinds gives the lab its own numbers.
+  - Should move, compared between build tests and preview tests: after the link, the share of clicks that become an
+    account or sign-up and, for builds, a first real entry; and Zach's hours per test (builds expected near 7–9,
+    previews 3–4). Looked at again at Gate 1.
+  - Still open from D1: Tallybin's cut list and the six old drafts, whether early access is a launch (with G7), G1's
+    operations gaps, the template additions, and Tallybin's new prediction and pass mark.
 - **Counterlot parked; it comes back with a wider net** (Zach, 2026-12-18; relayed by the main session). No
   follow-ups to the ten card shops emailed on 2026-12-07, and no separate sends to the six never contacted. When
   Counterlot returns, it gets a larger outreach list run through the same envelope process as the other tests, rather

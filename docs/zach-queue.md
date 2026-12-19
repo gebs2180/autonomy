@@ -7,7 +7,8 @@ moves to [Closed](#closed). Other docs point here instead of keeping their own "
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
 A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-16.
 
-**One sitting unblocks most of it:** D1, D3 and D5, with G1 and G7 folded into D1.
+**Zach's time:** one 30-minute sitting a week (Sunday), with only what the rules keep his. Everything reversible that
+involves no money, accounts, domains, legal, which ideas get built or launch is the main session's call ([Delegated](#delegated-to-the-main-session)).
 
 The private security report lives in `~/projects/autoshed-private`, outside the repo; rows that point there have no
 link.
@@ -46,14 +47,12 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D1 | First versions before outreach: the four-part rule; gate option A, B or C; build Tallybin now; pet sitters built or a page; whether early access is a launch; which template additions. One sitting. | Two build sessions; A2 | [App-first review](reviews/2026-12-14-app-first-plan.md), decisions 1–7 |
+| D1 | First versions: the rule and gate are decided (test by test, option A, Tallybin builds now; 2026-12-18). Still Zach's: whether early access is a launch (with G7), and a yes on Tallybin's prediction and pass mark, which the main session drafts. The rest is [delegated](#delegated-to-the-main-session). | Two build sessions; A2 | [App-first review](reviews/2026-12-14-app-first-plan.md), decisions 1–7 |
 | D3 | Restate Gate 1 as something countable, and its date. Open since Dec 7. | Whether Phase 2 can ever start | Design review S2; weak points 2 |
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
-| D5 | The process cuts | About two hours of his setup time | Weak points 7; cleanup review, "Process: what to drop or defer" |
 | D6 | Repos public or private; where outreach lists and research live. Open since Dec 7. | B6 | Design review R1; security report |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
 | D8 | Name the active niches (1 minute) | The next scout run; the niche lines in `CLAUDE.md`, `plan.md` and `niches.md` | [`niches.md`](niches.md) |
-| D9 | Retire the whiteboard, or keep it in step with `plan.md` (1 minute) | Two lines in `plan.md` and `README.md` | Design review R5; weak points 10 |
 | D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents
@@ -76,7 +75,6 @@ link.
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: a cap of two apps in test; the teardown notice rule; a scheduled health check before Gate 1; a stored deploy token for CI later. One sitting with G1. | The operations kit's scope | Operations review 3, 7 and 9 |
 | G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"); the `live-health` check now runs every 30 minutes (keep it or turn it off) | Hearing about a down app | [Guards](guards.md) |
-| G12 | Cron Trigger slots: deploying the template and Tallybin would use 5 of Workers Free's 5. Drop the template preview's daily trigger, or move to Workers Paid (G8). The template preview also needs Turnstile and `ADMIN_EMAILS` first (its `deploy.md` 3a and 6). | Deploying the ops kit | Ops session reports, 2026-12-16 |
 | G13 | Redeploy Tallybin (Counterlot is parked, 2026-12-18) to pick up the who-runs-this line, the new traffic sources and the ops kit (`npm.cmd run db:migrate:preview`, then `deploy:preview`, then the smoke script) | Live apps match `main`; the drift check stays green | Each app's `docs/deploy.md` |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
@@ -85,22 +83,27 @@ The operations review's 12 dashboard checks and its runbook are steps inside G2�
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| H1 | Confirm the wording of the three `decisions.md` entries dated 2026-12-14 that say "wording to confirm" (his working-first-versions line, the pilot record, the cleanup's own choices) | A log that says what he decided | [`decisions.md`](decisions.md), top |
 | H2 | Put the expiry dates in a calendar: the Cloudflare deploy token and the R2 state token both expire 2027-12-06; the O1 keys, if created, rotate 2027-03-10 (2 minutes) | No surprise expiry | Cleanup review, item 26; [`plan.md`](plan.md), "Gate 0" |
 | H3 | Turn off unused GitHub features in the four repos (wikis, projects, squash and rebase merges). Low; do it with B2. | Less to check | Cleanup review, item 20 |
 
-## Proposed to drop, needs Zach's OK
+## Delegated to the main session
 
-Not removed anywhere until he says yes.
+Zach, 2026-12-18 (`decisions.md`): the main session decides these itself, records each call in `decisions.md`, and lists
+them in the weekly summary; Zach can overturn any of them.
 
-| # | Ask | Why drop | Detail |
-|---|---|---|---|
-| C9 | Tallybin: USPTO search on the name | Defer to a pass, as weak points proposes | Organizer test plan, checklist step 2 |
-| E2 | Set the two agent budgets from the pilots on Dec 17, and the workspace limits again | `cal1` cost $0.87 against a $5 cap; weak points proposes a flat cap and no ceremony | [`agents/README.md`](../agents/README.md), "Setting the budgets" |
-| E5 | First real scout and critic cycle, Dec 18–20 | Weak points: no scout runs while tests wait to send | [Readiness memo](archive/phase1-readiness-2026-12.md), step 7 |
-| F1 | Submit the Reddit Data API application | Weak points proposes dropping it | [Draft](research/reddit-api-application.md); `decisions.md`, 2026-12-07 |
-| F2 | Skim Reddit by hand before each niche pick | Same | [`scout-brief.md`](scout-brief.md), "Sources scouts can't read" |
-| F3 | Check GoodEvent's free plan for the tent-rental fallback | Same; revisit if a fourth test is wanted | [Shortlist](research/third-test-shortlist-2026-12.md) |
+| # | Item | Main session's call |
+|---|---|---|
+| D1 (part) | Tallybin's cut list and the six old drafts; which template additions first; drafting Tallybin's prediction and pass mark for Zach's yes | To come with the Tallybin build brief |
+| C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Approving each list as a whole and its openers stays Zach's. | When the pet-sitter test is unparked, and before Tallybin's sends |
+| D9 | Retire the whiteboard, or keep it in step with `plan.md` | To come |
+| G9 (part) | Cap of two apps in test; a scheduled health check before Gate 1. The teardown notice rule (a promise to users) stays Zach's. | To come |
+| G12 | Cron Trigger slots | Don't deploy the template preview's daily trigger (the recommendation) |
+| H1 | The three 2026-12-14 entries marked "wording to confirm" | Checked against the session transcripts, then the marker removed |
+
+**Dropped** (Zach accepted the proposals, 2026-12-18): C9 (Tallybin's USPTO search waits for a pass), E2 (a flat
+agent budget, no ceremony), E5 (no scout and critic cycle while tests wait to send), F1 and F2 (Reddit), F3
+(GoodEvent). **D5's process cuts** are accepted as listed in weak points 7 and the cleanup review's "Process: what to
+drop or defer"; the main session applies any not already done.
 
 ## Closed
 
