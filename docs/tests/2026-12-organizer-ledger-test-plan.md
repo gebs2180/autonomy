@@ -87,6 +87,7 @@ and pass mark above for this test, which stay as the record of what was set firs
 - **Drop:** no organizer creates an account and no reply calls it a problem.
 - **Anything in between:** read the replies and the admin counts, then Zach decides grow, hold or drop.
 - Counted from the admin page's usage counts (template addition 5), which show rows per account, never their content.
+  Zach's own accounts and any account listed in `ADMIN_EMAILS` are left out of the count.
 
 ### Size: grows to 100 to 120 (Zach, 2026-12-15)
 
@@ -243,9 +244,10 @@ Reply "no thanks" and I won't write again.
 Follow-up 1:
 
 ```text
-Here it is, with sample data and no sign-up needed to look around: [demo link]
+It's built, and free while it's early. Your own invite link (sample data is already in, so you can look around first):
+[invite link]
 
-If you'd try it on your next client shop, reply "yes" and I'll set you up myself.
+If you'd rather I set it up with you, just reply "yes".
 
 Zach
 Autoshed · [postal address]
