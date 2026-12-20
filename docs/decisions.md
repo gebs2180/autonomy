@@ -2,6 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Founding-year Payment Link settings** (main session, 2026-12-20, under Zach's delegation rule; Zach can
+  overturn). From [`revenue/payment-link-settings.md`](revenue/payment-link-settings.md) and the
+  [Stripe checklist](revenue/stripe-live-checklist.md), #176:
+  1. **Shortened descriptor `AUTOSHED`**, so card statements don't cut the descriptor to `AUTOSHED T`.
+  2. **Refund auto-approve stays on** in Managed Payments settings, matching the 30-day, no-questions refund rule.
+  3. **A required custom field, "Email you use for Tallybin"**, on the Payment Link, to match payers to accounts.
+     Skipped if the Dashboard refuses it with Managed Payments on.
+  4. **A confirmation page, not a redirect**, after payment: Tallybin's `/checkout/success` can't show a Payment
+     Link purchase.
+  5. **Founding-member records live in `autoshed-private`**, kept by the main session, until the grant script in
+     queue D14 is built.
+
 - **Tallybin ledger edge cases** (main session, 2026-12-20, under Zach's delegation rule; Zach can overturn). Three
   questions the property tests raised about Tallybin's ledger:
   1. **No partial returns.** A purchase is all kept or all returned; a partial return is entered as two purchases.
