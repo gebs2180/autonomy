@@ -28,7 +28,6 @@ link.
 |---|---|---|---|
 | B3 | Dependabot: approve "minor and patch merge on green"; turn on alerts in the four repos | Nine open PRs and every later one | [Weak points](reviews/2026-12-14-weak-points.md) 5; cleanup review, item 4 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
-| B6 | Create a private repo for `autoshed-private` | A home for lists and private reports (goes with D6) | Cleanup review, item 17 |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
 ## C. The live tests
@@ -36,8 +35,8 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
-| C5 | Pet sitters: approve the list (110 rows, #125) and the openers in `autoshed-private/2026-12-16-petsitter-openers.md`; yes or no on the 23 rows outside Ohio and the Ohio cities beyond Columbus, Cleveland, Cincinnati and Dayton; the eight likely-dead rows; the four "not taking clients" rows | Sends from Jan 5 | [List](tests/2026-12-petsitter-outreach-list-columbus.md); test plan 5 |
-| C11 | Organizers: approve the list (117 rows, 113 ready, #124) and the openers in `autoshed-private/2026-12-16-organizer-openers.md`; the four full-name businesses kept off the public list; rows 11, 33 and the paused one | Tallybin sends after the first 30 | [List](tests/2026-12-organizer-outreach-list-ohio.md) |
+| C5 | Pet sitters: approve the list (110 rows, #125) and the openers in `autoshed-private/2026-12-16-petsitter-openers.md`; yes or no on the 23 rows outside Ohio and the Ohio cities beyond Columbus, Cleveland, Cincinnati and Dayton; the eight likely-dead rows; the four "not taking clients" rows | Sends from Jan 5 | `autoshed-private/lists/2026-12-petsitter-outreach-list-columbus.md`; test plan 5 |
+| C11 | Organizers: approve the list (117 rows, 113 ready, #124) and the openers in `autoshed-private/2026-12-16-organizer-openers.md`; the four full-name businesses kept off the public list; rows 11, 33 and the paused one | Tallybin sends after the first 30 | `autoshed-private/lists/2026-12-organizer-outreach-list-ohio.md` |
 | C12 | Warm-channel drafts (`autoshed-private/2026-12-16-warm-channel-drafts.md`): which mailbox sends them (Workspace suggested); attach the free tools now or later; the pet-sitter page name and campaign; group post timing; pitch the sitter podcast for an episode outright or not | Warm channels from Dec 29 | [Free tools](outreach/free-tools/README.md) |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
@@ -47,7 +46,6 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
-| D6 | Repos public or private; where outreach lists and research live. Open since Dec 7. | B6 | Design review R1; security report |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
 | D8 | Name the active niches (1 minute) | The next scout run; the niche lines in `CLAUDE.md`, `plan.md` and `niches.md` | [`niches.md`](niches.md) |
 | D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: Stripe live mode with Managed Payments, the week of Jan 4. | A first paying customer in late January or February | [First-revenue plan](research/2027-01-first-revenue-plan.md) |
@@ -107,6 +105,8 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| D6 | Repos public or private; where outreach lists live | **Done** 2026-12-20: repos stay public; lists and private reports live in the private `autoshed-private` repo, and the three public lists are stubs. |
+| B6 | Create a private repo for `autoshed-private` | **Done** 2026-12-20: Zach created it. |
 | D3 | Restate Gate 1 as something countable | **Done** 2026-12-19: Zach approved the event wording; it is in `plan.md`. Jan 15 is a progress check. |
 | G13 | Redeploy Tallybin to match `main` | **Done** 2026-12-19: with Zach's preview-deploy token set, CI deploys Tallybin to preview on every merge; tallybin#14–#16 deployed and passed the smoke test. Counterlot is parked and stays on its Dec 15 build (its drift check is `warn`, #170). |
 | B13 | Read and close scout pilot PR #101 | **Closed** 2026-12-18. Its branch, `scout/2026-12-14-pilot2`, is still on the remote: deleting an unmerged branch needs Zach's OK, so it waits for the main session's next branch tidy-up. |

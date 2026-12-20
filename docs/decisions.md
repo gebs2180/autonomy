@@ -2,6 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Outreach lists live in a private repo** (Zach, 2026-12-20; queue D6 and B6). Zach created the private
+  `autoshed-private` repo, which also holds private reports and drafts. The three prospect lists (organizers, pet
+  sitters, Counterlot's shops) moved there, and the public files are now stubs pointing to it. New lists go straight
+  there. The repos themselves stay public.
+
 - **Testing for agents** (main session, 2026-12-19, under Zach's delegation rule; Zach asked for items 1 and 2 as Fable
   sessions). After reading an article on agent verification loops: build briefs now give exact expected values, and
   sessions write tests first, reproduce a bug before fixing it, and never weaken a test to get green (session-brief
