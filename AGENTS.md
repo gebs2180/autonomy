@@ -13,7 +13,9 @@ research session brief starts from `docs/templates/session-brief.md`.
 
 - Agents gain autonomy only after a gate passes (see `docs/plan.md`). Don't build automation for a later phase early.
 - Money, accounts, domains, legal, which ideas get built and launch approval are always Zach's. Sessions prepare them
-  (Terraform plans, checklists) and never apply them.
+  (Terraform plans, checklists) and never apply them. So is changing who can sign in or act as whom (the auth
+  model, roles, owner scoping), and any destructive change to a database that holds real users' data: a session that
+  needs one stops and asks the main session (Zach, 2026-12-20).
 - Anything else that is reversible is the main session's call (Zach, 2026-12-18): it records the call in
   `docs/decisions.md` and lists it in the weekly summary, and Zach can overturn it. Build sessions still ask the main
   session, not Zach.

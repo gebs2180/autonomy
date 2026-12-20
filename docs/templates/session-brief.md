@@ -52,8 +52,9 @@ verdict and where it's written.>
 - **Secrets and servers:** secrets never pass through a session; Zach pastes keys himself. Check `.env` files only
   with masked output, never a server's `.env`. Zach runs every command that changes a server, account, DNS record or
   deploy; you prepare them (Terraform, checklists) and never apply them.
-- **Always Zach's:** money, accounts, domains, legal, which ideas get built, launch approval. Never send email or
-  contact anyone.
+- **Always Zach's:** money, accounts, domains, legal, which ideas get built, launch approval, changing who can sign in
+  or act as whom, and destructive changes to a database that holds real users' data (stop and ask the main session).
+  Never send email or contact anyone.
 - **Decisions:** a call that changes a plan, a rule, a test or what Zach sees goes in `docs/decisions.md`, with who
   made it and the date. Implementation choices go in the PR body, not there.
 - **Tests (code tasks):** check the brief's expected values (exact inputs and outputs) with tests, and don't

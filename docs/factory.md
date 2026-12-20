@@ -71,7 +71,8 @@ and critic runs go through `.github/workflows/agent-run.yml`, started only by Za
 ## Governance
 
 **Always Zach's** (`plan.md` "Always mine", `AGENTS.md`): money, accounts, domains, legal, which ideas get built, launch
-approval and graduating winners, every command that changes a server, every secret.
+approval and graduating winners, every command that changes a server, every secret, changing who can sign in or act
+as whom, and any destructive change to a database that holds real users' data (Zach, 2026-12-20).
 
 **Everything else that is reversible is the main session's call** (Zach, 2026-12-18): it decides, records the call
 in `decisions.md`, lists it in the weekly summary, and Zach can overturn it. Build and research sessions ask the main
