@@ -110,6 +110,33 @@ resource "github_repository_ruleset" "main" {
   }
 }
 
+# The environment the CI preview deploy job runs in (`environment: preview` in the template's ci.yml). Its
+# CLOUDFLARE_API_TOKEN secret is an environment secret, so only jobs on branches the policy below allows can read it.
+# Matches what Zach made by hand in app-template and tallybin (2026-12-19). The secret's value is never modelled: Zach
+# sets it with `gh secret set --env preview` (the template's docs/deploy.md).
+resource "github_repository_environment" "preview" {
+  repository  = github_repository.app.name
+  environment = "preview"
+
+  # The provider's defaults, written out because they are what the hand-made environments show. No wait_timer: the
+  # hand-made ones have no wait-timer rule, which the provider reads back as null, so setting 0 would never settle.
+  can_admins_bypass   = true
+  prevent_self_review = false
+
+  # Only branches named by a deployment policy, not every protected branch.
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+# The one deployment policy: branch main. A pull request's branch can't deploy to preview or read its token.
+resource "github_repository_environment_deployment_policy" "preview_main" {
+  repository     = github_repository.app.name
+  environment    = github_repository_environment.preview.environment
+  branch_pattern = "main"
+}
+
 resource "github_actions_variable" "app" {
   for_each = local.actions_variables
 

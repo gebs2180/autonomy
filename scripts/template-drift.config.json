@@ -22,6 +22,7 @@
     "app/components/**",
     "app/db/auth-schema.ts",
     "app/db/client.server.ts",
+    "app/db/owned.server.ts",
     "app/entry.server.tsx",
     "app/env.d.ts",
     "app/lib/**",

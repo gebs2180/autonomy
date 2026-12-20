@@ -40,6 +40,7 @@ link.
 | C12 | Warm-channel drafts (`autoshed-private/2026-12-16-warm-channel-drafts.md`): which mailbox sends them (Workspace suggested); attach the free tools now or later; the pet-sitter page name and campaign; group post timing; pitch the sitter podcast for an episode outright or not | Warm channels from Dec 29 | [Free tools](outreach/free-tools/README.md) |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
+| C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 
 ## D. How the lab works
 
@@ -93,6 +94,7 @@ them in the weekly summary; Zach can overturn any of them.
 | G9 (part) | Cap of two apps in test; a scheduled health check before Gate 1. The teardown notice rule (a promise to users) stays Zach's. | Decided 2026-12-18 (`decisions.md`): at most two apps with an open test window, parked apps not counted; the health check is already done (`live-health`, scheduled since Dec 15) |
 | G12 | Cron Trigger slots | Decided 2026-12-18: the template preview's daily trigger isn't deployed |
 | H1 | The three 2026-12-14 entries marked "wording to confirm" | Done 2026-12-18 (`decisions.md`): two matched; the first-versions entry now quotes Zach's own words, same meaning |
+| C13 | Tallybin's ledger edge cases from the property tests: partial returns, a return after invoicing, clients past 500 purchases | Decided 2026-12-20 (`decisions.md`): no partial returns (enter two purchases); no credit after an invoiced return while invite-only (C13 when a real user hits it); the 500-purchase mismatch accepted |
 
 **Dropped** (Zach accepted the proposals, 2026-12-18): C9 (Tallybin's USPTO search waits for a pass), E2 (a flat
 agent budget, no ceremony), E5 (no scout and critic cycle while tests wait to send), F1 and F2 (Reddit), F3

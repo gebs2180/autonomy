@@ -2,6 +2,15 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin ledger edge cases** (main session, 2026-12-20, under Zach's delegation rule; Zach can overturn). Three
+  questions the property tests raised about Tallybin's ledger:
+  1. **No partial returns.** A purchase is all kept or all returned; a partial return is entered as two purchases.
+     Fine for launch: the landing copy is per item.
+  2. **A purchase invoiced and later marked returned** shows nothing owed and no credit. Accepted while accounts are
+     invite-only; queue C13 shows a credit once a real user hits it.
+  3. **Clients with more than 500 purchases:** the client page, the client list's total and "Mark as invoiced" can
+     disagree past 500. Accepted: no test user is near it.
+
 - **Outreach lists live in a private repo** (Zach, 2026-12-20; queue D6 and B6). Zach created the private
   `autoshed-private` repo, which also holds private reports and drafts. The three prospect lists (organizers, pet
   sitters, Counterlot's shops) moved there, and the public files are now stubs pointing to it. New lists go straight
