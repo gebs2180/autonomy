@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Two more calls that are always Zach's, and an owner-only files gate** (Zach, 2026-12-20). From the
+  [factory comparison](research/2026-12-factory-comparison.md), items N2 and N3. Changing who can sign in or act as
+  whom (the auth model, roles, owner scoping) and any destructive change to a database that holds real users' data
+  join "Always Zach's": a session that needs one stops and asks the main session. The app repos get an owner-only
+  files check (`owner-paths`), with a PR label as Zach's mark for now; a separate GitHub identity for build agents
+  with CODEOWNERS review comes before the first builder pilot (item B3). Item N1 (the preview deploy waits for
+  `e2e`) carries out the 2026-12-19 testing decision and reverses the main session's earlier no on that wait.
+
 - **Founding-year Payment Link settings** (main session, 2026-12-20, under Zach's delegation rule; Zach can
   overturn). From [`revenue/payment-link-settings.md`](revenue/payment-link-settings.md) and the
   [Stripe checklist](revenue/stripe-live-checklist.md), #176:

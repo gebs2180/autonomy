@@ -65,6 +65,8 @@ Whether to sell it is Zach's call. Recorded at Zach's request (Zach, 2026-12-15)
 - Legal and terms of service.
 - Which ideas get built.
 - Launch approval and graduating winners.
+- Who can sign in or act as whom (auth model, roles, owner scoping), and destructive changes to a database that holds
+  real users' data (Zach, 2026-12-20).
 
 ## Track from day one
 
