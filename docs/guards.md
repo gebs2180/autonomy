@@ -72,8 +72,8 @@ A bare name means `gebs2180/<name>`; several repos can be given at once. It chec
 
 - auto-merge is allowed;
 - head branches are deleted on merge;
-- an active ruleset on the default branch requires the `typecheck`, `lint`, `test` and `build` checks, blocks force
-  pushes and restricts deletion;
+- an active ruleset on the default branch requires the `typecheck`, `lint`, `test`, `build` and `e2e` checks, blocks
+  force pushes and restricts deletion;
 - those checks are pinned to GitHub Actions (integration id 15368), so a status posted by another app with the same
   name can't satisfy them;
 - the ruleset requires a pull request, and its allowed merge methods include merge commits, which
@@ -82,11 +82,19 @@ A bare name means `gebs2180/<name>`; several repos can be given at once. It chec
 
 It exits 0 when everything is in place, 1 with a list of what is missing, and 2 when `gh` fails (not signed in, repo
 not found). It only sends `GET` requests through `gh api` and never changes a setting: Zach fixes what it reports.
-`--checks=a,b` replaces the four checks for a repo that isn't an app. For this repo, with the seven checks its ruleset
+`--checks=a,b` replaces the five checks for a repo that isn't an app. For this repo, with the seven checks its ruleset
 requires:
 
 ```powershell
 node scripts/check-repo.mjs --checks=terraform,markdown,briefs,outreach-replies,agent-run-scripts,terraform-outreach-dns,terraform-apps autonomy
+```
+
+Counterlot is parked and its CI has no `e2e` job, so the default list reports `e2e` as missing there. Don't add it to
+Counterlot's ruleset: a required check that no workflow reports blocks every pull request. Until Counterlot gets the
+job, check it with its four:
+
+```powershell
+node scripts/check-repo.mjs --checks=typecheck,lint,test,build counterlot
 ```
 
 Seeing `allow_auto_merge` and `delete_branch_on_merge` needs a token with admin access to the repo, which Zach's `gh`

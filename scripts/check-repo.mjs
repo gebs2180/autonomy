@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
 export const OWNER = "gebs2180";
-export const REQUIRED_CHECKS = ["typecheck", "lint", "test", "build"];
+export const REQUIRED_CHECKS = ["typecheck", "lint", "test", "build", "e2e"];
 // The GitHub Actions app's integration id: required checks are pinned to it, so only a workflow run can satisfy them.
 export const GITHUB_ACTIONS_APP_ID = 15368;
 

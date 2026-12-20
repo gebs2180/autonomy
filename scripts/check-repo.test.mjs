@@ -21,8 +21,14 @@ function rules({ statusChecks = checks(), pullRequest = { allowed_merge_methods:
   return list;
 }
 
-test("the app repos' current ruleset passes", () => {
+test("an app's ruleset with all five checks passes", () => {
+  assert.deepEqual(REQUIRED_CHECKS, ["typecheck", "lint", "test", "build", "e2e"]);
   assert.deepEqual(findProblems(repo, rules()), []);
+});
+
+test("a ruleset from before e2e was required is reported, naming e2e", () => {
+  const statusChecks = checks().filter((c) => c.context !== "e2e");
+  assert.deepEqual(findProblems(repo, rules({ statusChecks })), ["'main' does not require the check(s): e2e"]);
 });
 
 test("a missing pull-request rule is reported", () => {
@@ -42,7 +48,7 @@ test("a pull-request rule with no merge-method list allows merge commits", () =>
 });
 
 test("checks not pinned to GitHub Actions are reported, by name", () => {
-  const statusChecks = [...checks().slice(0, 3), { context: "build", integration_id: 99 }];
+  const statusChecks = [...checks().filter((c) => c.context !== "build"), { context: "build", integration_id: 99 }];
   const problems = findProblems(repo, rules({ statusChecks }));
   assert.equal(problems.length, 1);
   assert.match(problems[0], /does not pin the check\(s\) to GitHub Actions: build$/);
@@ -51,11 +57,11 @@ test("checks not pinned to GitHub Actions are reported, by name", () => {
 test("checks with no integration id are unpinned", () => {
   const problems = findProblems(repo, rules({ statusChecks: checks(null) }));
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /typecheck, lint, test, build$/);
+  assert.match(problems[0], /typecheck, lint, test, build, e2e$/);
 });
 
 test("a missing check is reported once, not also as unpinned", () => {
-  const problems = findProblems(repo, rules({ statusChecks: checks().slice(0, 3) }));
+  const problems = findProblems(repo, rules({ statusChecks: checks().filter((c) => c.context !== "build") }));
   assert.deepEqual(problems, ["'main' does not require the check(s): build"]);
 });
 

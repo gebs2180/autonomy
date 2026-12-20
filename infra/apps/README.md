@@ -15,7 +15,7 @@ Zach runs `plan` and `apply`; sessions and CI only run `fmt`, `validate` and `te
 | Resource | Name | Notes |
 | --- | --- | --- |
 | GitHub repository | `gebs2180/kennelnote` | Public, from `app-template`, settings copied from `tallybin` (auto-merge allowed, head branches deleted on merge; GitHub turns on secret scanning and push protection for new public repositories itself). Archived, not deleted, if the app is removed. |
-| Ruleset on `main` | `main` | Tallybin's: no deletion, no force push, requires `typecheck`, `lint`, `test` and `build` from GitHub Actions, changes only through a PR, no review count, nobody bypasses. `node scripts/check-repo.mjs kennelnote` passes. |
+| Ruleset on `main` | `main` | Tallybin's: no deletion, no force push, requires `typecheck`, `lint`, `test`, `build` and `e2e` from GitHub Actions, changes only through a PR, no review count, nobody bypasses. `node scripts/check-repo.mjs kennelnote` passes. |
 | D1 database | `kennelnote-preview` | The name `npm run new-app` writes into `wrangler.jsonc`. Terraform refuses to destroy it (`prevent_destroy`). |
 | Turnstile widget | `kennelnote preview` | Managed mode, domain `kennelnote.autoshed.app`. |
 | `preview` environment | `preview` | What the CI preview deploy job runs in. Deployment branches: custom policies only, one policy, branch `main`; no reviewers, no wait timer, admins can bypass. The same as the hand-made ones in `app-template` and `tallybin` (2026-12-19). Its `CLOUDFLARE_API_TOKEN` secret is Zach's, set with `gh secret set --env preview`; Terraform never sees it. |
@@ -138,7 +138,7 @@ terraform plan "-out=tfplan"
   is a red flag: don't apply, ask in the main session.
 - `module.kennelnote.github_repository.app`: `name = "kennelnote"`, `visibility = "public"`, `template` names
   `gebs2180` / `app-template`.
-- `module.kennelnote.github_repository_ruleset.main`: the four `required_check` contexts.
+- `module.kennelnote.github_repository_ruleset.main`: the five `required_check` contexts.
 - `module.kennelnote.cloudflare_d1_database.preview`: `name = "kennelnote-preview"`.
 - `module.kennelnote.cloudflare_turnstile_widget.preview`: `domains = ["kennelnote.autoshed.app"]`.
 - `module.kennelnote.github_repository_environment.preview`: `environment = "preview"`, `custom_branch_policies = true`,
