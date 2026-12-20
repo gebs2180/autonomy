@@ -90,6 +90,38 @@ run "creates_one_app" {
     condition     = !contains([for v in github_actions_variable.app : v.value], "0x4AAAAAAAmocksecret")
     error_message = "The Turnstile secret never becomes an Actions variable."
   }
+
+  # The preview environment the CI deploy job runs in, as Zach made it by hand in app-template and tallybin on
+  # 2026-12-19: custom branch policies only, one policy, branch main, nothing else (no tags, no protected branches).
+  assert {
+    condition = (
+      github_repository_environment.preview.repository == "kennelnote" &&
+      github_repository_environment.preview.environment == "preview" &&
+      github_repository_environment.preview.deployment_branch_policy[0].custom_branch_policies == true &&
+      github_repository_environment.preview.deployment_branch_policy[0].protected_branches == false
+    )
+    error_message = "The repository has a preview environment limited to custom branch policies."
+  }
+
+  assert {
+    condition = (
+      github_repository_environment.preview.can_admins_bypass == true &&
+      github_repository_environment.preview.prevent_self_review == false &&
+      github_repository_environment.preview.wait_timer == null &&
+      length(github_repository_environment.preview.reviewers) == 0
+    )
+    error_message = "The environment has no reviewers or wait timer, and admins can bypass, as the hand-made ones."
+  }
+
+  assert {
+    condition = (
+      github_repository_environment_deployment_policy.preview_main.repository == "kennelnote" &&
+      github_repository_environment_deployment_policy.preview_main.environment == "preview" &&
+      github_repository_environment_deployment_policy.preview_main.branch_pattern == "main" &&
+      github_repository_environment_deployment_policy.preview_main.tag_pattern == null
+    )
+    error_message = "The preview environment's only deployment policy allows branch main and no tags."
+  }
 }
 
 run "extra_variables_cannot_override" {

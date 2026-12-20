@@ -18,17 +18,18 @@ Zach runs `plan` and `apply`; sessions and CI only run `fmt`, `validate` and `te
 | Ruleset on `main` | `main` | Tallybin's: no deletion, no force push, requires `typecheck`, `lint`, `test` and `build` from GitHub Actions, changes only through a PR, no review count, nobody bypasses. `node scripts/check-repo.mjs kennelnote` passes. |
 | D1 database | `kennelnote-preview` | The name `npm run new-app` writes into `wrangler.jsonc`. Terraform refuses to destroy it (`prevent_destroy`). |
 | Turnstile widget | `kennelnote preview` | Managed mode, domain `kennelnote.autoshed.app`. |
+| `preview` environment | `preview` | What the CI preview deploy job runs in. Deployment branches: custom policies only, one policy, branch `main`; no reviewers, no wait timer, admins can bypass. The same as the hand-made ones in `app-template` and `tallybin` (2026-12-19). Its `CLOUDFLARE_API_TOKEN` secret is Zach's, set with `gh secret set --env preview`; Terraform never sees it. |
 | 4 Actions variables | `PREVIEW_HOST`, `PREVIEW_D1_DATABASE_NAME`, `PREVIEW_D1_DATABASE_ID`, `PREVIEW_TURNSTILE_SITE_KEY` | Not secrets. The session that renames the copy reads them with `gh variable list`, so Zach doesn't copy IDs anywhere. |
 
-A first `plan` for one new app shows **8 to add, 0 to change, 0 to destroy**. Nothing else in either account changes.
+A first `plan` for one new app shows **10 to add, 0 to change, 0 to destroy**. Nothing else in either account changes.
 
 **Not here:**
 
 - **Secrets.** Zach still sets them, at [deploy.md](https://github.com/gebs2180/app-template/blob/main/docs/deploy.md)
   step 6: `BETTER_AUTH_SECRET` (generated and piped), `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`,
   `RESEND_API_KEY`, `ADMIN_EMAILS`, and `TURNSTILE_SECRET_KEY`, which can come straight from this state (step 6
-  below). The CI preview deploy's Cloudflare token goes in with `gh secret set` once that workflow lands; its name is
-  in the template's docs.
+  below). The CI preview deploy's Cloudflare token goes into the `preview` environment this module makes, with
+  `gh secret set --env preview` (the template's `docs/deploy.md`, "The Cloudflare API token").
 - **DNS.** The deploy's Workers Custom Domain makes `<slug>.autoshed.app`'s record and certificate; no lab Terraform
   manages app hosts.
 - **Production** resources, Stripe and Resend.
@@ -133,13 +134,16 @@ terraform plan "-out=tfplan"
 
 ### 4. Read the plan
 
-- `Plan: 8 to add, 0 to change, 0 to destroy.` for one new app. Anything under **destroy** or **must be replaced**
+- `Plan: 10 to add, 0 to change, 0 to destroy.` for one new app. Anything under **destroy** or **must be replaced**
   is a red flag: don't apply, ask in the main session.
 - `module.kennelnote.github_repository.app`: `name = "kennelnote"`, `visibility = "public"`, `template` names
   `gebs2180` / `app-template`.
 - `module.kennelnote.github_repository_ruleset.main`: the four `required_check` contexts.
 - `module.kennelnote.cloudflare_d1_database.preview`: `name = "kennelnote-preview"`.
 - `module.kennelnote.cloudflare_turnstile_widget.preview`: `domains = ["kennelnote.autoshed.app"]`.
+- `module.kennelnote.github_repository_environment.preview`: `environment = "preview"`, `custom_branch_policies = true`,
+  `protected_branches = false`.
+- `module.kennelnote.github_repository_environment_deployment_policy.preview_main`: `branch_pattern = "main"`.
 - 4 × `module.kennelnote.github_actions_variable.app[...]`.
 
 ### 5. Apply
@@ -242,11 +246,50 @@ import {
   to = module.tallybin.cloudflare_turnstile_widget.preview
   id = "5e36ff3b0d724c5ae832f7c8b4886076/0x4AAAAAAGnCBuhhTzSViu2c"
 }
+
+import {
+  to = module.tallybin.github_repository_environment.preview
+  id = "tallybin:preview"
+}
+
+import {
+  to = module.tallybin.github_repository_environment_deployment_policy.preview_main
+  id = "tallybin:preview:71770638"
+}
 ```
 
-The plan would then show 4 to import and 4 variables to add, plus in-place updates wherever Tallybin differs from the
+The plan would then show 6 to import and 4 variables to add, plus in-place updates wherever Tallybin differs from the
 module (the widget's name, the repository's description). It must show nothing to destroy or replace. Tallybin's
 repository wasn't generated from the template; the module ignores `template`, so that doesn't force a replacement.
+
+## The `preview` environment in the existing repositories (Zach)
+
+Zach made `preview` by hand in `app-template` and `tallybin` on 2026-12-19; since 2026-12-20 the module makes it for
+every new app. **Neither repository is in this config's state today**: no `app-<slug>.tf` exists yet, so your next
+`apply` creates new apps only and touches neither. There is nothing to import before it.
+
+- **Tallybin**, if it is brought under Terraform (the section above): the two `import` blocks for the environment and
+  its policy are already in that list. If you would rather import by command, run these from this folder with the
+  step 2 credentials, after `app-tallybin.tf` has merged and before its first `apply` (looked up with `gh api` on
+  2026-12-20: environment `preview`, branch policy `main` with ID 71770638):
+
+  ```powershell
+  terraform import "module.tallybin.github_repository_environment.preview" "tallybin:preview"
+  ```
+
+  ```powershell
+  terraform import "module.tallybin.github_repository_environment_deployment_policy.preview_main" "tallybin:preview:71770638"
+  ```
+
+  Without the import, the apply would fail creating a policy for `main` that already exists.
+- **app-template** is the template, not an app, so this module never manages it. Its environment stays hand-made
+  (branch policy `main`, ID 71770950).
+
+To check either repository still matches, read-only:
+
+```powershell
+gh api repos/gebs2180/tallybin/environments/preview/deployment-branch-policies --jq '.branch_policies[] | [.id, .name, .type]'
+```
 
 ## Notes
 
@@ -266,4 +309,5 @@ repository wasn't generated from the template; the module ignores `template`, so
   or the database (`read_replication`), the provider is filling a default the API returned. Report it in the main
   session; the fix is to set that value in the module.
 - **Tests:** `tests/lab_app.tftest.hcl` runs the module against mock providers (`terraform test`, in CI): names,
-  ruleset, variables, that the Turnstile secret never becomes a variable, and the slug checks.
+  ruleset, variables, that the Turnstile secret never becomes a variable, the `preview` environment (custom branch
+  policies only, one policy, branch `main`, no tags), and the slug checks.
