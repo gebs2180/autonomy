@@ -47,6 +47,9 @@ node scripts/template-drift.mjs --json
   Workers code). Pages under `app/routes/` are left out on purpose: every app has its own.
 - **`jsonIgnoreKeys`:** keys left out when comparing a JSON file, so `package.json` is compared without the `name` and
   `description` that `new-app` rewrites, and a dependency bump still shows.
+- **`app/db/owned.server.ts`** is `shared` but never shows `same` in an app with its own tables: the app's entries in
+  `USER_OWNED_TABLES` (and their comments) are an expected difference. Anything else changed in that file, in the
+  scoping helpers, is real drift (main session, 2026-12-20).
 - **"In more than one app":** files changed or added in two or more apps, and whether the copies are identical. These
   are the best candidates to fold back into the template.
 - **Unclassified:** a template file matched by neither list is printed at the end, so a new template file can't
