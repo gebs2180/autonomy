@@ -49,7 +49,8 @@ link.
 | D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
 | D8 | Name the active niches (1 minute) | The next scout run; the niche lines in `CLAUDE.md`, `plan.md` and `niches.md` | [`niches.md`](niches.md) |
-| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: Stripe live mode with Managed Payments, the week of Jan 4. | A first paying customer in late January or February | [First-revenue plan](research/2027-01-first-revenue-plan.md) |
+| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with Stripe live mode and Managed Payments the week of Jan 4 (needs A1 first), the terms draft on Jan 10 and the Payment Link on Jan 17. | A first paying customer in late January or February | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
+| D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. Before the paywall or production, a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents

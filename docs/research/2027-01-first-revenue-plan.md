@@ -196,7 +196,9 @@ business type later, though the payout bank account and tax ID change with it.
   ([Ohio Adm.Code 5703-9-46](https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-46)). Tallybin is sold to
   businesses for business use, so a sale to an Ohio organizer is likely taxable. Consumer use isn't in that
   division.
-- **With Managed Payments, Stripe is the seller of record** and is "directly responsible for registering,
+- **With Managed Payments, Stripe (Sold through Link) is the merchant of record** (corrected 2026-12-20: Stripe's
+  [service terms](https://stripe.com/legal/managed-payments), section 2.1, say it "is not the seller of record"; the
+  user is the seller, which bears on the vendor's-license question below) and is "directly responsible for registering,
   collecting, filing, and remitting sales tax" ([how it works](https://docs.stripe.com/payments/managed-payments/how-it-works),
   [Payment Links](https://docs.stripe.com/payments/managed-payments/use-payment-links)). Stripe computes the
   state and county rate at checkout, so this plan doesn't state a rate.
