@@ -31,6 +31,9 @@ of the factory it is, and what comes before and after it.>
 1. `<file or folder>`: what it contains
 2. <...>
 
+**Expected values (code tasks):** <exact inputs and outputs the tests must check, one line each, for example
+"a $100.00 purchase marked 50% returned shows $50.00 owed". Pricing, totals, dates, permissions and limits need one.>
+
 **Done means:** <the PR(s) and what must pass: tests, CI, `terraform validate`, a check script. For research: the
 verdict and where it's written.>
 
@@ -53,6 +56,10 @@ verdict and where it's written.>
   contact anyone.
 - **Decisions:** a call that changes a plan, a rule, a test or what Zach sees goes in `docs/decisions.md`, with who
   made it and the date. Implementation choices go in the PR body, not there.
+- **Tests (code tasks):** check the brief's expected values (exact inputs and outputs) with tests, and don't
+  reinterpret them; ask the main session if one looks wrong. Write each new test first and watch it fail before the
+  code makes it pass. For a bug fix, write a test that reproduces the bug before fixing it. If an existing test seems
+  wrong, ask the main session before changing it; never weaken or delete a test to get green.
 - **Docs for Zach:** a doc you point him to must be merged to `main` or sent as a file.
 - **Browsing:** don't open PDFs or file links in a browser (it prompts Zach to download); use web fetch or cite the
   search result. Don't script around sites that block automated reading (Reddit).

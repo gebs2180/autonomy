@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Testing for agents** (main session, 2026-12-19, under Zach's delegation rule; Zach asked for items 1 and 2 as Fable
+  sessions). After reading an article on agent verification loops: build briefs now give exact expected values, and
+  sessions write tests first, reproduce a bug before fixing it, and never weaken a test to get green (session-brief
+  template). Two app-template sessions follow, each ported to Tallybin: browser end-to-end tests for the critical
+  journeys, required in CI; and property tests for money and permissions (Stripe webhook idempotence, ledger totals,
+  owner scoping) before live Stripe the week of Jan 4. A hook guarding the end-to-end tests waits for the Phase 2
+  builder agent. TLA+ skipped: nothing has concurrent workers on shared state.
+
 - **Gate 1 is an event, not a date** (Zach, 2026-12-19). It passes when three tests have been read, each against a pass
   mark set before its first send, at least one a critic *test* pick, and the critic's rank order agrees with the outcomes
   in at least two. Jan 15 becomes a progress check: the main session reports where each test stands, and nothing passes
