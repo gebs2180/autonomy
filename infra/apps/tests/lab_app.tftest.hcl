@@ -55,10 +55,10 @@ run "creates_one_app" {
     condition = (
       github_repository_ruleset.main.rules[0].deletion &&
       github_repository_ruleset.main.rules[0].non_fast_forward &&
-      toset([for c in github_repository_ruleset.main.rules[0].required_status_checks[0].required_check : c.context]) == toset(["typecheck", "lint", "test", "build"]) &&
+      toset([for c in github_repository_ruleset.main.rules[0].required_status_checks[0].required_check : c.context]) == toset(["typecheck", "lint", "test", "build", "e2e"]) &&
       alltrue([for c in github_repository_ruleset.main.rules[0].required_status_checks[0].required_check : c.integration_id == 15368])
     )
-    error_message = "The ruleset blocks deletion and force pushes and requires the four checks from GitHub Actions."
+    error_message = "The ruleset blocks deletion and force pushes and requires the five checks from GitHub Actions."
   }
 
   assert {

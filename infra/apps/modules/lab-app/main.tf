@@ -66,8 +66,8 @@ resource "github_repository" "app" {
   }
 }
 
-# The ruleset the app repositories use today (tallybin's "main", ruleset 29017837): no deletion, no force push, the
-# four CI checks, and changes only through a pull request with no review required (auto-merge does the merging).
+# The ruleset the app repositories use (tallybin's "main", ruleset 29017837): no deletion, no force push, the
+# five CI checks, and changes only through a pull request with no review required (auto-merge does the merging).
 # GitHub adds require_extra_approval_for_unattributed_changes = true itself; the provider has no setting for it.
 resource "github_repository_ruleset" "main" {
   repository  = github_repository.app.name

@@ -46,9 +46,9 @@ variable "template_repository" {
 }
 
 variable "required_checks" {
-  description = "CI jobs the ruleset on main requires, as GitHub Actions check names. The template's CI runs these four."
+  description = "CI jobs the ruleset on main requires, as GitHub Actions check names. The template's CI runs these five."
   type        = list(string)
-  default     = ["typecheck", "lint", "test", "build"]
+  default     = ["typecheck", "lint", "test", "build", "e2e"]
 
   validation {
     condition     = length(var.required_checks) > 0
