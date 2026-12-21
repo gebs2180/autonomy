@@ -26,7 +26,6 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| B3 | Dependabot alerts: turn them on in the four repos (`gh api --method PUT repos/gebs2180/<repo>/vulnerability-alerts`, one per repo). Auto-merge of minor and patch updates was approved 2026-12-20 and is being built | Knowing about vulnerable dependencies | [Weak points](reviews/2026-12-14-weak-points.md) 5 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
@@ -67,7 +66,6 @@ link.
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
 | G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: the teardown notice rule. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
-| G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"). `live-health` runs about every 5 hours in practice, not every 30 minutes as its cron asks. Free test: the scheduled runs at 07:45 and 14:01 UTC on 2026-12-19 failed; did their emails arrive? | Hearing about a down app | [Guards](guards.md) |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -75,8 +73,6 @@ The operations review's 12 dashboard checks and its runbook are steps inside G2�
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| H2 | Put the expiry dates in a calendar: the Cloudflare deploy token and the R2 state token both expire 2027-12-06; the O1 keys, if created, rotate 2027-03-10 (2 minutes) | No surprise expiry | Cleanup review, item 26; [`plan.md`](plan.md), "Gate 0" |
-| H3 | Turn off unused GitHub features in the four repos (wikis, projects, squash and rebase merges). Low, about 5 minutes, any sitting. B2 is done; on 2026-12-19 all four repos still had all four on. | Less to check | Cleanup review, item 20 |
 
 ## Delegated to the main session
 
@@ -104,6 +100,10 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| B3 | Dependabot alerts and minor/patch auto-merge | **Done** 2026-12-20: alerts on in all four repos; the auto-merge workflow is in autonomy#193, app-template#55, tallybin#30 and counterlot#30. |
+| G11 | GitHub failure emails for Actions | **Done** 2026-12-20: on, email and GitHub, failed workflows only. |
+| H2 | Token expiries in a calendar | **Done** 2026-12-20: Google Calendar events on 2027-03-10 (O1 keys) and 2027-12-06 (Cloudflare deploy token, R2 state token), each with reminders 14 days and 1 day ahead. |
+| H3 | Turn off unused GitHub features | **Done** 2026-12-20: wikis, projects, squash and rebase merges off in all four repos. |
 | D8 | Name the active niches | **Answered** 2026-12-20: organizers and pet sitters; Pokémon parked; expand quickly (`niches.md`). |
 | D4 | Proving autonomous building, or after income | **Answered** 2026-12-20: each app must bring in at least double its own cost (`plan.md`, "Aim"). The critic's floor waits for Gate 1 (D16). |
 | C6 | Name rival tools on the pet-sitter page | **Answered** 2026-12-20: name them, plain description, no logos. |
