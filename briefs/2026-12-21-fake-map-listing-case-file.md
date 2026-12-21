@@ -13,8 +13,8 @@ filed: 2026-12-21
 Someone searching Google Maps for a carpet cleaner can land on a listing with no real business behind it, set up to
 sell the call to whoever pays for leads. A real owner can report it, but single reports often fail. What works better is
 one documented case covering many connected listings, followed up for weeks, because Google's form gives no updates and
-removed listings come back. The cost is new customers who never call, plus hours of unpaid detective work. No source
-puts a dollar figure on it for a carpet cleaner.
+some removed listings come back. The cost is new customers who never call, plus the owner's time spent collecting and
+reporting the fakes. No source puts a dollar figure on it for a carpet cleaner.
 
 ## Evidence
 
@@ -24,13 +24,12 @@ All pages were read on 2026-12-21. Reddit wasn't read (see `docs/scout-brief.md`
 |---|---|---|
 | [Consumers' Checkbook investigation](https://www.checkbook.org/national/google-maps-scams-fake-businesses-investigation/) | 2026-12-15 | **The problem exists.** It flagged 2,549 likely fake service listings in "just a few days". It names other trades and doesn't say whether carpet cleaners were among them, but it shows a fake carpet cleaner at a Virginia restaurant's address and says buyers pay "less than $20 per lead for carpet-cleaning work". |
 | [Carpet cleaners' forum: Google categories](https://thecleaningstandard.com/forum/threads/google-business-categories-common-mistakes-we-see.283568/) | 2016-08-02 | **A cleaner asks for a fix.** On rivals using mailbox stores as addresses in wealthy areas: "I wish there was a way to report them." |
-| [Same forum: a lost Google listing](https://thecleaningstandard.com/forum/threads/google-places-page-gone.265029/) | 2013-01-27 | A cleaner says several rivals nearby break Google's address rule, and that writing to Google brings only a standard reply. |
 | [Same forum: bogus local websites](https://thecleaningstandard.com/forum/threads/can-someone-give-some-details-about-these-bogus-fake-local-business-websites.304158/) | 2024-11-19 | A Georgia cleaner whose profile shows 22 years in the trade finds fake local cleaning companies online, one with "a bogus phone number". These are websites, not map listings. |
-| [Local Search Forum: ranking scam](https://localsearchforum.com/threads/what-kind-of-ranking-scam-is-this.62894/) | 2025-11-12 | Someone researching Sacramento carpet cleaners found over ten businesses "all with the same copy + paste websites". A reply calls it lead-generation spam. |
-| [Local Search Forum: a web of fake listings](https://localsearchforum.com/threads/a-web-of-1-000-fake-gmbs-destroying-legit-businesses.59470/) | 2022-10-05 | A poster describes a network of over 1,000 fake listings, some using carpet-cleaning names such as "Pro Carpet Cleaning". They reported them with case numbers and Google closed 44. By March 2023 a post says it "is getting worse". No country is stated. |
-| [KSHB 41, Kansas City](https://www.kshb.com/news/local-news/kansas/douglas-county/fake-google-listings-target-kansas-homeowners-seeking-chimney-services) | date not shown | Another trade, same harm. A chimney company owner: "We don't get nearly as many new customers". |
-| [Google's complaint form](https://support.google.com/business/contact/business_redressal_form) | date not shown | **Why a case file.** Google asks for 10 to 100 listings at a time, with a spreadsheet of links and a reason for each, and says "you will not be updated on its status." |
-| [Sterling Sky's guide](https://www.sterlingsky.ca/ultimate-guide-fighting-spam-google-maps/) | 2026-10-22 | An agency that does this work: "organization is one of the most important parts of effective spam fighting". It says Google takes about two weeks and that spam keeps coming back. |
+| [Local Search Forum: ranking scam](https://localsearchforum.com/threads/what-kind-of-ranking-scam-is-this.62894/) | 2025-11-12 | Someone researching Sacramento carpet cleaners found "10+ businesses all ranking highly", "all with the same copy + paste websites". A reply calls it lead-generation spam. |
+| [Local Search Forum: a web of fake listings](https://localsearchforum.com/threads/a-web-of-1-000-fake-gmbs-destroying-legit-businesses.59470/) | 2022-10-05 | A poster describes a network that the thread's title puts at over 1,000 fake listings, with names such as "Pro Carpet Cleaning". With another member's help, Google had closed 44 of them. A post in March 2023 says it "is getting worse". No country is stated. |
+| [KSHB 41, Kansas City](https://www.kshb.com/news/local-news/kansas/douglas-county/fake-google-listings-target-kansas-homeowners-seeking-chimney-services) | date not shown | Another trade, same harm. A chimney company owner: "We don't get nearly as many new customers". A photo caption is dated 2026-02-23. |
+| [Google's complaint form](https://support.google.com/business/contact/business_redressal_form) | date not shown | **Why a case file.** Google recommends "submitting 10-100 at a time", takes a spreadsheet of links with one box for the explanation, and says "you will not be updated on its status." |
+| [Sterling Sky's guide](https://www.sterlingsky.ca/ultimate-guide-fighting-spam-google-maps/) | 2026-10-22 | An agency that does this work: "organization is one of the most important parts of effective spam fighting". It puts the form's turnaround at about two weeks and says that spam keeps coming back. |
 | [Local Business Protection pricing](https://localbusinessprotection.com/pricing) | date not shown | **Someone pays (a vendor's marketing page).** It finds, reports and rechecks fake listings for "$59 per month per location". It gives no customer count and doesn't name carpet cleaning. |
 
 **Why one case beats many reports.** Checkbook tells of an appliance-repair owner in Virginia who reported 154 nearby
@@ -39,10 +38,11 @@ product expert says "a well-documented case of 20 or more connected listings" us
 weeks". Checkbook also found that some listings "were removed but came back".
 
 **How often does it come up?** No count exists for carpet cleaning. The trades Checkbook names for its 2,549 are chimney
-sweeps, appliance repair, heating and air, pest control and dumpster rental. In the carpet cleaners' forum I found five
-threads from 2013 to 2024 where cleaners raise rule-breaking rivals, fake sites or bogus phone numbers, and only one
-asks for a way to report them. Two current threads point the other way, because in what I could read neither mentions
-fake listings:
+sweeps, appliance repair, HVAC, pest control and dumpster rental. Of the threads I read in the carpet cleaners' forum,
+only the one from 2016 raises rivals' mailbox-store addresses. The 2024 one is about websites, and in
+[one from 2013](https://thecleaningstandard.com/forum/threads/google-places-page-gone.265029/) a cleaner says several
+rivals nearby break a Google listing rule without naming it. Two current threads point the other way, because in what I
+could read neither mentions fake listings:
 [one on how Google is working out](https://thecleaningstandard.com/forum/threads/hows-google-working-out-for-you.304880/)
 (35 posts since 2025-10-08, about ten of them seen only in summary) and
 [one by an owner whose phone barely rings](https://thecleaningstandard.com/forum/threads/im-looking-for-honest-advice-from-other-carpet-cleaning-business-owners-because-im-reaching-a-breaking-point.305377/)
@@ -56,10 +56,10 @@ feel it strongly today.
 - **What they pay for it now:** $59 a month for a done-for-you service
   ([Local Business Protection](https://localbusinessprotection.com/pricing)), or an agency plan from $499 a month that
   lists it as a feature ([Whitespark](https://whitespark.ca/google-my-business-management-service/)). Free: Google's
-  form and Sterling Sky's spreadsheet. No carpet cleaner was found paying for this. One said in January 2026 that
-  Google's own ads had risen to "$35 to $40/phone call"
+  form and Sterling Sky's spreadsheet. No carpet cleaner was found paying for this. A member of the cleaners' forum said
+  in January 2026 that Google's own ads had risen to "$35 to $40/phone call"
   ([forum thread](https://thecleaningstandard.com/forum/threads/hows-google-working-out-for-you.304880/)),
-  which shows what a call is worth to them.
+  which shows what one paid call from Google costs them.
 - **Price guess:** subscription, $15 a month, a quarter of the done-for-you price. Nothing shows an owner paying for a
   do-it-yourself version, so it is a guess.
 
@@ -87,11 +87,11 @@ The yearly figures assume nobody cancels. Many would, once their local fakes are
 
 | Option | What it does | Where it falls short for this buyer |
 |---|---|---|
-| [Local Business Protection](https://localbusinessprotection.com/) | Finds, reports and rechecks fakes for the owner. $59 a month per location, since 2021. | **The strongest rival: it does the whole job.** An app has to win on price and on using what the owner already knows about local fakes. |
+| [Local Business Protection](https://localbusinessprotection.com/) | Finds, reports and rechecks fakes for the owner. $59 a month per location. It [started in 2021](https://localbusinessprotection.com/about). | **The strongest rival: it does the whole job.** An app has to win on price and on using what the owner already knows about local fakes. |
 | [Sterling Sky's guide and sheet](https://www.sterlingsky.ca/ultimate-guide-fighting-spam-google-maps/) | Free instructions and a free Google Sheet for logging reports. | The owner still has to group the listings, write the case and remember to recheck. |
-| [Google's complaint form](https://support.google.com/business/contact/business_redressal_form) | Free. Takes up to 100 listings per report. | No status, and no promise that anything will be done. |
-| [Local Viking](https://blog.localviking.com/identifying-and-eradicating-maps-spam/) | A rank tracker for agencies, with a report button on each listing. | Built for people who manage many listings. The page shows no case file or follow-up. |
-| Agencies such as [Whitespark](https://whitespark.ca/google-my-business-management-service/) | Spam fighting inside a larger plan, from $499 a month. | Priced far above what a one-van business would pay for this job. |
+| [Google's complaint form](https://support.google.com/business/contact/business_redressal_form) | Free. Suggests 10 to 100 listings per report. | No status, and no promise that anything will be done. |
+| [Local Viking](https://blog.localviking.com/identifying-and-eradicating-maps-spam/) | A local rank tracker with a report button on each listing. | The page, from 2019, shows no case file and no follow-up of reports. |
+| Agencies such as [Whitespark](https://whitespark.ca/google-my-business-management-service/) | Spam fighting inside a larger plan, from $499 a month. | Probably priced far above what a one-van business would pay for this job. |
 
 **Who already builds here**
 
@@ -102,10 +102,11 @@ The yearly figures assume nobody cancels. Many would, once their local fakes are
 
 **New entrants**
 
-- **Count:** 1 in the last 24 months, pinspector (first published 2026-09-28). One isn't enough to say the gap is
-  filling.
+- **Count:** 1 in the last 24 months, pinspector
+  ([first commit 2026-09-28](https://github.com/goldenoakmarketing/pinspector/commits)). One isn't enough to say the
+  gap is filling.
 - **Who built them:** a marketing agency. It is an early test version with no stars, and it needs Python installed. It
-  exports a report on connected listings but doesn't write or track complaints to Google.
+  exports a report on connected listings, and its page says nothing about complaints to Google.
 - **Searched:**
   - GitHub, projects created since 2024-12-20: "google maps spam" (3, one relevant), "fake google business listing",
     "google business profile redressal", "gmb spam report" and "map pack spam local seo" (0 each).
