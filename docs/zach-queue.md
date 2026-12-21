@@ -26,7 +26,6 @@ What has a date, soonest first. Everything else below can wait.
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Deploy the reply Worker's false-opt-out fix, if it isn't live yet | 5 min | A6 |
 | **Mon Jan 4** | Pet sitters: create the repo, deploy the page, approve the envelope | 60 min | C4 |
-| **Mon Jan 4** | Approve how Gate 1 compares rankings | 5 min | D18 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
 | **Tue Jan 5**, at the latest Sun Jan 17 | USPTO search on "Tallybin", and sign off the name | 5 min | C9 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
@@ -68,7 +67,6 @@ What has a date, soonest first. Everything else below can wait.
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. The paid year starts when the paywall ships (Zach, 2026-12-21), so before that day a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
-| D18 | Approve how Gate 1 compares the critic's ranking with the results, before the first send on Jan 5 | A gate nobody can bend after the results are in | [Draft in `plan.md`](plan.md#gate-1-how-the-ranking-is-compared-draft) |
 | D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents
@@ -129,6 +127,7 @@ Kept for a month so nobody asks again, then removed.
 | C20 | Tallybin: approve its send envelope and window, and what "free for the first ten" means | **Answered** 2026-12-21 (Zach): [envelope](tests/2026-12-organizer-ledger-envelope.md) approved with Tallybin from Jan 5 beside the pet-sitter test (pet sitters' first notes Jan 5 to Feb 24, Tallybin's Jan 5 to Feb 25, the cleaners' Feb 25 to Mar 25); the eleventh and later organizers are told the ten free places are taken and go on the waitlist, invited as places open; all of N1 confirmed; no follow-up 2 after an account is created (`decisions.md`, "Tallybin's envelope and the three send windows"). |
 | C16 | Cleaners' condition record: demand B1, a disclosed price click on the page | **Answered** 2026-12-21: yes (Zach). The page counts "Choose plan" and says nothing is for sale and nothing was charged; the `app-template` mechanism is a separate build session ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#price-click-demand-b1)). |
 | D17 | Pick the next niches | **Answered** 2026-12-20: the top three, carpet and upholstery cleaners, independent florists and residential window cleaners (`niches.md`). |
+| D18 | Approve how Gate 1 compares the critic's ranking with the results | **Approved** 2026-12-21, as drafted ([`plan.md`](plan.md#gate-1-how-the-ranking-is-compared)). |
 | G4 | Check the Resend plan and usage | **Done** 2026-12-20: free plan; 15 of 3,000 a month and 1 of 100 a day used; 2 of 3 domains. Enough for invite-only use (`decisions.md`). |
 | G8 | When to move to Workers Paid | **Answered** 2026-12-20: stay on the free plan until the lab has income and is confident each app will earn (`decisions.md`). |
 | D7 | Define "the legal gate" | **Answered** 2026-12-20: no other company's marks or art, a USPTO search on the name before launch, Zach's sign-off (`AGENTS.md`). |
