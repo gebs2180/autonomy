@@ -4,11 +4,12 @@
 (`docs/decisions.md`, outreach autonomy plan). D2 (Zach, 2026-12-15) changed how it is sent: a Google Workspace
 mailbox, the outreach review's notes, two follow-ups, an `{opener}` per sitter, 100 to 120 contacts with two counts,
 warm channels first and stop rules per channel. This plan and the [envelope](2026-12-petsitter-waitlist-envelope.md)
-are updated to match. The prediction, pass mark, name and list are still Zach's to set ([queue](../zach-queue.md)
-C3–C6).
+are updated to match. The prediction and pass mark were set 2026-12-15, the list was approved 2026-12-20 (C5)
+and rival names are allowed (C6); the name is still Zach's ([queue](../zach-queue.md) C4).
 
-**Depends on D1, still open** ([queue](../zach-queue.md) D1): whether sitters get a landing page or a working first
-version before outreach. Where this plan differs by D1, it says so and keeps both; it doesn't choose.
+**D1 for this test is not recorded.** The general rule was decided 2026-12-18 (`decisions.md`): a working first version
+when the app passes the four-part rule and the build delays no send, otherwise an accurate preview. No decision names
+which one sitters get ([queue](../zach-queue.md) C4: "the page or app"). Where this plan differs, it keeps both.
 
 Draft for Zach, 2026-12-09. This plan, the
 [brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), the
@@ -140,7 +141,7 @@ described in the [free tools README](../outreach/free-tools/README.md).
 | 3 | ~~**Warm intros**~~ | — | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
 | 4 | **The list**: cold email and contact forms | Jan 5 to Jan 21, first notes | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
 
-Links carry the channel: `direct-note` for the list, `host`, `group` and `intro` for the others. The per-channel
+Links carry the channel: `direct-note` for the list, `host` and `group` for the others. The per-channel
 tracked-link format is being built in another session (`autoshed.app/go/<channel>/<campaign>` proposed); until it is
 merged, the page's `utm_source` does this job. The outreach review advises no tracking redirects in cold mail, so which
 form the list's notes use is settled through the main session before the envelope is approved.
@@ -167,8 +168,8 @@ form the list's notes use is settled through the main session before the envelop
    - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page (D2).
 6. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the added cities'
    rows to reach 100 to 120, with an opener for each.
-7. **The mailbox** ([queue](../zach-queue.md) A4) is set up and the seed test passed, per the
-   [setup checklist](outreach-o1-setup-checklist.md), and the postal address (A1) is in the footer.
+7. **The mailbox** is set up (queue A4 done 2026-12-15); the seed test and the footer's postal address wait on A1
+   ([setup checklist](outreach-o1-setup-checklist.md)).
 8. **The envelope** is approved.
 
 ## Landing-page copy
@@ -340,16 +341,16 @@ Store and Google Play by name.
 Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the order they block the launch:
 
 1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
-2. **D1:** a page or a working first version before outreach.
+2. **D1:** a page or a working first version before outreach, by the 2026-12-18 rule; not yet recorded for this test.
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
-4. **Name:** one of the ideas above or his own, after a USPTO search.
+4. **Name** (queue C4): one of the ideas above or his own, after a USPTO search.
 5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Jan 21 for first notes.
-6. **The list and openers:** strike or add rows, approve the added cities' rows and each opener.
+6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
 7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
 8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
 9. **The warm channels' first notes** (the podcast guest form, the group admin): approve the drafts and send them from
    his own accounts.
-10. **Caps and window** in the envelope.
+10. ~~**Caps and window** in the envelope.~~ Set 2026-12-15.
 
 ## Entry for `docs/metrics.md`
 
@@ -367,11 +368,11 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Decide whether this is the third test.~~ Done 2026-12-10. | |
-| 2 | Decide D1. Set the prediction and pass mark. Pick a name and run the USPTO search. | 30 min |
+| 2 | ~~Set the prediction and pass mark~~ (done 2026-12-15). Decide D1 for this test. Pick a name and run the USPTO search. | 20 min |
 | 3 | A build session makes the page (or first version) from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
-| 4 | Set up the mailbox and the postal address ([checklist](outreach-o1-setup-checklist.md)). | about 2.5 hours, once |
-| 5 | Approve the list, the openers and the envelope. | 45 min |
-| 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts; ask for intros. | 30 min |
+| 4 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
+| 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |
+| 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
 | 7 | Send first notes Tuesday to Thursday mornings, Jan 5 to 21; follow-ups as they fall due. | about 20 min a sending day |
 | 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
 | 9 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |

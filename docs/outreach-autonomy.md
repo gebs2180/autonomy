@@ -1,7 +1,8 @@
 # Outreach autonomy plan
 
-**Status: approved (Zach, 2026-12-10), without paid ads.** O1 setup is being built; nothing is live yet. Written
-2026-12-10 by the main session, at Zach's request ("continue moving more
+**Status: approved (Zach, 2026-12-10), without paid ads.** O1 setup is done except the postal
+address (Form 1583, queue A1): the Workspace mailbox, the reply Worker and the DNS are live (2026-12-15), and no note
+has been sent. Written 2026-12-10 by the main session, at Zach's request ("continue moving more
 towards full autonomy, especially with outreach"). Nothing here is set up until Zach approves it; the decisions are at
 the end.
 

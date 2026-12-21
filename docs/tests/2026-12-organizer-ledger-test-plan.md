@@ -11,8 +11,9 @@ text before anything goes ([queue](../zach-queue.md) A2); the pre-send check of 
 [2026-12-tallybin-validation.md](2026-12-tallybin-validation.md). Zach approves the list, the openers and the note
 text before anything goes out.
 
-**Depends on D1, still open** ([queue](../zach-queue.md) D1, A2): whether Tallybin gets a working first version
-before outreach. The notes below come in both versions; D1 picks one. Nothing else here changes with D1.
+**D1 answered 2026-12-18** (`decisions.md`): Tallybin gets a working first version before outreach, so the "first
+version" notes below are the ones that apply and the "page" notes no longer do. The six drafts wait for A1
+([queue](../zach-queue.md) A2).
 
 Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
 Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
@@ -150,7 +151,7 @@ the [free tools README](../outreach/free-tools/README.md).
 | 4 | ~~**Warm intros**~~ | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
 | 5 | **The list**: cold email and contact forms | The notes below, from the Workspace mailbox | The [envelope template's](envelope-template.md#stop-rules) stop rules: per contact, per test, the cold-email checkpoint and forms |
 
-Links carry the channel: `direct-note` for the list, `host`, `intro` and so on for the others, through the page's
+Links carry the channel: `direct-note` for the list, `host` and so on for the others, through the page's
 `utm_source` today. The per-channel tracked-link format is being built in another session
 (`autoshed.app/go/<channel>/<campaign>` proposed); the outreach review advises no tracking redirects in cold mail, so
 which form the list's notes use is settled through the main session first.
@@ -163,11 +164,11 @@ which form the list's notes use is settled through the main session first.
    ledger does, planned price, "not built yet", an early-list form (business email, optional business name and
    city, and the one question) and a privacy note. It collects nothing else. Live since 2026-12-09; the setup
    checklist is [archived](../archive/2026-12-tallybin-setup-checklist.md). Add the "who's behind this" line (D2).
-4. **D1:** page or first version, which picks the notes.
+4. ~~**D1:** page or first version.~~ First version (Zach, 2026-12-18); it picks the notes.
 5. **The page matches the notes.** Read them together before sending.
 6. **The list and openers** are approved by Zach; the size is set (above).
-7. **The mailbox** ([queue](../zach-queue.md) A4) is set up and its seed test passed
-   ([setup checklist](outreach-o1-setup-checklist.md)), and the postal address (A1) is in the footer.
+7. **The mailbox** is set up (queue A4 done 2026-12-15); its seed test waits on the postal address, which A1 keeps open
+   ([setup checklist](outreach-o1-setup-checklist.md)). The address goes in the footer once A1 is approved.
 8. **An envelope** for this test, from the [template](envelope-template.md), is approved, with its stop rules.
 
 ## How organizers are reached
@@ -370,7 +371,7 @@ chosen name in Classes 9 and 42, and the App Store and Google Play by name.
 
 ## Checklist for Zach, in order
 
-What is still open is in [Zach's queue](../zach-queue.md): D1, A1, A2, A4.
+What is still open is in [Zach's queue](../zach-queue.md): A1, A2.
 
 Times are estimates.
 
@@ -379,10 +380,10 @@ Times are estimates.
 | 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
 | 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. A USPTO search on "Tallybin" (Classes 9 and 42) is still worth five minutes. | 5 min |
 | 3 | ~~Phase 2: landing page and an outreach list.~~ Done: page live since 2026-12-09, list in this folder. | |
-| 4 | Decide D1, and whether the list grows to 100 to 120. | with D1 |
-| 5 | Set up the mailbox and the postal address ([checklist](outreach-o1-setup-checklist.md)). | about 2.5 hours, once |
-| 6 | Approve the list, the openers and the envelope; the six Gmail drafts are redrafted from the new notes. | 45 min |
-| 7 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, intros, from his own accounts. | 45 min |
+| 4 | ~~Decide D1, and whether the list grows to 100 to 120.~~ Done: first version (2026-12-18); list of 117 rows (2026-12-15, 2026-12-20). | |
+| 5 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
+| 6 | ~~Approve the list and openers~~ (done 2026-12-20, queue C11). Approve the envelope; the six Gmail drafts are redrafted from the new notes. | 15 min |
+| 7 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
 | 8 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
 | 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about three weeks |
 | 10 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
