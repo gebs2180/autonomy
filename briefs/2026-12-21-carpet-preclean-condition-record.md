@@ -6,7 +6,7 @@ status: new            # new → shortlisted → testing → passed | dropped
 filed: 2026-12-21
 ---
 
-# Owner-run carpet and upholstery cleaners get blamed for spots and damage that were there before they cleaned, and have no signed record of the home's condition on arrival
+# Owner-run carpet cleaners get blamed for damage that was there before, with no signed record of the home on arrival
 
 ## Problem
 
