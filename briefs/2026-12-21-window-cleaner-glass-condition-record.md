@@ -45,8 +45,9 @@ Which is which:
 years, three of them since 2021; the forum's own search page refused automated reading, so the threads were found by
 web search and there may be more. One owner in the 2017 replies reports one scratch complaint in four years, so for a
 single business this is rare and expensive, not weekly. Operators also disagree: one writes "I don't need to point out
-every single scratch on every single window", and another asks how long such an inspection takes. Every operator voice
-is from one forum, run by a supply store, with 34,157 accounts but 33 active in the last 30 days
+every single scratch on every single window", and another asks how long such an inspection takes (both 2021-11-26,
+<https://community.windowcleaner.com/t/won-t-believe-we-didn-t-scratch-her-window/53495>). Every operator voice is
+from one forum, run by a supply store, with 34,157 accounts but 33 active in the last 30 days
 (<https://community.windowcleaner.com/about.json>). Facebook groups weren't reachable. A homeowner-side thread on
 MoneySavingExpert and complaint pages on BBB were found, not read (both refused, 403).
 
