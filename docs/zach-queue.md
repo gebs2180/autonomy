@@ -35,7 +35,6 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
-| C12 | Warm-channel drafts (`autoshed-private/2026-12-16-warm-channel-drafts.md`): which mailbox sends them (Workspace suggested); attach the free tools now or later; the pet-sitter page name and campaign; group post timing; pitch the sitter podcast for an episode outright or not | Warm channels from Dec 29 | [Free tools](outreach/free-tools/README.md) |
 | C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
@@ -107,6 +106,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| C12 | Warm-channel drafts: mailbox, attachments, page name, group-post timing, podcast pitch | **Answered** 2026-12-20, as recommended (`decisions.md`). Zach sends by hand: friend texts Dec 27 to Jan 2, sitter podcast and group admin Dec 29 to 30, organizer host Jan 4. |
 | C11 | Organizers: approve the list and openers | **Done** 2026-12-20: Zach approved the list (117 rows) and openers as drafted, including rows 11 and 33, the paused row and the four full-name businesses (kept in `autoshed-private` only). |
 | C5 | Pet sitters: approve the list and openers | **Done** 2026-12-20: Zach approved, widest net. The 23 rows outside Ohio, the Ohio cities beyond the big four and the four "not taking clients" rows are in; the eight likely-dead rows go only if their address passes the pre-send check (main session's call, `decisions.md`). |
 | D6 | Repos public or private; where outreach lists live | **Done** 2026-12-20: repos stay public; lists and private reports live in the private `autoshed-private` repo, and the three public lists are stubs. |

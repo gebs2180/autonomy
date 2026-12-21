@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Warm-channel sends, and the January beliefs** (Zach, 2026-12-20; queue C12). The warm-channel drafts in
+  `autoshed-private` go as recommended: the two podcast emails from the Workspace mailbox; the free spreadsheets
+  attached; no tracked link on pet-sitter drafts until the page is named (C4); the group post the week of Jan 4,
+  only with the admin's yes; the guest pitch stays a closing offer. Zach also approved both test plans' beliefs and
+  pre-mortems (#186) as written; they are now frozen.
+
 - **January lists approved; widest net for pet sitters** (Zach, 2026-12-20; queue C11 and C5). The organizer list and
   openers as drafted. The pet-sitter list with every optional row in: outside Ohio, Ohio cities beyond the big four,
   and sitters "not taking clients". The main session's call on top (Zach can overturn): the eight likely-dead rows
