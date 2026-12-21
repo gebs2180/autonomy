@@ -5,7 +5,8 @@
 mailbox, the outreach review's notes, two follow-ups, an `{opener}` per sitter, 100 to 120 contacts with two counts,
 warm channels first and stop rules per channel. This plan and the [envelope](2026-12-petsitter-waitlist-envelope.md)
 are updated to match. The prediction and pass mark were set 2026-12-15, the list was approved 2026-12-20 (C5)
-and rival names are allowed (C6); the name is still Zach's ([queue](../zach-queue.md) C4).
+and rival names are allowed (C6); the name is **Sitslot** (Zach, 2026-12-21; USPTO
+search still to do before launch, [queue](../zach-queue.md) C4).
 
 **D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, the
 waitlist page, not a working app. This is a waitlist test by design, and building the app is held for a pass. The
@@ -162,8 +163,8 @@ form the list's notes use is settled through the main session before the envelop
 
 1. ~~**D1:** page or working first version.~~ The preview page (2026-12-20); the envelope uses the page notes.
 2. ~~**Prediction and pass mark.**~~ Set by Zach, 2026-12-15 (above).
-3. **Name:** chosen by Zach from the name ideas below or his own, after a USPTO search.
-4. **The page (or the demo) exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy
+3. **Name:** Sitslot, chosen by Zach, 2026-12-21. His USPTO search comes before the page goes live.
+4. **The page (or the demo) exists** at `sitslot.autoshed.app`, built from `gebs2180/app-template`, with the copy
    below. Zach creates the repo and deploys, as for Tallybin.
 5. **The page matches the notes and the mockup.** Read them together before sending.
    - **Page check passed:** the headline and blind test in [page-check.md](page-check.md).
@@ -176,11 +177,11 @@ form the list's notes use is settled through the main session before the envelop
 
 ## Landing-page copy
 
-For the "page" option of D1. Draft for the page, in the order it appears. `[Name]` stands for the chosen app name.
+For the "page" option of D1. Draft for the page, in the order it appears. The name is Sitslot (Zach, 2026-12-21).
 
 **Headline:** Your holiday waitlist: regulars first, cancellations offered in order, automatically.
 
-**Subheading:** When you're full for Christmas, every cancellation turns into texts and callbacks. [Name] keeps one
+**Subheading:** When you're full for Christmas, every cancellation turns into texts and callbacks. Sitslot keeps one
 list for each holiday and offers a freed slot to the right client, in your order, while you work.
 
 **Badge:** Not built yet. Join the early list to shape it.
@@ -194,7 +195,7 @@ list for each holiday and offers a freed slot to the right client, in your order
 3. **A cancellation offers itself.** When a slot frees, the next client gets an email offer. If they don't answer in
    time, it goes to the next one.
 
-**Works beside your booking tool:** keep using Time To Pet, Precise Petcare or whatever you use now. [Name] holds the
+**Works beside your booking tool:** keep using Time To Pet, Precise Petcare or whatever you use now. Sitslot holds the
 holiday list; you enter the confirmed booking in your own tool as you do today. (Plain about the double entry, on
 purpose: the answers tell us whether that's a deal-breaker.)
 
@@ -214,7 +215,7 @@ purpose: the answers tell us whether that's a deal-breaker.)
 **Who's behind this** (D2): one line under the form naming Zach as the developer in Columbus who runs it, linking the
 `autoshed.app` page.
 
-**Privacy:** We store your business email and the answers you give here, to tell you when [Name] is ready and to
+**Privacy:** We store your business email and the answers you give here, to tell you when Sitslot is ready and to
 learn how sitters handle holiday bookings. Nothing else, no tracking pixels, and we never share it. Ask us to delete
 it any time at [privacy email].
 
@@ -291,7 +292,7 @@ turns a question into a brochure). Put the sender's own name, email and phone in
 has a subject field, use the note's subject. On a client intake form (Time To Pet, MoeGo, "Book Now"), use it only if
 it has a free-text message field; answer only the fields that fit, and never invent pet or client details.
 
-- When someone replies, send the page as `https://<name>.autoshed.app/?utm_source=direct-note` (or the tracked link,
+- When someone replies, send the page as `https://sitslot.autoshed.app/?utm_source=direct-note` (or the tracked link,
   once adopted), so the sign-up is counted as coming from the list.
 
 ## Log (one row per sitter)
@@ -320,9 +321,9 @@ new outlets for the pain, add them to the niche file as new evidence.
 
 ## Name ideas
 
-Not decided: Zach picks. Checked 2026-12-09 by web search (app names and stores in the results) and RDAP for
+**Zach picked Sitslot, 2026-12-21.** Checked 2026-12-09 by web search (app names and stores in the results) and RDAP for
 domains. USPTO's own search wasn't queried. "No hit" means the searches surfaced nothing, not that the name is clear.
-The app would live at `<name>.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a
+The app would live at `sitslot.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a
 confusion risk.
 
 | Name | Idea | What the check found | Flag |
@@ -345,7 +346,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
 2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
-4. **Name** (queue C4): one of the ideas above or his own, after a USPTO search.
+4. ~~**Name**~~ Sitslot (Zach, 2026-12-21). The USPTO search is still his, before launch (queue C4).
 5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Feb 24 for first notes, beside Tallybin (Zach, 2026-12-21; C20).
 6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
 7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).

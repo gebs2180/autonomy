@@ -21,10 +21,10 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Dec 27** | Pet sitters: a working name | 15 min | C4 |
+| **Before Dec 27** | Pet sitters: create the `sitslot` repo, so the page can be built | 5 min | C4 |
 | **Before any real critic run** | Critic on Opus 5.6: apply the Terraform, then dispatch `cal3` | 10 min | E6 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
-| **Mon Jan 4** | Pet sitters: create the repo, deploy the page, approve the envelope | 60 min | C4 |
+| **Mon Jan 4** | Pet sitters: search USPTO for "Sitslot", deploy the page, approve the envelope | 60 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
 | **Tue Jan 5**, at the latest Sun Jan 17 | USPTO search on "Tallybin", and sign off the name | 5 min | C9 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
@@ -51,7 +51,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C4 | Pet sitters, for the Jan 5 start: **a working name by Sun Dec 27** (the legal gate lets the USPTO search follow, before launch); a build session then makes the page; **by Mon Jan 4** create the repo, deploy and approve the envelope. About 75 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
+| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). **Next, before Dec 27:** create the `sitslot` repo; a build session then makes the page. **By Mon Jan 4:** search USPTO for "Sitslot" (Classes 9 and 42, before the page goes live), deploy and approve the envelope. About 75 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
 | C9 | Tallybin: the USPTO trademark search (Classes 9 and 42) and sign-off on the name. Reopened 2026-12-21: the $99 link counts as a launch, so the legal gate applies. By Jan 5 if possible, at the latest before the Jan 17 payment link. Send back the result to record in the test plan. | The payment link | [Test plan, Name ideas](tests/2026-12-organizer-ledger-test-plan.md#name-ideas) |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
