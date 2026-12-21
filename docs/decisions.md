@@ -2,6 +2,28 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Four rule changes from the 2026-12-21 state review** (Zach, 2026-12-21, "Yes, all four"). From the
+  [review](reviews/2026-12-21-state-review.md), P2, P3, M2 and M3; all set before the first send.
+  1. **Tallybin's result is read on the first 30 contacts**, about Wed 2027-02-10, not after the whole list (about
+     Mar 23). The prediction and pass mark don't change: they were always about the first 30. The rest of the list
+     keeps going and is reported separately ([test plan](tests/2026-12-organizer-ledger-test-plan.md#when-to-read-the-result)).
+  2. **When a free place opens.** One of Tallybin's ten free places reopens when an organizer buys, or has been
+     inactive for 30 days. An inactive organizer keeps the account and the data. Six founding members at $99 a year is
+     the number that brings in double Tallybin's cost.
+  3. **The paid year starts when the paywall ships**, and access stays free until then. This replaces the free-access
+     end date of 2027-03-31 in the 2026-12-19 entry, call 4: buyers would have paid for a year starting on a date when
+     buyers and non-buyers might still get the same app.
+  4. **How Gate 1 compares rankings is written down before Jan 5.** He agreed to fix it now; the wording is
+     [a draft in the plan](plan.md#gate-1-how-the-ranking-is-compared-draft) and waits for his yes (queue D17).
+- **After the 2026-12-21 state review** (main session, 2026-12-21; Zach can overturn).
+  - **The terms read moves from Jan 10 to the Sun Jan 3 sitting**, so the first users, invited from about Jan 8, don't
+    join on terms that change within days (M4). The payment-field check stays with the test-mode dry run, since Stripe
+    isn't set up by Jan 3.
+  - **`/state-review` stays on Fable.** One run each, on different days with different access, doesn't settle it
+    against Opus 5.6. Both run before Gate 1, on the same commit and computer.
+  - **The reply Worker's false-opt-out fix (#215) is due live before the Jan 5 sends**, not Jan 26 as the main session
+    first said (queue A6).
+
 - **The critic is tested on Opus 5.6** (Zach, 2026-12-21). The critic moves from `claude-opus-5-5` to
   `claude-opus-5-6`, released the same day at the same price. The prompt and effort `high` stay as they are, so the
   model is the only change. The scout agent in Terraform stays on Opus 5.5, and scout runs stay on Fable.

@@ -23,7 +23,7 @@ an answer too.
   ([test plan](../tests/2026-12-organizer-ledger-test-plan.md#first-version-prediction-and-pass-mark-set-by-zach-2026-12-18)).
   The prediction for the first 30 contacts: about 6 replies, 3 accounts, 2 users with a real entry.
 - Sends can't start before **Tuesday 2027-01-05** (Form 1583 pending, mailbox warming up; [queue](../zach-queue.md)
-  A1, A2). Gate 1 is **Friday 2027-01-15** ([`plan.md`](../plan.md)).
+  A1, A2). Gate 1 is an event, about Apr 20 at the earliest ([`plan.md`](../plan.md)).
 - Already decided: **Stripe Managed Payments** for every digital app that takes real payments, with tax code
   `txcd_10103001` for software bought by a business (Zach, 2026-12-05). Agent runs move from the Max plan back to the
   API at **$200 of real revenue in one calendar month** (Zach, 2026-12-18).
@@ -49,6 +49,9 @@ an answer too.
 | **C. Per account, on day 14, to users who entered a real purchase** (recommended) | The ask comes at the moment each user has shown use, on the same 14-day clock as the pass mark, so it adds no new waiting. It doesn't touch the test: the pass mark counts entries, not payments. Asking a user who has used it is the strongest evidence the lab can collect. | A payment offer could make a user stop entering data. Low risk: the offer goes out only after day 14, when that user's pass-mark window has closed. |
 
 ### Recommendation: option C, as a founding-member year
+
+> **Changed 2026-12-21 (Zach):** there is no fixed end date. Early access stays free until the paywall ships, and the
+> paid 12 months start then. This replaces 2027-03-31 below ([`decisions.md`](../decisions.md)).
 
 - **Who gets the offer:** an early-access account that has entered at least one real client purchase, on day 14 of
   the account (or the next business day). Users who never entered anything get no offer, only the usual follow-up.
@@ -246,8 +249,8 @@ Zach's minutes are in bold. Everything else is a session or the main session.
 | Mon Jan 4 – Fri Jan 8 | Activate Stripe live mode as a sole proprietor and turn on Managed Payments, so the eligibility review runs while outreach starts | Zach | **45 min** |
 | Tue Jan 5 → | Tallybin sends start once Form 1583 is approved (A1, A2); invite links go out in replies and follow-up 1 | Zach sends, sessions draft | (already counted in the test) |
 | Jan 8 – 15 | First early-access accounts. Main session watches admin counts for the first real entry | Main session | 0 |
-| **Sun Jan 10** | Read and approve the terms page, refund rule and privacy diff; a session merges; `preview` redeploys by CI on merge, or by Zach's usual command (G13) until that is live | Zach | **20 min** |
-| Fri Jan 15 | Gate 1, unchanged by this plan | — | — |
+| **Sun Jan 3** (moved from Jan 10, 2026-12-21) | Read and approve the terms page, refund rule and privacy diff; a session merges; `preview` redeploys by CI on merge, or by Zach's usual command (G13) until that is live | Zach | **20 min** |
+| Fri Jan 15 | Gate 1 progress check (the gate itself is about Apr 20 at the earliest) | — | — |
 | **Sun Jan 17** | Launch approval for "charge through a Payment Link on `preview`"; make the Payment Link ($99, Managed Payments on, limit 20, tax code business SaaS, confirmation message pointing to the terms) and send its URL to the main session | Zach | **15 min** |
 | From about Jan 22 | Each account that entered a real purchase reaches day 14: the main session drafts the founding offer in the Workspace mailbox; Zach sends it | Main session drafts; Zach sends | **2 min each** |
 | Weekly | Zach reads the Stripe payments list and gives the main session one line: payments, refunds, cash in. The main session matches each payer to an account by email and updates `metrics.md` | Zach, main session | **5 min a week** |

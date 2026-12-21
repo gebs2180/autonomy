@@ -21,7 +21,7 @@ Its length isn't published ([eligibility][mp-elig]).
   Combpatible's.
 - [ ] To hand: your SSN, a bank account's routing and account number for payouts, a phone number you're happy for
   buyers to see, and an authenticator app or passkey for two-step sign-in.
-- [ ] Optional: Tallybin's terms page live with the refund rule ([terms draft](terms-draft.md), due Jan 10). Stripe
+- [ ] Optional: Tallybin's terms page live with the refund rule ([terms draft](terms-draft.md), read on Jan 3). Stripe
   doesn't require it to activate. You need it before you make the Payment Link.
 
 ## 1. Activate the account
