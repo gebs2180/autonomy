@@ -1,0 +1,171 @@
+# Send envelope: cleaners' condition record waitlist
+
+**Status: draft, awaiting Zach.** Written 2026-12-21 by a research session from the
+[envelope template](envelope-template.md), for the
+[test plan](2026-12-cleaners-condition-record-test-plan.md). Nothing is sent from it until Zach approves it in a PR.
+Values marked **proposal** are for Zach to set; the rest follow the template's defaults (D2 and G10, Zach,
+2026-12-15).
+
+**A waitlist test by design** (`decisions.md`, 2026-12-21): cleaners get an accurate preview page, not a working
+app, so there is one set of notes, the page version.
+
+## Fields
+
+| Field | Value |
+| --- | --- |
+| Test | `2026-12-cleaners-condition-record` |
+| Brief and test plan | [carpet brief](../../briefs/2026-12-21-carpet-preclean-condition-record.md), [window brief](../../briefs/2026-12-21-window-cleaner-glass-condition-record.md), [test plan](2026-12-cleaners-condition-record-test-plan.md) |
+| From | `zach@hello.autoshed.app` (the Google Workspace mailbox), display name Zach's first and last name |
+| Reply-to | `zach@hello.autoshed.app` |
+| Templates | First note (one per trade), follow-up 1 and follow-up 2, below, word for word, plain text. Only `{first_name}`, `{business}`, `{city}`, `{opener}` and `{page link}` (one of the two links below, by the row's trade) are filled in. Anything else changed counts as an edit. |
+| Merge fields | As in the template: `{first_name}` only where the business's own site gives the owner's first name in plain view as the contact; otherwise "Hi {business} team". First names stay in the private send log. |
+| Openers | One line per cleaner from the business's own site (pet-stain or upholstery work, a pre-inspection or walk-through it mentions, older or specialty glass, screens, hard-water stains, years in business), drafted by an agent and approved by Zach with the list. Plain opener for rows with no signal: `You clean carpets around {city}.` or `You clean windows around {city}.` No opener states something the site doesn't say, and none uses a word from the test plan's banned list. |
+| Attachments | None. Any mockup is on the page follow-up 1 links to. |
+| Link | Follow-up 1 only, by trade: `https://<name>.autoshed.app/carpet?utm_source=direct-note` or `https://<name>.autoshed.app/windows?utm_source=direct-note` (or the lab's tracked-link form, if settled for cold mail before approval). No shorteners, no open or click tracking. |
+| Channels | Cold email and contact forms only. No warm channel (test plan, "Channels"). |
+| List rules | Business addresses published on the business's own site; owner-run residential carpet and upholstery cleaners, and residential window cleaners, Ohio first, as the test plan says; no franchise locations of national brands, commercial-only, restoration-only or janitorial firms; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or unread association directories as a list source. No social routes (card shops only, D2). |
+| List | Not built yet: a later session, after Zach approves the plan. 60 rows a trade, each with `trade` and kind of buyer set from the business's own site. Business names, areas and sites only in the repo; addresses, first names and openers in `autoshed-private`. |
+| Size | 120 contacts: 60 carpet and upholstery, 60 window. **Proposal.** |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day, **across every test sending from the mailbox that day**. The template's default caps, as set for the pet-sitter test (Zach, 2026-12-15). |
+| Warm-up | None: the mailbox's first sending week is in January, before this test. |
+| Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets one follow-up by email if the site publishes an address, or none. |
+| Stop rules | The template's table, unchanged, plus this test's additions below |
+| Window | First notes Tue 2027-02-23 to Thu 2027-03-11; last follow-up 2 by Tue 2027-03-23. **Proposal**, set by the cap of two apps in test (test plan, "Timing"). |
+| Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
+| Footer | The CAN-SPAM footer below, under every email |
+
+**The schedule at these caps:** 45 first notes a week (15 a day, Tuesday to Thursday) for three weeks reaches 120
+in the third week. The last first notes (Thu Mar 11) get follow-up 1 on Tue Mar 16 and follow-up 2 on Tue Mar 23.
+If another test is still sending from the mailbox, its sends count toward the same 30 a day, and the window moves.
+
+**Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
+
+- **Per trade cold-email checkpoint:** once the first 30 first notes in a trade have had follow-up 1, if no cleaner
+  in that trade has replied at all, new first notes in that trade wait for Zach. The other trade carries on.
+- **Read as legal cover:** a reply that asks whether the record would hold up, or calls it a waiver, gets an honest
+  answer from Zach (it's a record of what was seen, nothing more) and is flagged to the main session. Two such
+  replies pause new first notes until Zach has reread the page and notes.
+- A cleaner who answers letter D ("only inside the software I already use") is a reply, not an opt-out: no further
+  touch, no stop.
+
+## Footer (CAN-SPAM)
+
+From the template. Zach confirms the wording before the first send.
+
+```text
+{Zach's first and last name}
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+## Notes: not built yet
+
+Written to the outreach review's rules
+([section 3](../reviews/2026-12-14-outreach-effectiveness.md#3-rewrites)) and the pet-sitter notes' pattern. No
+note calls the record a waiver, protection, proof or evidence.
+
+Subjects, rotated in list order within each trade:
+
+- Carpet: `spots that were there before` · `a question about pre-inspections` · `question from a Columbus developer`
+- Window: `scratches that were there before` · `a question about walkarounds` · `question from a Columbus developer`
+
+### First note: carpet and upholstery
+
+```text
+Hi {first_name or "{business} team"},
+
+{opener} A question: the last time a customer said a spot or a faded patch wasn't there before you cleaned, what
+did you have to show them?
+
+I'm a software developer in Columbus, deciding whether to build a small phone app for this: photos of what's
+already there before you start, kept by address. Nothing exists yet and there's nothing to buy. A one-line answer
+would really help.
+
+{Zach's first and last name}
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+### First note: window
+
+```text
+Hi {first_name or "{business} team"},
+
+{opener} A question: the last time a customer blamed you for a scratch or a crack that was already there, what did
+you have to show them?
+
+I'm a software developer in Columbus, deciding whether to build a small phone app for this: photos of what's
+already there before you start, kept by address. Nothing exists yet and there's nothing to buy. A one-line answer
+would really help.
+
+{Zach's first and last name}
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+### Follow-up 1: both trades
+
+Three business days later, same thread. `{page link}` is the row's trade link from the Fields table.
+
+```text
+In case something concrete is easier to react to, this is what I'd build:
+{page link}
+
+It isn't built, and it would sit beside whatever you use for booking and invoices. The page has an early-access
+list. Do you walk the job before you start now, and where do the photos end up?
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+### Follow-up 2: both trades
+
+Five business days after follow-up 1, same thread, then stop.
+
+```text
+Last note from me. If it's quicker, reply with one letter:
+
+A. It almost never happens to me
+B. It happens, but phone photos or a paper form are enough
+C. I'd try an app for it, if it were quick on the job
+D. Only if it were built into the software I already use
+
+Thanks either way.
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+How the letters read (test plan, "Reading replies"): A contradicts belief 1; B contradicts belief 2; C supports
+belief 2; D contradicts belief 2 for a stand-alone app. A letter alone is never "their own".
+
+## Contact-form cleaners
+
+Same note, same length, for the row's trade; the sender's own name, email and phone go in the form's own fields, and
+the opt-out line stays. If the form has a subject field, use the note's subject. On a quote or booking form, use it
+only if it has a free-text message field; answer only the fields that fit, and never invent a job, address or
+measurement. A form can't thread: one follow-up by email if the site publishes an address, or none. Forms count
+toward the size and the daily caps, and are recorded with `channel = form`.
+
+## Open before approval
+
+Zach decides each of these in the main session; the session that relays the answers updates this file. They are
+tracked in [Zach's queue](../zach-queue.md), section C.
+
+1. **The test plan approved**, with its prediction, pass mark, size and window.
+2. **B1 for this page** (test plan, "Price click"): it changes the page, not these notes.
+3. **The legal question** (test plan, "Legal question for Zach"): version A or B of the page's step 2. The notes
+   don't mention a customer sign-off either way.
+4. **App name and the page:** live, page-checked ([page-check.md](page-check.md)) and matching the notes; the two
+   links filled in.
+5. **The list and openers:** built by a later session, approved by Zach.
+6. **Postal address** (queue A1): written into the footer once Form 1583 is approved.
+
+## Draft log
+
+Per the [template](envelope-template.md#draft-log-o1-gate): each draft is marked `none`, `greeting`, `beyond` or
+`error` in the private send log; a rewritten opener is `beyond`, an opener the site doesn't support is `error`, and a
+note sent with the wrong trade's first note or link is `error`.

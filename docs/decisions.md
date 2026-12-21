@@ -2,6 +2,19 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Test a shared condition-record app for carpet and window cleaners** (Zach, 2026-12-21). The critic held both
+  briefs for a record of the home's condition before the job (run critic-niches1, PR #206):
+  [carpet pre-clean condition record](../briefs/2026-12-21-carpet-preclean-condition-record.md), 5/2/6/5, and
+  [window glass condition record](../briefs/2026-12-21-window-cleaner-glass-condition-record.md), 5/3/6/6
+  (evidence, willingness to pay, ease, risk). Its reason in both: the problem is well shown, but no buyer is shown
+  asking for software or paying for it, so willingness to pay is 2 and 3. Zach chose to test anyway: the idea scored
+  hold in two trades on separate evidence, and a waitlist page answers the open question, whether cleaners will
+  pay, more cheaply than more research does. One waitlist demand test covers both trades with one accurate preview
+  page, not a working app (as D1 for the pet-sitter test), with counts kept per trade. The draft
+  [test plan](tests/2026-12-cleaners-condition-record-test-plan.md) and
+  [envelope](tests/2026-12-cleaners-condition-record-envelope.md) wait on Zach for the name, the legal flag on the
+  sign-off wording, B1 for this page, the prediction and pass mark, and the send window (queue C14 to C18).
+
 - **Scout the three new niches now** (Zach, 2026-12-20). Lifts the "no scout runs while tests wait" cut (2026-12-18)
   for carpet and upholstery cleaners, independent florists and residential window cleaners, so expansion doesn't
   wait for Gate 1. Each runs once as its own Max-plan scheduled task, copied from `scout-max-pilot` with the same
