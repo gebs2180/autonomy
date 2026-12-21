@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The pet-sitter app is called Sitslot** (Zach, 2026-12-21), at `sitslot.autoshed.app`. His USPTO search comes before
+  the page goes live (queue C4). The page shows the planned price as text, with no price click: the approved pass mark
+  has no click target (main session, 2026-12-21).
 - **Pet sitters keep the Jan 5 start** (Zach, 2026-12-21). He picks a working name by Sun Dec 27 and does the repo,
   deploy and envelope by Mon Jan 4 (queue C4).
 - **Four rule changes from the 2026-12-21 state review** (Zach, 2026-12-21, "Yes, all four"). From the
