@@ -37,10 +37,11 @@ locals {
     k => regex("(?s)## System prompt\\r?\\n\\r?\\n```text\\r?\\n(.*?)\\r?\\n```", file(f))[0]
   }
 
-  # Both agents: Opus 5.5 at high effort (Zach, 2026-12-10). Opus 5.5 defaults to medium, so it is set.
-  agent_model = {
-    id     = "claude-opus-5-5"
-    effort = "high"
+  # High effort for both agents (Zach, 2026-12-10). Both models default to medium, so it is set.
+  # The scout stays on Opus 5.5; the critic is on Opus 5.6 for calibration run cal3 (Zach, 2026-12-21).
+  agent_models = {
+    scout  = { id = "claude-opus-5-5", effort = "high" }
+    critic = { id = "claude-opus-5-6", effort = "high" }
   }
 
   # The run workflow answers this tool from the session's own usage (usage.list_cost and elapsed
@@ -120,7 +121,7 @@ resource "anthropic_beta_agent" "scout" {
 
   name        = "scout"
   description = "Researches one niche and files 0-3 problem briefs. Prompt: agents/scout.md."
-  model       = local.agent_model
+  model       = local.agent_models["scout"]
   system      = local.agent_system_prompts["scout"]
   multiagent  = local.single_thread
   metadata = merge(local.agent_metadata, {
@@ -149,7 +150,7 @@ resource "anthropic_beta_agent" "critic" {
 
   name        = "critic"
   description = "Scores and ranks scout briefs against the rubric. Prompt: agents/critic.md."
-  model       = local.agent_model
+  model       = local.agent_models["critic"]
   system      = local.agent_system_prompts["critic"]
   multiagent  = local.single_thread
   metadata = merge(local.agent_metadata, {

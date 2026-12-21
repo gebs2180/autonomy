@@ -102,7 +102,8 @@ are applied. With the agents added, the next plan shows **4 to add, 0 to change,
 ## Phase 1 agents
 
 `agents.tf` defines the two agents and their environments. Decided by Zach on 2026-12-10 (`docs/decisions.md`):
-Managed Agents in the `scouts` and `critic` workspaces, Opus 5.5 for both, no GitHub credential for the agents.
+Managed Agents in the `scouts` and `critic` workspaces, Opus 5.5 for both, no GitHub credential for the agents. The
+critic moved to Opus 5.6 for a calibration run (Zach, 2026-12-21).
 
 - **Where they live.** Managed Agents resources go in the workspace the provider's credential acts in, and an
   `org:admin`-only sign-in acts in none. So `agents.tf` adds a provider alias per workspace (`anthropic.scouts`,
@@ -112,7 +113,7 @@ Managed Agents in the `scouts` and `critic` workspaces, Opus 5.5 for both, no Gi
 - **System prompt.** Read at plan time from the ` ```text ` block under `## System prompt` in `agents/scout.md` and
   `agents/critic.md`. A prompt change merged to `main` shows on the next plan as `1 to change` on that agent, and
   applying it makes a new agent version. Nothing changes in the Anthropic org until you apply.
-- **Model.** `claude-opus-5-5`, effort `high`.
+- **Model.** Scout `claude-opus-5-5`, critic `claude-opus-5-6`; effort `high` for both.
 - **Tools.** The Managed Agents toolset (bash, read, write, edit, glob, grep, web fetch, web search) with
   `always_allow`, since nobody is there to approve a call mid-run. The critic has web search off. Both have the
   `run_status` custom tool, which the run workflow answers with `spent_usd`, `budget_usd`, `elapsed_minutes` and
@@ -407,8 +408,8 @@ Check:
     `run_status`;
   - `multiagent` has `advisor`, `subagents` and `workflows` all `disabled`;
   - no `mcp_servers` and no `skills`.
-- `anthropic_beta_agent.critic`: the same, except `system` starts with `You are the critic for Autoshed` and
-  `configs` turns `web_search` off (`enabled = false`).
+- `anthropic_beta_agent.critic`: the same, except the model is `claude-opus-5-6`, `system` starts with
+  `You are the critic for Autoshed` and `configs` turns `web_search` off (`enabled = false`).
 
 ### A5. Apply and check
 
