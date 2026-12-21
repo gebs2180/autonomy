@@ -2,6 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Four working rules from Anthropic's Opus 5.6 guide** (Zach, 2026-12-21, "Yes"), from
+  [the guide](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/). In the
+  [brief template](templates/session-brief.md) unless noted.
+  1. **Testing is capped:** the affected tests while working, the full suite once before the PR. Money, auth,
+     security and migrations are exempt, and new tests are still seen to fail first. `app-template`'s `AGENTS.md`
+     changes to match.
+  2. **Reports list contradictions** between the brief, docs, code and sources, and a brief gives the goal and how
+     it's checked, not the method.
+  3. **Public pages get a critique round**, two rounds at most, before the blind test
+     ([page check](tests/page-check.md#3-critique-round)).
+  4. **Another agent's objection is checked, not obeyed.** Zach's decisions and the main session's answers stand.
+  - The critic's and scouts' prompts and effort don't change before cal3 is read, so the model stays its only change.
 - **Two changes to Sitslot's page copy** (main session, 2026-12-21; Zach can overturn), both from the build session
   ([test plan](tests/2026-12-petsitter-waitlist-test-plan.md#landing-page-copy)).
   - The subheading starts "For pet sitters:". In the blind test, neither reader could tell from the first screen who
