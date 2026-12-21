@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Scout the three new niches now** (Zach, 2026-12-20). Lifts the "no scout runs while tests wait" cut (2026-12-18)
+  for carpet and upholstery cleaners, independent florists and residential window cleaners, so expansion doesn't
+  wait for Gate 1. Each runs once as its own Max-plan scheduled task, copied from `scout-max-pilot` with the same
+  bounds (screen 12, research 5, write up 3, 120 minutes): `scout-carpet-cleaners`, `scout-florists` and
+  `scout-window-cleaners`. They are off, have no connectors, and Zach starts each with Run now. The critic scores
+  the briefs; Zach picks what gets tested. Other niches stay unscouted until Gate 1.
+
 - **Three more active niches** (Zach, 2026-12-20; queue D17). From the
   [ranking of the 76 sourced niches](research/2026-12-next-niches.md): carpet and upholstery cleaners, independent
   florists and residential window cleaners join organizers and pet sitters. Farmers-market vendors are avoided.
