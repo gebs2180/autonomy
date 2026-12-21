@@ -262,7 +262,9 @@ The review's "good luck with the January rush" is dropped from follow-up 2 unles
 
 ### If D1 builds first: a working first version
 
-Only once it's true. "The first ten" must be a real limit, and the demo must open without an account.
+Only once it's true. "The first ten" must be a real limit, and the demo must open without an account. The first
+note's "if those places are gone" clause was added by Zach on 2026-12-21 (`decisions.md`, "Tallybin's first-ten
+wording").
 
 Subjects: `product returns for clients` · `a returns tracker for organizers` · `question from a Columbus developer`
 
@@ -273,7 +275,8 @@ Hi {first_name or "{business} team"},
 spreadsheet, memory?
 
 I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
-for the first ten Ohio organizers who'll tell me what's wrong with it.
+for the first ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
+list for the next ones.
 
 {Zach's first and last name}
 Autoshed · [postal address]

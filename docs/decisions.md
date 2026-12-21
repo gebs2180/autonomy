@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin's first-ten wording** (Zach, 2026-12-21). Tallybin's first note now ends its offer "free for the first
+  ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the list for the
+  next ones", so the note itself says what the eleventh is told (entry below). The rest of the note is unchanged.
+  Changed in the [envelope](tests/2026-12-organizer-ledger-envelope.md) and the
+  [test plan](tests/2026-12-organizer-ledger-test-plan.md); the contact-form text is the first note, so it follows.
+  Tallybin's landing page doesn't make the first-ten promise and is unchanged.
+
 - **Tallybin's envelope and the three send windows** (Zach, 2026-12-21; queue C20). Zach approved
   [Tallybin's envelope](tests/2026-12-organizer-ledger-envelope.md) with Tallybin sending from Jan 5 beside the
   pet-sitter test, as the January runbook plans, over Tallybin last. The windows, at the per-mailbox cap with

@@ -55,7 +55,9 @@ plans) moves the pet-sitter and cleaners' first notes later. Zach chose that ove
   Zach answers it himself; no further touch.
 - **The first ten** (Zach, 2026-12-21): the first note promises Tallybin free "for the first ten Ohio organizers",
   and that means ten free accounts. Once ten organizers have accounts from this list, the eleventh and later who want
-  in are told the ten free places are taken and go on the waitlist, invited as places open.
+  in are told the ten free places are taken and go on the waitlist, invited as places open. The first note says so
+  itself since 2026-12-21: "if those places are gone, I'll put you on the list for the next ones" (Zach,
+  2026-12-21, `decisions.md`).
 
 ## The window and the mailbox cap
 
@@ -200,7 +202,8 @@ Reply "no thanks" and I won't write again.
 ## Notes: working first version
 
 From the [test plan](2026-12-organizer-ledger-test-plan.md#if-d1-builds-first-a-working-first-version), "If D1
-builds first: a working first version", word for word. Follow-up 2 is the plan's "same three letters as above",
+builds first: a working first version", word for word, with the first note's first-ten clause Zach approved on
+2026-12-21. Follow-up 2 is the plan's "same three letters as above",
 written out from its "not built yet" follow-up 2. The review's "good luck with the January rush" stays dropped: the
 plan's text doesn't carry it.
 
@@ -216,7 +219,8 @@ Hi {first_name or "{business} team"},
 spreadsheet, memory?
 
 I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
-for the first ten Ohio organizers who'll tell me what's wrong with it.
+for the first ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
+list for the next ones.
 
 {Zach's first and last name}
 Autoshed · [postal address]
