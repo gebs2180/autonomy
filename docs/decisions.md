@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Three more active niches** (Zach, 2026-12-20; queue D17). From the
+  [ranking of the 76 sourced niches](research/2026-12-next-niches.md): carpet and upholstery cleaners, independent
+  florists and residential window cleaners join organizers and pet sitters. Farmers-market vendors are avoided.
+
 - **Workers and Resend stay on their free plans** (Zach, 2026-12-20; queue G8 and G4). Workers moves to the $5 paid
   plan once the lab has income and Zach is confident each app will earn. Resend is on the free plan: on 2026-12-20,
   15 of 3,000 monthly emails and 1 of 100 daily were used, and 2 of 3 sending domains. All apps share those limits;

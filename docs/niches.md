@@ -16,9 +16,11 @@ Which niches the lab scouts, and how they're chosen. Zach picks the niches; scou
 
 ## Active
 
-**Professional organizers** (Tallybin, Zach, 2026-12-08) and **pet sitters** (the first O1 test, Zach, 2026-12-10),
-named active by Zach on 2026-12-20. He wants to expand to more niches quickly: the next ones are picked from a sourced
-scoring batch of the long list.
+- **Being tested:** professional organizers (Tallybin, Zach, 2026-12-08) and pet sitters (the first O1 test, Zach,
+  2026-12-10), named active by Zach on 2026-12-20.
+- **Added 2026-12-20 (Zach), from the [ranking](research/2026-12-next-niches.md):** carpet and upholstery cleaners
+  (a pre-clean condition record), independent florists (event rentals lent out and returned) and residential window
+  cleaners (rain-day route reshuffles). Zach wants to expand quickly.
 
 **Parked:** Pokémon and trading-card collecting (first niche, Zach, 2026-12-04; parked 2026-12-20 with Counterlot).
 Many hobbyist developers already give most obvious gaps a free tool (see the 2026-12-06 batch). The candidates scored
