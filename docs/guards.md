@@ -15,6 +15,9 @@ template since then have it.
 | Home-folder commit guard | `.githooks/pre-commit` | On every commit, in a clone where it is turned on (on in `autonomy`) |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 | Quote check | `node scripts/check-quotes.mjs` | By hand on each scout run's PR, before merging it; report-only (adopted 2026-12-20) |
+| Outreach domain check | `node scripts/check-domains.mjs <batch file>` | By hand before each outreach batch ([below](#outreach-domain-check)) |
+| Outreach due list | `node scripts/due-today.mjs <send log> <date>` | By hand each sending day, before the batch ([below](#outreach-due-list)) |
+| Reply Worker opt-out matching | `workers/outreach-replies/src/triage.ts` | On every reply the Worker reads ([below](#reply-worker-opt-out-matching)) |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
 | Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 5 hours in practice); by hand after a deploy or an alert |
 | Dependabot auto-merge | `.github/workflows/dependabot-automerge.yml` | On every Dependabot PR; turns on auto-merge for minor and patch ([below](#dependabot-auto-merge)) |
@@ -226,6 +229,70 @@ It prints a Markdown table and a count line. Copy both into the PR body under a 
 each not found. With no file named it checks every brief in `briefs/`; `--json` prints the rows as JSON instead.
 Its tests (`scripts/check-quotes.test.mjs`) use fixture pages in `scripts/fixtures/check-quotes/` and a fake fetch:
 no network. CI's `agent-run-scripts` job runs them, which is not a required check.
+
+## Outreach domain check
+
+Outreach comparison N2 ([report](research/2026-12-outreach-comparison.md#what-to-adopt)), adopted by the main
+session on 2026-12-21. A certain bounce costs reputation, counts towards a test's 5% bounce stop and the O2 gate's
+3% bar, so before each batch Zach checks every address's domain takes mail:
+
+```powershell
+node scripts/check-domains.mjs C:\path\to\batch.csv
+```
+
+It reads every address in the file (any CSV or text, such as the batch rows of the private send log), or addresses
+given on the command line, and looks up each domain once: an MX record is **ok**; no MX but an A or AAAA record is
+**ok, A only** (mail goes to that host, RFC 5321); a null MX (RFC 7505) or no record at all is **no mail**, listed
+with its addresses, to drop or replace before sending. A lookup that times out or fails is listed as **failed**: run
+it again, and don't send to that domain until it passes. Exit code 1 when anything is no mail or failed.
+
+Read-only DNS through the computer's own resolver: no service, account or key, and it writes nothing. It can't tell
+whether a mailbox exists at a domain that takes mail; the bounce count still does that. Its tests
+(`scripts/check-domains.test.mjs`) use a fake resolver, no network, and run in CI's `agent-run-scripts` job.
+
+## Outreach due list
+
+Outreach comparison L2, adopted by the main session on 2026-12-21. Three tests share one mailbox's caps (15 first
+notes and 30 sends a day), so each sending day, before the batch:
+
+```powershell
+node scripts/due-today.mjs C:\path\to\sends.csv 2027-01-12
+```
+
+It reads the private send log ([envelope template](tests/envelope-template.md#send-log-private) format) and prints:
+
+- **Follow-ups due**, overdue ones first: follow-up 1 three business days after the first note, follow-up 2 five
+  business days after follow-up 1, then none; one follow-up at most for a form contact. Business days skip weekends
+  and US federal holidays on their observed dates, MLK Day included. Over the 30-send cap, the rest are listed as
+  carried to the next business day.
+- **First notes** that fit: follow-ups go first (N4), and sends already logged that day count. Zero outside Tuesday
+  to Thursday. `--first-cap 5` sets the warm-up week's lower limit; `--send-cap` changes the daily total.
+- **Stops**: contacts a stop rule has ended (any reply, bounce or complaint ends the contact for its test; an opt-out
+  or complaint ends the address in every test) and tests stopped by 2 complaints or bounces over 5% of first notes,
+  whose follow-ups aren't listed.
+
+It reads `reply_class` from the log: the template's values, plus `bounce` and `complaint`, which Zach writes on the
+row a bounce or complaint answers. An auto-reply counts as a reply, as the template's stop rules read on 2026-12-21;
+if the rules change, `ENDS_CONTACT` in the script changes with them. An unknown value stops the script with the line
+number rather than guessing. It reads the one file it's given and writes nothing; the suppression list in D1 and the
+digest are still checked as the envelope's "Before each batch" says. Its tests (`scripts/due-today.test.mjs`) use the
+made-up logs in `scripts/fixtures/due-today/` and run in CI's `agent-run-scripts` job.
+
+## Reply Worker opt-out matching
+
+Outreach comparison N5, adopted by the main session on 2026-12-21. The reply Worker labels a reply `opt_out` by
+keyword and puts the address on the suppression list for every test, so a false opt-out silently loses a real
+answer. Two checks keep that down ([Worker README](../workers/outreach-replies/README.md#triage-labels)):
+
+- Before matching, it drops quoted lines (`>`), our footer's `Autoshed ·` line and our footer's opt-out sentence
+  wherever it appears, so a client that quotes with no markers, or folds the quote into one line, doesn't turn our
+  own "Reply "no thanks"" into an opt-out. "no thanks" the contact typed above the quote still counts.
+- "remove" counts only with "me", "us" or "my" close after it, "be removed", a list in the same sentence ("remove
+  this address from your list"), or a line that is only the request ("Please remove."). "We remove pet hair and
+  stains before we start" is a reply.
+
+Its tests are in `workers/outreach-replies/test/workers/triage.test.ts`, run by the required `outreach-replies` CI
+check. CI doesn't deploy the Worker: Zach deploys it by hand after the merge (the README's checklist).
 
 ## Critic calibration
 

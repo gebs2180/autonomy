@@ -47,6 +47,59 @@ describe("triage", () => {
     expect(triage(input({ subject: "Re: no thanks needed", newText: "Tell me more" }))).toBe("reply");
   });
 
+  // N5 (outreach comparison, 2026-12-21): "remove" counts only with me, us, my or a list nearby, and our own quoted
+  // note or footer never counts, with or without ">" markers.
+  describe("false opt-outs (N5)", () => {
+    const FOOTER = `Zach Example
+Autoshed · 100 Example Rd, Columbus OH
+Reply "no thanks" and I won't write again.`;
+
+    it.each(["Remove me from your list", "Please remove us", "please remove my email address", "Take this address off your mailing list, remove it", "I'd like to be removed", "unsubscribe", "Please remove.", "Remove", "remove this address", "Autoshed - not interested"])(
+      "labels %j as an opt-out",
+      (newText) => {
+        expect(triage(input({ newText }))).toBe("opt_out");
+      },
+    );
+
+    it.each(["We remove pet hair and stains before we start", "We usually remove the stains first, then photograph"])(
+      "labels %j as a reply",
+      (newText) => {
+        expect(triage(input({ newText }))).toBe("reply");
+      },
+    );
+
+    it("ignores our footer quoted without > markers", () => {
+      const raw = `Before photos? Never thought of it.\n\n${FOOTER}`;
+      expect(triage(input({ newText: stripQuoted(raw) }))).toBe("reply");
+    });
+
+    it("ignores our footer quoted with > markers, even if they reach triage", () => {
+      const quoted = FOOTER.split("\n")
+        .map((line) => `> ${line}`)
+        .join("\n");
+      expect(triage(input({ newText: `Before photos? Never thought of it.\n${quoted}` }))).toBe("reply");
+      expect(triage(input({ newText: stripQuoted(`Before photos? Never thought of it.\n${quoted}`) }))).toBe("reply");
+    });
+
+    it("ignores our footer's opt-out line when a client folds it into one line", () => {
+      const folded = `Sounds useful. Zach Example Autoshed · 100 Example Rd Reply “no thanks” and I won’t write again.`;
+      expect(triage(input({ newText: folded }))).toBe("reply");
+    });
+
+    it("labels \"no thanks\" typed above the quoted footer as an opt-out", () => {
+      expect(triage(input({ newText: stripQuoted(`No thanks\n\n${FOOTER}`) }))).toBe("opt_out");
+      expect(triage(input({ newText: stripQuoted(`no thanks\n\nOn Mon, Jan 26, 2027 at 9:02 AM Zach wrote:\n> ${FOOTER}`) }))).toBe(
+        "opt_out",
+      );
+    });
+
+    it("ignores our quoted note's \"remove\" wording but not the contact's own", () => {
+      const note = "> Hi Spotless Example team,\n> photos of what's already there before you start";
+      expect(triage(input({ newText: `We remove the stains first.\n${note}` }))).toBe("reply");
+      expect(triage(input({ newText: `Please remove us.\n${note}` }))).toBe("opt_out");
+    });
+  });
+
   it("labels mailer-daemon and postmaster senders as bounces", () => {
     expect(triage(input({ fromAddress: "mailer-daemon@googlemail.com", envelopeFrom: "" }))).toBe("bounce");
     expect(triage(input({ fromAddress: "postmaster@outlook.com" }))).toBe("bounce");
