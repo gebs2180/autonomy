@@ -55,6 +55,9 @@ verdict and where it's written.>
 - **Always Zach's:** money, accounts, domains, legal, which ideas get built, launch approval, changing who can sign in
   or act as whom, and destructive changes to a database that holds real users' data (stop and ask the main session).
   Never send email or contact anyone.
+- **Security findings:** the details (path, line, how to trigger it) go in a note in `gebs2180/autoshed-private`,
+  named in your report; the public PR title, body and commit message say only "security fix, details recorded
+  privately" until the fix is deployed.
 - **Decisions:** a call that changes a plan, a rule, a test or what Zach sees goes in `docs/decisions.md`, with who
   made it and the date. Implementation choices go in the PR body, not there.
 - **Tests (code tasks):** check the brief's expected values (exact inputs and outputs) with tests, and don't
