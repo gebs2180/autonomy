@@ -7,9 +7,9 @@ warm channels first and stop rules per channel. This plan and the [envelope](202
 are updated to match. The prediction and pass mark were set 2026-12-15, the list was approved 2026-12-20 (C5)
 and rival names are allowed (C6); the name is still Zach's ([queue](../zach-queue.md) C4).
 
-**D1 for this test is not recorded.** The general rule was decided 2026-12-18 (`decisions.md`): a working first version
-when the app passes the four-part rule and the build delays no send, otherwise an accurate preview. No decision names
-which one sitters get ([queue](../zach-queue.md) C4: "the page or app"). Where this plan differs, it keeps both.
+**D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, the
+waitlist page, not a working app. This is a waitlist test by design, and building the app is held for a pass. The
+"if D1 builds first" text below is kept for that case and does not apply now.
 
 Draft for Zach, 2026-12-09. This plan, the
 [brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), the
@@ -158,7 +158,7 @@ form the list's notes use is settled through the main session before the envelop
 
 ## Before anything is sent
 
-1. **D1:** page or working first version; the envelope keeps one set of notes.
+1. ~~**D1:** page or working first version.~~ The preview page (2026-12-20); the envelope uses the page notes.
 2. ~~**Prediction and pass mark.**~~ Set by Zach, 2026-12-15 (above).
 3. **Name:** chosen by Zach from the name ideas below or his own, after a USPTO search.
 4. **The page (or the demo) exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy
@@ -341,7 +341,7 @@ Store and Google Play by name.
 Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the order they block the launch:
 
 1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
-2. **D1:** a page or a working first version before outreach, by the 2026-12-18 rule; not yet recorded for this test.
+2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
 4. **Name** (queue C4): one of the ideas above or his own, after a USPTO search.
 5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Jan 21 for first notes.
@@ -368,7 +368,7 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Decide whether this is the third test.~~ Done 2026-12-10. | |
-| 2 | ~~Set the prediction and pass mark~~ (done 2026-12-15). Decide D1 for this test. Pick a name and run the USPTO search. | 20 min |
+| 2 | ~~Set the prediction and pass mark~~ (done 2026-12-15). Pick a name and run the USPTO search. | 15 min |
 | 3 | A build session makes the page (or first version) from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
 | 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |

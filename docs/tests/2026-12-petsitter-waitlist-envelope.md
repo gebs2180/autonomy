@@ -6,10 +6,10 @@ mailbox, the outreach review's notes, two follow-ups, `{opener}`, 100 to 120 con
 Nothing is sent from it until Zach approves it in a PR. The first test under O1 of the
 [outreach autonomy plan](../outreach-autonomy.md) (Zach, 2026-12-10).
 
-**D1 for this test is not recorded** (the general rule is in `decisions.md`, 2026-12-18): whether sitters get a page or
-a working first version before outreach. The notes below come in both versions from the
-[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3. D1 picks one; the other is deleted
-before approval. Nothing else here changes with D1.
+**D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, not a
+working app. The notes below come in both versions from the
+[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3; the page version is the one that
+applies, and the working-first-version set is deleted before approval.
 
 ## Fields
 
@@ -168,7 +168,7 @@ count toward the size and the daily caps, and are recorded with `channel = form`
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
 tracked in [Zach's queue](../zach-queue.md).
 
-1. **D1:** page or working first version; delete the other set of notes.
+1. ~~**D1:** page or working first version.~~ The page (2026-12-20); delete the working-first-version set of notes.
 2. **Postal address** (A1): written into the footer once Form 1583 is approved.
 3. ~~**The mailbox** (A4).~~ Set up 2026-12-15; the seed test waits on A1.
 4. ~~**Prediction and pass mark** (C3).~~ Set 2026-12-15 in the test plan, as counts at this size.

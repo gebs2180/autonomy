@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Stale-docs sweep: three calls** (main session, 2026-12-20, under Zach's delegation rule; Zach can overturn):
+  1. **The pet-sitter test gets an accurate preview page**, the waitlist page, not a working app (queue D1 for this
+     test). It is a waitlist test by design, and building an app is held for a pass.
+  2. **The health check's cadence is written "about every 5 hours"** in `README.md`, `factory.md` and `guards.md`.
+  3. **Cleanup review items 7 and 9 are declined.** Briefs keep their standing rules, because Zach's global rules ask
+     briefs to carry them. One file per test applies from the next test on; the January plans stay as they are, since
+     parts of them are frozen.
+
 - **The lab's aim, active niches, rival names, Dependabot** (Zach, 2026-12-20; queue D4, D8, C6, B3):
   1. **Each app must bring in at least double its own cost.** Main session's reading of "cost", which Zach can
      overturn: hosting, email, payment fees, monitoring and the agent tokens spent building and running the app, not
