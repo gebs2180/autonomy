@@ -225,7 +225,7 @@ export function buildDigest(data: DigestData): { subject: string; text: string }
     lines.push(`- ${t.testId}`);
     lines.push(`  Contacts: ${t.contacts}; sends in the last 24 hours: ${t.sendsLast24h}; follow-ups: ${t.followUps}; failed: ${t.failedSends}`);
     lines.push(`  Replied: ${t.replied} (${percent(t.replied, t.contacts)}); opt-outs: ${t.optOuts}; bounces: ${t.bounces} (${percent(t.bounces, t.contacts)}); auto-replies: ${t.autoReplies}`);
-    if (t.contacts > 0 && t.bounces / t.contacts >= 0.05) lines.push("  STOP RULE: bounce rate is 5% or more. Pause this test.");
+    if (t.contacts > 0 && t.bounces / t.contacts > 0.05) lines.push("  STOP RULE: bounce rate is over 5%. Pause this test.");
   }
   lines.push("");
 
