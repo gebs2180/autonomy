@@ -210,9 +210,9 @@ item or paragraph and says whether the page holds the quote.
 **What it can't do.** It runs no scripts, so a page drawn by JavaScript shows as unreadable, not as a missing quote.
 Sites that refuse automated reading show as unreadable too. A page that changed since the scout read it shows its
 quote as not found, so read a not found against the page before calling it invented. It checks wording only: whether
-the quote means what the brief says it means stays with the critic and Zach. The private-address check looks the host
-up once and the fetch looks it up again, so a host that changes its answer between the two can still reach a private
-address. That is accepted while it runs by hand on a laptop; it needs pinning before any job runs it.
+the quote means what the brief says it means stays with the critic and Zach. Each hop's host is looked up once and
+the request connects to the address that was checked, with no second lookup, so a host that changes its answer can't
+move the fetch to a private address (closed 2026-12-21).
 
 **Running it.** Report-only: it fails nothing and exits 0 whatever it finds (2 only for a bad option or a missing
 file); no CI job runs it. On a scout run's PR, before merging, check out its branch and run it on the briefs the run
