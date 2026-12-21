@@ -44,7 +44,20 @@ reason to hold the test.
 **Don't:** chase "unique". The aim is a page that's specific to the buyer's problem, not one that's unusual. Brand
 work (logo, palette, brand book) waits until an app has passed its demand test.
 
+## 3. Critique round
+
+The blind test says whether a page passes; this round makes it better. Run it while building the page, before the
+blind test.
+
+1. A fresh agent sees full-page screenshots, phone and desktop, and the brief's Problem line. Ask it to critique the
+   page like a picky buyer and name the three weakest things, worst first, each with where it is.
+2. The build session checks each point, fixes the ones that hold, and takes new screenshots. Approved copy, prices
+   and claims don't change here: send those points to the main session.
+3. Repeat once if something serious is left. Two rounds at most, then the blind test.
+4. Report what is still weak and what couldn't be checked.
+
 ## Source
 
-Adapted from rules 1 and 5 of a design article (Tobi, "How to Make Claude Brand Like a Real Designer", X,
+The critique round is adapted from Anthropic's guide "Getting the most out of Opus 5.6" (claude.dev, 2026-12-21).
+The rest is adapted from rules 1 and 5 of a design article (Tobi, "How to Make Claude Brand Like a Real Designer", X,
 2026-12-08): write the one sentence first, and test the result on a fresh chat that sees only the image.
