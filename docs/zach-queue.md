@@ -21,10 +21,9 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Dec 27** | Pet sitters: a working name, if the test keeps its Jan 5 start | 15 min | C4 |
+| **Sun Dec 27** | Pet sitters: a working name | 15 min | C4 |
 | **Before any real critic run** | Critic on Opus 5.6: apply the Terraform, then dispatch `cal3` | 10 min | E6 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
-| **Mon Jan 4** | Deploy the reply Worker's false-opt-out fix, if it isn't live yet | 5 min | A6 |
 | **Mon Jan 4** | Pet sitters: create the repo, deploy the page, approve the envelope | 60 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
 | **Tue Jan 5**, at the latest Sun Jan 17 | USPTO search on "Tallybin", and sign off the name | 5 min | C9 |
@@ -38,7 +37,6 @@ What has a date, soonest first. Everything else below can wait.
 | A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Parked by Zach, 2026-12-18. **If it isn't done by Mon Jan 4, the Jan 5 sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; every send date then moves by the same number of weeks. | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
-| A6 | Deploy `workers/outreach-replies` so the false-opt-out fix (#215) is live before the Jan 5 sends: until then, a reply that merely contains a word like "remove" can be taken as an opt-out. CI doesn't deploy it. No deploy since the fix is recorded; whether it is live isn't known. | Real answers aren't lost from the first sends | [State review](reviews/2026-12-21-state-review.md), A1 |
 
 ## B. Accounts, servers and settings
 
@@ -53,7 +51,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C4 | Pet sitters, for the Jan 5 start: **a working name by Sun Dec 27** (the legal gate lets the USPTO search follow, before launch); a build session then makes the page; **by Mon Jan 4** create the repo, deploy and approve the envelope. About 75 minutes in all. Asked 2026-12-21, not answered: keep Jan 5 or pick a later date. It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
+| C4 | Pet sitters, for the Jan 5 start: **a working name by Sun Dec 27** (the legal gate lets the USPTO search follow, before launch); a build session then makes the page; **by Mon Jan 4** create the repo, deploy and approve the envelope. About 75 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
 | C9 | Tallybin: the USPTO trademark search (Classes 9 and 42) and sign-off on the name. Reopened 2026-12-21: the $99 link counts as a launch, so the legal gate applies. By Jan 5 if possible, at the latest before the Jan 17 payment link. Send back the result to record in the test plan. | The payment link | [Test plan, Name ideas](tests/2026-12-organizer-ledger-test-plan.md#name-ideas) |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
@@ -159,6 +157,7 @@ Kept for a month so nobody asks again, then removed.
 | G10 | Which AutopilotKit pointers to adopt | **Answered** 2026-12-15: tracked links, stop rules and the pause switch now; daily caps with E2; the rest later (`decisions.md`). |
 | C3 | Pet sitters: prediction and pass mark | **Answered** 2026-12-15: accepted as proposed (counts at about 110), with the caps, window and default stop rules. |
 | A4 | Outreach mail setup (Workspace, O1 steps 1–8) and the `autoshed.app` site | **Done** 2026-12-15: reply Worker and site deployed, Terraform applied, DKIM on, routing copy set; `inbound test 3` logged as a verified reply. Next: A1 (step 9), then the seed test (step 10). |
+| A6 | Deploy the reply Worker's false-opt-out fix (#215) before the Jan 5 sends | **Done** 2026-12-21: Zach deployed it from `main`, version `b837af54`. |
 | B8 | Set `GIT_CEILING_DIRECTORIES` | **Done.** Set at user level. |
 | B9 | Turn on the pre-commit hook in each clone | **Done** in `autonomy`; not needed elsewhere once B7 is done. |
 | B10 | Turn on "Allow GitHub Actions to create pull requests" | **Done** 2026-12-10. |
