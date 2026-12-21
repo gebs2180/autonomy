@@ -54,9 +54,9 @@ feel it strongly today.
   does their own marketing.
 - **What they pay for it now:** $59 a month for a done-for-you service
   ([Local Business Protection](https://localbusinessprotection.com/pricing)), or an agency plan from $499 a month that
-  lists it as a feature ([Whitespark](https://whitespark.ca/google-my-business-management-service/)). Free: Google's form and
-  Sterling Sky's spreadsheet. No carpet cleaner was found paying for this. One said in January 2026 that Google's own
-  ads had risen to "$35 to $40/phone call", which shows what a call is worth to them.
+  lists it as a feature ([Whitespark](https://whitespark.ca/google-my-business-management-service/)). Free: Google's
+  form and Sterling Sky's spreadsheet. No carpet cleaner was found paying for this. One said in January 2026 that
+  Google's own ads had risen to "$35 to $40/phone call", which shows what a call is worth to them.
 - **Price guess:** subscription, $15 a month, a quarter of the done-for-you price. Nothing shows an owner paying for a
   do-it-yourself version, so it is a guess.
 
