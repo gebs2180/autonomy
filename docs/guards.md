@@ -267,16 +267,21 @@ It reads the private send log ([envelope template](tests/envelope-template.md#se
   carried to the next business day.
 - **First notes** that fit: follow-ups go first (N4), and sends already logged that day count. Zero outside Tuesday
   to Thursday. `--first-cap 5` sets the warm-up week's lower limit; `--send-cap` changes the daily total.
-- **Stops**: contacts a stop rule has ended (any reply, bounce or complaint ends the contact for its test; an opt-out
-  or complaint ends the address in every test) and tests stopped by 2 complaints or bounces over 5% of first notes,
-  whose follow-ups aren't listed.
+- **Stops**: contacts a stop rule has ended and tests stopped by 2 complaints or bounces over 5% of first notes,
+  whose follow-ups aren't listed. A person's reply (`referral`, `opt-out`, `no`, `answer`, `yes`), a bounce or a
+  complaint ends the contact for its test, and a person's reply ends every other contact at the same business (the
+  same `business` name, case ignored, or the same email domain unless it is free mail such as gmail.com) for that
+  test. An opt-out or complaint ends the address in every test.
+- **Auto-replies** (N1, Zach, 2026-12-21): `auto` and `ooo` don't end the contact. If the row's `notes` holds a
+  return date written `YYYY-MM-DD`, the next touch moves to the first business day on or after it (the template keeps
+  the return date in `notes`; the latest such date there counts). An `ooo` row with no date keeps its date and prints
+  a warning.
 
 It reads `reply_class` from the log: the template's values, plus `bounce` and `complaint`, which Zach writes on the
-row a bounce or complaint answers. An auto-reply counts as a reply, as the template's stop rules read on 2026-12-21;
-if the rules change, `ENDS_CONTACT` in the script changes with them. An unknown value stops the script with the line
-number rather than guessing. It reads the one file it's given and writes nothing; the suppression list in D1 and the
-digest are still checked as the envelope's "Before each batch" says. Its tests (`scripts/due-today.test.mjs`) use the
-made-up logs in `scripts/fixtures/due-today/` and run in CI's `agent-run-scripts` job.
+row a bounce or complaint answers. An unknown value stops the script with the line number rather than guessing. It
+reads the one file it's given and writes nothing; the suppression list in D1 and the digest are still checked as the
+envelope's "Before each batch" says. Its tests (`scripts/due-today.test.mjs`) use the made-up logs in
+`scripts/fixtures/due-today/` and run in CI's `agent-run-scripts` job.
 
 ## Reply Worker opt-out matching
 
