@@ -27,11 +27,12 @@ copy and refuses anything outside it; the agent can't edit that copy. How O2 sen
 | List rules | Business addresses published on the business's own site; the niche and cities in the brief; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. Social routes (a shop's own Facebook page, Instagram or Discord) only for card shops, messaged by hand (D2). |
 | List | link to the list file (business names, areas and sites only; addresses, first names and openers stay in the private folder) |
 | Size | 100 to 120 contacts for a test not yet started (D2), unless the test plan says why not |
-| Caps | sends a day (first notes and follow-ups); first notes Tuesday to Thursday, 9 to 11 AM recipient time; follow-ups any weekday, 9:00–16:00 recipient time |
-| Warm-up | the lower daily cap for the mailbox's first sending week, if this test is in it |
-| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the link; follow-up 2 five business days after that, the last touch. Then never again for this test. A form contact gets at most one follow-up, by email, and only if the site publishes an address. A follow-up that would push a day over its cap waits for the next weekday. |
+| Caps | The mailbox cap: at most 15 first notes and 30 sends a day **per mailbox**, across every test sending from it that day (`decisions.md`, "One mailbox cap across tests"); this test's sends count inside it. First notes Tuesday to Thursday, 9 to 11 AM recipient time; follow-ups any business day, 9:00–16:00 recipient time. **Follow-ups first** (N4): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left under 15 and 30. |
+| Warm-up | The mailbox's first sending week (Tue Jan 5 to Thu Jan 7, 2027) allows 5 first notes a day **across the mailbox**, not per test (N3). If this test sends that week, state its share of the 5 each day. |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the link; follow-up 2 five business days after that, the last touch. Then never again for this test. A form contact gets at most one follow-up, by email, and only if the site publishes an address. Business days are Monday to Friday except US federal holidays (Martin Luther King Jr. Day, Presidents' Day and the rest): they don't count, and nothing is sent on them. Follow-ups go before first notes when the cap binds (Caps, above); only if the follow-ups due alone pass 30 do the latest-due wait for the next business day. |
 | Stop rules | Per contact, per test and per channel: the table below, filled in before the first send |
-| Window | first and last send dates |
+| Window | first and last send dates, checked against every other test sending from the mailbox: show the combined daily sends, never over 15 first notes or 30 sends |
+| Seed test | Before this test's first batch (N7; [Before each batch](#before-each-batch-o1-zach), step 0) |
 | Kill switch | O1: Zach stops sending. O2: `OUTREACH_ENABLED` in the sending Worker, set to `false` by Zach |
 | Footer | The CAN-SPAM footer below, under every email |
 
@@ -40,12 +41,17 @@ copy and refuses anything outside it; the agent can't edit that copy. How O2 sen
 Set in the envelope before the first send, never loosened after it (AutopilotKit pointer P2, adopted with D2 as G10;
 [review](../reviews/2026-12-15-autopilotkit.md)). Theirs run for 28 and 56 days; a test here runs about three weeks,
 so the rules are counts and checkpoints inside the window. The defaults below were proposed on 2026-12-15 by the
-session that rewrote this template and accepted by Zach on 2026-12-15 as the defaults; an envelope may tighten them in
-its PR, never loosen them.
+session that rewrote this template and accepted by Zach on 2026-12-15 as the defaults; the contact rows for
+auto-replies, out-of-office notices, referrals and a reply from anyone at the business are N1, accepted by Zach on
+2026-12-21 (`decisions.md`, "Outreach rules before the first send"). An envelope may tighten them in its PR, never
+loosen them.
 
 | Level | Stop when | Then |
 |---|---|---|
-| **Contact** | Any reply, opt-out, bounce or complaint | No further touch to that contact for this test. An opt-out or complaint goes on the suppression list for every test. |
+| **Contact** | Any reply written by a person, opt-out, bounce or complaint | No further touch to that contact for this test. An opt-out or complaint goes on the suppression list for every test. |
+| **Contact** | A reply from anyone at the same business (a partner, a colleague, a second listed address) | Stops every contact at that business for this test, as if each had replied. |
+| **Contact** | An auto-reply or out-of-office notice (the Worker's `auto_reply` label, or an obvious away message) | Doesn't stop the contact. If it gives a return date, the next touch moves to the first business day on or after it; if not, the next touch keeps its date. Recorded as `reply_class = auto` or `ooo`. A moved touch counts against the cap on the day it goes. |
+| **Contact** | A referral ("write to my partner at …") | Stops the original contact; recorded as `reply_class = referral`. The new address is written to only if Zach adds it to the approved list, with the list rules applied; it then starts at the first note. |
 | **Test** | 2 complaints, or bounces over 5% of first notes sent | Stop all sending for the test; the main session drafts a note for Zach. |
 | **Test** | 2 angry or confused replies ("who are you, how did you get this address?") | Pause new first notes until Zach has read them and changed the note or the list. |
 | **Test** | More than 5 replies waiting for Zach's answer, or any reply unanswered for 2 business days | Pause new first notes until the queue is clear. A slow answer wastes the reply. |
@@ -55,6 +61,18 @@ its PR, never loosen them.
 | **Channel: social route** (card shops only) | 10 messages with no reply, or one complaint | Stop the route for this test. |
 
 A test plan may add rules. Dropping or loosening one is Zach's call, made in the envelope's PR before the first send.
+
+## Contact forms
+
+For a test whose channels include forms (N6, Zach, 2026-12-21):
+
+- **Zach submits every form by hand.** No agent fills in or submits a form.
+- **Skip a form on a site that says it accepts no solicitations** (or no sales, vendor or marketing messages). Write
+  to the site's published business address instead if there is one and the site doesn't bar that too; otherwise skip
+  the row and record `form-skipped` in the send log's `notes`.
+- **Never solve a captcha for an agent.** A form behind a captcha is sent by Zach himself, or not at all.
+- No source settles whether CAN-SPAM covers a message typed into a form; every form note carries the footer and the
+  opt-out line anyway.
 
 ## Footer (CAN-SPAM)
 
@@ -103,7 +121,13 @@ Five business days after follow-up 1, in the same thread. The last touch: answer
 
 ## Before each batch (O1, Zach)
 
-1. Check today's sends against the daily cap, the send slot and the window.
+0. **Before a test's first batch only: the seed test** (N7). Once A1's postal address is in the footer, send this
+   test's real first note (merge fields filled with a made-up business) to the four seed mailboxes, as in the
+   [setup checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10, and record the folders.
+   Any spam folder, or an SPF, DKIM or DMARC fail, and no batch goes. Without A1 no note goes at all: if A1 isn't
+   done by Mon Jan 4, 2027, the Jan 5 sends wait.
+1. Check today's sends, for every test, against the mailbox cap, the send slot and the window: follow-ups due go
+   first, then first notes up to what's left.
 2. Check the batch's addresses against the suppression list (command in
    [the Worker's README](../../workers/outreach-replies/README.md#tables)) and against the `send` table for earlier
    tests.
@@ -128,7 +152,7 @@ script ignores extra columns, so one CSV serves both):
 | `opener` | signal, plain |
 | `send_slot` | weekday and hour |
 | `touch` | which touch drew the reply: 1, 2, 3 |
-| `reply_class` | none, auto, opt-out, no, answer, yes |
+| `reply_class` | none; auto (an auto-reply; doesn't stop the contact); ooo (out of office; return date in `notes`, next touch moved); referral (stops the contact; the new address in the private list only if Zach adds it); opt-out; no; answer; yes. Everything from `referral` on stops the contact (N1). |
 | `interest` | yes when the contact replied yes or asked for the page |
 | `answer_letter` | A to D, from follow-up 2 |
 | `signed_up` | date of a page sign-up |

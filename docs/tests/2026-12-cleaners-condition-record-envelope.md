@@ -26,21 +26,24 @@ app, so there is one set of notes, the page version.
 | List rules | Business addresses published on the business's own site; owner-run residential carpet and upholstery cleaners, and residential window cleaners, Ohio first, as the test plan says; no franchise locations of national brands, commercial-only, restoration-only or janitorial firms; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or unread association directories as a list source. No social routes (card shops only, D2). |
 | List | Built 2026-12-21, awaiting Zach's approval: `lists/2026-12-cleaners-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo, never in this public one (lists rule, Zach and the main session, 2026-12-20). 60 sendable rows a trade, with reserves, each with `trade`, kind of buyer, contact route and opener set from the business's own site. |
 | Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"); a follow-up that would push a day over the cap waits for the next weekday. Before each batch Zach counts the day's sends for every test, Tallybin's and the pet-sitter test's included. |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"). **Follow-ups first** (N4, main session, 2026-12-21): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left. Before each batch Zach counts the day's sends for every test, Tallybin's and the pet-sitter test's included. |
 | Warm-up | None: the mailbox's warm-up week is Jan 5–7, before this test. |
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
-| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets one follow-up by email if the site publishes an address, or none. |
-| Stop rules | The template's table, unchanged, plus this test's additions below |
-| Window | First notes Tue 2027-01-26 to Thu 2027-02-11; last follow-up 2 by Wed 2027-02-24 (main session, 2026-12-21, after the pet-sitter test fills Jan 19–21 under the mailbox cap; test plan, "Timing"). |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. Business days are Monday to Friday except US federal holidays: Martin Luther King Jr. Day (Mon Jan 18) and **Presidents' Day (Mon Feb 15) don't count**, and nothing is sent on them. A form contact gets one follow-up by email if the site publishes an address, or none. |
+| Stop rules | The template's table (with N1, Zach, 2026-12-21), plus this test's additions below |
+| Window | Depends on Tallybin's envelope (queue C20). As Tallybin's is drafted (Tallybin and pet sitters both from Jan 5): first notes Thu 2027-02-25 to Thu 2027-03-25, last follow-up 2 Tue 2027-04-06, result read about Tue 2027-04-20. If Tallybin sends after this test: first notes Wed 2027-01-27 to Thu 2027-02-25, last follow-up 2 Tue 2027-03-09, read about Tue 2027-03-23. Was Jan 26 to Feb 11, Feb 24 and Mar 10 (main session, 2026-12-21), before follow-ups first and MLK Day. |
+| Seed test | Before the first batch, once A1's postal address is in the footer (N7, [Open before approval](#open-before-approval)) |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
-**The schedule at these caps:** 45 first notes a week (15 a day, Tuesday to Thursday) for three weeks reaches 120
-in the third week (Jan 26–28, Feb 2–4, Feb 9–11). The last first notes (Thu Feb 11) get follow-up 1 on Wed Feb 17
-and follow-up 2 on Wed Feb 24, skipping Presidents' Day (Mon Feb 15). The pet-sitter test's follow-ups run to about
-Feb 2 (Feb 9 with a fourth block) and count toward the same 30 sends a day, so a follow-up that doesn't fit waits for
-the next weekday; if the pet-sitter test takes a fourth block (Jan 26–28), the two tests share those days' 15 first
-notes and this window moves out.
+**The schedule at these caps** (recomputed 2026-12-21): 45 first notes a week no longer fits once follow-ups go
+first. A Thursday's 15 first notes put 15 follow-up 1s and then 15 follow-up 2s on the following Tuesdays, so in
+steady state a Tuesday holds 30 follow-ups and no first notes, and the mailbox sends about 30 first notes a week.
+The pet-sitter test, slowed the same way (and by MLK Day), finishes its first notes on Thu Jan 28 on its own, or on
+Wed Feb 24 with Tallybin beside it from Jan 5. This test starts when the pet-sitter test's first notes are done, so at
+most two tests send first notes at once. Every sending day of all three tests is in the combined table in
+[Tallybin's envelope](2026-12-organizer-ledger-envelope.md#combined-daily-sends), which counts no replies, so it is
+the latest each date can be.
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 
@@ -153,6 +156,14 @@ only if it has a free-text message field; answer only the fields that fit, and n
 measurement. A form can't thread: one follow-up by email if the site publishes an address, or none. Forms count
 toward the size and the daily caps, and are recorded with `channel = form`.
 
+Form rules (N6, Zach, 2026-12-21; [template](envelope-template.md#contact-forms)):
+
+- **Zach submits every form by hand.** No agent fills in or submits a form.
+- **Skip a form on a site that says it accepts no solicitations** (or no sales, vendor or marketing messages). Write
+  to the site's published business address instead if there is one and the site doesn't bar that too; otherwise skip
+  the row and record `form-skipped` in the send log's `notes`.
+- **Never solve a captcha for an agent.** A form behind a captcha is sent by Zach himself, or not at all.
+
 ## Open before approval
 
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
@@ -167,7 +178,11 @@ tracked in [Zach's queue](../zach-queue.md), section C.
    notes; Zach's USPTO search on Beforecard done (queue C19).
 5. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`);
    awaiting Zach's approval.
-6. **Postal address** (queue A1): written into the footer once Form 1583 is approved.
+6. **Postal address** (queue A1): written into the footer once Form 1583 is approved. Then the **seed test** (N7,
+   Zach, 2026-12-21): this test's real first notes, one per trade, to the four seed mailboxes
+   ([checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10) before the first batch; any
+   spam folder or authentication fail, and no batch goes.
+7. **The window** moves with Tallybin's envelope (queue C20; [Window](#fields)).
 
 ## Draft log
 
