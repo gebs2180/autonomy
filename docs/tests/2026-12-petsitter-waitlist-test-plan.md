@@ -85,6 +85,46 @@ and sign-ups are reported beside it by channel, so the list's result stays compa
   tool, note that before any build. It points to an integration or to selling the idea to the vendor, not a
   stand-alone app.
 
+## Reading replies
+
+Replies are read by the rules in [`templates/reading-replies.md`](../templates/reading-replies.md) (Zach,
+2026-12-20). Written before the first send; the beliefs are frozen like the prediction. The pass mark above doesn't
+change: these rules decide only which replies count as describing the problem as their own.
+
+**Beliefs** (from "Why this test"):
+
+1. Sitters who are full over a holiday have to decide who gets a freed slot, or turn regulars away, and it costs
+   them: texts, callbacks, an upset regular. "First come, first served, it's fine" (letter A) contradicts it.
+2. A sitter with the problem will keep the holiday list in a tool beside their booking tool. Letter D, or "only if
+   it's inside Time To Pet", contradicts it.
+3. Sitters will act on it in January, months before the next holiday: show interest or sign up now, not "ask me in
+   November".
+
+**Kinds of buyer**, recorded in the private send log from each sitter's site when the list is approved:
+
+- solo in-home sitter;
+- sitting business with staff;
+- walking-first business that also sits;
+- other.
+
+The booking tool named (page field, letter D, replies) is reported as a second breakdown, since belief 2 depends on it.
+
+**Their own, for this test:** the reply describes the writer deciding who gets a freed holiday slot, or turning
+regulars away (the prediction's wording). The pass sample is the list (cold email and forms); warm-channel replies
+are marked the same way and reported beside it.
+
+### How a pass could be false
+
+1. **Goodwill, not need:** the interest, sign-ups or "own" replies come from the group post, intros or people who
+   know Zach. Shown by the channel column: the pass counts from the list only, and any sitter who mentions knowing
+   him.
+2. **Politeness and hindsight:** in January, "yes, holidays are crazy" agrees with the question without a slot ever
+   decided, and "send me the page" costs nothing. Shown by quotes marked "not their own", and by interest that never
+   becomes a sign-up.
+3. **One outlet or one tool:** the support all comes from one kind of sitter, one city, the one podcast's listeners,
+   or users of one booking tool who would want it inside that tool. Shown by the breadth counts, the booking-tool
+   breakdown and the share of letter D.
+
 ## Channels, in order
 
 From D2 and the [creator-channels research](../research/2026-12-creator-channels.md): warm channels first (week 0),
@@ -254,8 +294,8 @@ it has a free-text message field; answer only the fields that fit, and never inv
 ## Log (one row per sitter)
 
 Kept in the private send log, not this public repo: it holds business contacts and replies. Columns as in the
-[envelope template](envelope-template.md#send-log-private), plus for this test: booking tool named, and the sitter's
-answer in short.
+[envelope template](envelope-template.md#send-log-private), plus for this test: kind of buyer (set when the list is
+approved; [Reading replies](#reading-replies)), booking tool named, and the sitter's answer in short.
 
 Quote answers in the result without the sitter's name or business.
 
@@ -269,7 +309,9 @@ Read it **once**, on the earlier of:
 
 Report, by channel: contacted, delivered, replied by touch, interest, signed up, bounces and opt-outs, as counts with
 ranges; the letters from follow-up 2; the answers to the question, grouped by what they say; the booking tools named;
-and how the list's counts compare with the prediction and the pass mark. Write it into the brief's **Results** section
+and how the list's counts compare with the prediction and the pass mark. Which replies describe the problem as their
+own comes from the settled reading sheet ([Reading replies](#reading-replies)), with the breadth counts and a
+one-line answer to each "how a pass could be false" line. Write it into the brief's **Results** section
 (dates, counts, matched or not, Zach's decision with his name and date). Don't edit the prediction. If replies give
 new outlets for the pain, add them to the niche file as new evidence.
 

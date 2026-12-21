@@ -49,6 +49,11 @@ checks the gate without anyone's judgment, where something does.
 
 Outreach has its own staged path, O0–O3, in [`outreach-autonomy.md`](outreach-autonomy.md).
 
+**Reading replies (stage 8).** Replies are marked by the rules in
+[`templates/reading-replies.md`](templates/reading-replies.md): beliefs and a "how a pass could be false" pre-mortem
+written in the test plan before the first send, each reply marked against a belief with its quote, two blind readers,
+Zach settling differences, and the sheets kept in `autoshed-private` (Zach, 2026-12-20).
+
 ## Automations
 
 **Running now:** CI on every PR (`.github/workflows/ci.yml`). The `live-health` check on a schedule since
