@@ -156,8 +156,9 @@ apply after a prompt change is merged, or the agents run the old prompt.
    failed, close and reopen the PR to start CI by hand, as on #101, #133, #136 and #140 before this job existed.
 4. Read the PR: the run table at the top (spend, elapsed time, how the session ended, `check-briefs` result), then the
    agent's screened list, each brief, and "Problems with this run". A `check-briefs` failure after the retry is marked
-   in bold with its output. Merge only if you'd merge it by hand. The pilots answered the memo's open question on
-   extra approval: a bot-opened PR needs nothing beyond its CI (step 3).
+   in bold with its output. Run the quote check on the new briefs and paste its table into the PR body
+   ([`docs/guards.md`, "Quote check"](../docs/guards.md#quote-check)). Merge only if you'd merge it by hand. The
+   pilots answered the memo's open question on extra approval: a bot-opened PR needs nothing beyond its CI (step 3).
 
 ### Other runs
 
