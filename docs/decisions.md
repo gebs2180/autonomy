@@ -2,6 +2,8 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Pet sitters keep the Jan 5 start** (Zach, 2026-12-21). He picks a working name by Sun Dec 27 and does the repo,
+  deploy and envelope by Mon Jan 4 (queue C4).
 - **Four rule changes from the 2026-12-21 state review** (Zach, 2026-12-21, "Yes, all four"). From the
   [review](reviews/2026-12-21-state-review.md), P2, P3, M2 and M3; all set before the first send.
   1. **Tallybin's result is read on the first 30 contacts**, about Wed 2027-02-10, not after the whole list (about
