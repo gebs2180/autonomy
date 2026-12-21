@@ -12,6 +12,7 @@ neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the 
 | Repository settings check | `node scripts/check-repo.mjs <repo>` | Right after Zach creates a repo, and after he changes its settings |
 | Home-folder commit guard | `.githooks/pre-commit` | On every commit, in a clone where it is turned on (on in `autonomy`) |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
+| Quote check | `node scripts/check-quotes.mjs` | By hand on each scout run's PR, before merging it; report-only (adopted 2026-12-20) |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
 | Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 3 to 7 hours in practice); by hand after a deploy or an alert |
 | Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
@@ -183,6 +184,45 @@ Exit 0 when everything passes, 1 with a list of problems per file, 2 on a bad op
 job runs it, and its tests (`scripts/check-briefs.test.mjs`, `scripts/agent-text.test.mjs`), on every PR, and
 `main`'s ruleset requires it. How the agents' run workflow uses it is in `agents/README.md`, "How the workflow runs a
 session".
+
+## Quote check
+
+Demand-side comparison N2 (`docs/research/2026-12-demand-side-comparison.md`), adopted by the main session on
+2026-12-20 (`docs/decisions.md`). The critic fetches two cited sources per brief; this checks every quote. For each
+quoted passage in a brief's Evidence table and `## More evidence`, it fetches the URL on the same table row, list
+item or paragraph and says whether the page holds the quote.
+
+- **found**: every word of the quote is on the page, in order and unbroken, ignoring case, spacing, punctuation and
+  curly or straight quotes. An ellipsis in the quote may stand for up to 60 words, none of them "not", "no", "never"
+  or "nor". "n't" counts as a separate "not", so a quote that drops one from the page is **not found**, as is one
+  with a word added, dropped or changed.
+- **too short to check**: fewer than four words. Never found, since short phrases turn up by chance.
+- **unreadable**: an error status (404, 403, 429...), a timeout (15 s), a file that isn't HTML or text, or a page with
+  under 80 words of text without scripts on which the quote isn't found (its text is probably drawn by scripts). The
+  note gives the status or reason. No second try by another route.
+- **not fetched**, with no request made: reddit (`docs/scout-brief.md`, "Sources scouts can't read"), a URL that isn't
+  https, or a host that is, resolves to or redirects to a private or loopback address.
+- **no URL**: a quote whose row or item has no link.
+
+**What it can't do.** It runs no scripts, so a page drawn by JavaScript shows as unreadable, not as a missing quote.
+Sites that refuse automated reading show as unreadable too. A page that changed since the scout read it shows its
+quote as not found, so read a not found against the page before calling it invented. It checks wording only: whether
+the quote means what the brief says it means stays with the critic and Zach. The private-address check looks the host
+up once and the fetch looks it up again, so a host that changes its answer between the two can still reach a private
+address. That is accepted while it runs by hand on a laptop; it needs pinning before any job runs it.
+
+**Running it.** Report-only: it fails nothing and exits 0 whatever it finds (2 only for a bad option or a missing
+file); no CI job runs it. On a scout run's PR, before merging, check out its branch and run it on the briefs the run
+added, from the repository root:
+
+```powershell
+node scripts/check-quotes.mjs $(git diff --name-only origin/main...HEAD -- briefs/)
+```
+
+It prints a Markdown table and a count line. Copy both into the PR body under a `## Quote check` heading, and call out
+each not found. With no file named it checks every brief in `briefs/`; `--json` prints the rows as JSON instead.
+Its tests (`scripts/check-quotes.test.mjs`) use fixture pages in `scripts/fixtures/check-quotes/` and a fake fetch:
+no network. CI's `agent-run-scripts` job runs them, which is not a required check.
 
 ## Critic calibration
 

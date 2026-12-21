@@ -173,6 +173,10 @@ jobs:
       - name: repo check tests
         run: node --test scripts/check-repo.test.mjs
 
+      # The quote check (scripts/check-quotes.mjs), against fixture pages and a fake fetch: no network.
+      - name: quote check tests
+        run: node --test scripts/check-quotes.test.mjs
+
   markdown:
     name: markdown
     runs-on: ubuntu-24.04
