@@ -1,8 +1,8 @@
 # Guards: checks that used to be done by hand
 
 Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check and critic calibration added
-the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on auto-
-merge for minor and patch bumps; the only file any of them writes is the calibration batch, in a folder outside
+the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on
+auto-merge for minor and patch bumps; the only file any of them writes is the calibration batch, in a folder outside
 `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
 (`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Tallybin were copied.
 Counterlot, which is parked, still lacks it (cleanup review 2026-12-14, item 10); Tallybin and apps made from the
