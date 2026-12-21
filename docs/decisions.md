@@ -9,6 +9,11 @@ Newest first. Each entry says who decided and when.
   `scout-window-cleaners`. They are off, have no connectors, and Zach starts each with Run now. The critic scores
   the briefs; Zach picks what gets tested. Other niches stay unscouted until Gate 1.
 
+- **Scout runs use Fable, pinned** (Zach, 2026-12-20). Every scout task names `claude-fable-5-2` (or a later Fable
+  Zach picks) explicitly instead of inheriting the account default, so briefs from different runs stay comparable.
+  The critic stays on the model it was calibrated on; changing it means re-scoring the hand-scored set, like a
+  prompt change.
+
 - **Three more active niches** (Zach, 2026-12-20; queue D17). From the
   [ranking of the 76 sourced niches](research/2026-12-next-niches.md): carpet and upholstery cleaners, independent
   florists and residential window cleaners join organizers and pet sitters. Farmers-market vendors are avoided.
