@@ -24,9 +24,12 @@ research session brief starts from `docs/templates/session-brief.md`.
   scoped to Workers and D1, created by Zach (`docs/decisions.md`, 2026-12-18).
 - App stack: React Router v8 on Cloudflare Workers, shadcn/ui + Tailwind, D1 through Drizzle, Better Auth in the app,
   Stripe test mode. Use `npm.cmd` and `npx.cmd wrangler` on this computer.
-- Pokémon collecting was the first niche; professional organizers and pet sitters are being tested now. Lab apps
-  share no database, tenant or server with Rawmark, and use no Pokémon names, logos or card art without passing the
-  legal gate.
+- Active niches (`docs/niches.md`): professional organizers, pet sitters, carpet and upholstery cleaners, independent
+  florists and residential window cleaners; Pokémon collecting is parked. Lab apps share no
+  database, tenant or server with Rawmark.
+- **The legal gate** (Zach, 2026-12-20), for any app name, logo or image: no other company's names, marks, logos or
+  art (a rival named in plain words on a page is fine, no logos); a free USPTO trademark search on the name before
+  launch, recorded in the test plan; Zach signs off. Pokémon names, logos and card art stay out.
 
 ## Known pitfalls
 

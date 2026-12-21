@@ -2,6 +2,63 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Test a shared condition-record app for carpet and window cleaners** (Zach, 2026-12-21). The critic held both
+  briefs for a record of the home's condition before the job (run critic-niches1, PR #206):
+  [carpet pre-clean condition record](../briefs/2026-12-21-carpet-preclean-condition-record.md), 5/2/6/5, and
+  [window glass condition record](../briefs/2026-12-21-window-cleaner-glass-condition-record.md), 5/3/6/6
+  (evidence, willingness to pay, ease, risk). Its reason in both: the problem is well shown, but no buyer is shown
+  asking for software or paying for it, so willingness to pay is 2 and 3. Zach chose to test anyway: the idea scored
+  hold in two trades on separate evidence, and a waitlist page answers the open question, whether cleaners will
+  pay, more cheaply than more research does. One waitlist demand test covers both trades with one accurate preview
+  page, not a working app (as D1 for the pet-sitter test), with counts kept per trade. The draft
+  [test plan](tests/2026-12-cleaners-condition-record-test-plan.md) and
+  [envelope](tests/2026-12-cleaners-condition-record-envelope.md) wait on Zach for the name, the legal flag on the
+  sign-off wording, the prediction and pass mark, and the send window (queue C14, C15, C17, C18).
+  **Demand B1: yes for this page** (Zach, 2026-12-21; queue C16). The page shows one plan and price and a "Choose
+  plan" button whose dialog says nothing is for sale yet and nothing was charged. Price-click targets go into the
+  prediction and pass mark per trade. The mechanism is the price click a separate build session is adding to
+  `app-template`, with its results script (demand B2).
+
+- **Scout the three new niches now** (Zach, 2026-12-20). Lifts the "no scout runs while tests wait" cut (2026-12-18)
+  for carpet and upholstery cleaners, independent florists and residential window cleaners, so expansion doesn't
+  wait for Gate 1. Each runs once as its own Max-plan scheduled task, copied from `scout-max-pilot` with the same
+  bounds (screen 12, research 5, write up 3, 120 minutes): `scout-carpet-cleaners`, `scout-florists` and
+  `scout-window-cleaners`. They are off, have no connectors, and Zach starts each with Run now. The critic scores
+  the briefs; Zach picks what gets tested. Other niches stay unscouted until Gate 1.
+
+- **Scout runs use Fable, pinned** (Zach, 2026-12-20). Every scout task names `claude-fable-5-2` (or a later Fable
+  Zach picks) explicitly instead of inheriting the account default, so briefs from different runs stay comparable.
+  The critic stays on the model it was calibrated on; changing it means re-scoring the hand-scored set, like a
+  prompt change.
+
+- **Three more active niches** (Zach, 2026-12-20; queue D17). From the
+  [ranking of the 76 sourced niches](research/2026-12-next-niches.md): carpet and upholstery cleaners, independent
+  florists and residential window cleaners join organizers and pet sitters. Farmers-market vendors are avoided.
+
+- **Workers and Resend stay on their free plans** (Zach, 2026-12-20; queue G8 and G4). Workers moves to the $5 paid
+  plan once the lab has income and Zach is confident each app will earn. Resend is on the free plan: on 2026-12-20,
+  15 of 3,000 monthly emails and 1 of 100 daily were used, and 2 of 3 sending domains. All apps share those limits;
+  outreach goes from the Workspace mailbox, not Resend. Watch points the main session raises with Zach, not acts on:
+  a CPU-limit error (`exceededCpu`) on sign-in in Workers Logs, a day above 50 app emails, or a new app needing a
+  fourth sending domain.
+
+- **Older niche scores marked superseded** (main session, 2026-12-20, under Zach's delegation rule). The 2026-12-07
+  table in `niches.md` and `niches-quickscore.md` now say they are superseded by the sourced files in
+  `research/niches/` and the ranking in [`research/2026-12-next-niches.md`](research/2026-12-next-niches.md) (#197).
+
+- **The legal gate, defined** (Zach, 2026-12-20; queue D7, open since Dec 7). Any app name, logo or image passes it
+  when: it uses no other company's names, marks, logos or art (naming a rival tool in plain words on a page is fine,
+  without logos); a free USPTO trademark search on the name is done before launch and recorded in the test plan; and
+  Zach signs off. Pokémon names, logos and card art stay out. A test page may use a working name before the search.
+
+- **Stale-docs sweep: three calls** (main session, 2026-12-20, under Zach's delegation rule; Zach can overturn):
+  1. **The pet-sitter test gets an accurate preview page**, the waitlist page, not a working app (queue D1 for this
+     test). It is a waitlist test by design, and building an app is held for a pass.
+  2. **The health check's cadence is written "about every 5 hours"** in `README.md`, `factory.md` and `guards.md`.
+  3. **Cleanup review items 7 and 9 are declined.** Briefs keep their standing rules, because Zach's global rules ask
+     briefs to carry them. One file per test applies from the next test on; the January plans stay as they are, since
+     parts of them are frozen.
+
 - **The lab's aim, active niches, rival names, Dependabot** (Zach, 2026-12-20; queue D4, D8, C6, B3):
   1. **Each app must bring in at least double its own cost.** Main session's reading of "cost", which Zach can
      overturn: hosting, email, payment fees, monitoring and the agent tokens spent building and running the app, not

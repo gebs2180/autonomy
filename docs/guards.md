@@ -1,10 +1,11 @@
 # Guards: checks that used to be done by hand
 
 Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check and critic calibration added
-the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on auto-merge for minor and patch bumps; the only file any of them writes is the calibration batch, in a
-folder outside `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
-(`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Tallybin were copied, so
-neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the template since then do.
+the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on auto-merge for
+minor and patch bumps; the only file any of them writes is the calibration batch, in a folder outside `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
+(`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Tallybin were copied.
+Counterlot, which is parked, still lacks it (cleanup review 2026-12-14, item 10); Tallybin and apps made from the
+template since then have it.
 
 | Guard | Command | When |
 |---|---|---|
@@ -14,7 +15,7 @@ neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the 
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 | Quote check | `node scripts/check-quotes.mjs` | By hand on each scout run's PR, before merging it; report-only (adopted 2026-12-20) |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
-| Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 3 to 7 hours in practice); by hand after a deploy or an alert |
+| Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 5 hours in practice); by hand after a deploy or an alert |
 | Dependabot auto-merge | `.github/workflows/dependabot-automerge.yml` | On every Dependabot PR; turns on auto-merge for minor and patch ([below](#dependabot-auto-merge)) |
 | Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
 

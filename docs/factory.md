@@ -57,7 +57,7 @@ Zach settling differences, and the sheets kept in `autoshed-private` (Zach, 2026
 ## Automations
 
 **Running now:** CI on every PR (`.github/workflows/ci.yml`). The `live-health` check on a schedule since
-2026-12-15: the cron asks for every 30 minutes, but GitHub starts it about every 3 to 7 hours ([guards](guards.md),
+2026-12-15: the cron asks for every 30 minutes, but GitHub starts it about every 5 hours ([guards](guards.md),
 "Live health check"). In Tallybin and `app-template`, CI deploys `main` to preview on every merge, with the smoke
 test, since 2026-12-19. The outreach reply Worker (deployed 2026-12-15) logs replies and sends a daily digest. Scout
 and critic runs go through `.github/workflows/agent-run.yml`, started only by Zach's manual dispatch (live since
@@ -92,7 +92,8 @@ queue's [Delegated](zach-queue.md#delegated-to-the-main-session) section.
   Docs-only changes skip it.
 - At most five heavy writing sessions at once; check the 5-hour meter first.
 - All of Zach's input goes through the main session.
-- Lab apps share nothing with Rawmark or Combpatible; no Pokémon IP without the legal gate.
+- Lab apps share nothing with Rawmark or Combpatible. Names and imagery pass the legal gate (`AGENTS.md`): no other
+  company's marks or art, a USPTO search on the name before launch, Zach's sign-off.
 - No scripting around Reddit's block; no in-person outreach; no paid ads (Zach, 2026-12-10).
 - People-named email addresses stay out of the public repo.
 - Before pointing Zach at a doc, make sure it's on local `main` or send the file.

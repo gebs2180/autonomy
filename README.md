@@ -14,7 +14,8 @@ Each phase ends at a gate, and agents only get more autonomy after it passes.
 - Scout brief format: [docs/scout-brief.md](docs/scout-brief.md)
 - Metrics: [docs/metrics.md](docs/metrics.md)
 - Guards (template drift, repo settings, home-folder commits, live health check): [docs/guards.md](docs/guards.md)
-- Live hosts watched every 30 minutes, and the GitHub settings that send a failed run to Zach's phone:
+- Live hosts watched on a schedule (about every 5 hours in practice), and the GitHub settings that send a failed run
+  to Zach's phone:
   [docs/guards.md, Live health check](docs/guards.md#live-health-check)
 - Launch board (a Dec 4 snapshot, retired; [docs/plan.md](docs/plan.md) is the plan):
   https://claude.ai/artifact/1UHFFhBMbXqTSvXQv7XTyy

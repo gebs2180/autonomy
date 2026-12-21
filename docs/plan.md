@@ -32,8 +32,9 @@ expire on **2027-12-06**, so rotate them before then.
 ## Niches
 
 Pokémon collecting was the first niche (Zach, 2026-12-04). Professional organizers (Tallybin) and pet sitters are
-being tested now; those two are the active niches, and Pokémon collecting is parked (Zach, 2026-12-20). I want to
-expand to more niches quickly ([`niches.md`](niches.md)).
+being tested now. Carpet and upholstery cleaners, independent florists and residential window cleaners are active
+too, and Pokémon collecting is parked (Zach, 2026-12-20). I want to expand to more niches quickly
+([`niches.md`](niches.md)).
 
 ## Hosting autonomy (ramps alongside the phases)
 

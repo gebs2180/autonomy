@@ -26,7 +26,6 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| B3 | Dependabot alerts: turn them on in the four repos (`gh api --method PUT repos/gebs2180/<repo>/vulnerability-alerts`, one per repo). Auto-merge of minor and patch updates was approved 2026-12-20 and is being built | Knowing about vulnerable dependencies | [Weak points](reviews/2026-12-14-weak-points.md) 5 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
@@ -37,12 +36,15 @@ link.
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
+| C14 | Cleaners' condition record: set the prediction and pass mark (proposed as counts at 60 carpet and 60 window cleaners; the test passes at 4 or more sign-ups and 4 or more price clicks, the 2x-cost aim's 4 paying customers at $12, with at least one trade passing at 2 sign-ups and 2 price clicks), approve the one plan at $12 a month, and approve the plan | The page build and the list | [Test plan](tests/2026-12-cleaners-condition-record-test-plan.md#pass-mark-proposal-set-before-any-note-is-sent) |
+| C15 | Cleaners' condition record: the legal flag. May the page show the customer tapping "I've seen this list" (version A), or only a copy emailed to them (version B)? And may it say what the record is not? | The page copy | [Test plan](tests/2026-12-cleaners-condition-record-test-plan.md#legal-question-for-zach) |
+| C17 | Cleaners' condition record: a name (Beforecard, Walknote, Prenoted or his own), then the USPTO search | The page | [Test plan](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
+| C18 | Cleaners' condition record: the send window, first notes Feb 23 to Mar 11, 2027 under the cap of two apps in test, or earlier if the cap is lifted | The list's timing; the envelope | [Test plan](tests/2026-12-cleaners-condition-record-test-plan.md#timing-proposal); [envelope](tests/2026-12-cleaners-condition-record-envelope.md) |
 
 ## D. How the lab works
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
 | D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with Stripe live mode and Managed Payments the week of Jan 4 (needs A1 first), the terms draft on Jan 10 and the Payment Link on Jan 17. | A first paying customer in late January or February | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. Before the paywall or production, a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
@@ -62,12 +64,9 @@ link.
 |---|---|---|---|
 | G1 | Do the first three operations gaps before Tallybin's first invite, or move its sends to Jan 5. Goes with D1. | A2 | [Operations review](reviews/2026-12-14-live-app-ops.md), decision 1 |
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
-| G4 | Check the Resend plan, usage and rates. Open since Dec 7. | The daily email limit all apps share; also feeds D2 | Operations review; design review, open question 4 |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
-| G8 | When to move to Workers Paid. Open since Dec 7. | Sign-in under load | Operations review 8; design review, open question 5 |
 | G9 | Smaller operations calls: the teardown notice rule. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
-| G11 | Turn on GitHub failure emails for Actions (5 min, `docs/guards.md`, "Live health check"). `live-health` runs about every 5 hours in practice, not every 30 minutes as its cron asks. Free test: the scheduled runs at 07:45 and 14:01 UTC on 2026-12-19 failed; did their emails arrive? | Hearing about a down app | [Guards](guards.md) |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -75,8 +74,6 @@ The operations review's 12 dashboard checks and its runbook are steps inside G2�
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| H2 | Put the expiry dates in a calendar: the Cloudflare deploy token and the R2 state token both expire 2027-12-06; the O1 keys, if created, rotate 2027-03-10 (2 minutes) | No surprise expiry | Cleanup review, item 26; [`plan.md`](plan.md), "Gate 0" |
-| H3 | Turn off unused GitHub features in the four repos (wikis, projects, squash and rebase merges). Low, about 5 minutes, any sitting. B2 is done; on 2026-12-19 all four repos still had all four on. | Less to check | Cleanup review, item 20 |
 
 ## Delegated to the main session
 
@@ -104,6 +101,15 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| C16 | Cleaners' condition record: demand B1, a disclosed price click on the page | **Answered** 2026-12-21: yes (Zach). The page counts "Choose plan" and says nothing is for sale and nothing was charged; the `app-template` mechanism is a separate build session ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#price-click-demand-b1)). |
+| D17 | Pick the next niches | **Answered** 2026-12-20: the top three, carpet and upholstery cleaners, independent florists and residential window cleaners (`niches.md`). |
+| G4 | Check the Resend plan and usage | **Done** 2026-12-20: free plan; 15 of 3,000 a month and 1 of 100 a day used; 2 of 3 domains. Enough for invite-only use (`decisions.md`). |
+| G8 | When to move to Workers Paid | **Answered** 2026-12-20: stay on the free plan until the lab has income and is confident each app will earn (`decisions.md`). |
+| D7 | Define "the legal gate" | **Answered** 2026-12-20: no other company's marks or art, a USPTO search on the name before launch, Zach's sign-off (`AGENTS.md`). |
+| B3 | Dependabot alerts and minor/patch auto-merge | **Done** 2026-12-20: alerts on in all four repos; the auto-merge workflow is in autonomy#193, app-template#55, tallybin#30 and counterlot#30. |
+| G11 | GitHub failure emails for Actions | **Done** 2026-12-20: on, email and GitHub, failed workflows only. |
+| H2 | Token expiries in a calendar | **Done** 2026-12-20: Google Calendar events on 2027-03-10 (O1 keys) and 2027-12-06 (Cloudflare deploy token, R2 state token), each with reminders 14 days and 1 day ahead. |
+| H3 | Turn off unused GitHub features | **Done** 2026-12-20: wikis, projects, squash and rebase merges off in all four repos. |
 | D8 | Name the active niches | **Answered** 2026-12-20: organizers and pet sitters; Pokémon parked; expand quickly (`niches.md`). |
 | D4 | Proving autonomous building, or after income | **Answered** 2026-12-20: each app must bring in at least double its own cost (`plan.md`, "Aim"). The critic's floor waits for Gate 1 (D16). |
 | C6 | Name rival tools on the pet-sitter page | **Answered** 2026-12-20: name them, plain description, no logos. |

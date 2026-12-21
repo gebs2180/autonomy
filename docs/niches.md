@@ -3,11 +3,24 @@
 Which niches the lab scouts, and how they're chosen. Zach picks the niches; scouts work only in the ones listed under
 **Active**.
 
+## Where the research is
+
+- **Current ranking:** [research/2026-12-next-niches.md](research/2026-12-next-niches.md) (2026-12-20) ranks all 76
+  sourced niches, adds the 2x-cost check and a reach note, and recommends the next three. Use it first.
+- **Sourced files:** [research/niches/](research/niches/), one file per niche: a 2026-12-07 baseline with a sourced
+  score, candidate gaps and revenue tables, and for 13 of them a deep check (2026-12-08 or 2026-12-09).
+- **Deep-check shortlist:** [research/third-test-shortlist-2026-12.md](research/third-test-shortlist-2026-12.md),
+  which picked pet sitters.
+- **Older passes:** the [quick scores](niches-quickscore.md) (no sources) and the 2026-12-07 table below, both
+  superseded wherever a sourced file exists.
+
 ## Active
 
-**Professional organizers** (Tallybin, Zach, 2026-12-08) and **pet sitters** (the first O1 test, Zach, 2026-12-10),
-named active by Zach on 2026-12-20. He wants to expand to more niches quickly: the next ones are picked from a sourced
-scoring batch of the long list.
+- **Being tested:** professional organizers (Tallybin, Zach, 2026-12-08) and pet sitters (the first O1 test, Zach,
+  2026-12-10), named active by Zach on 2026-12-20.
+- **Added 2026-12-20 (Zach), from the [ranking](research/2026-12-next-niches.md):** carpet and upholstery cleaners
+  (a pre-clean condition record), independent florists (event rentals lent out and returned) and residential window
+  cleaners (rain-day route reshuffles). Zach wants to expand quickly.
 
 **Parked:** Pokémon and trading-card collecting (first niche, Zach, 2026-12-04; parked 2026-12-20 with Counterlot).
 Many hobbyist developers already give most obvious gaps a free tool (see the 2026-12-06 batch). The candidates scored
@@ -41,6 +54,9 @@ would fill it, both in the format of `docs/scout-brief.md`. Revenue is per app, 
 2026-12-07).
 
 ## Candidates scored, 2026-12-07
+
+**Superseded** by the sourced files in [research/niches/](research/niches/) and the
+[2026-12-20 ranking](research/2026-12-next-niches.md); kept as a record.
 
 From a research agent's web pass. Many inputs are marked as guesses in its report, because Capterra, G2 and Reddit
 refused automated reading.
