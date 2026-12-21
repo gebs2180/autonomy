@@ -27,6 +27,7 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
+| B15 | Create a YouTube brand channel named Autoshed (a brand account, not the personal channel), for one demo video per app. Not needed before Jan 5; Tallybin's video goes up in January. | The per-app demo videos on YouTube | `decisions.md`, 2026-12-21, "Standalone app brands" |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
 ## C. The live tests
@@ -64,7 +65,7 @@ link.
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
-| G9 | Smaller operations calls: the teardown notice rule. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
+| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft on Jan 10. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
