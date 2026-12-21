@@ -7,6 +7,14 @@ then change them here first.
 A brief goes in two parts: **Background** (the start tool's `background` field: what the lab is, what's decided, how
 this piece fits) and **Task** (the `prompt` field).
 
+**Before sending a brief** (the main session; build and review comparison N5, 2026-12-20):
+
+1. The work is not already done on `main`.
+2. Every file, route and screen the brief names exists.
+3. Every number has a source.
+4. Each decision it relies on is quoted with its date.
+5. Two sessions reading it would build the same behaviour.
+
 ---
 
 ## Background
@@ -24,7 +32,12 @@ of the factory it is, and what comes before and after it.>
 
 **Read first:** `docs/factory.md`, then <the docs, code or PRs this task depends on>.
 
-**Scope:** <what is in. What is out, and why (for example: "not the sending tool; it waits for O1's gate").>
+**Scope:** <what is in, in a sentence or two.>
+
+**Not in scope:** <numbered; each with why.>
+
+- X1. <for example: "the sending tool; it waits for O1's gate">
+- X2. Do not touch: <files another session owns, or "nothing">.
 
 **Deliverables:**
 
@@ -34,12 +47,22 @@ of the factory it is, and what comes before and after it.>
 **Expected values (code tasks):** <exact inputs and outputs the tests must check, one line each, for example
 "a $100.00 purchase marked 50% returned shows $50.00 owed". Pricing, totals, dates, permissions and limits need one.>
 
-**Done means:** <the PR(s) and what must pass: tests, CI, `terraform validate`, a check script. For research: the
-verdict and where it's written.>
+**Done means:** <numbered; each one a report can show: the PR(s) and what must pass (tests, CI, `terraform validate`,
+a check script). For research: the verdict and where it's written.>
+
+- D1. <...>
+- D2. <...>
 
 **Shared files and merge order:** <files another session may also touch, and which PR merges first. "None" if so.>
 
-**Report:** send the PR link and anything Zach must do or decide to the Autoshed main session.
+**Report:** send to the Autoshed main session, in this order:
+
+1. `Failed or skipped:` each test, check or step that failed or did not run, or "none".
+2. `Also changed:` each test, CI step, config or file outside the brief, with its reason, or "none".
+3. `Unverified:` each claim you did not check yourself, or "none".
+4. One line per D saying how it was shown, and one per X saying it was left alone.
+5. Tests run per suite, as numbers; the commit `/code-review` read, and its level.
+6. The PR link and anything Zach must do or decide.
 
 ## Standing rules (every brief, word for word)
 
@@ -64,6 +87,10 @@ verdict and where it's written.>
   reinterpret them; ask the main session if one looks wrong. Write each new test first and watch it fail before the
   code makes it pass. For a bug fix, write a test that reproduces the bug before fixing it. If an existing test seems
   wrong, ask the main session before changing it; never weaken or delete a test to get green.
+- **Flaky tests:** a test that fails once and passes on one rerun at the same commit is reported as flaky, never
+  fixed by loosening it.
+- **Questions:** settle yourself anything a read-only command can answer. When blocked, send the main session one
+  question with the options and which D it affects, then wait.
 - **Docs for Zach:** a doc you point him to must be merged to `main` or sent as a file.
 - **Browsing:** don't open PDFs or file links in a browser (it prompts Zach to download); use web fetch or cite the
   search result. Don't script around sites that block automated reading (Reddit).

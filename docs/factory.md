@@ -139,4 +139,6 @@ the entry which number under [Evaluation](#evaluation) the change should move, a
 it moved. An entry may still name its number; none owes a follow-up until then.
 
 Briefs for build and research sessions start from [`templates/session-brief.md`](templates/session-brief.md), so the
-standing rules travel with every session instead of being retyped.
+standing rules travel with every session instead of being retyped. Its done-criteria (D1, D2...) and non-goals
+(X1, X2...) are numbered, and a session's report opens with `Failed or skipped`, `Also changed` and `Unverified`, then
+answers each by number (build and review comparison N5, 2026-12-20).
