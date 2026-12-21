@@ -23,7 +23,7 @@ copy and refuses anything outside it; the agent can't edit that copy. How O2 sen
 | Openers | One `{opener}` line per contact, drafted from that business's own site and approved by Zach with the list (D2). No opener states something the site doesn't say. Rows with no usable signal get the plain opener named in the test plan, or are sent last. Stored with the private list, not in the repo. |
 | Attachments | None. No pictures in any note; the mockup is on the page the follow-up links to. |
 | Link | None in the first note. Follow-up 1 carries the page link, on the `autoshed.app` family, with the channel recorded (the test plan gives the exact link). No shorteners. No open or click tracking. |
-| Channels | Each channel this envelope covers (cold email, contact form, and any social route) with its own stop rules below. Warm channels (a host, a group admin, intros) are Zach's own messages from his own accounts and are listed in the test plan, not sent under the envelope. |
+| Channels | Each channel this envelope covers (cold email, contact form, and any social route) with its own stop rules below. Warm channels (a host, a group admin) are Zach's own messages from his own accounts and are listed in the test plan, not sent under the envelope. |
 | List rules | Business addresses published on the business's own site; the niche and cities in the brief; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. Social routes (a shop's own Facebook page, Instagram or Discord) only for card shops, messaged by hand (D2). |
 | List | link to the list file (business names, areas and sites only; addresses, first names and openers stay in the private folder) |
 | Size | 100 to 120 contacts for a test not yet started (D2), unless the test plan says why not |
@@ -122,7 +122,7 @@ script ignores extra columns, so one CSV serves both):
 
 | Column | Values |
 |---|---|
-| `channel` | cold email, form, social, intro, host, group |
+| `channel` | cold email, form, social, host, group |
 | `route` | named, role, free-mail, form |
 | `subject` | A, B, C |
 | `opener` | signal, plain |

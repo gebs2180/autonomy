@@ -27,7 +27,7 @@ One row per person who replied, whatever the channel, with every message in thei
 | Column | What goes in it |
 |---|---|
 | Contact | The send log's row id. Never a name in anything public |
-| Channel | As in the send log: `direct-note`, `host`, `group`, `intro` and so on |
+| Channel | As in the send log: `direct-note`, `host`, `group` and so on |
 | Kind of buyer | Copied from the send log, not judged from the reply |
 | In the pass sample? | Yes if this contact counts toward the pass mark (the plan says which sample: the list, the first 30 and so on) |
 | Belief | The belief the reply bears on. One row per belief if it bears on more than one |
@@ -77,7 +77,7 @@ Two readers fill the sheet independently. Each sees only the replies (with the s
 and pass-sample columns), the plan's beliefs, its kinds of buyer, and this page. Neither sees the prediction, the
 pass mark, the counts of sign-ups or use, the other reader's sheet, or any earlier draft of the result.
 
-**Who, proposed** (the main session confirms or changes it before the first send): two fresh Claude Code sessions in
+**Who** (main session, 2026-12-20, `decisions.md`; Zach can overturn): two fresh Claude Code sessions in
 `~/projects/autoshed-private`, started by the main session with the same short brief, on different models (for
 example Opus and Sonnet) so their mistakes are less alike. The main session doesn't mark: it has seen the prediction
 and drafted the plan. It prepares the readers' input, merges the two sheets, and lists every row where the mark or
