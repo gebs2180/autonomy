@@ -2,6 +2,17 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Workers and Resend stay on their free plans** (Zach, 2026-12-20; queue G8 and G4). Workers moves to the $5 paid
+  plan once the lab has income and Zach is confident each app will earn. Resend is on the free plan: on 2026-12-20,
+  15 of 3,000 monthly emails and 1 of 100 daily were used, and 2 of 3 sending domains. All apps share those limits;
+  outreach goes from the Workspace mailbox, not Resend. Watch points the main session raises with Zach, not acts on:
+  a CPU-limit error (`exceededCpu`) on sign-in in Workers Logs, a day above 50 app emails, or a new app needing a
+  fourth sending domain.
+
+- **Older niche scores marked superseded** (main session, 2026-12-20, under Zach's delegation rule). The 2026-12-07
+  table in `niches.md` and `niches-quickscore.md` now say they are superseded by the sourced files in
+  `research/niches/` and the ranking in [`research/2026-12-next-niches.md`](research/2026-12-next-niches.md) (#197).
+
 - **The legal gate, defined** (Zach, 2026-12-20; queue D7, open since Dec 7). Any app name, logo or image passes it
   when: it uses no other company's names, marks, logos or art (naming a rival tool in plain words on a page is fine,
   without logos); a free USPTO trademark search on the name is done before launch and recorded in the test plan; and
