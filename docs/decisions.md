@@ -119,6 +119,8 @@ Newest first. Each entry says who decided and when.
     data and generated captions, with Zach's voiceover (changed the same day: a custom generated voice may be used
     instead, and the first video, Tallybin's, is animated). It goes at the top of the landing page and on a YouTube brand
     channel (queue B15), titled for the trade's problem so it can be found by search.
+  - **Tallybin's generated voice is approved** (Zach, 2026-12-21), made with Kokoro. The video isn't published; it waits
+    for the channel (B15).
   - **The email still links the landing page, not YouTube**, since the page is what each test measures (visits and
     the price click) and follow-up 1 carries one link. Linking the video instead can be tried in one trade once the
     basic numbers are known.
