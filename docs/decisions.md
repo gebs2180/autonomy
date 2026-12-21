@@ -2,6 +2,29 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Outreach rules before the first send** (Zach and the main session, 2026-12-21). From the "Before the first send"
+  rows of the [outreach comparison](research/2026-12-outreach-comparison.md#what-to-adopt) (PR #213):
+  - **Zach said yes** (Zach, 2026-12-21) to **N1**: a reply written by a person stops the contact, and a reply from
+    anyone at the business stops every contact there; an auto-reply or out-of-office notice doesn't, and the next
+    touch moves to the stated return date (or keeps its date); a referral stops the contact, and the new address is
+    written to only if Zach adds it to the list. This loosens the template's "any reply" rule, which is why it was
+    his. To **N6**: skip a form on a site that says no solicitations, never solve a captcha for an agent, and Zach
+    submits every form by hand. To **N7**: a seed test with each test's real first note before its first batch once
+    A1 (the postal address) lands; if A1 isn't done by Jan 4, the Jan 5 sends wait.
+  - **The main session adopted** (main session, 2026-12-21; Zach can overturn) **N2**, a domain check before each
+    batch; **N3's wording**, that the warm-up week's 5 first notes a day (Jan 5–7) are a mailbox limit across tests;
+    **N4**, follow-ups first when the cap binds, with Martin Luther King Jr. Day (Mon Jan 18) not a business day,
+    like Presidents' Day; **N5**, fewer false opt-outs in the reply Worker; and **L2**, a daily due list. N2, N5 and
+    L2 are being built in a separate PR.
+  - **Written into** the [envelope template](tests/envelope-template.md) (N1 in the stop rules and `reply_class`,
+    N4, N6, N7) and the pet-sitter and cleaners' envelopes. **N3**, Tallybin's own
+    [envelope](tests/2026-12-organizer-ledger-envelope.md), is drafted and waits on Zach (queue C20).
+  - **What N4 and MLK Day move:** with follow-ups first, a Tuesday after two full Thursdays holds 30 follow-ups and no
+    first notes, so the mailbox sends about 30 first notes a week, not 45. Without Tallybin the pet-sitter test's 105
+    first notes end Thu Jan 28 (was Jan 21) and the cleaners' run Jan 27 to Feb 25 (was Jan 26 to Feb 11). Tallybin's
+    draft proposes sending from Jan 5 beside the pet-sitter test, as the January runbook plans, which moves the
+    pet-sitter test to Feb 24 and the cleaners' to Feb 25–Mar 25, last send Apr 6. Which way is Zach's, with C20.
+
 - **One mailbox cap across tests** (main session, 2026-12-21). The outreach mailbox is shared and its reputation
   carries every test, so its daily cap is per mailbox, not per test: at most 15 first notes and 30 sends a day in
   all, across every test sending from it (Tallybin, the pet-sitter test, the cleaners' test). The caps Zach set on
