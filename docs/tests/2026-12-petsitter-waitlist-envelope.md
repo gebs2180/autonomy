@@ -28,10 +28,10 @@ applies, and the working-first-version set is deleted before approval.
 | List | [2026-12-petsitter-outreach-list-columbus.md](2026-12-petsitter-outreach-list-columbus.md) (32 rows), plus rows from the other cities to reach 100 to 120, all approved by Zach |
 | Size | 100 to 120 contacts (D2) |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day, set by Zach on 2026-12-15; since 2026-12-21 the cap is **per mailbox**, across every test sending from it that day (main session, `decisions.md`, "One mailbox cap across tests"): Tallybin's and the cleaners' sends count inside it. **Follow-ups first** (N4, main session, 2026-12-21): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left. |
-| Warm-up | 5 first notes a day **across the mailbox** in its first sending week (Tue Jan 5 to Thu Jan 7, 2027), not per test (N3). This test's share: 3, 2 and 3 (8) if Tallybin's [envelope](2026-12-organizer-ledger-envelope.md) is approved as drafted; all 5 a day if Tallybin sends later. |
+| Warm-up | 5 first notes a day **across the mailbox** in its first sending week (Tue Jan 5 to Thu Jan 7, 2027), not per test (N3). This test's share: 3, 2 and 3 (8); Tallybin's [envelope](2026-12-organizer-ledger-envelope.md) takes the rest. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. Business days are Monday to Friday except US federal holidays: **Martin Luther King Jr. Day (Mon Jan 18) doesn't count**, and nothing is sent on it, so Wed Jan 13's follow-up 1s go Tue Jan 19 and Thu Jan 14's go Wed Jan 20. A form sitter gets one follow-up by email if the site publishes an address, or none. |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus the test plan's two additions (below) |
-| Window | Depends on Tallybin's envelope (queue C20). As Tallybin's is drafted (both from Jan 5): first notes Tue 2027-01-05 to Wed 2027-02-24, last follow-up 2 Mon 2027-03-08. If Tallybin sends after this test and the cleaners': first notes Jan 5 to Thu 2027-01-28, last follow-up 2 Tue 2027-02-09. Was Jan 5–21 and Feb 2, before follow-ups first and MLK Day. |
+| Window | First notes Tue 2027-01-05 to Wed 2027-02-24, beside Tallybin's test (Zach, 2026-12-21; queue C20); last follow-up 2 Mon 2027-03-08; result read about Mon 2027-03-22. Was Jan 5–21 and Feb 2, before follow-ups first and MLK Day. |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, [Open before approval](#open-before-approval)) |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
@@ -39,15 +39,15 @@ applies, and the working-first-version set is deleted before approval.
 **The schedule at these caps** (105 first notes, accepted by Zach, 2026-12-15; recomputed 2026-12-21): the 2026-12-15
 schedule (5 a day Jan 5–7, then 15 a day to Jan 21) no longer fits the mailbox cap once follow-ups go first and MLK
 Day isn't a business day: Tue Jan 19 and Wed Jan 20 carry 20 follow-ups each, and Tue Jan 26 carries 30, so they take
-10, 10 and 0 first notes. On its own this test reaches 105 on Thu Jan 28. With Tallybin beside it from Jan 5 (the two
-tests alternate each day's first notes), it reaches 105 on Wed Feb 24. Every sending day of all three tests is in
+10, 10 and 0 first notes. With Tallybin beside it from Jan 5 (Zach, 2026-12-21; the two tests alternate each day's first
+notes), it reaches 105 on Wed Feb 24. Every sending day of all three tests is in
 the combined table in [Tallybin's envelope](2026-12-organizer-ledger-envelope.md#combined-daily-sends), which counts
 no replies, so it is the latest each date can be. Reaching 120 adds about a week.
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 
-- The cold-email checkpoint falls when the first 30 first notes have had follow-up 1: Wed Jan 20 with Tallybin
-  beside this test (the 30th note goes Thu Jan 14), or Fri Jan 15 alone (the 30th goes Tue Jan 12). If no sitter has
+- The cold-email checkpoint falls when the first 30 first notes have had follow-up 1: Wed Jan 20 (the 30th note
+  goes Thu Jan 14). If no sitter has
   replied at all by then, this test's next first notes wait for Zach.
 - A sitter who answers letter D ("only inside the tool I already use") is a reply, not an opt-out: no further touch,
   no stop.
@@ -190,8 +190,8 @@ tracked in [Zach's queue](../zach-queue.md).
 4. ~~**Prediction and pass mark** (C3).~~ Set 2026-12-15 in the test plan, as counts at this size.
 5. **App name and the page or demo:** live, page-checked ([page-check.md](page-check.md)) and matching the notes.
 6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
-7. ~~**Caps and window.**~~ Set 2026-12-15: 15 first notes and 30 sends a day. The window now depends on whether
-   Tallybin sends from Jan 5 beside this test (queue C20, [Window](#fields)).
+7. ~~**Caps and window.**~~ Set 2026-12-15: 15 first notes and 30 sends a day. The window moved to Jan 5 to Feb 24
+   beside Tallybin (Zach, 2026-12-21; queue C20, [Window](#fields)).
 
 Answered: the test plan's status line (2026-12-14); the follow-up greeting and footer wording, superseded by the
 rewritten notes (D2, 2026-12-15).

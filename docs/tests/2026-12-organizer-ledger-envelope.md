@@ -1,21 +1,21 @@
 # Send envelope: Tallybin, organizer purchase ledger
 
-**Status: draft, awaiting Zach** ([queue](../zach-queue.md) C20). Written 2026-12-21 by a docs session from the
-[envelope template](envelope-template.md), for the [test plan](2026-12-organizer-ledger-test-plan.md), whose step 8
-("Before anything is sent") requires an approved envelope before any cold send. Row N3 of the
-[outreach comparison](../research/2026-12-outreach-comparison.md#what-to-adopt). Nothing is sent from it until Zach
-approves it in a PR. The notes, size, prediction and pass mark are the test plan's, unchanged; the caps, follow-ups
+**Status: approved by Zach, 2026-12-21** ([queue](../zach-queue.md) C20), with Tallybin from Jan 5. Written
+2026-12-21 by a docs session from the [envelope template](envelope-template.md), for the
+[test plan](2026-12-organizer-ledger-test-plan.md), whose step 8 ("Before anything is sent") requires an approved
+envelope before any cold send. Row N3 of the
+[outreach comparison](../research/2026-12-outreach-comparison.md#what-to-adopt). Nothing is sent from it before the
+seed test (N7). The notes, size, prediction and pass mark are the test plan's, unchanged; the caps, follow-ups
 and stop rules are the template's defaults (D2 and G10, Zach, 2026-12-15) with the rules adopted on 2026-12-21
 (`decisions.md`, "Outreach rules before the first send").
 
 **D1 answered for this test** (`decisions.md`, 2026-12-18): Tallybin has a working first version, so the notes below
 are the test plan's "If D1 builds first" set. Its "not built yet" set doesn't apply and isn't copied here.
 
-**The window conflicts with the other two tests.** Under the mailbox cap, with follow-ups first and Martin Luther
-King Jr. Day not a business day, Tallybin can't send from Jan 5 (as the
-[January runbook](../revenue/january-runbook.md) step 5 plans) without moving the pet-sitter and cleaners' first
-notes later. See [The window and the mailbox cap](#the-window-and-the-mailbox-cap); approving this envelope as drafted
-approves those moves, which is Zach's call.
+**The window moved the other two tests.** Under the mailbox cap, with follow-ups first and Martin Luther King Jr. Day
+not a business day, Tallybin sending from Jan 5 (as the [January runbook](../revenue/january-runbook.md) step 5
+plans) moves the pet-sitter and cleaners' first notes later. Zach chose that over sending Tallybin last (2026-12-21;
+[The window and the mailbox cap](#the-window-and-the-mailbox-cap)).
 
 ## Fields
 
@@ -39,7 +39,7 @@ approves those moves, which is Zach's call.
 | Order | Each sending day's first notes alternate Tallybin and pet-sitter rows while both have rows left. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link; follow-up 2 five business days after that, the last touch. Then never again for this test. Business days are Monday to Friday except US federal holidays: Martin Luther King Jr. Day (Mon Jan 18) and Presidents' Day (Mon Feb 15) don't count, and nothing is sent on them. A form contact gets at most one follow-up, by email, and only if the site publishes an address. |
 | Stop rules | The template's table (with N1), plus this test's additions below |
-| Window | Proposed: first notes Tue 2027-01-05 to Thu 2027-02-25; last follow-up 2 by Tue 2027-03-09; the result read about Tue 2027-03-23 (14 days after, test plan "When to read the result"). The first 30 are contacted by Thu Jan 14. |
+| Window | First notes Tue 2027-01-05 to Thu 2027-02-25; last follow-up 2 by Tue 2027-03-09; the result read about Tue 2027-03-23 (14 days after, test plan "When to read the result"). Zach, 2026-12-21 (queue C20). The first 30 are contacted by Thu Jan 14. |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, below) |
 | Kill switch | Zach stops sending. There is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
@@ -53,9 +53,9 @@ approves those moves, which is Zach's call.
   using it would read wrong.
 - **"Yes" to follow-up 1** ("If you'd rather I set it up with you, just reply 'yes'") is a reply and an interest:
   Zach answers it himself; no further touch.
-- **The first ten:** the first note promises Tallybin free "for the first ten Ohio organizers". Once ten organizers
-  have accounts from this list, new first notes wait until Zach decides what the eleventh is told
-  ([Open before approval](#open-before-approval), item 4).
+- **The first ten** (Zach, 2026-12-21): the first note promises Tallybin free "for the first ten Ohio organizers",
+  and that means ten free accounts. Once ten organizers have accounts from this list, the eleventh and later who want
+  in are told the ten free places are taken and go on the waitlist, invited as places open.
 
 ## The window and the mailbox cap
 
@@ -72,7 +72,7 @@ that plan not fit, even before Tallybin is added:
 With those alone, the pet-sitter test reaches 105 first notes on Thu Jan 28, not Jan 21, and the cleaners' test
 starts Wed Jan 27 and ends its first notes Feb 25.
 
-**This envelope's proposal: Tallybin from Jan 5, beside the pet-sitter test**, because the
+**Zach's choice (2026-12-21): Tallybin from Jan 5, beside the pet-sitter test**, because the
 [January runbook](../revenue/january-runbook.md) (step 5, "First Tallybin sends", Tue Jan 5 onward) and its founding
 offers from about Jan 22 depend on it, and Tallybin is the only test with a working app. The two tests share each
 day's first notes, alternating rows. The cleaners' test starts once the pet-sitter test's first notes are done, so at
@@ -84,7 +84,7 @@ most two tests send first notes at once (Zach's hours, G9's reasoning).
 | Tallybin (117) | Tue Jan 5 – Thu Feb 25 | Tue Mar 9 | Tue Mar 23 |
 | Cleaners (120) | Thu Feb 25 – Thu Mar 25 (was Jan 26 – Feb 11) | Tue Apr 6 (was Feb 24) | Tue Apr 20 (was Mar 10) |
 
-**The alternative: Tallybin last.** The pet-sitter test runs alone, then shares with the cleaners from Jan 27:
+**The alternative, not chosen: Tallybin last.** The pet-sitter test runs alone, then shares with the cleaners from Jan 27:
 pet sitters Jan 5–28 (last follow-up 2 Feb 9), cleaners Jan 27–Feb 25 (Mar 9), and Tallybin's first notes Mar 2–25
 (Apr 6). The last send is Apr 6 either way; the choice is which tests read first. It keeps the pet-sitter and cleaners'
 dates closer to what Zach set, but Tallybin's cold notes, and with them the runbook's founding offers, wait until
@@ -92,7 +92,7 @@ March.
 
 ### Combined daily sends
 
-Every sending day from Mon Jan 4 to the last follow-up, under the proposal. Counted with no replies, bounces or
+Every sending day from Mon Jan 4 to the last follow-up, under Zach's choice. Counted with no replies, bounces or
 stops, so it is the most the mailbox could have to send: every reply, opt-out or bounce removes later follow-ups,
 which leaves room for more first notes and ends each test a little sooner. FN is first notes, FU1 and FU2 are
 follow-ups 1 and 2. No day has more than 15 first notes or 30 sends, and no follow-up waits past its due day, so the
@@ -262,14 +262,11 @@ Reply "no thanks" and I won't write again.
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
 tracked in [Zach's queue](../zach-queue.md).
 
-1. **Approve this envelope** (N3; queue C20), before Mon Jan 4, with its stop rules.
-2. **The window:** Tallybin from Jan 5 beside the pet-sitter test, moving the pet-sitter and cleaners' dates as in
-   the table above, or Tallybin last (queue C20).
+1. ~~**Approve this envelope**~~ (N3; queue C20). Approved by Zach, 2026-12-21, with its stop rules.
+2. ~~**The window.**~~ Tallybin from Jan 5 beside the pet-sitter test (Zach, 2026-12-21; queue C20).
 3. **Postal address** (queue A1): written into the footer once Form 1583 is approved; the seed test (N7) follows.
-4. **The first ten:** the first note promises "free for the first ten Ohio organizers", and this list has 117. Decide
-   before the eleventh account what the limit means: ten free accounts and the rest told it's full, or ten free and
-   the rest free too while it's early (which makes "the first ten" not a real limit, as the test plan requires).
-   Changing the note itself is a change to the test's notes and would need its own approval.
+4. ~~**The first ten.**~~ Ten free accounts; the eleventh and later are told the places are taken and go on the
+   waitlist, invited as places open (Zach, 2026-12-21; queue C20).
 5. **The six Columbus drafts** in Zach's Gmail follow the December note and are redrafted from these notes before
    anything goes (queue A2).
 
