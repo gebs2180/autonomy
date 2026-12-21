@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin and Sitslot are clear in the USPTO search** (Zach, 2026-12-21; he ran both). That closes the name part of
+  the legal gate for each (queue C9, and the search in C4). His launch approval for each app is separate and still to
+  come.
+- **Sitslot's page may be indexed by search engines** (main session, 2026-12-21; Zach can overturn). A careful sitter's
+  next move after a note from a stranger is to search the name, and a `noindex` page leaves nothing to find
+  ([outreach review](reviews/2026-12-14-outreach-effectiveness.md)). Tallybin's page is unchanged.
 - **The pet-sitter app is called Sitslot** (Zach, 2026-12-21), at `sitslot.autoshed.app`. His USPTO search comes before
   the page goes live (queue C4). The page shows the planned price as text, with no price click: the approved pass mark
   has no click target (main session, 2026-12-21).

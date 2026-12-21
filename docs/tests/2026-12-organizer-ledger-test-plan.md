@@ -355,10 +355,11 @@ prediction. If replies give a second outlet for the pain, add them to the resear
 
 ## Name ideas
 
-**Chosen: Tallybin** (Zach, 2026-12-07). Checked only by web search and RDAP, not in USPTO's own database.
+**Chosen: Tallybin** (Zach, 2026-12-07). **USPTO search: clear** (run and reported by Zach, 2026-12-21).
 
 Checked 2026-12-08 by web search only (app names and trademark aggregators in the results) and RDAP for domains.
-USPTO's own search wasn't queried. "No hit" means the searches surfaced nothing, not that the name is clear. The app
+USPTO's own search wasn't queried for the other names. "No hit" means the
+searches surfaced nothing, not that the name is clear. The app
 lives at `<name>.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a confusion risk.
 
 | Name | Idea | What the check found | Flag |
@@ -389,7 +390,7 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
-| 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. A USPTO search on "Tallybin" (Classes 9 and 42) is still worth five minutes. | 5 min |
+| 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. USPTO search clear, 2026-12-21. | Done |
 | 3 | ~~Phase 2: landing page and an outreach list.~~ Done: page live since 2026-12-09, list in this folder. | |
 | 4 | ~~Decide D1, and whether the list grows to 100 to 120.~~ Done: first version (2026-12-18); list of 117 rows (2026-12-15, 2026-12-20). | |
 | 5 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |

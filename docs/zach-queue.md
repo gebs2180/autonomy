@@ -21,12 +21,10 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Before Dec 27** | Pet sitters: create the `sitslot` repo, so the page can be built | 5 min | C4 |
 | **Before any real critic run** | Critic on Opus 5.6: apply the Terraform, then dispatch `cal3` | 10 min | E6 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
-| **Mon Jan 4** | Pet sitters: search USPTO for "Sitslot", deploy the page, approve the envelope | 60 min | C4 |
+| **Mon Jan 4** | Pet sitters: deploy the Sitslot page, approve the envelope | 60 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
-| **Tue Jan 5**, at the latest Sun Jan 17 | USPTO search on "Tallybin", and sign off the name | 5 min | C9 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
@@ -51,8 +49,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). **Next, before Dec 27:** create the `sitslot` repo; a build session then makes the page. **By Mon Jan 4:** search USPTO for "Sitslot" (Classes 9 and 42, before the page goes live), deploy and approve the envelope. About 75 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
-| C9 | Tallybin: the USPTO trademark search (Classes 9 and 42) and sign-off on the name. Reopened 2026-12-21: the $99 link counts as a launch, so the legal gate applies. By Jan 5 if possible, at the latest before the Jan 17 payment link. Send back the result to record in the test plan. | The payment link | [Test plan, Name ideas](tests/2026-12-organizer-ledger-test-plan.md#name-ideas) |
+| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the `sitslot` repo exists (2026-12-21); a build session is making the page. **By Mon Jan 4:** deploy and approve the envelope. About 60 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
@@ -107,7 +104,7 @@ them in the weekly summary; Zach can overturn any of them.
 | C13 | Tallybin's ledger edge cases from the property tests: partial returns, a return after invoicing, clients past 500 purchases | Decided 2026-12-20 (`decisions.md`): no partial returns (enter two purchases); no credit after an invoiced return while invite-only (C13 when a real user hits it); the 500-purchase mismatch accepted |
 
 **Dropped** (Zach accepted the proposals, 2026-12-18): C9 (Tallybin's USPTO search waits for a pass; reopened
-2026-12-21, see C), E2 (a flat
+and closed 2026-12-21), E2 (a flat
 agent budget, no ceremony), E5 (no scout and critic cycle while tests wait to send), F1 and F2 (Reddit), F3
 (GoodEvent). **D5's process cuts** are accepted as listed in weak points 7 and the cleanup review's "Process: what to
 drop or defer"; the main session applied the rest on 2026-12-19 (`decisions.md`).
@@ -118,6 +115,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| C9 | Tallybin: the USPTO trademark search and sign-off on the name | **Done** 2026-12-21: clear (Zach), recorded in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas). |
 | C14 | Cleaners' condition record: approve the plan, prediction and pass mark | **Answered** 2026-12-21: approved as written (Zach): 60 carpet and 60 window cleaners, the prediction, the pass and drop marks, and the price-click target of 4 at $12 a month ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md)). |
 | C15 | Cleaners' condition record: the legal flag on the customer sign-off | **Answered** 2026-12-21: version B on the test page, an emailed copy with no customer tap (Zach). Follow-up 1 asks cleaners whether they want a sign-off; version A stays open for a pass ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#customer-sign-off-the-legal-question)). |
 | C17 | Cleaners' condition record: the name | **Answered** 2026-12-21: Beforecard (Zach). The USPTO search stays open as C19. |

@@ -5,8 +5,8 @@
 mailbox, the outreach review's notes, two follow-ups, an `{opener}` per sitter, 100 to 120 contacts with two counts,
 warm channels first and stop rules per channel. This plan and the [envelope](2026-12-petsitter-waitlist-envelope.md)
 are updated to match. The prediction and pass mark were set 2026-12-15, the list was approved 2026-12-20 (C5)
-and rival names are allowed (C6); the name is **Sitslot** (Zach, 2026-12-21; USPTO
-search still to do before launch, [queue](../zach-queue.md) C4).
+and rival names are allowed (C6); the name is **Sitslot** (Zach, 2026-12-21; clear in
+his USPTO search the same day).
 
 **D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, the
 waitlist page, not a working app. This is a waitlist test by design, and building the app is held for a pass. The
@@ -163,7 +163,7 @@ form the list's notes use is settled through the main session before the envelop
 
 1. ~~**D1:** page or working first version.~~ The preview page (2026-12-20); the envelope uses the page notes.
 2. ~~**Prediction and pass mark.**~~ Set by Zach, 2026-12-15 (above).
-3. **Name:** Sitslot, chosen by Zach, 2026-12-21. His USPTO search comes before the page goes live.
+3. **Name:** Sitslot, chosen by Zach, 2026-12-21. His USPTO search came back clear the same day.
 4. **The page (or the demo) exists** at `sitslot.autoshed.app`, built from `gebs2180/app-template`, with the copy
    below. Zach creates the repo and deploys, as for Tallybin.
 5. **The page matches the notes and the mockup.** Read them together before sending.
@@ -222,8 +222,8 @@ it any time at [privacy email].
 Notes for whoever builds the page:
 
 - Same build as Tallybin's: app template, preview environment, Turnstile and a honeypot, `utm_source` recorded so
-  sign-ups can be counted by channel. Whether the page stays `noindex` while the test runs is open (the review notes a
-  search for the name finds nothing).
+  sign-ups can be counted by channel. The page may be indexed, so a sitter who
+  searches the name finds it (main session, 2026-12-21, `decisions.md`).
 - Naming Time To Pet and Precise Petcare is plain description of what a sitter already uses, with no logos and no
   claimed link. Zach chose to name them (2026-12-20).
 - The page promises what the mockup shows: daily limit, open and full days shown to clients, regulars-first order,
@@ -322,7 +322,8 @@ new outlets for the pain, add them to the niche file as new evidence.
 ## Name ideas
 
 **Zach picked Sitslot, 2026-12-21.** Checked 2026-12-09 by web search (app names and stores in the results) and RDAP for
-domains. USPTO's own search wasn't queried. "No hit" means the searches surfaced nothing, not that the name is clear.
+domains. **USPTO search on Sitslot: clear** (run and reported by Zach, 2026-12-21). For the other names, "no hit" means
+the searches surfaced nothing, not that the name is clear.
 The app would live at `sitslot.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a
 confusion risk.
 
@@ -346,7 +347,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
 2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
-4. ~~**Name**~~ Sitslot (Zach, 2026-12-21). The USPTO search is still his, before launch (queue C4).
+4. ~~**Name**~~ Sitslot (Zach, 2026-12-21). USPTO search clear (Zach, 2026-12-21).
 5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Feb 24 for first notes, beside Tallybin (Zach, 2026-12-21; C20).
 6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
 7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
@@ -371,7 +372,7 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Decide whether this is the third test.~~ Done 2026-12-10. | |
-| 2 | ~~Set the prediction and pass mark~~ (done 2026-12-15). Pick a name and run the USPTO search. | 15 min |
+| 2 | ~~Set the prediction and pass mark~~ (done 2026-12-15). ~~Pick a name and run the USPTO search.~~ Sitslot, clear (2026-12-21). | Done |
 | 3 | A build session makes the page (or first version) from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
 | 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |
