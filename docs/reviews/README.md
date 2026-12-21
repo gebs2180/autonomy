@@ -15,6 +15,7 @@ Reviews aren't edited after they merge; what is still open from each is in [Zach
 | [AutopilotKit](2026-12-15-autopilotkit.md), 2026-12-15 | A similar product's public docs, for ideas to borrow | Decided 2026-12-15: G10 (tracked links, stop rules, pause switch now; the rest later). |
 | [State review](2026-12-19-state-review.md), 2026-12-19 | The whole lab, run on Fable | Decided 2026-12-19: D3 (Gate 1 is an event) and the follow-ups in `decisions.md`. |
 | [State review](2026-12-21-state-review.md), 2026-12-21 | The whole lab, run on Opus 5.6, with a comparison against the Dec 19 run | Decided 2026-12-21: P3, M2 and M3 as proposed, M4 (the terms read moves to Jan 3), P4 (old gate dates), P2 (D18, the Gate 1 ranking rule). P1 (Jan 5 kept; the steps are in C4), A1 (A6, deployed). Open: M1 (C9) and M5's invite rule, which is the main session's (its offer window and refusal step are in the January runbook). |
+| [Slop review](2026-12-21-slop-review.md), 2026-12-21 | Duplicated, dead and finished code, docs and agent rules in all five repos | Not decided yet: 12 proposed PRs, and the 5% bounce-rule mismatch (E1) to settle before Jan 5. |
 
 A private security report (2026-12-14) sits outside the repo in `~/projects/autoshed-private`; its open ask is B4 in the
 queue (B2 is done).
