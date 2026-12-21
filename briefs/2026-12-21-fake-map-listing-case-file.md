@@ -6,7 +6,7 @@ status: new
 filed: 2026-12-21
 ---
 
-# Carpet cleaners compete with fake Google Maps listings, and nothing simple helps them build and track the reports
+# Carpet cleaners compete with fake Google Maps listings, and fighting them means a bare spreadsheet or $59 a month
 
 ## Problem
 
@@ -41,11 +41,12 @@ weeks". Checkbook also found that some listings "were removed but came back".
 **How often does it come up?** No count exists for carpet cleaning. The trades Checkbook names for its 2,549 are chimney
 sweeps, appliance repair, heating and air, pest control and dumpster rental. In the carpet cleaners' forum I found five
 threads from 2013 to 2024 where cleaners raise rule-breaking rivals, fake sites or bogus phone numbers, and only one
-asks for a way to report them. Two current threads point the other way:
+asks for a way to report them. Two current threads point the other way, because in what I could read neither mentions
+fake listings:
 [one on how Google is working out](https://thecleaningstandard.com/forum/threads/hows-google-working-out-for-you.304880/)
-(35 posts, from 2025-10-08) and
+(35 posts since 2025-10-08, about ten of them seen only in summary) and
 [one by an owner whose phone barely rings](https://thecleaningstandard.com/forum/threads/im-looking-for-honest-advice-from-other-carpet-cleaning-business-owners-because-im-reaching-a-breaking-point.305377/)
-(2026-07-26) never mention fakes. So the problem is real, national and current, but it is not shown that carpet cleaners
+(2026-07-26). So the problem is real, national and current, but it is not shown that carpet cleaners
 feel it strongly today.
 
 ## Who pays
@@ -56,7 +57,9 @@ feel it strongly today.
   ([Local Business Protection](https://localbusinessprotection.com/pricing)), or an agency plan from $499 a month that
   lists it as a feature ([Whitespark](https://whitespark.ca/google-my-business-management-service/)). Free: Google's
   form and Sterling Sky's spreadsheet. No carpet cleaner was found paying for this. One said in January 2026 that
-  Google's own ads had risen to "$35 to $40/phone call", which shows what a call is worth to them.
+  Google's own ads had risen to "$35 to $40/phone call"
+  ([forum thread](https://thecleaningstandard.com/forum/threads/hows-google-working-out-for-you.304880/)),
+  which shows what a call is worth to them.
 - **Price guess:** subscription, $15 a month, a quarter of the done-for-you price. Nothing shows an owner paying for a
   do-it-yourself version, so it is a guess.
 
