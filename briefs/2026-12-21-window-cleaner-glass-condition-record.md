@@ -6,7 +6,7 @@ status: new
 filed: 2026-12-21
 ---
 
-# Residential window cleaners get blamed for scratches, cracks and blown seals that were there before they started, and have no record to show
+# Residential window cleaners get blamed for glass damage that was there before they started, with no record to show
 
 ## Problem
 
