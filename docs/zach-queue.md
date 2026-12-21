@@ -41,7 +41,6 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
 | D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with Stripe live mode and Managed Payments the week of Jan 4 (needs A1 first), the terms draft on Jan 10 and the Payment Link on Jan 17. | A first paying customer in late January or February | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. Before the paywall or production, a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
@@ -101,6 +100,7 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| D7 | Define "the legal gate" | **Answered** 2026-12-20: no other company's marks or art, a USPTO search on the name before launch, Zach's sign-off (`AGENTS.md`). |
 | B3 | Dependabot alerts and minor/patch auto-merge | **Done** 2026-12-20: alerts on in all four repos; the auto-merge workflow is in autonomy#193, app-template#55, tallybin#30 and counterlot#30. |
 | G11 | GitHub failure emails for Actions | **Done** 2026-12-20: on, email and GitHub, failed workflows only. |
 | H2 | Token expiries in a calendar | **Done** 2026-12-20: Google Calendar events on 2027-03-10 (O1 keys) and 2027-12-06 (Cloudflare deploy token, R2 state token), each with reminders 14 days and 1 day ahead. |

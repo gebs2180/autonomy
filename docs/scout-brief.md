@@ -37,7 +37,7 @@ Copy everything between the lines into a new file.
 ---
 id: YYYY-MM-DD-short-slug
 scout: <agent role and run id>
-niche: pokemon-collecting
+niche: professional-organizers
 status: new            # new → shortlisted → testing → passed | dropped
 filed: YYYY-MM-DD
 ---

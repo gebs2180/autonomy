@@ -2,6 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The legal gate, defined** (Zach, 2026-12-20; queue D7, open since Dec 7). Any app name, logo or image passes it
+  when: it uses no other company's names, marks, logos or art (naming a rival tool in plain words on a page is fine,
+  without logos); a free USPTO trademark search on the name is done before launch and recorded in the test plan; and
+  Zach signs off. Pokémon names, logos and card art stay out. A test page may use a working name before the search.
+
 - **Stale-docs sweep: three calls** (main session, 2026-12-20, under Zach's delegation rule; Zach can overturn):
   1. **The pet-sitter test gets an accurate preview page**, the waitlist page, not a working app (queue D1 for this
      test). It is a waitlist test by design, and building an app is held for a pass.
