@@ -212,12 +212,21 @@ Filled in by the critic only.
 Scored by the critic agent, run critic-niches1, 2026-12-21.
 
 - **Score:** evidence 5, willingness to pay 2, ease of building from the template 6, risk 5.
-  - Evidence: two forum threads, a 2004 paper-form post and a 2025 trade article show cleaners blamed for old damage, but nobody asks for software and the newest operator voice is from 2014, so only the problem is shown (capped at 5). Spot-checks passed (both Cleaning Standard threads, KleenKuip, Cleanfax, the Polished guide, QuoteIQ pricing, ServiceTitan's 41,611).
-  - Willingness to pay: Kompot, a CRM free for up to 3 users (confirmed), advertises this exact signed pre-inspection form to carpet cleaners, a free tool for this buyer and this job; New entrants count 2, and QuoteIQ puts the form in its $99.99 tier.
+  - Evidence: two forum threads, a 2004 paper-form post and a 2025 trade article show cleaners blamed for old damage,
+    but nobody asks for software and the newest operator voice is from 2014, so only the problem is shown (capped at 5).
+    Spot-checks passed (both Cleaning Standard threads, KleenKuip, Cleanfax, the Polished guide, QuoteIQ pricing,
+    ServiceTitan's 41,611).
+  - Willingness to pay: Kompot, a CRM free for up to 3 users (confirmed), advertises this exact signed pre-inspection
+    form to carpet cleaners, a free tool for this buyer and this job; New entrants count 2, and QuoteIQ puts the form in
+    its $99.99 tier.
   - Ease: photos by room (file storage), marked spots, an on-screen signature and lookup by address.
-  - Risk: a condition record without waiver wording looks lawful, but the brief leaves open what the sign-off may say and whether it carries weight in a claim, and it keeps photos of home interiors, addresses and signatures for years with retention and notice undecided.
+  - Risk: a condition record without waiver wording looks lawful, but the brief leaves open what the sign-off may say
+    and whether it carries weight in a claim, and it keeps photos of home interiors, addresses and signatures for years
+    with retention and notice undecided.
 - **Rank:** 4 of 4.
-- **Verdict:** hold. What's missing is a reason a cleaner would pay $12 when Kompot gives the same signed form free to small teams, plus an operator voice newer than 2014; the BC tribunal decisions the scout flagged were opened and only one (522178) is a cleaner dispute over possibly pre-existing carpet marks.
+- **Verdict:** hold. What's missing is a reason a cleaner would pay $12 when Kompot gives the same signed form free to
+  small teams, plus an operator voice newer than 2014; the BC tribunal decisions the scout flagged were opened and only
+  one (522178) is a cleaner dispute over possibly pre-existing carpet marks.
 
 ## Results
 
