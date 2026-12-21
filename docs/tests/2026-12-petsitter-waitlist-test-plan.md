@@ -221,7 +221,7 @@ Notes for whoever builds the page:
   sign-ups can be counted by channel. Whether the page stays `noindex` while the test runs is open (the review notes a
   search for the name finds nothing).
 - Naming Time To Pet and Precise Petcare is plain description of what a sitter already uses, with no logos and no
-  claimed link. Whether to name them is Zach's call (see the brief's flags).
+  claimed link. Zach chose to name them (2026-12-20).
 - The page promises what the mockup shows: daily limit, open and full days shown to clients, regulars-first order,
   manual reordering, approval before booking, email offers with a time limit. Nothing more.
 
@@ -345,7 +345,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 4. **Name:** one of the ideas above or his own, after a USPTO search.
 5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Jan 21 for first notes.
 6. **The list and openers:** strike or add rows, approve the added cities' rows and each opener.
-7. **Naming rival tools on the page** (Time To Pet, Precise Petcare): keep, or say "your booking tool" only.
+7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
 8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
 9. **The warm channels' first notes** (the podcast guest form, the group admin): approve the drafts and send them from
    his own accounts.

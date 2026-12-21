@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The lab's aim, active niches, rival names, Dependabot** (Zach, 2026-12-20; queue D4, D8, C6, B3):
+  1. **Each app must bring in at least double its own cost.** Main session's reading of "cost", which Zach can
+     overturn: hosting, email, payment fees, monitoring and the agent tokens spent building and running the app, not
+     Zach's hours. Recorded in `plan.md` as the lab's aim. The critic gets a matching floor after Gate 1 (queue D16).
+  2. **Active niches: professional organizers and pet sitters**, for now. Pokémon collecting is parked. Zach wants to
+     expand to more niches quickly, so the main session starts a sourced scoring batch of the long list.
+  3. **The pet-sitter page names Time To Pet and Precise Petcare**, as plain description, no logos.
+  4. **Dependabot minor and patch updates merge on their own** once every required check passes; majors still wait.
+     Alerts are Zach's to turn on (queue B3).
+
 - **No friend-and-family intros as a channel** (Zach, 2026-12-20). Warm intros from friends and family are dropped
   from both January tests and from the lab's channels: they can't be repeated across the number of apps the lab
   plans to test, so a result that leans on them says little about the next app. Amends the C12 entry below.
