@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The critic is tested on Opus 5.6** (Zach, 2026-12-21). The critic moves from `claude-opus-5-5` to
+  `claude-opus-5-6`, released the same day at the same price. The prompt and effort `high` stay as they are, so the
+  model is the only change. The scout agent in Terraform stays on Opus 5.5, and scout runs stay on Fable.
+  - Calibration run cal2 (2026-12-14) is the "before", since the critic's prompt hasn't changed since; one run, cal3,
+    is the "after".
+  - No real briefs are scored until cal3 is read.
+  - The bar, set before the run (main session, 2026-12-21; Zach can overturn it): keep Opus 5.6 if at least 3 of 4
+    verdicts match Zach's and at most one pair of briefs is out of order, which is what cal2 scored. Otherwise revert
+    the model and apply again. With four briefs this only catches a clear drop; it can't show that 5.6 is better.
+
 - **Tallybin's first-ten wording** (Zach, 2026-12-21). Tallybin's first note now ends its offer "free for the first
   ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the list for the
   next ones", so the note itself says what the eleventh is told (entry below). The rest of the note is unchanged.

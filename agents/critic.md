@@ -9,7 +9,7 @@ an agent").
 | Setting | Value |
 |---|---|
 | Workspace | `critic` |
-| Model | Claude Opus 5.5 (`claude-opus-5-5`), effort `high` (Zach, 2026-12-10) |
+| Model | Claude Opus 5.6 (`claude-opus-5-6`), on trial until calibration run cal3 is read (Zach, 2026-12-21); effort `high` (Zach, 2026-12-10) |
 | Tools | read and write files; web fetch (to spot-check sources); `git` to read the clone; the `run_status` custom tool. No web search: the critic judges what the scouts found, it doesn't do new research. No GitHub credential: the run workflow pushes and opens the PR. |
 | Trigger | Manual (`workflow_dispatch` of `agent-run.yml`) with a batch given as brief names or `empty` (all briefs with an empty Critic section), or calibration mode. Not scheduled until Zach says so. |
 | Cost budget per run | Set per run by the workflow as a hard session budget, not in this prompt. Pilot (calibration run 1): $5 (Zach, 2026-12-10); the current value is in `docs/decisions.md`. |
