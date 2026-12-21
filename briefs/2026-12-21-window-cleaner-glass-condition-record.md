@@ -177,10 +177,24 @@ for trades in general.
 
 Filled in by the critic only.
 
-- **Score:** 1–10 for each: evidence, willingness to pay, ease of building from the template, risk (10 = least risk).
-  An idea that can't launch without a lawyer scores 3 or lower on risk.
-- **Rank:** this brief's place in the current batch.
-- **Verdict:** test | hold | drop, with one sentence.
+Scored by the critic agent, run critic-niches1, 2026-12-21.
+
+- **Score:** evidence 5, willingness to pay 3, ease of building from the template 6, risk 6.
+  - Evidence: six threads with different cleaners describe being blamed and paying ("I paid 300 for a new window",
+    confirmed) plus an insurance magazine on denied claims, but nobody asks for software and the count is six threads in
+    eleven years on one forum, so only the problem is shown (capped at 5). Spot-checks passed on four threads and the
+    IAmagazine article; the forum statistics page no longer shows the brief's figures (see the PR body), and the GitHub
+    repo couldn't be read (rate limited).
+  - Willingness to pay: no cleaner is shown paying; the free workaround (phone photos and a clause) looks adequate, the
+    paid options are general tools (Jobber, CompanyCam, QuoteIQ at $99.99), and New entrants count 4 for trades in
+    general, including TradieCheck for the same job.
+  - Ease: photos per window (file storage), a defect checklist and an acknowledgement link to the customer by email.
+  - Risk: the brief sets a design (a dated condition record with acknowledgement, no waiver wording from the app); open
+    checks are whether that line holds and what the page may claim, plus storing customers' addresses and photos of
+    their windows, some from inside.
+- **Rank:** 3 of 4.
+- **Verdict:** hold. It clears the score bars but ranks below this batch's testing capacity (top third is rank 1 of 4),
+  and what's missing is any window cleaner shown asking for or paying for a tool for this job.
 
 ## Results
 
