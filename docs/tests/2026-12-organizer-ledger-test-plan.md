@@ -95,6 +95,44 @@ The list grows from 37 to 100 to 120 organizers. The prediction and pass mark st
 **first 30 organizers contacted**, the size they were set for; the whole list is reported beside them as a separate
 count, so the larger sample can't make the original test easier to pass.
 
+## Reading replies
+
+Replies are read by the rules in [`templates/reading-replies.md`](../templates/reading-replies.md) (Zach,
+2026-12-20). Written before the first send; the beliefs are frozen like the prediction. The pass mark above doesn't
+change: these rules decide only which replies count as describing the problem as their own.
+
+**Beliefs** (from "Why this test", with D1's first version):
+
+1. Organizers outside the one coaching podcast lose track of what they bought for which client, its receipt or
+   what still has to go back, in their own work.
+2. Their way today (notes app, spreadsheet, memory) costs them something: time, money or a missed return. "It's
+   fine" (letter A) contradicts it.
+3. An organizer who has the problem will put real client purchases into a separate tool, rather than refuse a
+   second place to enter them. Measured by the admin counts; replies that say why they would or wouldn't bear on it.
+
+**Kinds of buyer**, recorded in the private send log from each organizer's site when the list is approved:
+
+- solo residential organizer;
+- organizer who runs a team;
+- move manager or senior-move specialist;
+- other (for example, mostly offices or virtual organizing).
+
+**Their own, for this test:** the reply describes the writer losing track of client product, receipts or returns,
+or the work it takes not to (the prediction's wording). The pass sample is the first 30 organizers contacted from
+the list; warm-channel replies are marked the same way and reported beside it.
+
+### How a pass could be false
+
+1. **Goodwill, not need:** the purchases or the "own" replies come from people who know Zach or reached him through
+   a host or an intro. Shown by the channel column: pass-sample rows from the list only, and any organizer who
+   mentions knowing him.
+2. **Politeness use:** an organizer enters one purchase to help a developer who asked, or a reply echoes the note's
+   question. Shown by an account with a single row and no activity after its first day, and by quotes marked "not
+   their own".
+3. **One outlet:** the support all comes from organizers who follow the same coaching podcast or are all one kind,
+   which is the gap this test exists to close. Shown by the breadth counts and by replies that name the podcast or
+   coach.
+
 ## Channels, in order
 
 From D2 and the [creator-channels research](../research/2026-12-creator-channels.md): warm channels first, the list
@@ -282,7 +320,8 @@ or none.
 ## Log (one row per organizer)
 
 Kept in the private send log, not this public repo: it holds business contacts and replies. Columns as in the
-[envelope template](envelope-template.md#send-log-private), plus the organizer's answer in short.
+[envelope template](envelope-template.md#send-log-private), plus the kind of buyer (set when the list is approved;
+[Reading replies](#reading-replies)) and the organizer's answer in short.
 
 Quote answers in the result without the organizer's name or business.
 
@@ -296,7 +335,9 @@ Read it **once**, on the earlier of:
 
 Report, by channel: contacted, replied by touch, interest, signed up, bounces and opt-outs, as counts with ranges; the
 letters from follow-up 2; the answers to the question grouped by what they say; and how the list's counts compare
-with the prediction and the pass mark (the first 30 contacted, if the list grew). Write it into the brief's
+with the prediction and the pass mark (the first 30 contacted, if the list grew). Which replies describe the problem
+as their own comes from the settled reading sheet ([Reading replies](#reading-replies)), with the breadth counts and
+a one-line answer to each "how a pass could be false" line. Write it into the brief's
 **Results** section (dates, counts, matched or not, Zach's decision with his name and date). Don't edit the
 prediction. If replies give a second outlet for the pain, add them to the research file's deep check as new evidence.
 

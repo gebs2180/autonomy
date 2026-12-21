@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Reply-reading rules written; who the two readers are is proposed** (research session, 2026-12-20; carries out
+  Zach's demand N1 and N3 adoption below). The rules are in
+  [`templates/reading-replies.md`](templates/reading-replies.md), and both January plans have their beliefs, kinds
+  of buyer and "how a pass could be false" lines. Three details the adoption left open, each the main session's
+  call: the two readers are two fresh sessions in `autoshed-private` on different models, with the main session
+  merging and Zach settling (proposed, to be confirmed before January 5); replies are marked once, at the read date;
+  each contact's kind of buyer is recorded in the send log when the list is approved.
+
 - **Adopted from the demand-side and build-review comparisons** (Zach, 2026-12-20). From
   [the demand-side comparison](research/2026-12-demand-side-comparison.md) and
   [the build-review comparison](research/2026-12-build-review-comparison.md):
