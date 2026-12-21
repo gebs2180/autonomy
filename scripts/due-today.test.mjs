@@ -122,6 +122,74 @@ test("a reply, bounce or complaint ends the contact; an opt-out or complaint end
   ]);
 });
 
+// N1 (Zach, 2026-12-21; envelope template stop rules): auto-replies and out-of-office notices don't end a contact.
+test("an auto reply leaves the contact due on its normal next touch", () => {
+  const text = log("2027-01-fixture-c,a@one.example,One,first,2027-01-07T09:00:00-05:00,none,,cold email,auto");
+  assert.deepEqual(dueToday(text, "2027-01-12").followUps.map((f) => [f.email, f.touch, f.due]), [["a@one.example", 1, "2027-01-12"]]);
+  assert.deepEqual(dueToday(text, "2027-01-12").ended, []);
+});
+
+test("a return date in notes moves the next touch to the first business day on or after it", () => {
+  // Back Sunday Jan 17; Monday Jan 18 is MLK Day, so the touch moves to Tuesday Jan 19.
+  const ooo = log("2027-01-fixture-c,a@one.example,One,first,2027-01-07T09:00:00-05:00,none,away until 2027-01-17,cold email,ooo");
+  assert.deepEqual(dueToday(ooo, "2027-01-12").followUps, []);
+  assert.deepEqual(dueToday(ooo, "2027-01-18").followUps, []);
+  assert.deepEqual(dueToday(ooo, "2027-01-19").followUps.map((f) => [f.email, f.due]), [["a@one.example", "2027-01-19"]]);
+  // An auto reply with a return date moves too; a return date before the normal due date changes nothing.
+  const auto = log("2027-01-fixture-c,b@two.example,Two,first,2027-01-07T09:00:00-05:00,none,back 2027-01-13,cold email,auto");
+  assert.deepEqual(dueToday(auto, "2027-01-13").followUps.map((f) => f.due), ["2027-01-13"]);
+  const early = log("2027-01-fixture-c,c@three.example,Three,first,2027-01-07T09:00:00-05:00,none,back 2027-01-08,cold email,ooo");
+  assert.deepEqual(dueToday(early, "2027-01-12").followUps.map((f) => f.due), ["2027-01-12"]);
+});
+
+test("with several dates in notes, the latest counts as the return date", () => {
+  const text = log("2027-01-fixture-c,a@one.example,One,first,2027-01-07T09:00:00-05:00,none,ooo received 2027-01-08 back 2027-01-20,cold email,ooo");
+  assert.deepEqual(dueToday(text, "2027-01-19").followUps, []);
+  assert.deepEqual(dueToday(text, "2027-01-20").followUps.map((f) => f.due), ["2027-01-20"]);
+});
+
+test("the same-business stop also matches by email domain, but never by a free-mail domain", () => {
+  const text = log(
+    "2027-01-fixture-c,owner@one.example,One Example,first,2027-01-07T09:00:00-05:00,none,,cold email,answer",
+    "2027-01-fixture-c,office@one.example,One Example LLC,first,2027-01-07T09:01:00-05:00,none,,cold email,none",
+    "2027-01-fixture-c,books@one.example,,first,2027-01-07T09:02:00-05:00,none,,cold email,none",
+    "2027-01-fixture-c,sitter1@gmail.com,Paws Example,first,2027-01-07T09:03:00-05:00,none,,cold email,answer",
+    "2027-01-fixture-c,sitter2@gmail.com,Tails Example,first,2027-01-07T09:04:00-05:00,none,,cold email,none",
+  );
+  assert.deepEqual(dueToday(text, "2027-01-12").followUps.map((f) => f.email), ["sitter2@gmail.com"]);
+});
+
+test("an out-of-office with no return date keeps its date and says so", () => {
+  const text = log("2027-01-fixture-c,a@one.example,One,first,2027-01-07T09:00:00-05:00,none,,cold email,ooo");
+  const result = dueToday(text, "2027-01-12");
+  assert.equal(result.followUps.length, 1);
+  assert.ok(result.warnings.some((w) => /no return date/.test(w)));
+});
+
+test("a referral ends the contact", () => {
+  const text = log("2027-01-fixture-c,a@one.example,One,first,2027-01-07T09:00:00-05:00,none,,cold email,referral");
+  const result = dueToday(text, "2027-01-12");
+  assert.deepEqual(result.followUps, []);
+  assert.deepEqual(result.ended.map((e) => e.reason), ["referral"]);
+});
+
+test("a reply from anyone at the business ends every contact there for that test", () => {
+  const text = log(
+    "2027-01-fixture-c,owner@one.example,One Example,first,2027-01-07T09:00:00-05:00,none,,cold email,answer",
+    "2027-01-fixture-c,office@one.example,one example,first,2027-01-07T09:01:00-05:00,none,,cold email,none",
+    "2027-01-fixture-d,office@one.example,One Example,first,2027-01-07T09:02:00-05:00,none,,cold email,none",
+    "2027-01-fixture-c,info@two.example,Two Example,first,2027-01-07T09:03:00-05:00,none,,cold email,auto",
+    "2027-01-fixture-c,sales@two.example,Two Example,first,2027-01-07T09:04:00-05:00,none,,cold email,none",
+  );
+  const result = dueToday(text, "2027-01-12");
+  assert.deepEqual(result.followUps.map((f) => `${f.test_id} ${f.email}`), [
+    "2027-01-fixture-d office@one.example",
+    "2027-01-fixture-c info@two.example",
+    "2027-01-fixture-c sales@two.example",
+  ]);
+  assert.ok(result.ended.some((e) => e.email === "office@one.example" && /answer from owner@one\.example/.test(e.reason)));
+});
+
 test("a test whose bounces pass 5% of first notes is stopped and lists no follow-ups", () => {
   const rows = (bounces) => {
     const out = [];

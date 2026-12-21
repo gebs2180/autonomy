@@ -15,16 +15,21 @@
  *
  * The log is the envelope template's send log (docs/tests/envelope-template.md, "Send log (private)"): one row per
  * send, columns test_id, contact_email, business, template (first | follow_up), sent_at (ISO with an offset), and
- * optionally channel, status (sent | failed) and reply_class. reply_class takes the template's values (none, auto,
- * opt-out, no, answer, yes) plus bounce and complaint, so a bounce or complaint can be logged on the row it answers.
+ * optionally channel, notes, status (sent | failed) and reply_class. reply_class takes the template's values (none,
+ * auto, ooo, referral, opt-out, no, answer, yes) plus bounce and complaint, so a bounce or complaint can be logged on
+ * the row it answers. An auto or ooo row's return date is the latest YYYY-MM-DD date in its notes (the template keeps
+ * the return date in notes; there is no column for it).
  *
  * Rules, from the envelope template:
  *   - Follow-up 1 is due three business days after the first note; follow-up 2 five business days after follow-up 1;
  *     then never again. A form contact gets at most one follow-up.
  *   - Business days skip weekends and US federal holidays (observed dates), MLK Day included.
- *   - Any reply, opt-out, bounce or complaint ends the contact for its test; an opt-out or complaint ends the address
- *     in every test. An auto-reply counts as a reply here, as the template's stop rules read on 2026-12-21; change
- *     ENDS_CONTACT if the rules change.
+ *   - A reply written by a person (referral, opt-out, no, answer, yes), a bounce or a complaint ends the contact for
+ *     its test; an opt-out or complaint ends the address in every test. A person's reply from anyone at the same
+ *     business (the same business name, case ignored, or the same non-free-mail email domain) ends every contact
+ *     there for that test.
+ *   - An auto-reply or out-of-office (auto, ooo) doesn't end the contact (N1, Zach, 2026-12-21). With a return date,
+ *     the next touch moves to the first business day on or after it; without one it keeps its date.
  *   - A test with 2 complaints, or bounces over 5% of its first notes, is stopped: none of its follow-ups are listed.
  *   - First notes go Tuesday to Thursday only.
  * The suppression list in D1 and the digest are still checked before each batch; this reads the log only.
@@ -36,9 +41,13 @@ import { parseCsv } from "../workers/outreach-replies/scripts/record-sends.mjs";
 
 const SEND_CAP = 30;
 const FIRST_CAP = 15;
-const REPLY_CLASSES = new Set(["", "none", "auto", "opt-out", "no", "answer", "yes", "bounce", "complaint"]);
-/** reply_class values that end the contact for its test (the template: "Any reply, opt-out, bounce or complaint"). */
-const ENDS_CONTACT = new Set(["auto", "opt-out", "no", "answer", "yes", "bounce", "complaint"]);
+const REPLY_CLASSES = new Set(["", "none", "auto", "ooo", "referral", "opt-out", "no", "answer", "yes", "bounce", "complaint"]);
+/** reply_class values written by a person: they end every contact at the same business for the test (N1). */
+const PERSON_REPLY = new Set(["referral", "opt-out", "no", "answer", "yes", "complaint"]);
+/** reply_class values that end the contact for its test. auto and ooo don't (N1, Zach, 2026-12-21). */
+const ENDS_CONTACT = new Set([...PERSON_REPLY, "bounce"]);
+/** reply_class values that move the next touch to a return date given in notes. */
+const AWAY = new Set(["auto", "ooo"]);
 /** reply_class values that end the address in every test (they go on the suppression list). */
 const ENDS_EVERYWHERE = new Set(["opt-out", "complaint"]);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -137,6 +146,7 @@ function readLog(csvText) {
       day: sentAt.slice(0, 10),
       time: Date.parse(sentAt),
       channel: get(row, "channel").toLowerCase(),
+      notes: get(row, "notes"),
       status: get(row, "status").toLowerCase() || "sent",
       reply: get(row, "reply_class").toLowerCase(),
     };
@@ -154,6 +164,36 @@ function readLog(csvText) {
   });
   if (errors.length > 0) throw new Error(`Fix these rows and run again:\n${errors.join("\n")}`);
   return out;
+}
+
+/**
+ * The latest real YYYY-MM-DD date in a notes field, or null. The latest, not the first, so a note such as "received
+ * 2027-01-08, back 2027-01-20" can only move the touch later, never send it while the contact is away.
+ */
+function returnDate(notes) {
+  let latest = null;
+  for (const [candidate] of notes.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)) {
+    const date = toDate(candidate);
+    if (!Number.isNaN(date.getTime()) && toIso(date) === candidate && (latest === null || candidate > latest)) latest = candidate;
+  }
+  return latest;
+}
+
+/** Mail providers whose domain says nothing about the business: never grouped as one business. */
+const FREE_MAIL = new Set([
+  "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "hotmail.com", "outlook.com", "live.com", "msn.com",
+  "aol.com", "icloud.com", "me.com", "mac.com", "comcast.net", "att.net", "sbcglobal.net", "verizon.net",
+  "proton.me", "protonmail.com", "gmx.com", "mail.com", "zoho.com", "yandex.com",
+]);
+
+/** The keys that tie a row to its business within its test: the business name (case ignored) and the email domain. */
+function businessKeys(row) {
+  const keys = [];
+  const name = row.business.trim().toLowerCase();
+  if (name) keys.push(`${row.test_id}\nname:${name}`);
+  const domain = row.email.slice(row.email.lastIndexOf("@") + 1);
+  if (domain && !FREE_MAIL.has(domain)) keys.push(`${row.test_id}\ndomain:${domain}`);
+  return keys;
 }
 
 // ---- Due list ---------------------------------------------------------------------------------------------------
@@ -198,6 +238,13 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
   }
   const stoppedTests = new Set(testsStopped.map((t) => t.test_id));
 
+  // A person's reply from anyone at a business, per test: it ends every contact there (N1).
+  const businessReply = new Map();
+  for (const row of [...rows].sort((a, b) => a.time - b.time)) {
+    if (!PERSON_REPLY.has(row.reply)) continue;
+    for (const key of businessKeys(row)) if (!businessReply.has(key)) businessReply.set(key, row);
+  }
+
   const ended = [];
   const due = [];
   const warnings = [];
@@ -207,12 +254,17 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
     const firsts = touches.filter((r) => r.template === "first");
     const followUps = touches.filter((r) => r.template === "follow_up");
     const reply = touches.find((r) => ENDS_CONTACT.has(r.reply));
+    const colleague = touches.flatMap(businessKeys).map((key) => businessReply.get(key)).find(Boolean);
     if (everywhere.has(email)) {
       ended.push({ test_id, email, business, reason: everywhere.get(email) });
       continue;
     }
     if (reply) {
       ended.push({ test_id, email, business, reason: reply.reply });
+      continue;
+    }
+    if (colleague) {
+      ended.push({ test_id, email, business, reason: `${colleague.reply} from ${colleague.email} at the same business` });
       continue;
     }
     if (stoppedTests.has(test_id)) continue;
@@ -223,7 +275,20 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
     const maxFollowUps = firsts[0].channel === "form" ? 1 : 2;
     if (followUps.length >= maxFollowUps) continue;
     const last = followUps.length > 0 ? followUps[followUps.length - 1] : firsts[0];
-    const dueOn = addBusinessDays(last.day, followUps.length === 0 ? 3 : 5);
+    let dueOn = addBusinessDays(last.day, followUps.length === 0 ? 3 : 5);
+    // An auto-reply or out-of-office: the latest return date given moves the touch to the first business day on or
+    // after it, if that is later than its normal date (N1).
+    const away = touches.filter((r) => AWAY.has(r.reply));
+    if (away.length > 0) {
+      const returns = away.map((r) => returnDate(r.notes)).filter(Boolean).sort();
+      if (returns.length > 0) {
+        const back = returns[returns.length - 1];
+        const onOrAfter = isBusinessDay(back) ? back : addBusinessDays(back, 1);
+        if (onOrAfter > dueOn) dueOn = onOrAfter;
+      } else if (away.some((r) => r.reply === "ooo")) {
+        warnings.push(`${test_id} ${email}: out of office with no return date in notes (line ${away[0].line}); next touch keeps its date`);
+      }
+    }
     if (dueOn <= date) due.push({ test_id, email, business, touch: followUps.length + 1, due: dueOn, firstAt: firsts[0].time });
   }
   due.sort((a, b) => a.due.localeCompare(b.due) || a.firstAt - b.firstAt || a.email.localeCompare(b.email));
