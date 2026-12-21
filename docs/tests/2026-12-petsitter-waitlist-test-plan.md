@@ -181,8 +181,9 @@ For the "page" option of D1. Draft for the page, in the order it appears. The na
 
 **Headline:** Your holiday waitlist: regulars first, cancellations offered in order, automatically.
 
-**Subheading:** When you're full for Christmas, every cancellation turns into texts and callbacks. Sitslot keeps one
-list for each holiday and offers a freed slot to the right client, in your order, while you work.
+**Subheading:** For pet sitters: when you're full for Christmas, every cancellation turns into texts and callbacks.
+Sitslot keeps one list for each holiday and offers a freed slot to the right client, in your order, while you work.
+("For pet sitters" added by the main session, 2026-12-21, after the blind test.)
 
 **Badge:** Not built yet. Join the early list to shape it.
 
@@ -215,9 +216,15 @@ purpose: the answers tell us whether that's a deal-breaker.)
 **Who's behind this** (D2): one line under the form naming Zach as the developer in Columbus who runs it, linking the
 `autoshed.app` page.
 
-**Privacy:** We store your business email and the answers you give here, to tell you when Sitslot is ready and to
-learn how sitters handle holiday bookings. Nothing else, no tracking pixels, and we never share it. Ask us to delete
-it any time at [privacy email].
+**Privacy** (reworded by the main session, 2026-12-21, to match what the code stores):
+
+> We store your business email and the answers you give here, with the date and which link brought you, to tell you when
+> Sitslot is ready and to learn how sitters handle holiday bookings. No tracking pixels, and we never share it. Ask us
+> to delete it any time at `privacy@autoshed.app`.
+>
+> We also count page views by day and source, without cookies. To stop spam, we keep a scrambled form of your network
+> address when you use the form, and delete it at the next visit to this site after a day. Cloudflare hosts this site
+> and runs the spam check.
 
 Notes for whoever builds the page:
 

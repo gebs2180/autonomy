@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Two changes to Sitslot's page copy** (main session, 2026-12-21; Zach can overturn), both from the build session
+  ([test plan](tests/2026-12-petsitter-waitlist-test-plan.md#landing-page-copy)).
+  - The subheading starts "For pet sitters:". In the blind test, neither reader could tell from the first screen who
+    the page is for.
+  - The privacy note no longer says "Nothing else": the page also stores the date, the link's source, page-view counts
+    and a hashed network address, so the note now says so.
 - **Tallybin and Sitslot are clear in the USPTO search** (Zach, 2026-12-21; he ran both). That closes the name part of
   the legal gate for each (queue C9, and the search in C4). His launch approval for each app is separate and still to
   come.
