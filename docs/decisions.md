@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **A test stops when bounces pass 5%, not at exactly 5%** (main session, 2026-12-21; Zach can overturn). The reply
+  Worker's digest said to pause at 5%, while the envelope, `guards.md` and `scripts/due-today.mjs` say over 5%. The
+  digest now matches them. With 20 notes sent, one bounce is exactly 5%. Zach deploys the Worker (A7).
 - **Three scouts run on Opus 5.6 at max effort, to compare with Fable** (Zach, 2026-12-21). One each for carpet and
   upholstery cleaners, florists and window cleaners, the niches Fable scouted the same day. Scout runs stay pinned to
   Fable unless Zach changes that after the comparison.
@@ -14,6 +17,8 @@ Newest first. Each entry says who decided and when.
     niche file nor Fable named; then critic scores (evidence + willingness to pay) from one critic run after cal3 is
     read, against Fable's best in the same niche; then claims that fail a check against the source. More briefs isn't
     better. The new briefs' PRs stay unmerged until compared.
+  - **Provisional result:** Opus filed four new gaps to Fable's one, with slightly more loose claims. The critic's
+    scores wait for `cal3` ([comparison](reviews/2026-12-21-scout-comparison.md)).
 - **Four jobs move from Zach to the main session** (Zach, 2026-12-21, "Agree with handing over the above 4 to you").
   1. **Outreach lists and openers:** the main session approves each list and its opening lines under the existing
      rules. Zach keeps each test's envelope, and sending.

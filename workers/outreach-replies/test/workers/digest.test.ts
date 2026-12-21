@@ -78,7 +78,17 @@ describe("buildDigest", () => {
     );
     expect(text).toContain("Contacts: 20; sends in the last 24 hours: 5");
     expect(text).toContain("Replied: 3 (15%); opt-outs: 1; bounces: 1 (5%)");
-    expect(text).toContain("STOP RULE");
+    // Exactly 5% doesn't stop a test: the envelope and scripts/due-today.mjs both say over 5%.
+    expect(text).not.toContain("STOP RULE");
+  });
+
+  it("stops a test when bounces pass 5%", () => {
+    const { text } = buildDigest(
+      empty({
+        tests: [{ testId: TEST, contacts: 39, sendsLast24h: 5, followUps: 0, failedSends: 0, replied: 3, optOuts: 1, bounces: 2, autoReplies: 2 }],
+      }),
+    );
+    expect(text).toContain("STOP RULE: bounce rate is over 5%. Pause this test.");
   });
 
   it("keeps a hostile subject on one line", () => {

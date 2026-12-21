@@ -25,6 +25,7 @@ What has a date, soonest first. Everything else below can wait.
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Pet sitters: deploy the Sitslot page, approve the envelope | 60 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
+| **Mon Jan 4** | Deploy the reply Worker (bounce rule) | 2 min | A7 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
@@ -35,6 +36,7 @@ What has a date, soonest first. Everything else below can wait.
 | A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Parked by Zach, 2026-12-18. **If it isn't done by Mon Jan 4, the Jan 5 sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; every send date then moves by the same number of weeks. | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
+| A7 | Before the Jan 5 sends: deploy the reply Worker again, so its digest stops a test when bounces pass 5%, not at exactly 5%. | A digest that agrees with the envelope | `decisions.md`, 2026-12-21, "A test stops when bounces pass 5%" |
 
 ## B. Accounts, servers and settings
 
