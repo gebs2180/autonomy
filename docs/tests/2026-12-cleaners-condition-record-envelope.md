@@ -156,7 +156,8 @@ Zach decides each of these in the main session; the session that relays the answ
 tracked in [Zach's queue](../zach-queue.md), section C.
 
 1. **The test plan approved**, with its prediction, pass mark, size and window.
-2. **B1 for this page** (test plan, "Price click"): it changes the page, not these notes.
+2. ~~**B1 for this page.**~~ Answered yes (Zach, 2026-12-21): the page carries a disclosed price click (test plan,
+   "Price click"). It changes the page, not these notes.
 3. **The legal question** (test plan, "Legal question for Zach"): version A or B of the page's step 2. The notes
    don't mention a customer sign-off either way.
 4. **App name and the page:** live, page-checked ([page-check.md](page-check.md)) and matching the notes; the two

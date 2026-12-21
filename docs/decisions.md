@@ -13,7 +13,11 @@ Newest first. Each entry says who decided and when.
   page, not a working app (as D1 for the pet-sitter test), with counts kept per trade. The draft
   [test plan](tests/2026-12-cleaners-condition-record-test-plan.md) and
   [envelope](tests/2026-12-cleaners-condition-record-envelope.md) wait on Zach for the name, the legal flag on the
-  sign-off wording, B1 for this page, the prediction and pass mark, and the send window (queue C14 to C18).
+  sign-off wording, the prediction and pass mark, and the send window (queue C14, C15, C17, C18).
+  **Demand B1: yes for this page** (Zach, 2026-12-21; queue C16). The page shows one plan and price and a "Choose
+  plan" button whose dialog says nothing is for sale yet and nothing was charged. Price-click targets go into the
+  prediction and pass mark per trade. The mechanism is the price click a separate build session is adding to
+  `app-template`, with its results script (demand B2).
 
 - **Scout the three new niches now** (Zach, 2026-12-20). Lifts the "no scout runs while tests wait" cut (2026-12-18)
   for carpet and upholstery cleaners, independent florists and residential window cleaners, so expansion doesn't

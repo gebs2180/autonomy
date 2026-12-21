@@ -4,7 +4,8 @@
 (`decisions.md`, 2026-12-21). This plan and the [envelope](2026-12-cleaners-condition-record-envelope.md) exist so
 that notes can go out when Zach says. Nothing is built, registered or sent, and no money is spent. Every number
 marked **proposal** is for Zach to accept or change before the first send; the open asks are in
-[Zach's queue](../zach-queue.md), section C.
+[Zach's queue](../zach-queue.md), section C. **Demand B1 is answered yes for this page** (Zach, 2026-12-21): the page
+carries a disclosed price click ([Price click](#price-click-demand-b1)).
 
 **A waitlist test by design**, like the pet-sitter test (D1 for that test, main session, 2026-12-20): cleaners get an
 accurate preview page, not a working app. Building is held for a pass.
@@ -35,8 +36,8 @@ test has to answer:
 
 1. Do owner-run cleaners describe being blamed for old damage in their own words, or is it rare and handled?
 2. Do they want a dated record tied to the address, or are phone photos and paper enough?
-3. Will they show willingness to pay for it on its own: a sign-up with the $12 price in view, and a price click if
-   demand B1 is answered yes ([Price click](#price-click-demand-b1))?
+3. Will they show willingness to pay for it on its own: a click on the disclosed price, and a sign-up with the $12
+   price in view ([Price click](#price-click-demand-b1))?
 
 Counts are kept **per trade** throughout, so the result shows which trade wants it, if either.
 
@@ -45,9 +46,10 @@ Counts are kept **per trade** throughout, so the result shows which trade wants 
 There is no working product. The offer is a place on the early list for a small phone app: walk the job and tap
 what's already there (carpet: stains, bleach spots, fading, wear; windows: scratches, cracks, fogged seals, torn
 screens), take a photo of each, share the list with the customer before work starts, and find the dated record by
-address on a callback or the next visit. The page says plainly that it isn't built and shows the planned **$12 a
-month**, the price both briefs guess (carpet brief, "Who pays"; window brief, "Who pays"). It promises nothing else:
-no import from other software, no payments, no texting, no insurance or legal claims.
+address on a callback or the next visit. The page says plainly that it isn't built and shows one plan at a planned
+**$12 a month** (**proposal**; [Price click](#price-click-demand-b1) shows why $12). A "Choose plan" button counts
+price clicks and then says plainly that nothing is for sale. It promises nothing else: no import from other software,
+no payments, no texting, no insurance or legal claims.
 
 **What the page never says** (X3 of this plan's brief): the record is never called a waiver, never said to
 "protect" a cleaner, and never called proof, legal proof or evidence. It is a plain record of what was seen. Words
@@ -57,9 +59,9 @@ what words, is Zach's ([Legal question](#legal-question-for-zach)).
 
 ## The test
 
-Four counts, for cleaners, not visitors, each kept separately for carpet and window cleaners. With no link in the
-first note, a sign-up needs a reply, a second email and a form, so "yes" in a reply is the first signal and the
-page sign-up the stricter one.
+Four counts, for cleaners, not visitors, each kept separately for carpet and window cleaners, with price clicks
+beside them. With no link in the first note, a sign-up needs a reply, a second email and a form, so "yes" in a reply
+is the first signal and the page sign-up the stricter one.
 
 | Step | Counts a cleaner when... |
 |---|---|
@@ -76,7 +78,9 @@ page sign-up the stricter one.
 - **Contacted → replied** with an answer: whether cleaners recognise the problem. "It almost never happens" (letter
   A) is a real answer and counts against the idea.
 - **Replied → interest → signed up:** whether they want a tool for it.
-- **Price clicks** (only if B1 is yes): whether they'd pay, counted per trade by the page path.
+- **Price clicks:** whether they'd pay. A click on "Choose plan" from the list's link, counted once per plan,
+  visitor and day by the price-click mechanism ([Price click](#price-click-demand-b1)), per trade by the page path.
+  Clicks are counted per visitor, not per cleaner, so they are reported beside the four counts, not as a fifth step.
 - **The booking-software answer** (page field, letter D, replies): how many would only use it inside the software
   they already pay for. Not part of the pass mark; read for the build decision.
 - Count each cleaner once, at the furthest step reached.
@@ -102,13 +106,12 @@ Counts at 60 contacts a trade, from the outreach review's ranges for hand-sent n
 6 to 15 replies, 2 to 5 yes; [review, section 2](../reviews/2026-12-14-outreach-effectiveness.md#2-benchmarks), a
 guess), set low in that range because both briefs were held for willingness to pay and a free workaround exists:
 
-| | Contacted | Reply | Interest | Sign up | Replies describing the problem as their own |
-|---|---|---|---|---|---|
-| Carpet and upholstery | 60 | about 6 | 2 | 1 | 2 |
-| Window | 60 | about 5 | 2 | 1 | 1 |
-| Both | 120 | about 11 | 4 | 2 | 3 |
+| | Contacted | Reply | Interest | Sign up | Price clicks | Replies describing the problem as their own |
+|---|---|---|---|---|---|---|
+| Carpet and upholstery | 60 | about 6 | 2 | 1 | 1 | 2 |
+| Window | 60 | about 5 | 2 | 1 | 1 | 1 |
+| Both | 120 | about 11 | 4 | 2 | 2 | 3 |
 
-- **If B1 is yes:** about 2 price clicks in all.
 - **Confidence:** low. The newest carpet operator voice found is from 2014; window cleaners report the problem as
   rare for any one business ("one scratch complaint in four years"); phone photos are free; cold notes from a
   stranger draw few replies; the page offers something unbuilt.
@@ -123,19 +126,21 @@ it as a test the critic didn't pick. Counted on the list only (cold email and fo
 **The tie to the 2x-cost aim.** At $12 a month an app needs at least **4 paying customers** to bring in double its
 cost of about $19 a month ([the 2x-cost check](../research/2026-12-next-niches.md#the-2x-cost-check); `plan.md`,
 "Aim"). Joining a free list is easier than paying, so fewer than 4 sign-ups from 120 cleaners says the 4 payers are
-unlikely from this reach. The overall pass therefore needs at least 4 sign-ups.
+unlikely from this reach. The overall pass therefore needs at least 4 sign-ups and at least 4 price clicks: a
+click on the price is the nearest a waitlist page gets to the 4 who would pay.
 
 **Per trade** (60 contacts each):
 
-- **The trade passes:** at least 3 cleaners show interest, **and** at least 2 sign up, **and** at least 2 replies
-  describe the problem as their own.
-- **The trade drops:** at most 1 cleaner shows interest **and** no reply describes the problem as their own.
+- **The trade passes:** at least 3 cleaners show interest, **and** at least 2 sign up, **and** at least 2 price
+  clicks come through that trade's page, **and** at least 2 replies describe the problem as their own.
+- **The trade drops:** at most 1 cleaner shows interest **and** no price click comes through that trade's page
+  **and** no reply describes the problem as their own.
 - **In between:** read the replies.
 
 **The test** (both trades):
 
-- **Pass:** at least 4 sign-ups across both trades, **and** at least one trade passes. If B1 is yes, also at least
-  4 price clicks across both trades ([Price click](#price-click-demand-b1)).
+- **Pass:** at least 4 sign-ups across both trades, **and** at least 4 price clicks across both trades, **and** at
+  least one trade passes.
 - **Drop:** both trades drop.
 - **Anything else:** read the replies, then Zach decides build, drop or retest.
 - **Which trade:** a pass where only one trade passes is a pass for that trade alone; any build is aimed at it, and
@@ -146,36 +151,36 @@ unlikely from this reach. The overall pass therefore needs at least 4 sign-ups.
 
 ## Price click (demand B1)
 
-Demand B1 ([demand-side comparison](../research/2026-12-demand-side-comparison.md), row B1 and "More right" item 3)
-is a disclosed price click on demand-test pages, due before the third test's page. This is the third test. It is
-Zach's (a price on a page is his), and the main session is asking him. The plan works either way.
+**Answered yes for this page** (Zach, 2026-12-21). Demand B1
+([demand-side comparison](../research/2026-12-demand-side-comparison.md), row B1 and "More right" item 3) is a
+disclosed price click on demand-test pages, due before the third test's page; this is the third test.
 
-### If B1 is yes
+- **The mechanism:** the price click being added to `app-template` by a separate build session (one route, a table
+  and the dialog), read with its results script (demand B2). This page uses it as built there; this plan specifies
+  what the page says and what is counted, not code. It counts "Choose plan" once per plan, visitor and day, and
+  records the page path (`/carpet` or `/windows`) and `utm_source`, so clicks are counted per trade and channel.
+- **The plan and price** (**proposal for Zach**): one plan, "[Name]: $12 a month for your business". $12 is the
+  lowest round price at which 4 paying customers bring in double the app's cost: 4 × $12 = $48 a month, against a
+  cost of about $19 plus payment fees of 7.1% and $0.30 a customer, $23.61 in all, doubled $47.22
+  ([the 2x-cost check](../research/2026-12-next-niches.md#the-2x-cost-check); `plan.md`, "Aim"). It is also the
+  price both briefs guess (carpet brief and window brief, "Who pays"). At $11 the same 4 customers fall short.
+- **The button:** under the plan, "Choose plan". No payment link, checkout or card field anywhere on the page,
+  checked before launch (B1's "a check that no payment link sits beside it").
+- **The dialog**, shown on every click:
 
-- **The button:** under the planned price, one button, "Choose plan: $12 a month". Counted once per plan, visitor
-  and day, with the page path (`/carpet` or `/windows`) and `utm_source` recorded. No payment link, checkout or card
-  field anywhere on the page, checked before launch (B1's "a check that no payment link sits beside it").
-- **The dialog** (draft wording, Zach approves it with B1):
-
-  > **Nothing is for sale yet.** [Name] isn't built, and you haven't been charged or signed up for anything. This
-  > button tells us whether $12 a month is a fair price before we build. If you'd like to hear when it's ready,
-  > join the early list below.
+  > **Nothing is for sale yet, and nothing was charged.** [Name] isn't built, and clicking didn't sign you up for
+  > anything or ask for payment details. We're asking whether $12 a month is a fair price before we build it. If
+  > you'd like to hear when it's ready, join the early list below.
   >
-  > Button: Join the early list · Close
+  > Buttons: Join the early list · Close
 
-- **The target:** at least 4 price clicks across both trades from the list's link (`utm_source=direct-note`),
-  reported per trade, as a condition of the pass (above). Four is the paying customers the 2x-cost aim needs at $12.
-  **Proposal for Zach.**
-- **Built where:** B1 is planned as an `app-template` change (6 hours, the app-template orchestrator's session). If
-  it isn't merged when this page is built, the page's build session adds the same route, table and dialog to this
-  page only.
-
-### If B1 is no
-
-- No button and no dialog. The page shows the planned price as text, as the pet-sitter page does.
-- The pass mark stands without the price-click condition. Willingness to pay is then read only from sign-ups with
-  the price in view and from what replies say about price; the result says plainly that the test measured interest,
-  not payment, and the critic's hold reason stays open.
+- **The target**, in the [prediction](#prediction-proposal-frozen-once-zach-sets-it) and
+  [pass mark](#pass-mark-proposal-set-before-any-note-is-sent): at least 2 price clicks per trade for a trade to
+  pass, and at least 4 across both trades for the test to pass, from the list's link (`utm_source=direct-note`).
+  Four is the paying customers the 2x-cost aim needs at $12. **Proposal for Zach.**
+- **Reading it:** a click is not a payment, and one visitor clicking on two days counts twice. The result reports
+  clicks beside sign-ups per trade, from the results script, with its sample-size caveat and never the word
+  "validated".
 
 ## Reading replies
 
@@ -191,8 +196,8 @@ change: these rules decide only which replies count as describing the problem as
 2. A cleaner who has been blamed wants a dated record of what was there, kept by address, that phone photos and
    paper don't give. Letter B ("photos or a paper form are enough") contradicts it; so does letter D for a
    stand-alone app.
-3. Cleaners will pay a small monthly price for that record on its own. A price click (if B1 is yes), a sign-up with
-   the $12 price in view, or a reply that accepts the price supports it; "not worth paying for" or "I'd only use a
+3. Cleaners will pay a small monthly price for that record on its own. A price click, a sign-up with the $12 price
+   in view, or a reply that accepts the price supports it; "not worth paying for" or "I'd only use a
    free one" contradicts it.
 
 **Kinds of buyer**, recorded in the private send log from each business's own site when the list is approved:
@@ -214,8 +219,9 @@ because of it (a walk-round, photos, a signed form). The pass sample is the list
 1. **Fear, not need:** the notes and page name a rare, costly event, and cleaners sign up against a fear they have
    never met, or because they read the record as legal cover. Shown by sign-ups with no reply marked "their own",
    letter A or "never happened to me" among sign-ups' answers, and replies asking whether it would "hold up".
-2. **Free list, no payment:** interest and sign-ups cost nothing. Shown, if B1 is yes, by price clicks far below
-   sign-ups; if B1 is no, by no reply that accepts a price, and by interest that never becomes a sign-up.
+2. **A click is free too:** sign-ups and price clicks cost nothing, and a click can be curiosity about the dialog.
+   Shown by price clicks far below sign-ups, clicks with no sign-up after them, no reply that accepts the price, and
+   interest that never becomes a sign-up.
 3. **One trade or one kind carries it:** the combined pass comes from one trade, from larger firms already on a CRM
    with forms, or from users of one booking tool who want it inside that tool. Shown by the per-trade counts, the
    kind breakdown and the share of letter D.
@@ -267,8 +273,11 @@ settled for cold mail through the main session, as for the pet-sitter test).
 
 ## Before anything is sent
 
-1. **Zach's go-ahead** on this plan, with the prediction, pass mark, size and window set.
-2. **B1** answered for this page ([Price click](#price-click-demand-b1)).
+1. **Zach's go-ahead** on this plan, with the prediction, pass mark (price-click targets included), size, window
+   and the plan's price set.
+2. **The price click works on the page.** B1 is answered yes (Zach, 2026-12-21); the `app-template` price click and
+   its results script are merged, and the page shows the one plan, the button and the dialog, with no payment link
+   ([Price click](#price-click-demand-b1)).
 3. **The legal question** answered: version A or B, and the "what it is not" sentence
    ([Legal question](#legal-question-for-zach)).
 4. **Name:** chosen by Zach from the ideas below or his own; the USPTO search is recorded here before launch.
@@ -315,8 +324,8 @@ lines marked per trade differ.
 **Works beside your booking software:** keep using whatever you use for booking and invoices now. [Name] holds the
 before-the-job record only. (No other company's name or logo on the page.)
 
-**Planned price:** $12 a month for your business. Nothing to pay now. *If B1 is yes:* the "Choose plan" button and
-dialog from [Price click](#if-b1-is-yes).
+**The plan:** [Name], $12 a month for your business (proposal). Nothing to pay now. Under it, the "Choose plan"
+button and its dialog from [Price click](#price-click-demand-b1).
 
 **Join the early-access list** (form):
 
@@ -340,7 +349,8 @@ us to delete it any time at [privacy email].
 Notes for whoever builds the page:
 
 - Same build as the pet-sitter page: app template, preview environment, Turnstile and a honeypot, `utm_source` and
-  the page path recorded so sign-ups (and price clicks, if B1 is yes) can be counted by channel and trade.
+  the page path recorded so sign-ups and price clicks can be counted by channel and trade. The price click is the
+  `app-template` mechanism, not code written for this page.
 - The page promises only what the three steps say. A mockup, if the build session makes one, carries the banner
   "Mockup of the planned app: not built yet. Sample data.", shows no customer names or real addresses, and shows
   nothing the copy doesn't.
@@ -396,8 +406,8 @@ Read it **once**, on the earlier of:
   passed since the last follow-up 2; or
 - Zach decides to stop, or a test-level stop rule stops it.
 
-Report, **per trade and in total**: contacted, delivered, replied by touch, interest, signed up, price clicks (if B1
-is yes), bounces and opt-outs, as counts with ranges; the letters from follow-up 2; the answers to the question,
+Report, **per trade and in total**: contacted, delivered, replied by touch, interest, signed up, price clicks,
+bounces and opt-outs, as counts with ranges; the letters from follow-up 2; the answers to the question,
 grouped by what they say; the booking software named; and how each trade's counts compare with the prediction and
 the pass mark. Which replies describe the problem as their own comes from the settled reading sheet
 ([Reading replies](#reading-replies)), with the breadth counts and a one-line answer to each "how a pass could be
@@ -429,8 +439,9 @@ Tracked in [Zach's queue](../zach-queue.md), section C; this list keeps the deta
 launch:
 
 1. **Go-ahead, prediction and pass mark** ([Prediction](#prediction-proposal-frozen-once-zach-sets-it),
-   [Pass mark](#pass-mark-proposal-set-before-any-note-is-sent)), with the size (60 a trade).
-2. **B1 for this page** ([Price click](#price-click-demand-b1)): button and dialog, and the target of 4 clicks.
+   [Pass mark](#pass-mark-proposal-set-before-any-note-is-sent)), with the size (60 a trade), the price-click
+   targets (2 per trade, 4 in all) and the plan's price ($12 a month; [Price click](#price-click-demand-b1)).
+2. ~~**B1 for this page.**~~ Answered yes (Zach, 2026-12-21).
 3. **The legal question** ([Legal question](#legal-question-for-zach)): version A or B, and the "what it is not"
    sentence.
 4. **Name** ([Name ideas](#name-ideas)): one of the three or his own, then the USPTO search.
@@ -453,7 +464,7 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | Approve the plan: prediction, pass mark, size, window. Answer B1 and the legal question. | 20 min |
+| 1 | Approve the plan: prediction, pass mark, size, window, the plan's price. Answer the legal question (B1 answered yes, 2026-12-21). | 20 min |
 | 2 | Pick a name and run the USPTO search. | 15 min |
 | 3 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | A session builds the list (60 a trade) with openers; Zach approves it and the envelope. | 30 min |
