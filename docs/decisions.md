@@ -14,7 +14,7 @@ Newest first. Each entry says who decided and when.
      end date of 2027-03-31 in the 2026-12-19 entry, call 4: buyers would have paid for a year starting on a date when
      buyers and non-buyers might still get the same app.
   4. **How Gate 1 compares rankings is written down before Jan 5.** He agreed to fix it now; the wording is
-     [a draft in the plan](plan.md#gate-1-how-the-ranking-is-compared-draft) and waits for his yes (queue D17).
+     [a draft in the plan](plan.md#gate-1-how-the-ranking-is-compared-draft) and waits for his yes (queue D18).
 - **After the 2026-12-21 state review** (main session, 2026-12-21; Zach can overturn).
   - **The terms read moves from Jan 10 to the Sun Jan 3 sitting**, so the first users, invited from about Jan 8, don't
     join on terms that change within days (M4). The payment-field check stays with the test-mode dry run, since Stripe

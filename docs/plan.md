@@ -23,7 +23,7 @@ hours are not counted (main session's reading, `decisions.md`). Expand to new ni
 
 ### Gate 1: how the ranking is compared (draft)
 
-**Draft for Zach's yes (queue D17), to settle before the first send on Jan 5.** He agreed on 2026-12-21 that it must be
+**Draft for Zach's yes (queue D18), to settle before the first send on Jan 5.** He agreed on 2026-12-21 that it must be
 written down first; this wording isn't approved yet.
 
 - **The scores that count** are the critic's own from its scheduled runs, as they stand in each brief on 2026-12-21.

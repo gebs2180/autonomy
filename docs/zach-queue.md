@@ -26,7 +26,7 @@ What has a date, soonest first. Everything else below can wait.
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Deploy the reply Worker's false-opt-out fix, if it isn't live yet | 5 min | A6 |
 | **Mon Jan 4** | Pet sitters: create the repo, deploy the page, approve the envelope | 60 min | C4 |
-| **Mon Jan 4** | Approve how Gate 1 compares rankings | 5 min | D17 |
+| **Mon Jan 4** | Approve how Gate 1 compares rankings | 5 min | D18 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
 | **Tue Jan 5**, at the latest Sun Jan 17 | USPTO search on "Tallybin", and sign off the name | 5 min | C9 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
@@ -68,7 +68,7 @@ What has a date, soonest first. Everything else below can wait.
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. The paid year starts when the paywall ships (Zach, 2026-12-21), so before that day a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
-| D17 | Approve how Gate 1 compares the critic's ranking with the results, before the first send on Jan 5 | A gate nobody can bend after the results are in | [Draft in `plan.md`](plan.md#gate-1-how-the-ranking-is-compared-draft) |
+| D18 | Approve how Gate 1 compares the critic's ranking with the results, before the first send on Jan 5 | A gate nobody can bend after the results are in | [Draft in `plan.md`](plan.md#gate-1-how-the-ranking-is-compared-draft) |
 | D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents
