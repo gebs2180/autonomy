@@ -21,6 +21,22 @@ Newest first. Each entry says who decided and when.
   real reply from anyone at a business stops the emails to everyone else there. **A new stop rule:** an organizer
   who creates an account from their invite gets no follow-up 2.
 
+- **Standalone app brands, an honest studio footer, a demo video per app** (Zach, 2026-12-21).
+  - **Each app stands on its own** in its name, landing page and outreach, and talks about the trade's problem, not
+    how it was made. Outreach makes no "software factory" pitch. Nothing claims an app was hand-built or built from
+    scratch: the repos are public, and a claim that is found to be false costs more trust than the truth.
+  - **An honest footer or About line** on every app and landing page: made by Autoshed, a small software studio in
+    Ohio, with a real reply address. The page also states what happens if an app is retired (notice and a data
+    export); the wording waits on the teardown notice rule (queue G9).
+  - **A 60 to 90 second demo video per app**, recorded automatically from a scripted Playwright walkthrough with seed
+    data and generated captions, with Zach's voiceover. It goes at the top of the landing page and on a YouTube brand
+    channel (queue B15), titled for the trade's problem so it can be found by search.
+  - **The email still links the landing page, not YouTube**, since the page is what each test measures (visits and
+    the price click) and follow-up 1 carries one link. Linking the video instead can be tried in one trade once the
+    basic numbers are known.
+  - **No factory explainer video for now.** A build-in-public channel about the lab sells to builders, not the trades;
+    it can be revisited once one app has paying customers.
+
 - **Outreach rules before the first send** (Zach and the main session, 2026-12-21). From the "Before the first send"
   rows of the [outreach comparison](research/2026-12-outreach-comparison.md#what-to-adopt) (PR #213):
   - **Zach said yes** (Zach, 2026-12-21) to **N1**: a reply written by a person stops the contact, and a reply from
@@ -38,12 +54,13 @@ Newest first. Each entry says who decided and when.
   - **Written into** the [envelope template](tests/envelope-template.md) (N1 in the stop rules and `reply_class`,
     N4, N6, N7) and the pet-sitter and cleaners' envelopes. **N3**, Tallybin's own
     [envelope](tests/2026-12-organizer-ledger-envelope.md), is drafted and waits on Zach (queue C20; approved the
-    same day, entry above).
+    same day, "Tallybin's envelope and the three send windows").
   - **What N4 and MLK Day move:** with follow-ups first, a Tuesday after two full Thursdays holds 30 follow-ups and no
     first notes, so the mailbox sends about 30 first notes a week, not 45. Without Tallybin the pet-sitter test's 105
     first notes end Thu Jan 28 (was Jan 21) and the cleaners' run Jan 27 to Feb 25 (was Jan 26 to Feb 11). Tallybin's
     draft proposes sending from Jan 5 beside the pet-sitter test, as the January runbook plans, which moves the
-    pet-sitter test to Feb 24 and the cleaners' to Feb 25–Mar 25, last send Apr 6. Zach chose this (entry above).
+    pet-sitter test to Feb 24 and the cleaners' to Feb 25–Mar 25, last send Apr 6. Zach chose this
+    ("Tallybin's envelope and the three send windows").
 
 - **One mailbox cap across tests** (main session, 2026-12-21). The outreach mailbox is shared and its reputation
   carries every test, so its daily cap is per mailbox, not per test: at most 15 first notes and 30 sends a day in
