@@ -19,8 +19,10 @@ const publicLookup = async () => [{ address: "93.184.215.14", family: 4 }];
 /** A fake fetch serving { url: { status, body, headers } }; records every URL asked for. */
 function fakeFetch(pages) {
   const calls = [];
-  const fn = async (url) => {
+  const inits = [];
+  const fn = async (url, init) => {
     calls.push(url);
+    inits.push(init);
     const page = pages[url];
     if (!page) throw new Error(`test asked for an unexpected URL: ${url}`);
     if (page.error) throw page.error;
@@ -30,6 +32,7 @@ function fakeFetch(pages) {
     });
   };
   fn.calls = calls;
+  fn.inits = inits;
   return fn;
 }
 
@@ -191,6 +194,18 @@ test("a body that fails part way is unreadable, not a crash", async () => {
   assert.match(page.note, /timed out/);
 });
 
+test("a body cut off by the timeout is reported as timed out, whatever error the socket gives", async () => {
+  // Over https a timeout after the headers destroys the socket, and the body fails with ECONNRESET, not AbortError.
+  const fetchImpl = async (_url, init) => new Response(new ReadableStream({
+    pull: () => new Promise((_, fail) => init.signal.addEventListener("abort", () => {
+      fail(Object.assign(new Error("aborted"), { code: "ECONNRESET" }));
+    })),
+  }), { headers: { "content-type": "text/html" } });
+  const page = await fetchPage("https://slow.example/body", { fetchImpl, lookup: publicLookup, timeoutMs: 50 });
+  assert.equal(page.result, "unreadable");
+  assert.match(page.note, /timed out/);
+});
+
 test("a page in windows-1252 is decoded by its charset", async () => {
   // "There’s a healthy fear of scalping" with the curly apostrophe as byte 0x92.
   const bytes = Buffer.concat([Buffer.from("<p>There"), Buffer.from([0x92]), Buffer.from("s a healthy fear of scalping</p>")]);
@@ -248,6 +263,82 @@ test("a redirect to a private address or to reddit is not followed", async () =>
     assert.equal(page.result, "not fetched", url);
   }
   assert.deepEqual(fetchImpl.calls, ["https://shop.example/a", "https://shop.example/b"]);
+});
+
+// ---- Pinning: the host is looked up once and the fetch goes to the address that was checked --------------------------
+
+/** A fake lookup that answers each call with the next address in the list, and counts its calls. */
+function sequenceLookup(...answers) {
+  const fn = async () => {
+    const address = answers[Math.min(fn.calls++, answers.length - 1)];
+    return [{ address, family: address.includes(":") ? 6 : 4 }];
+  };
+  fn.calls = 0;
+  return fn;
+}
+
+test("a host whose second lookup returns 127.0.0.1 is fetched at the first address only", async () => {
+  const fetchImpl = fakeFetch({ "https://rebind.example/": { body: fixture("shop-blog.html") } });
+  const lookup = sequenceLookup("93.184.215.14", "127.0.0.1");
+  const page = await fetchPage("https://rebind.example/", { fetchImpl, lookup });
+  assert.equal(page.result, "ok");
+  assert.equal(lookup.calls, 1, "one lookup per hop");
+  assert.equal(fetchImpl.inits.length, 1);
+  assert.equal(fetchImpl.inits[0].address, "93.184.215.14");
+  assert.ok(!fetchImpl.inits.some((i) => i?.address === "127.0.0.1"));
+});
+
+test("a host resolving to a private, loopback or link-local address is refused, saying why", async () => {
+  for (const address of ["10.0.0.5", "169.254.169.254", "::1", "fd00::1"]) {
+    const fetchImpl = fakeFetch({});
+    const page = await fetchPage("https://intranet.example/", { fetchImpl, lookup: sequenceLookup(address) });
+    assert.equal(page.result, "not fetched", address);
+    assert.match(page.note, /private or loopback/, address);
+    assert.ok(page.note.includes(address), `note names ${address}: ${page.note}`);
+    assert.equal(fetchImpl.calls.length, 0, address);
+  }
+});
+
+test("a redirect to a host that resolves to a private address is refused", async () => {
+  const fetchImpl = fakeFetch({
+    "https://shop.example/a": { status: 302, headers: { location: "https://rebind.example/admin" } },
+  });
+  const lookup = async (host) => [{ address: host === "shop.example" ? "93.184.215.14" : "10.0.0.5", family: 4 }];
+  const page = await fetchPage("https://shop.example/a", { fetchImpl, lookup });
+  assert.equal(page.result, "not fetched");
+  assert.match(page.note, /redirected to https:\/\/rebind\.example\/admin: .*10\.0\.0\.5/);
+  assert.deepEqual(fetchImpl.calls, ["https://shop.example/a"]);
+});
+
+test("a public address is fetched, pinned to that address", async () => {
+  const fetchImpl = fakeFetch({ "https://shop.example/blog": { body: fixture("shop-blog.html") } });
+  const page = await fetchPage("https://shop.example/blog", { fetchImpl, lookup: publicLookup });
+  assert.equal(page.result, "ok");
+  assert.match(page.text, /bookkeeping nightmare/);
+  assert.deepEqual(fetchImpl.inits.map((i) => [i.address, i.family]), [["93.184.215.14", 4]]);
+});
+
+test("the default fetch connects to the pinned address, not to what DNS says for the host", async () => {
+  // A local listener stands in for "the address that was checked"; the host name can't resolve (.invalid), so a
+  // connection to the listener can only come from the pinned address. No outside network.
+  const { pinnedFetch } = await import("./check-quotes.mjs");
+  assert.equal(typeof pinnedFetch, "function", "check-quotes.mjs exports pinnedFetch");
+  const { createServer } = await import("node:net");
+  let connections = 0;
+  const server = createServer((socket) => {
+    connections++;
+    socket.destroy(); // not a TLS server: the request fails after connecting, which is all this test needs
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  try {
+    const { port } = server.address();
+    await assert.rejects(pinnedFetch(`https://pinned.invalid:${port}/`, {
+      address: "127.0.0.1", family: 4, signal: AbortSignal.timeout(5000), headers: {},
+    }));
+    assert.equal(connections, 1);
+  } finally {
+    server.close();
+  }
 });
 
 test("a redirect to a public https page is followed", async () => {

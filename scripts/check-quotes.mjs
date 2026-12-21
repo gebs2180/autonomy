@@ -10,7 +10,8 @@
 //   unreadable          the page answered with an error, timed out, isn't HTML or text, or has too little text without
 //                       scripts to judge; the note says which. No second try by another route.
 //   not fetched         reddit (docs/scout-brief.md, "Sources scouts can't read"), a URL that isn't https, or a host
-//                       that is or resolves to a private or loopback address; no request is made
+//                       that is or resolves to a private or loopback address; no request is made. The host is looked
+//                       up once per hop and the request connects to the address that was checked.
 //   no URL              the quote's row or item has no link
 //
 // Usage:
@@ -19,9 +20,12 @@
 
 import { lookup as dnsLookup } from "node:dns/promises";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { request as httpsRequest } from "node:https";
 import { BlockList, isIP } from "node:net";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Readable, pipeline } from "node:stream";
+import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
 
 import { markInvisible, sanitizeLine } from "./agent-text.mjs";
 import { parseFrontMatter } from "./check-briefs.mjs";
@@ -202,32 +206,87 @@ export function isPrivateAddress(address) {
 const isReddit = (host) => ["reddit.com", "redd.it", "redditmedia.com", "redditstatic.com"]
   .some((d) => host === d || host.endsWith(`.${d}`));
 
-/** Why a URL is not fetched, or null when it may be. Resolves the host to check where it points. */
-async function refusal(url, lookup) {
+/**
+ * Where a URL may be fetched: { address, family }, the one address the request must connect to, or { refused } with
+ * why it isn't fetched. The host is looked up here, once; the fetch then connects to this address and does no lookup
+ * of its own, so a host that answers differently the second time can't move the request to a private address.
+ */
+async function target(url, lookup) {
+  const refuse = (result, note) => ({ refused: { result, note } });
   let u;
   try {
     u = new URL(url);
   } catch {
-    return { result: "not fetched", note: "not a URL" };
+    return refuse("not fetched", "not a URL");
   }
-  if (u.protocol !== "https:") return { result: "not fetched", note: `${u.protocol} URL: only https is fetched` };
-  if (u.username || u.password) return { result: "not fetched", note: "URL carries a user name or password" };
+  if (u.protocol !== "https:") return refuse("not fetched", `${u.protocol} URL: only https is fetched`);
+  if (u.username || u.password) return refuse("not fetched", "URL carries a user name or password");
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "").replace(/\.$/, "");
-  if (isReddit(host)) return { result: "not fetched", note: "reddit is not read (docs/scout-brief.md)" };
-  if (host === "localhost" || host.endsWith(".localhost")) return { result: "not fetched", note: "loopback host" };
+  if (isReddit(host)) return refuse("not fetched", "reddit is not read (docs/scout-brief.md)");
+  if (host === "localhost" || host.endsWith(".localhost")) return refuse("not fetched", "loopback host");
   if (isIP(host)) {
-    return isPrivateAddress(host) ? { result: "not fetched", note: "private or loopback address" } : null;
+    return isPrivateAddress(host)
+      ? refuse("not fetched", "private or loopback address")
+      : { address: host, family: isIP(host) };
   }
   let addresses;
   try {
     addresses = await lookup(host, { all: true, verbatim: true });
   } catch (e) {
-    return { result: "unreadable", note: `host not found (${e.code ?? e.message})` };
+    return refuse("unreadable", `host not found (${e.code ?? e.message})`);
   }
-  if (!addresses.length || addresses.some((a) => isPrivateAddress(a.address))) {
-    return { result: "not fetched", note: "host resolves to a private or loopback address" };
-  }
-  return null;
+  if (!addresses?.length) return refuse("not fetched", "host resolves to no address");
+  const bad = addresses.find((a) => isPrivateAddress(a.address));
+  if (bad) return refuse("not fetched", `host resolves to a private or loopback address (${bad.address})`);
+  const { address } = addresses[0];
+  return { address, family: isIP(address) };
+}
+
+const DECODERS = {
+  gzip: () => createGunzip(),
+  "x-gzip": () => createGunzip(),
+  deflate: () => createInflate(),
+  br: () => createBrotliDecompress(),
+};
+
+/**
+ * One GET over https to `address`, with no DNS lookup: the URL's host is still sent as the Host header and the TLS
+ * server name, and the certificate is checked against it. No redirects are followed and no socket is reused. The
+ * caller checks the address first (fetchPage does). Resolves to { status, headers, body } with a web stream body, the
+ * parts of a Response that fetchPage reads.
+ */
+export function pinnedFetch(url, { address, family, signal, headers = {} } = {}) {
+  if (!address || !family) return Promise.reject(new Error("pinnedFetch needs a checked address"));
+  const u = new URL(url);
+  return new Promise((done, fail) => {
+    const req = httpsRequest({
+      hostname: u.hostname.replace(/^\[|\]$/g, ""),
+      port: u.port || 443,
+      path: `${u.pathname}${u.search}`,
+      method: "GET",
+      headers: { ...headers, "accept-encoding": "gzip, deflate, br" },
+      agent: false,
+      signal,
+      lookup: (_host, opts, cb) => (opts?.all ? cb(null, [{ address, family }]) : cb(null, address, family)),
+    }, (res) => {
+      const resHeaders = new Headers();
+      for (let i = 0; i + 1 < res.rawHeaders.length; i += 2) {
+        try {
+          resHeaders.append(res.rawHeaders[i], res.rawHeaders[i + 1]);
+        } catch {
+          // a header Headers won't hold; fetchPage reads only content-type and location
+        }
+      }
+      const decoder = DECODERS[(res.headers["content-encoding"] ?? "").trim().toLowerCase()]?.();
+      let stream = res;
+      // pipeline, not pipe: a response that closes early becomes an error on the decoded stream, not a hang
+      if (decoder) stream = pipeline(res, decoder, () => {});
+      stream.on("close", () => res.destroy()); // a cancelled or finished body frees the socket
+      done({ status: res.statusCode, headers: resHeaders, body: Readable.toWeb(stream) });
+    });
+    req.on("error", fail);
+    req.end();
+  });
 }
 
 /** A TextDecoder for the response's charset, UTF-8 when it names none or one TextDecoder doesn't know. */
@@ -261,23 +320,29 @@ async function readCapped(res) {
 
 /**
  * Fetches a cited page: { result: "ok", text, url } with its readable text, or { result: "unreadable" | "not fetched",
- * note }. Redirects are followed by hand, at most five, and each target is checked like the first URL.
+ * note }. Redirects are followed by hand, at most five, and each target is checked like the first URL. Each hop's host is
+ * looked up once and the request is pinned to the address that was checked (pinnedFetch); a test's fetchImpl gets
+ * that address as `address` and `family`.
  */
-export async function fetchPage(url, { fetchImpl = fetch, lookup = dnsLookup, timeoutMs = TIMEOUT_MS } = {}) {
+export async function fetchPage(url, { fetchImpl = pinnedFetch, lookup = dnsLookup, timeoutMs = TIMEOUT_MS } = {}) {
   let current = url;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const refused = await refusal(current, lookup);
+    const { refused, address, family } = await target(current, lookup);
     if (refused) return hop ? { ...refused, note: `redirected to ${current}: ${refused.note}` } : refused;
+    const signal = AbortSignal.timeout(timeoutMs);
     let res;
     try {
       res = await fetchImpl(current, {
+        address,
+        family,
         redirect: "manual",
-        signal: AbortSignal.timeout(timeoutMs),
+        signal,
         headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1" },
       });
     } catch (e) {
-      return failed(e, timeoutMs);
+      return failed(e, timeoutMs, signal);
     }
+    if (res.status !== 200) res.body?.cancel?.().catch(() => {});
     if ([301, 302, 303, 307, 308].includes(res.status)) {
       const location = res.headers.get("location");
       if (!location) return { result: "unreadable", note: `HTTP ${res.status} with no Location` };
@@ -291,23 +356,27 @@ export async function fetchPage(url, { fetchImpl = fetch, lookup = dnsLookup, ti
     if (res.status !== 200) return { result: "unreadable", note: `HTTP ${res.status}` };
     const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
     const html = type === "text/html" || type === "application/xhtml+xml";
-    if (!html && type !== "text/plain") return { result: "unreadable", note: `not a web page (${type || "no type"})` };
+    if (!html && type !== "text/plain") {
+      res.body?.cancel?.().catch(() => {});
+      return { result: "unreadable", note: `not a web page (${type || "no type"})` };
+    }
     let body;
     try {
       body = await readCapped(res);
     } catch (e) {
-      return failed(e, timeoutMs); // the timeout also covers the body
+      return failed(e, timeoutMs, signal); // the timeout also covers the body
     }
     return { result: "ok", text: html ? pageText(body) : body, url: current };
   }
   return { result: "unreadable", note: `more than ${MAX_REDIRECTS} redirects` };
 }
 
-function failed(e, timeoutMs) {
-  if (e?.name === "TimeoutError" || e?.name === "AbortError") {
+// Over https a timeout after the headers destroys the socket and the body fails with ECONNRESET, so the signal decides.
+function failed(e, timeoutMs, signal) {
+  if (signal?.aborted || e?.name === "TimeoutError" || e?.name === "AbortError") {
     return { result: "unreadable", note: `timed out after ${Math.round(timeoutMs / 1000)} s` };
   }
-  return { result: "unreadable", note: `request failed (${e?.cause?.code ?? e?.message ?? e})` };
+  return { result: "unreadable", note: `request failed (${e?.cause?.code ?? e?.code ?? e?.message ?? e})` };
 }
 
 // ---- The check ------------------------------------------------------------------------------------------------------
