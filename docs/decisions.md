@@ -2,6 +2,32 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Adopted from the demand-side and build-review comparisons** (Zach, 2026-12-20). From
+  [the demand-side comparison](research/2026-12-demand-side-comparison.md) and
+  [the build-review comparison](research/2026-12-build-review-comparison.md):
+  - **Reply-reading rules before the January 5 sends** (demand N1, with N3): each test plan states its beliefs
+    first, defines "describes the problem as their own", marks each reply supports, contradicts or neither with its
+    quote, counts breadth by kind of buyer, and has two blind readers, with Zach settling differences. Each plan also
+    gets a three-line note on how a pass could be false. The pass marks don't change.
+  - **Four additions to `REVIEW.md`** (build N4): test and CI edits are reported, not settled by the same session;
+    reviewers read the consumers of a changed status or value outside the diff; every kind of record against every
+    action; three security lines.
+  - **Security details stay out of public PR bodies and commit messages until the fix is deployed** (build N6). They
+    go to `autoshed-private`; the public text says only "security fix, details recorded privately".
+  - **Copy gstack's MIT-licensed worst-case values file** into `app-template` with its licence notice, and add one
+    worst-case journey per app (build N7).
+  - **An Actions policy that lets `owner-paths` run on `pull_request_target`**, for that one workflow only, in
+    `app-template` and `tallybin`. Zach applies it.
+
+  Still open: the demand-test price click (demand B1), before the third test; the critic's reach score (A1) waits
+  until after Gate 1.
+
+- **Quote checker and brief and report template** (main session, 2026-12-20, under Zach's delegation rule; Zach can
+  overturn). Demand N2: `scripts/check-quotes.mjs` checks each quoted source in a scout brief, report-only at first.
+  Build N5: briefs get numbered done-criteria, non-goals and a "Do not touch" line; reports open with
+  `Failed or skipped`, `Also changed` and `Unverified` and answer each criterion by number; a blocked session asks
+  one question with options.
+
 - **Two more calls that are always Zach's, and an owner-only files gate** (Zach, 2026-12-20). From the
   [factory comparison](research/2026-12-factory-comparison.md), items N2 and N3. Changing who can sign in or act as
   whom (the auth model, roles, owner scoping) and any destructive change to a database that holds real users' data
