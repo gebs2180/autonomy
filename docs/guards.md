@@ -1,7 +1,7 @@
 # Guards: checks that used to be done by hand
 
 Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check and critic calibration added
-the same day. None changes a repository or a setting; the only file any of them writes is the calibration batch, in a
+the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on auto-merge for minor and patch bumps; the only file any of them writes is the calibration batch, in a
 folder outside `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
 (`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Tallybin were copied, so
 neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the template since then do.
@@ -15,6 +15,7 @@ neither app has it yet (cleanup review 2026-12-14, item 10); apps made from the 
 | Quote check | `node scripts/check-quotes.mjs` | By hand on each scout run's PR, before merging it; report-only (adopted 2026-12-20) |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
 | Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 3 to 7 hours in practice); by hand after a deploy or an alert |
+| Dependabot auto-merge | `.github/workflows/dependabot-automerge.yml` | On every Dependabot PR; turns on auto-merge for minor and patch ([below](#dependabot-auto-merge)) |
 | Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
@@ -327,6 +328,15 @@ run (every few hours) until it is fixed or the workflow is disabled from the sam
 **Adding or removing a host:** edit `scripts/live-hosts.json` by PR when an app goes live or is torn down (the
 teardown in each app's `docs/deploy.md` says so). What to do when a check fails is in each app's
 `docs/ops/runbook.md`.
+
+## Dependabot auto-merge
+
+`.github/workflows/dependabot-automerge.yml` runs on Dependabot's pull requests in all four repos (autonomy,
+app-template, tallybin, counterlot). It reads the update type with `dependabot/fetch-metadata` (pinned to a commit) and
+turns on auto-merge (`gh pr merge --auto --merge`) when the highest update in the PR is minor or patch; GitHub then
+merges once every required check passes. Majors, and groups with a major in them, get no action and wait for a person
+(Zach, 2026-12-20; queue B3). Autonomy leaves `/infra/anthropic` (the beta provider) manual, as its `dependabot.yml`
+says. A person pushing to a Dependabot branch turns auto-merge off. Alerts are separate and Zach's.
 
 ## Claude Code deny rules
 
