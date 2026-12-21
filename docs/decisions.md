@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The two-app cap allows a third waitlist test** (main session, 2026-12-21, at Zach's yes; queue C18). G9's cap
+  of two apps with an open test window (main session, 2026-12-18) now lets a third test run when it is a waitlist
+  preview page with no live app, so the cleaners' condition-record test sends from about 2027-01-19, two weeks after
+  the pet-sitter test's first notes. The cap still holds for tests with a live app: at most two of those at once.
+  Each test keeps its own envelope's daily caps, and the mailbox's combined sends are checked before each batch.
+
 - **Test a shared condition-record app for carpet and window cleaners** (Zach, 2026-12-21). The critic held both
   briefs for a record of the home's condition before the job (run critic-niches1, PR #206):
   [carpet pre-clean condition record](../briefs/2026-12-21-carpet-preclean-condition-record.md), 5/2/6/5, and
@@ -10,14 +16,19 @@ Newest first. Each entry says who decided and when.
   asking for software or paying for it, so willingness to pay is 2 and 3. Zach chose to test anyway: the idea scored
   hold in two trades on separate evidence, and a waitlist page answers the open question, whether cleaners will
   pay, more cheaply than more research does. One waitlist demand test covers both trades with one accurate preview
-  page, not a working app (as D1 for the pet-sitter test), with counts kept per trade. The draft
-  [test plan](tests/2026-12-cleaners-condition-record-test-plan.md) and
-  [envelope](tests/2026-12-cleaners-condition-record-envelope.md) wait on Zach for the name, the legal flag on the
-  sign-off wording, the prediction and pass mark, and the send window (queue C14, C15, C17, C18).
+  page, not a working app (as D1 for the pet-sitter test), with counts kept per trade. The
+  [test plan](tests/2026-12-cleaners-condition-record-test-plan.md) is approved (below); the
+  [envelope](tests/2026-12-cleaners-condition-record-envelope.md) still waits on his approval.
   **Demand B1: yes for this page** (Zach, 2026-12-21; queue C16). The page shows one plan and price and a "Choose
   plan" button whose dialog says nothing is for sale yet and nothing was charged. Price-click targets go into the
   prediction and pass mark per trade. The mechanism is the price click a separate build session is adding to
   `app-template`, with its results script (demand B2).
+  **Zach's answers, same day** (queue C14, C15, C17, C18): the plan is approved as written (60 carpet and 60 window
+  cleaners, the prediction, the pass and drop marks, and the price-click target of 4 at $12 a month); the test page
+  uses version B of the sign-off step, an emailed copy of the photos and notes with no customer tap, follow-up 1
+  asks cleaners whether they want a customer sign-off, and version A stays open for a pass; the name is
+  **Beforecard**, with Zach's USPTO search still due before launch (queue C19); first notes go from Tue 2027-01-19
+  to Thu 2027-02-04, with the result read about 2027-03-02.
 
 - **Scout the three new niches now** (Zach, 2026-12-20). Lifts the "no scout runs while tests wait" cut (2026-12-18)
   for carpet and upholstery cleaners, independent florists and residential window cleaners, so expansion doesn't

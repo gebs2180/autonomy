@@ -1,11 +1,12 @@
 # Cleaners' condition record waitlist demand test: outreach plan
 
-**Status (2026-12-21): draft for Zach, not started.** Zach chose to test this idea although the critic held it
-(`decisions.md`, 2026-12-21). This plan and the [envelope](2026-12-cleaners-condition-record-envelope.md) exist so
-that notes can go out when Zach says. Nothing is built, registered or sent, and no money is spent. Every number
-marked **proposal** is for Zach to accept or change before the first send; the open asks are in
-[Zach's queue](../zach-queue.md), section C. **Demand B1 is answered yes for this page** (Zach, 2026-12-21): the page
-carries a disclosed price click ([Price click](#price-click-demand-b1)).
+**Status (2026-12-21): approved by Zach, not started.** Zach chose to test this idea although the critic held it,
+and on 2026-12-21 approved this plan as written (queue C14), with the size, prediction, pass and drop marks and the
+price-click target of 4 at $12 a month. His other answers the same day: **demand B1 yes**, a disclosed price click
+on the page (C16, [Price click](#price-click-demand-b1)); **version B** of the page's sign-off step, an emailed copy
+with no customer tap (C15, [Customer sign-off](#customer-sign-off-the-legal-question)); the name **Beforecard**
+(C17), with the USPTO search still his before launch (queue C19); and first notes from **Tue 2027-01-19** under the
+changed cap of two apps in test (C18, [Timing](#timing)). Nothing is built, registered or sent, and no money is spent.
 
 **A waitlist test by design**, like the pet-sitter test (D1 for that test, main session, 2026-12-20): cleaners get an
 accurate preview page, not a working app. Building is held for a pass.
@@ -47,15 +48,15 @@ There is no working product. The offer is a place on the early list for a small 
 what's already there (carpet: stains, bleach spots, fading, wear; windows: scratches, cracks, fogged seals, torn
 screens), take a photo of each, share the list with the customer before work starts, and find the dated record by
 address on a callback or the next visit. The page says plainly that it isn't built and shows one plan at a planned
-**$12 a month** (**proposal**; [Price click](#price-click-demand-b1) shows why $12). A "Choose plan" button counts
+**$12 a month** (set by Zach, 2026-12-21; [Price click](#price-click-demand-b1) shows why $12). A "Choose plan" button counts
 price clicks and then says plainly that nothing is for sale. It promises nothing else: no import from other software,
-no payments, no texting, no insurance or legal claims.
+no payments, no texting, no customer sign-off, no insurance or legal claims.
 
 **What the page never says** (X3 of this plan's brief): the record is never called a waiver, never said to
 "protect" a cleaner, and never called proof, legal proof or evidence. It is a plain record of what was seen. Words
 kept off the page and out of the notes: waiver, protect, protection, proof, legal, liability, evidence, guarantee,
-"cover yourself", insurance, court, dispute. Whether the page may show a customer acknowledgement at all, and with
-what words, is Zach's ([Legal question](#legal-question-for-zach)).
+"cover yourself", insurance, court, dispute. The page shows no customer acknowledgement: the customer gets an emailed
+copy (version B, Zach, 2026-12-21; [Customer sign-off](#customer-sign-off-the-legal-question)).
 
 ## The test
 
@@ -85,7 +86,7 @@ is the first signal and the page sign-up the stricter one.
   they already pay for. Not part of the pass mark; read for the build decision.
 - Count each cleaner once, at the furthest step reached.
 
-### Size (proposal)
+### Size (set by Zach, 2026-12-21)
 
 **120 contacts: 60 carpet and upholstery cleaners and 60 residential window cleaners.** The template's default is
 100 to 120 a test (D2, `decisions.md`, 2026-12-15); splitting it evenly keeps the two trades comparable. Fewer than
@@ -100,11 +101,12 @@ window cleaners per metro, both rough counts from search pages
 [next-niches re-scores](../research/2026-12-next-niches.md#where-the-2026-12-20-re-scores-differ-from-the-files);
 second-hand, no page read).
 
-### Prediction (proposal; frozen once Zach sets it)
+### Prediction (set by Zach, 2026-12-21; never edited)
 
-Counts at 60 contacts a trade, from the outreach review's ranges for hand-sent notes to owner-operators (per 100:
-6 to 15 replies, 2 to 5 yes; [review, section 2](../reviews/2026-12-14-outreach-effectiveness.md#2-benchmarks), a
-guess), set low in that range because both briefs were held for willingness to pay and a free workaround exists:
+Zach accepted it as proposed. Counts at 60 contacts a trade, from the outreach review's ranges for hand-sent notes
+to owner-operators (per 100: 6 to 15 replies, 2 to 5 yes;
+[review, section 2](../reviews/2026-12-14-outreach-effectiveness.md#2-benchmarks), a guess), set low in that
+range because both briefs were held for willingness to pay and a free workaround exists:
 
 | | Contacted | Reply | Interest | Sign up | Price clicks | Replies describing the problem as their own |
 |---|---|---|---|---|---|---|
@@ -116,9 +118,9 @@ guess), set low in that range because both briefs were held for willingness to p
   rare for any one business ("one scratch complaint in four years"); phone photos are free; cold notes from a
   stranger draw few replies; the page offers something unbuilt.
 
-Copy it into both briefs' Prediction sections once set, and never edit it.
+Copy it into both briefs before the first send, and never edit it.
 
-### Pass mark (proposal; set before any note is sent)
+### Pass mark (set by Zach, 2026-12-21, before any note was sent)
 
 Gate 1's success measure, separate from the prediction. This is an override of two hold verdicts, so Gate 1 counts
 it as a test the critic didn't pick. Counted on the list only (cold email and forms).
@@ -159,7 +161,7 @@ disclosed price click on demand-test pages, due before the third test's page; th
   and the dialog), read with its results script (demand B2). This page uses it as built there; this plan specifies
   what the page says and what is counted, not code. It counts "Choose plan" once per plan, visitor and day, and
   records the page path (`/carpet` or `/windows`) and `utm_source`, so clicks are counted per trade and channel.
-- **The plan and price** (**proposal for Zach**): one plan, "[Name]: $12 a month for your business". $12 is the
+- **The plan and price** (set by Zach, 2026-12-21): one plan, "Beforecard: $12 a month for your business". $12 is the
   lowest round price at which 4 paying customers bring in double the app's cost: 4 × $12 = $48 a month, against a
   cost of about $19 plus payment fees of 7.1% and $0.30 a customer, $23.61 in all, doubled $47.22
   ([the 2x-cost check](../research/2026-12-next-niches.md#the-2x-cost-check); `plan.md`, "Aim"). It is also the
@@ -168,16 +170,16 @@ disclosed price click on demand-test pages, due before the third test's page; th
   checked before launch (B1's "a check that no payment link sits beside it").
 - **The dialog**, shown on every click:
 
-  > **Nothing is for sale yet, and nothing was charged.** [Name] isn't built, and clicking didn't sign you up for
+  > **Nothing is for sale yet, and nothing was charged.** Beforecard isn't built, and clicking didn't sign you up for
   > anything or ask for payment details. We're asking whether $12 a month is a fair price before we build it. If
   > you'd like to hear when it's ready, join the early list below.
   >
   > Buttons: Join the early list · Close
 
-- **The target**, in the [prediction](#prediction-proposal-frozen-once-zach-sets-it) and
-  [pass mark](#pass-mark-proposal-set-before-any-note-is-sent): at least 2 price clicks per trade for a trade to
-  pass, and at least 4 across both trades for the test to pass, from the list's link (`utm_source=direct-note`).
-  Four is the paying customers the 2x-cost aim needs at $12. **Proposal for Zach.**
+- **The target**, in the [prediction](#prediction-set-by-zach-2026-12-21-never-edited) and
+  [pass mark](#pass-mark-set-by-zach-2026-12-21-before-any-note-was-sent): at least 2 price clicks per trade for a
+  trade to pass, and at least 4 across both trades for the test to pass, from the list's link (`utm_source=direct-note`).
+  Four is the paying customers the 2x-cost aim needs at $12. Set by Zach, 2026-12-21.
 - **Reading it:** a click is not a payment, and one visitor clicking on two days counts twice. The result reports
   clicks beside sign-ups per trade, from the results script, with its sample-size caveat and never the word
   "validated".
@@ -226,24 +228,26 @@ because of it (a walk-round, photos, a signed form). The pass sample is the list
    with forms, or from users of one booking tool who want it inside that tool. Shown by the per-trade counts, the
    kind breakdown and the share of letter D.
 
-## Legal question for Zach
+## Customer sign-off (the legal question)
 
-Both briefs tick the Legal flag, and it is Zach's call (`AGENTS.md`: legal is always his). This plan doesn't settle
-it; it writes the page so it works either way.
+Both briefs tick the Legal flag, and it is Zach's call (`AGENTS.md`: legal is always his).
 
-- **The question:** may the page show a step where the customer acknowledges the list ("I've seen this list")
-  before work starts? A customer signing off on existing damage can look like a waiver, and the window trade's
-  association tells cleaners to have a lawyer review any waiver (window brief, Flags).
-- **Version A, acknowledgement:** step 2 of the page says the customer can tap "I've seen this list". The app
+- **Answered for the test page: version B** (Zach, 2026-12-21; queue C15). Step 2 of the page says the cleaner
+  emails the customer a copy of the list and photos before starting. Nothing is signed or tapped, and the app
   supplies no waiver wording and makes no claim about what the record does in a dispute.
-- **Version B, no acknowledgement:** step 2 says the cleaner emails the customer a copy of the list and photos
-  before starting. Nothing is signed or tapped.
-- **Also his:** whether the page should say what the record is not (for example "a record of what you saw, not a
-  contract"), since that sentence itself touches the legal line; and, before any build, who controls customers'
-  photos, addresses and acknowledgements, how long they are kept and what the customer is told (both briefs'
-  Personal data flags).
+- **Asked of cleaners instead:** follow-up 1's one question asks whether they would want the customer to sign off
+  on the list, or whether a copy is enough; the page's form asks the same. The answers are recorded per trade and
+  read for the question below. They aren't part of the pass mark.
+- **Still open, for a pass: version A.** May a built app let the customer acknowledge the list ("I've seen this
+  list") before work starts? A customer signing off on existing damage can look like a waiver, and the window
+  trade's association tells cleaners to have a lawyer review any waiver (window brief, Flags). Zach decides this
+  before any build, with the cleaners' answers in hand.
+- **Also his, before any build:** whether the page or app should say what the record is not (for example "a record
+  of what you saw, not a contract"); and who controls customers' photos and addresses, how long they are kept and
+  what the customer is told (both briefs' Personal data flags). The test page says neither.
 
-The page check fails a page that uses a word from the list in [The offer](#the-offer).
+The page check fails a page that uses a word from the list in [The offer](#the-offer), or that shows a customer
+tap or signature.
 
 ## Channels
 
@@ -253,35 +257,39 @@ forum had 33 active users in its last 30 days (window brief, "How often"), the c
 an app (carpet brief, Evidence), and friend intros are dropped from the lab's channels (Zach, 2026-12-20). A warm
 channel added later is Zach's own message and is reported beside the list, never in the pass sample.
 
-Links carry the channel and trade: `https://<name>.autoshed.app/carpet?utm_source=direct-note` and
-`https://<name>.autoshed.app/windows?utm_source=direct-note` (or the lab's tracked-link form, once adopted and
+Links carry the channel and trade: `https://beforecard.autoshed.app/carpet?utm_source=direct-note` and
+`https://beforecard.autoshed.app/windows?utm_source=direct-note` (or the lab's tracked-link form, once adopted and
 settled for cold mail through the main session, as for the pet-sitter test).
 
-## Timing (proposal)
+## Timing
 
-- **Why not January:** the cap of two apps with an open test window (main session, 2026-12-18, `decisions.md`, G9)
-  holds Tallybin and the pet-sitter test from Jan 4 and 5. This test's first note waits until one of them is read,
-  passes, is killed or is parked. The pet-sitter result is due about Feb 16, 2027 (Feb 23 with a fourth block).
-- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, **Tue 2027-02-23 to Thu 2027-03-11** (three weekly
-  blocks), each batch alternating carpet and window rows so both trades get the same days. Follow-up 1 three
-  business days later, follow-up 2 five business days after that; the last follow-up 2 goes **Tue 2027-03-23**.
-- **Season:** late February and March is before both trades' spring rush, when owners are booking and less busy on
-  the job. The question looks back at the last complaint, so it doesn't depend on the season.
-- **Reading the result:** 14 days after the last follow-up 2, about **Tue 2027-04-06**.
-- **If Zach or the main session lifts the cap,** the window can move earlier, inside the shared mailbox's daily caps
-  (15 first notes and 30 sends a day across all tests). That is a change to G9 and is recorded in `decisions.md`.
+- **The cap:** the cap of two apps with an open test window (G9) was changed on 2026-12-21 (main session, at Zach's
+  yes, `decisions.md`): a third test may run when it is a waitlist preview page with no live app, as this one is.
+  The cap still holds for tests with a live app.
+- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, **Tue 2027-01-19 to Thu 2027-02-04** (three weekly
+  blocks: Jan 19–21, Jan 26–28, Feb 2–4), two weeks after the pet-sitter test's first notes (Zach, 2026-12-21).
+  Each batch alternates carpet and window rows so both trades get the same days. Follow-up 1 three business days
+  later, follow-up 2 five business days after that; the last first notes (Thu Feb 4) get follow-up 1 on Tue Feb 9
+  and follow-up 2 on **Tue 2027-02-16**.
+- **Sharing the mailbox:** Jan 19–21 overlaps the pet-sitter test's last weekly block, and Tallybin's sends run in
+  January too. Each test keeps its own envelope's caps; the mailbox's combined daily load is checked before each
+  batch (envelope, "Caps").
+- **Season:** January is both trades' slow season (window brief, Prediction), so owners have more time to read and
+  answer, and few are booking spring work yet. The question looks back at the last complaint, so it doesn't depend
+  on the season.
+- **Reading the result:** 14 days after the last follow-up 2, about **Tue 2027-03-02**.
 
 ## Before anything is sent
 
-1. **Zach's go-ahead** on this plan, with the prediction, pass mark (price-click targets included), size, window
-   and the plan's price set.
+1. ~~**Zach's go-ahead** on this plan, with the prediction, pass mark, size, window and price.~~ Given 2026-12-21.
 2. **The price click works on the page.** B1 is answered yes (Zach, 2026-12-21); the `app-template` price click and
    its results script are merged, and the page shows the one plan, the button and the dialog, with no payment link
    ([Price click](#price-click-demand-b1)).
-3. **The legal question** answered: version A or B, and the "what it is not" sentence
-   ([Legal question](#legal-question-for-zach)).
-4. **Name:** chosen by Zach from the ideas below or his own; the USPTO search is recorded here before launch.
-5. **The page exists** at `<name>.autoshed.app`, built from `gebs2180/app-template`, with the copy below. Zach
+3. ~~**The legal question** for the test page.~~ Version B (2026-12-21): the page shows no customer tap
+   ([Customer sign-off](#customer-sign-off-the-legal-question)).
+4. **Name:** Beforecard (Zach, 2026-12-21). **Zach's USPTO search** is recorded in [Name](#name-ideas) before launch
+   (queue C19).
+5. **The page exists** at `beforecard.autoshed.app`, built from `gebs2180/app-template`, with the copy below. Zach
    creates the repo and deploys, as for Tallybin.
 6. **The page matches the notes.** Read them together before sending.
    - **Page check passed:** the headline and blind test in [page-check.md](page-check.md), and no word from the list
@@ -294,7 +302,7 @@ settled for cold mail through the main session, as for the pet-sitter test).
 
 ## Landing-page copy
 
-Draft for the page, in the order it appears. `[Name]` stands for the chosen app name. One page with two paths,
+Draft for the page, in the order it appears. One page with two paths,
 `/carpet` and `/windows`, sharing one form; the root page shows both headlines and lets the visitor pick. Only the
 lines marked per trade differ.
 
@@ -316,15 +324,14 @@ lines marked per trade differ.
 1. **Walk the job.** Room by room (carpet) or window by window (windows), tap what you see and take a photo of it.
    Carpet: stain, bleach spot, fading, wear, pet damage, loose seam. Windows: scratch, crack, fogged seal, torn
    screen, rotted frame.
-2. **Share the list before you start.** *Version A:* the customer gets the list and photos by email and can tap
-   "I've seen this list". *Version B:* the customer gets a copy of the list and photos by email. (Zach picks one;
-   [Legal question](#legal-question-for-zach).)
+2. **Send the customer a copy before you start.** The customer gets the list and photos by email. (Version B, Zach,
+   2026-12-21; [Customer sign-off](#customer-sign-off-the-legal-question).)
 3. **It's there next time.** The dated list stays with the address, so it comes up on a callback or the next visit.
 
-**Works beside your booking software:** keep using whatever you use for booking and invoices now. [Name] holds the
+**Works beside your booking software:** keep using whatever you use for booking and invoices now. Beforecard holds the
 before-the-job record only. (No other company's name or logo on the page.)
 
-**The plan:** [Name], $12 a month for your business (proposal). Nothing to pay now. Under it, the "Choose plan"
+**The plan:** Beforecard, $12 a month for your business. Nothing to pay now. Under it, the "Choose plan"
 button and its dialog from [Price click](#price-click-demand-b1).
 
 **Join the early-access list** (form):
@@ -334,6 +341,8 @@ button and its dialog from [Price click](#price-click-demand-b1).
 - City (optional)
 - What do you clean? (required): Carpet and upholstery · Windows · Both · Other
 - What do you use for booking and invoices now? (optional, free text)
+- Would you want the customer to sign off on the list, or is sending them a copy enough? (optional): Sign-off ·
+  A copy is enough · Not sure
 - Per trade (optional, free text):
   - Carpet: The last time a customer said you caused a spot or damage, what did you have to show them?
   - Windows: Have you ever paid for, or discounted a job over, damage you didn't cause? What did you have to show?
@@ -342,7 +351,7 @@ button and its dialog from [Price click](#price-click-demand-b1).
 **Who's behind this:** one line under the form naming Zach as the developer in Columbus who runs it, linking the
 `autoshed.app` page.
 
-**Privacy:** We store your business email and the answers you give here, to tell you when [Name] is ready and to
+**Privacy:** We store your business email and the answers you give here, to tell you when Beforecard is ready and to
 learn how cleaners handle damage that was there before. Nothing else, no tracking pixels, and we never share it. Ask
 us to delete it any time at [privacy email].
 
@@ -416,10 +425,14 @@ his name and date). Don't edit the prediction.
 
 ## Name ideas
 
-Not decided: Zach picks. Checked 2026-12-21 by web search (app names and stores in the results) and RDAP for
-domains; the `.com` sites were opened. USPTO's own search wasn't queried. "No hit" means the searches surfaced
-nothing, not that the name is clear. The app would live at `<name>.autoshed.app`, so a `.com` isn't needed, but a
-live business on the `.com` is a confusion risk. All three use plain words only and no other company's name.
+**Chosen: Beforecard** (Zach, 2026-12-21; queue C17). **USPTO search:** not yet run; Zach searches USPTO's
+trademark database for Beforecard in Classes 9 and 42, and the App Store and Google Play by name, before launch, and
+the result is recorded here (queue C19).
+
+The options as checked on 2026-12-21, by web search (app names and stores in the results) and RDAP for domains; the
+`.com` sites were opened. "No hit" means the searches surfaced nothing, not that the name is clear. The app lives at
+`beforecard.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a confusion risk. All three
+use plain words only and no other company's name.
 
 | Name | Idea | What the check found | Flag |
 |---|---|---|---|
@@ -430,23 +443,18 @@ live business on the `.com` is a confusion risk. All three use plain words only 
 Dropped before the table: **Asfound** (an open-source "As-Found" app turns inspection photos into condition reports,
 the same job), **Prewalk** (prewalk.app is live as a 3D apartment walkthrough business), **Seenfirst** (`.com` and
 `.app` both registered, the `.app` live as an unrelated trade business), **Firstwalk** (firstwalk.com live as a
-neighbourhood group; a "WalkFirst" app exists). Before Zach picks, search USPTO's trademark database for the chosen
-name in Classes 9 and 42, and the App Store and Google Play by name, and record it here.
+neighbourhood group; a "WalkFirst" app exists).
 
 ## Decisions for Zach
 
-Tracked in [Zach's queue](../zach-queue.md), section C; this list keeps the detail. In the order they block the
-launch:
+Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the order they block the launch:
 
-1. **Go-ahead, prediction and pass mark** ([Prediction](#prediction-proposal-frozen-once-zach-sets-it),
-   [Pass mark](#pass-mark-proposal-set-before-any-note-is-sent)), with the size (60 a trade), the price-click
-   targets (2 per trade, 4 in all) and the plan's price ($12 a month; [Price click](#price-click-demand-b1)).
-2. ~~**B1 for this page.**~~ Answered yes (Zach, 2026-12-21).
-3. **The legal question** ([Legal question](#legal-question-for-zach)): version A or B, and the "what it is not"
-   sentence.
-4. **Name** ([Name ideas](#name-ideas)): one of the three or his own, then the USPTO search.
-5. **Send window** ([Timing](#timing-proposal)): Feb 23 to Mar 11 under the two-app cap, or earlier if the cap is
-   lifted.
+1. ~~**Go-ahead, prediction and pass mark.**~~ Approved as written (Zach, 2026-12-21; C14).
+2. ~~**B1 for this page.**~~ Yes (Zach, 2026-12-21; C16).
+3. ~~**The legal question for the test page.**~~ Version B (Zach, 2026-12-21; C15). Version A stays open for a
+   pass ([Customer sign-off](#customer-sign-off-the-legal-question)).
+4. ~~**Name.**~~ Beforecard (Zach, 2026-12-21; C17). **Still his: the USPTO search** before launch (C19).
+5. ~~**Send window.**~~ From Jan 19, 2027, under the changed cap (2026-12-21; C18).
 6. **The list and openers**, once built (a later session).
 7. **The envelope** ([envelope](2026-12-cleaners-condition-record-envelope.md)).
 
@@ -464,11 +472,11 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | Approve the plan: prediction, pass mark, size, window, the plan's price. Answer the legal question (B1 answered yes, 2026-12-21). | 20 min |
-| 2 | Pick a name and run the USPTO search. | 15 min |
+| 1 | ~~Approve the plan, B1, the legal question for the page, the name and the window.~~ Done 2026-12-21. | |
+| 2 | Run the USPTO search on Beforecard (C19). | 15 min |
 | 3 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | A session builds the list (60 a trade) with openers; Zach approves it and the envelope. | 30 min |
-| 5 | Send first notes Tuesday to Thursday mornings, Feb 23 to Mar 11; follow-ups as they fall due. | about 20 min a sending day |
+| 5 | Send first notes Tuesday to Thursday mornings, Jan 19 to Feb 4; follow-ups as they fall due. | about 20 min a sending day |
 | 6 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
 | 7 | Read the result once, write it into both briefs, update `docs/metrics.md`, and decide per trade: build, drop or retest. | 45 min |
 

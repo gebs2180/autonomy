@@ -3,8 +3,8 @@
 **Status: draft, awaiting Zach.** Written 2026-12-21 by a research session from the
 [envelope template](envelope-template.md), for the
 [test plan](2026-12-cleaners-condition-record-test-plan.md). Nothing is sent from it until Zach approves it in a PR.
-Values marked **proposal** are for Zach to set; the rest follow the template's defaults (D2 and G10, Zach,
-2026-12-15).
+The size and window were set by Zach on 2026-12-21 with the test plan; the rest follow the template's defaults (D2
+and G10, Zach, 2026-12-15).
 
 **A waitlist test by design** (`decisions.md`, 2026-12-21): cleaners get an accurate preview page, not a working
 app, so there is one set of notes, the page version.
@@ -21,22 +21,22 @@ app, so there is one set of notes, the page version.
 | Merge fields | As in the template: `{first_name}` only where the business's own site gives the owner's first name in plain view as the contact; otherwise "Hi {business} team". First names stay in the private send log. |
 | Openers | One line per cleaner from the business's own site (pet-stain or upholstery work, a pre-inspection or walk-through it mentions, older or specialty glass, screens, hard-water stains, years in business), drafted by an agent and approved by Zach with the list. Plain opener for rows with no signal: `You clean carpets around {city}.` or `You clean windows around {city}.` No opener states something the site doesn't say, and none uses a word from the test plan's banned list. |
 | Attachments | None. Any mockup is on the page follow-up 1 links to. |
-| Link | Follow-up 1 only, by trade: `https://<name>.autoshed.app/carpet?utm_source=direct-note` or `https://<name>.autoshed.app/windows?utm_source=direct-note` (or the lab's tracked-link form, if settled for cold mail before approval). No shorteners, no open or click tracking. |
+| Link | Follow-up 1 only, by trade: `https://beforecard.autoshed.app/carpet?utm_source=direct-note` or `https://beforecard.autoshed.app/windows?utm_source=direct-note` (or the lab's tracked-link form, if settled for cold mail before approval). No shorteners, no open or click tracking. |
 | Channels | Cold email and contact forms only. No warm channel (test plan, "Channels"). |
 | List rules | Business addresses published on the business's own site; owner-run residential carpet and upholstery cleaners, and residential window cleaners, Ohio first, as the test plan says; no franchise locations of national brands, commercial-only, restoration-only or janitorial firms; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or unread association directories as a list source. No social routes (card shops only, D2). |
 | List | Not built yet: a later session, after Zach approves the plan. 60 rows a trade, each with `trade` and kind of buyer set from the business's own site. Business names, areas and sites only in the repo; addresses, first names and openers in `autoshed-private`. |
-| Size | 120 contacts: 60 carpet and upholstery, 60 window. **Proposal.** |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day, **across every test sending from the mailbox that day**. The template's default caps, as set for the pet-sitter test (Zach, 2026-12-15). |
-| Warm-up | None: the mailbox's first sending week is in January, before this test. |
+| Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day for this test: the template's default caps, as set for the pet-sitter test (Zach, 2026-12-15). Jan 19–21 overlaps the pet-sitter test's last block, so before each batch Zach checks the mailbox's sends that day across all tests. |
+| Warm-up | None: the mailbox's warm-up week is Jan 5–7, before this test. |
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets one follow-up by email if the site publishes an address, or none. |
 | Stop rules | The template's table, unchanged, plus this test's additions below |
-| Window | First notes Tue 2027-02-23 to Thu 2027-03-11; last follow-up 2 by Tue 2027-03-23. **Proposal**, set by the cap of two apps in test (test plan, "Timing"). |
+| Window | First notes Tue 2027-01-19 to Thu 2027-02-04; last follow-up 2 by Tue 2027-02-16 (Zach, 2026-12-21; test plan, "Timing"). |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
 **The schedule at these caps:** 45 first notes a week (15 a day, Tuesday to Thursday) for three weeks reaches 120
-in the third week. The last first notes (Thu Mar 11) get follow-up 1 on Tue Mar 16 and follow-up 2 on Tue Mar 23.
+in the third week. The last first notes (Thu Feb 4) get follow-up 1 on Tue Feb 9 and follow-up 2 on Tue Feb 16.
 If another test is still sending from the mailbox, its sends count toward the same 30 a day, and the window moves.
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
@@ -113,7 +113,7 @@ In case something concrete is easier to react to, this is what I'd build:
 {page link}
 
 It isn't built, and it would sit beside whatever you use for booking and invoices. The page has an early-access
-list. Do you walk the job before you start now, and where do the photos end up?
+list. Would you want the customer to sign off on what you found, or is sending them a copy enough?
 
 Zach
 Autoshed · [postal address]
@@ -155,13 +155,13 @@ toward the size and the daily caps, and are recorded with `channel = form`.
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
 tracked in [Zach's queue](../zach-queue.md), section C.
 
-1. **The test plan approved**, with its prediction, pass mark, size and window.
+1. ~~**The test plan approved.**~~ Approved as written (Zach, 2026-12-21).
 2. ~~**B1 for this page.**~~ Answered yes (Zach, 2026-12-21): the page carries a disclosed price click (test plan,
    "Price click"). It changes the page, not these notes.
-3. **The legal question** (test plan, "Legal question for Zach"): version A or B of the page's step 2. The notes
-   don't mention a customer sign-off either way.
-4. **App name and the page:** live, page-checked ([page-check.md](page-check.md)) and matching the notes; the two
-   links filled in.
+3. ~~**The legal question.**~~ Version B on the page (Zach, 2026-12-21). Follow-up 1 asks cleaners whether they'd
+   want a customer sign-off; no note offers one.
+4. **The page:** `beforecard.autoshed.app` live, page-checked ([page-check.md](page-check.md)) and matching the
+   notes; Zach's USPTO search on Beforecard done (queue C19).
 5. **The list and openers:** built by a later session, approved by Zach.
 6. **Postal address** (queue A1): written into the footer once Form 1583 is approved.
 
