@@ -57,7 +57,7 @@ Zach settling differences, and the sheets kept in `autoshed-private` (Zach, 2026
 ## Automations
 
 **Running now:** CI on every PR (`.github/workflows/ci.yml`). The `live-health` check on a schedule since
-2026-12-15: the cron asks for every 30 minutes, but GitHub starts it about every 3 to 7 hours ([guards](guards.md),
+2026-12-15: the cron asks for every 30 minutes, but GitHub starts it about every 5 hours ([guards](guards.md),
 "Live health check"). In Tallybin and `app-template`, CI deploys `main` to preview on every merge, with the smoke
 test, since 2026-12-19. The outreach reply Worker (deployed 2026-12-15) logs replies and sends a daily digest. Scout
 and critic runs go through `.github/workflows/agent-run.yml`, started only by Zach's manual dispatch (live since
