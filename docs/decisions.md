@@ -2,6 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
+- **January lists approved; widest net for pet sitters** (Zach, 2026-12-20; queue C11 and C5). The organizer list and
+  openers as drafted. The pet-sitter list with every optional row in: outside Ohio, Ohio cities beyond the big four,
+  and sitters "not taking clients". The main session's call on top (Zach can overturn): the eight likely-dead rows
+  are sent only if their address passes the pre-send check, since bounces from a new mailbox hurt delivery of the
+  rest.
+
+- **The two blind readers of test replies** (main session, 2026-12-20, under Zach's delegation rule; Zach can
+  overturn). As proposed in [`templates/reading-replies.md`](templates/reading-replies.md) (#186): two fresh
+  sessions in `autoshed-private`, one on Opus and one on Sonnet, each seeing only the replies, the beliefs, the kinds
+  of buyer and the rules, never the prediction, the pass mark or the other sheet. The main session merges the two
+  sheets and lists where they differ; Zach settles those rows. Replies are marked once, at the read date.
+
 - **Reply-reading rules written; who the two readers are is proposed** (research session, 2026-12-20; carries out
   Zach's demand N1 and N3 adoption below). The rules are in
   [`templates/reading-replies.md`](templates/reading-replies.md), and both January plans have their beliefs, kinds
