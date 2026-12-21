@@ -58,6 +58,9 @@ plans) moves the pet-sitter and cleaners' first notes later. Zach chose that ove
   in are told the ten free places are taken and go on the waitlist, invited as places open. The first note says so
   itself since 2026-12-21: "if those places are gone, I'll put you on the list for the next ones" (Zach,
   2026-12-21, `decisions.md`).
+- **When a place opens** (Zach, 2026-12-21): when one of the ten buys, or has been inactive for 30 days. Count it from
+  the admin page: places taken are the accounts active in the last 30 days, less the founding members. An inactive
+  organizer keeps the account and the data. Six founding members is the number that brings in double Tallybin's cost.
 
 ## The window and the mailbox cap
 
@@ -83,7 +86,7 @@ most two tests send first notes at once (Zach's hours, G9's reasoning).
 | Test | First notes | Last follow-up 2 | Read about |
 |---|---|---|---|
 | Pet sitters (105) | Tue Jan 5 – Wed Feb 24 (was Jan 5–21) | Mon Mar 8 (was Feb 2) | Mon Mar 22 (was Feb 16) |
-| Tallybin (117) | Tue Jan 5 – Thu Feb 25 | Tue Mar 9 | Tue Mar 23 |
+| Tallybin (117) | Tue Jan 5 – Thu Feb 25 | Tue Mar 9 | First 30, the pass mark: Wed Feb 10. Whole list: Tue Mar 23 |
 | Cleaners (120) | Thu Feb 25 – Thu Mar 25 (was Jan 26 – Feb 11) | Tue Apr 6 (was Feb 24) | Tue Apr 20 (was Mar 10) |
 
 **The alternative, not chosen: Tallybin last.** The pet-sitter test runs alone, then shares with the cleaners from Jan 27:

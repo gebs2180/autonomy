@@ -2,7 +2,8 @@
 
 > **Draft for Zach's approval (legal). Not live.** Prepared 2026-12-20 for item 5 of the
 > [first-revenue plan](../research/2027-01-first-revenue-plan.md#terms-refunds-and-privacy-item-5), for his read on
-> **Sun Jan 10** (decision 6, 2026-12-19). It builds on Tallybin's current `/terms` and `/privacy`
+> **Sun Jan 3** (moved from Jan 10 on 2026-12-21, so the first users don't join on terms about to change).
+> It builds on Tallybin's current `/terms` and `/privacy`
 > (`gebs2180/tallybin` `main`, `56b5f75`, both "Last changed December 19, 2026"), whose wording is already waiting
 > for his approval (`decisions.md`, 2026-12-19). It doesn't fork them: approving this approves those pages with these
 > changes. Once approved, a Tallybin build session puts the text into `app/routes/terms.tsx` and
@@ -35,7 +36,7 @@ The current six points become nine. New or changed text is in **bold** in the su
 |---|---|---|
 | — | "The short version, for early access. Last changed December 19, 2026." | "The short version. Last changed [the date it goes live]." |
 | 1 | — | **New: who runs it** |
-| 2 | Early access is free | **Changed: free until March 31, 2027** |
+| 2 | Early access is free | **Changed: free until Tallybin becomes a paid app, with 30 days' notice** |
 | 3 | — | **New: the founding-member year** |
 | 4 | — | **New: paying through Stripe** |
 | 5 | — | **New: refunds** |
@@ -52,10 +53,12 @@ The full text, as it would read on the page:
 >
 > 1. **Who runs it.** Tallybin is made by Autoshed, run by one developer in Ohio, for organizing businesses in the
 >    United States.
-> 2. **Early access is free until March 31, 2027.** There's nothing to pay to use it until then, and no card is asked
->    for. Nothing is ever charged unless you choose to pay.
-> 3. **The founding-member year.** If we offer it to you, you can pay $99, once, plus any sales tax, for Tallybin from
->    April 1, 2027 to March 31, 2028. It doesn't renew by itself and no card is kept for later. A month before it
+> 2. **Early access is free until Tallybin becomes a paid app.** We'll email you at least 30 days before that day.
+>    There's nothing to pay to use it until then, and no card is asked for. Nothing is ever charged unless you choose
+>    to pay.
+> 3. **The founding-member year.** If we offer it to you, you can pay $99, once, plus any sales tax, for 12
+>    months of Tallybin. The 12 months start on the day it becomes a paid app, not the day you pay. It doesn't
+>    renew by itself and no card is kept for later. A month before it
 >    ends, we email you the price to renew; founding members keep the $99 price for as long as they renew each year.
 > 4. **Paying.** Payment is taken on Stripe's checkout page. Sold through Link, a Stripe company, is the merchant of
 >    record: it charges your card, works out and collects any sales tax, and emails your receipt, under its own
@@ -82,9 +85,12 @@ The full text, as it would read on the page:
 - **Point 3, "for as long as they renew".** A promise about future prices. Decision 3 (2026-12-19) says founding
   members keep the price at renewal. **[Professional]** Whether an open-ended price promise is wise in a terms page,
   or should say "for at least the next renewal".
-- **Point 3, the year's dates.** A buyer who pays in January gets January to March free (everyone does) and then the
-  year. Decision 4 set the free period to end on 2027-03-31; if Zach moves that date, points 2 and 3, the Payment
-  Link's description and its confirmation message move with it.
+- **Points 2 and 3, when the year starts.** Zach, 2026-12-21: when the paywall ships, with access free until then, in
+  place of the fixed 2027-03-31. The Payment Link's description and confirmation message say the same. The 30 days'
+  notice is the drafter's addition, to match point 7. **[Zach]** Keep it or drop it.
+- **Point 3, no latest date.** Someone could pay in January and wait months for the year to start, past the 30-day
+  refund. **[Zach]** The main session suggests adding: "If it hasn't started by December 31, 2027, you can have your
+  money back."
 - **Point 4: merchant of record, not seller of record.** Stripe's service terms say Sold through Link, LLC is "the
   merchant of record" and "is not the seller of record": Zach, as the user, is the seller ([Managed Payments
   terms][mp-terms], section 2.1). The [first-revenue plan](../research/2027-01-first-revenue-plan.md) calls Stripe

@@ -30,7 +30,7 @@ with Managed Payments ([Payment Links with Managed Payments][mp-links]).
 | **Enable Managed Payments** | **Selected.** Check it before you click Create link. | It can't be turned on or off on an existing link ([Payment Links with Managed Payments][mp-links]). If you forget, deactivate the link and make a new one. |
 | Product | **+ Add a new product** ([create][pl-create]) | The lab has no Tallybin product in Stripe: in-app checkout builds prices from code |
 | Product name | `Tallybin founding-member year` | Shown on the checkout page and Link's receipt |
-| Description | `Tallybin, the purchase ledger for professional organizers: 12 months from April 1, 2027, at the founding price. Paid once; nothing renews by itself.` | Keep it in step with the [terms draft](terms-draft.md), point 3 |
+| Description | `Tallybin, the purchase ledger for professional organizers: 12 months at the founding price, starting the day Tallybin becomes a paid app. Free until then. Paid once; nothing renews by itself.` | Keep it in step with the [terms draft](terms-draft.md), point 3 |
 | Image | None, or the Tallybin logo if one exists | Optional |
 | Price | **$99.00 USD, one time** (not recurring) | Decision 3 (Zach, 2026-12-19). Recurring would make it a subscription and add Billing's 0.7% ([pricing][mp-pricing]). |
 | Product tax code | `txcd_10103001`, "Software as a service (SaaS) - business use" | Tallybin is bought by organizing businesses for their work ([tax codes][tax-codes]). Eligible codes are labelled "Eligible for Managed Payments" in the product form ([set up][mp-setup]); every product on the link must be eligible ([Payment Links with Managed Payments][mp-links]). |
@@ -51,7 +51,7 @@ with Managed Payments ([Payment Links with Managed Payments][mp-links]).
 | Save payment details for future use | **Off** | Nothing renews, and no card is stored for later (decision 3). Under Advanced options ([customize][pl-custom]). |
 | Create an invoice PDF | Off (unavailable) | Invoice creation isn't supported with Managed Payments ([Payment Links with Managed Payments][mp-links]). Link sends its own receipts and invoices ([how it works][mp-how]). |
 | **After the payment** | **Show confirmation page**, custom message below. **Don't redirect** to Tallybin. | Choices are a custom confirmation message or a redirect ([after payment][pl-post]). Tallybin's `/checkout/success` asks the buyer to sign in, then finds only purchases the app created, so a redirect there would find nothing. |
-| Confirmation message | `Thank you for becoming a Tallybin founding member. Your year runs from April 1, 2027 to March 31, 2028, and nothing renews by itself. Keep using Tallybin as you do now: there's nothing else to do. Link has emailed your receipt. Questions or a refund within 30 days: support@autoshed.app. Terms: tallybin.autoshed.app/terms` | Keep in step with the terms draft |
+| Confirmation message | `Thank you for becoming a Tallybin founding member. Your 12 months start the day Tallybin becomes a paid app; it's free until then, and we'll email you before that day. Nothing renews by itself. Keep using Tallybin as you do now: there's nothing else to do. Link has emailed your receipt. Questions or a refund within 30 days: support@autoshed.app. Terms: tallybin.autoshed.app/terms` | Keep in step with the terms draft |
 
 Then click **Create link** ([create][pl-create]) and send the URL to the main session. The URL isn't secret, but
 it's only sent in offers.
@@ -75,7 +75,7 @@ receipt settings don't affect them ([how it works][mp-how]). Buyers see "Sold th
 Read from `gebs2180/tallybin` `main` (`56b5f75`, 2026-12-20).
 
 **There's nothing to unlock.** No page checks for a payment: `hasPaidPurchase` (`app/lib/payments.server.ts`) is
-defined but nothing calls it. Every early-access account has the whole app, free until 2027-03-31 (decision 4).
+defined but nothing calls it. Every early-access account has the whole app, free until the paywall ships (Zach, 2026-12-21).
 A founding member keeps using the same account on `preview`, unchanged.
 
 **And Tallybin never hears about the payment:**

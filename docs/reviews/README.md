@@ -13,6 +13,8 @@ Reviews aren't edited after they merge; what is still open from each is in [Zach
 | [Live-app operations](2026-12-14-live-app-ops.md), 2026-12-14 | Whether the lab can run apps real people depend on | Open: G1, G2, G4, G5, G6, G8, G9 (teardown notice rule). Done or decided: G3, G7, G12, B5. |
 | [Cleanup](2026-12-14-cleanup.md), 2026-12-14 | Docs, process, code, CI, git and the list of asks | Docs items done by the 2026-12-14 docs cleanup (the queue page, stale lines, archive). Items 7 and 9 declined (main session, 2026-12-20: briefs keep their standing rules; one file per test applies from the next test on); the rest are in the queue or with other sessions. |
 | [AutopilotKit](2026-12-15-autopilotkit.md), 2026-12-15 | A similar product's public docs, for ideas to borrow | Decided 2026-12-15: G10 (tracked links, stop rules, pause switch now; the rest later). |
+| [State review](2026-12-19-state-review.md), 2026-12-19 | The whole lab, run on Fable | Decided 2026-12-19: D3 (Gate 1 is an event) and the follow-ups in `decisions.md`. |
+| [State review](2026-12-21-state-review.md), 2026-12-21 | The whole lab, run on Opus 5.6, with a comparison against the Dec 19 run | Decided 2026-12-21: P3, M2 and M3 as proposed, M4 (the terms read moves to Jan 3), P4 (old gate dates). Open: P1 (C4), P2 (D18), M1 (C9), A1 (A6), and M5's invite rule, which is the main session's (its offer window and refusal step are in the January runbook). |
 
 A private security report (2026-12-14) sits outside the repo in `~/projects/autoshed-private`; its open ask is B4 in the
 queue (B2 is done).

@@ -17,9 +17,32 @@ hours are not counted (main session's reading, `decisions.md`). Expand to new ni
 | Phase | Weeks | Work | Gate that ends it |
 |---|---|---|---|
 | 0 · Foundation | W1–W2 (Dec 4–17) | Niche + guardrails | **Gate 0, Dec 18**: foundation ready |
-| 1 · Find gaps | W3–W6 (Dec 18–Jan 14; started Dec 6) | Scouts + critic; I run 1 test every 1–2 weeks (a landing page or a small first version) | **Gate 1, when three tests have been read**: each against a pass mark set before its first send, at least one of them a critic *test* pick, and the critic's rank order agrees with the outcomes in at least two. Dated by that event, not the calendar; Jan 15 is a progress check (Zach, 2026-12-19) |
-| 2 · Agents build | W7–W12 (Jan 15–Feb 25) | MVPs from the template; I approve ~1 in 20 ideas | **Gate 2, Feb 26**: 5 clean auto-deploys in a row |
-| 3 · Run | Feb 26 → | Ongoing ops + reports | — |
+| 1 · Find gaps | From Dec 6 until Gate 1, about Apr 20 at the earliest | Scouts + critic; I run 1 test every 1–2 weeks (a landing page or a small first version) | **Gate 1, when three tests have been read**: each against a pass mark set before its first send, at least one of them a critic *test* pick, and the critic's rank order agrees with the outcomes in at least two. Dated by that event, not the calendar; Jan 15 is a progress check (Zach, 2026-12-19) |
+| 2 · Agents build | After Gate 1 | MVPs from the template; I approve ~1 in 20 ideas | **Gate 2, after Gate 1**: 5 clean auto-deploys in a row |
+| 3 · Run | After Gate 2 | Ongoing ops + reports | — |
+
+### Gate 1: how the ranking is compared (draft)
+
+**Draft for Zach's yes (queue D18), to settle before the first send on Jan 5.** He agreed on 2026-12-21 that it must be
+written down first; this wording isn't approved yet.
+
+- **The scores that count** are the critic's own from its scheduled runs, as they stand in each brief on 2026-12-21.
+  Calibration runs and later rescoring don't count. The order is by evidence plus willingness to pay:
+
+  | Order | Test | Evidence + willingness to pay | Verdict |
+  |---|---|---|---|
+  | 1 | Pet sitters | 6 + 4 = 10 | test |
+  | 2 | Cleaners' condition record | window 5 + 3 = 8, carpet 5 + 2 = 7 | hold |
+  | 3 | Tallybin | 3 + 3 = 6 | drop |
+
+- **Each test's outcome** is its own pass mark's answer: pass, in between or drop. The cleaners count as one test, by
+  the whole-list mark.
+- **Comparing two tests:** the higher-scored one should have the better outcome. If both land the same, the one with
+  more sign-ups per person contacted did better, counted on the people its pass mark is judged on.
+- **The rankings agree** when at least two of the three pairs come out in the critic's order.
+- **If all three tests land the same,** the order isn't evidence either way: Zach decides the gate.
+- **What this can't show:** a random order would also get two of three pairs right half the time. Passing means the
+  critic wasn't clearly wrong, not that it is proven.
 
 ## Gate 0 (Dec 18: foundation ready)
 

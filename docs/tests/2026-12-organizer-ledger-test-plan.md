@@ -331,13 +331,21 @@ Quote answers in the result without the organizer's name or business.
 
 ## When to read the result
 
-Read it **once**, on the earlier of:
+**Changed by Zach, 2026-12-21, before the first send** (it was once, after the whole list): the prediction and pass
+mark are read on the **first 30 organizers contacted**, about **Wed Feb 10, 2027**. Read them **once**, on the earlier
+of:
 
-- every organizer on the list has had the first note and both follow-ups (or a stop rule ended them), and 14 days
-  have passed since the last follow-up 2; or
+- each of the first 30 has had the first note and both follow-ups (or a stop rule ended them), and 14 days have passed
+  since the last of their follow-up 2s (Jan 27 in the [envelope's](2026-12-organizer-ledger-envelope.md) schedule). If
+  one of them has an account younger than 14 days and an entry from it could change the result, wait until its 14 days
+  end; or
 - Zach decides to stop, or a test-level stop rule stops it.
 
-Report, by channel: contacted, replied by touch, interest, signed up, bounces and opt-outs, as counts with ranges; the
+Zach decides grow, hold or drop on that read. The rest of the list keeps going meanwhile unless he stops it. It is
+reported separately, about Tue Mar 23, and doesn't change the first result.
+
+Report, each time and by channel:
+contacted, replied by touch, interest, signed up, bounces and opt-outs, as counts with ranges; the
 letters from follow-up 2; the answers to the question grouped by what they say; and how the list's counts compare
 with the prediction and the pass mark (the first 30 contacted, if the list grew). Which replies describe the problem
 as their own comes from the settled reading sheet ([Reading replies](#reading-replies)), with the breadth counts and

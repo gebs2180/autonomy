@@ -49,7 +49,8 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
   run.
 - Outreach, ad spend and posting are his. The agents contact no one; agent-sent outreach is stage O2 of
   [`docs/outreach-autonomy.md`](../docs/outreach-autonomy.md), after O1's gate.
-- Gate 1 (Jan 15) checks the critic's picks against each test's own success measure (Zach, 2026-12-06). The rubric
+- Gate 1 (once three tests are read) checks the critic's picks
+  against each test's own success measure (Zach, 2026-12-06). The rubric
   changes only by a decision in `docs/decisions.md`, so the scores stay comparable across the test.
 
 ## Run signals
