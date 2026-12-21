@@ -83,8 +83,14 @@ example Opus and Sonnet) so their mistakes are less alike. The main session does
 and drafted the plan. It prepares the readers' input, merges the two sheets, and lists every row where the mark or
 "their own" differs.
 
-**Zach settles** each differing row, with a word of why. Rows the readers agree on stand unless Zach overrules one,
-which is recorded the same way. The settled sheet is the one the result is read from.
+**Who settles a differing row** (Zach, 2026-12-21). The main session first works out the result with the differing rows
+marked every way the readers marked them.
+
+- **The result comes out the same every way:** the main session settles the rows, with a word of why for each.
+- **Any combination changes it** (pass, fail or no clear answer): Zach settles all the differing rows.
+
+Rows the readers agree on stand unless Zach overrules one, which is recorded the same way. Zach can overrule any row.
+The settled sheet is the one the result is read from.
 
 Replies are read **once**, at the plan's read date, not as they arrive: Zach still reads and answers replies as they
 come, but marking waits until the read.
@@ -94,10 +100,12 @@ come, but marking waits until the read.
 Replies carry names and businesses, so every sheet lives in the private repo, never in this one:
 
 - `~/projects/autoshed-private/readings/<test-slug>/reader-a.md` and `reader-b.md`, as each reader left it;
-- `~/projects/autoshed-private/readings/<test-slug>/settled.md`, with Zach's rulings.
+- `~/projects/autoshed-private/readings/<test-slug>/settled.md`, with each ruling, who made it and
+  why.
 
 The public result in the brief's **Results** section gives counts only: by belief, mark, kind and channel; how many
-replies in the pass sample were "their own"; how many rows Zach settled; and quotes without a name, business, city
+replies in the pass sample were "their own"; how many rows Zach
+settled and how many the main session did; and quotes without a name, business, city
 or any detail that identifies the writer.
 
 ## Contradictions count the same

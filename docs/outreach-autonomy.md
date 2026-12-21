@@ -27,7 +27,7 @@ limits Zach sets".
    and the tool checks the envelope (below) and refuses anything outside it. Same pattern as `run_status` in
    `archive/phase1-readiness-2026-12.md`.
 2. **Zach approves the envelope, not each email.** Per test he approves the template, the list rules and the caps.
-   Inside that, the agent acts.
+   Inside that, the agent acts, and the main session approves the list and openers (Zach, 2026-12-21).
 3. **Each stage is earned.** A stage starts only after the previous one's gate passes, with a `decisions.md` entry.
 4. **Stopping is instant and default-safe.** One switch stops all sending. Any reply, opt-out, bounce or complaint
    stops further mail to that contact.
@@ -38,7 +38,7 @@ limits Zach sets".
 | Stage | Who sends | What Zach does | Gate to the next stage |
 |---|---|---|---|
 | **O0 · now** | Zach, from personal Gmail | Picks the list, edits and sends every email | Outreach mailbox and postal address set up |
-| **O1 · shadow** | Zach, from the outreach mailbox | Approves the list; sends the agent's final drafts, editing only where needed | Two tests in a row with 10% or fewer of drafts edited beyond the address and greeting, and no wrong-recipient or wrong-fact errors |
+| **O1 · shadow** | Zach, from the outreach mailbox | Approves the envelope (the main session approves the list and openers); sends the agent's final drafts, editing only where needed | Two tests in a row with 10% or fewer of drafts edited beyond the address and greeting, and no wrong-recipient or wrong-fact errors |
 | **O2 · capped sending** | Agent, through `send_outreach` | Approves each test's envelope; reads the daily digest; approves reply drafts | Two tests in a row with no envelope breach, bounce rate under 3% and no spam complaint |
 | **O3 · channels and budget** | Agent, across email plus approved channels (association posts; no paid ads) | Sets a monthly outreach budget and the allowed channels | None planned beyond this; reviewed at each phase gate |
 

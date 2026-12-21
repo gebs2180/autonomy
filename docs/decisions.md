@@ -2,6 +2,26 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Three scouts run on Opus 5.6 at max effort, to compare with Fable** (Zach, 2026-12-21). One each for carpet and
+  upholstery cleaners, florists and window cleaners, the niches Fable scouted the same day. Scout runs stay pinned to
+  Fable unless Zach changes that after the comparison.
+  - **Set up by the main session** (Zach can overturn). They start from commit `78d3a14`, as Fable's runs did, so
+    Fable's briefs aren't in their checkout. Bounds and evidence rules are unchanged. They are also told to list gaps
+    widely first, and at least half the gaps they screen must be ones the niche file doesn't name.
+  - **What it can't show:** model, effort and the creative instruction all change at once, and these run on Zach's
+    computer, not in the cloud. A better result says the whole setup is better, not the model alone.
+  - **How they're judged, set before the runs:** first, briefs that clear the evidence filter on a gap neither the
+    niche file nor Fable named; then critic scores (evidence + willingness to pay) from one critic run after cal3 is
+    read, against Fable's best in the same niche; then claims that fail a check against the source. More briefs isn't
+    better. The new briefs' PRs stay unmerged until compared.
+- **Four jobs move from Zach to the main session** (Zach, 2026-12-21, "Agree with handing over the above 4 to you").
+  1. **Outreach lists and openers:** the main session approves each list and its opening lines under the existing
+     rules. Zach keeps each test's envelope, and sending.
+  2. **Reply marking:** the main session settles reader disagreements that can't change the result, and logs each
+     one with a word of why. Any that could change it is Zach's ([reading replies](templates/reading-replies.md)).
+  3. **Backups and exports:** the main session decides where database exports live and how long they're kept. Zach runs
+     the commands and keeps any promise made to users.
+  4. **Weekly hours:** the main session drafts the number from session times, and Zach corrects it.
 - **Four working rules from Anthropic's Opus 5.6 guide** (Zach, 2026-12-21, "Yes"), from
   [the guide](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/). In the
   [brief template](templates/session-brief.md) unless noted.

@@ -62,7 +62,7 @@ What has a date, soonest first. Everything else below can wait.
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. The paid year starts when the paywall ships (Zach, 2026-12-21), so before that day a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
-| D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
+| D10 | Correct the weekly hours figure the main session drafts from session times (Zach, 2026-12-21) | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents
 
@@ -78,7 +78,7 @@ What has a date, soonest first. Everything else below can wait.
 | G1 | Do the first three operations gaps before Tallybin's first invite, or move its sends to Jan 5. Goes with D1. | A2 | [Operations review](reviews/2026-12-14-live-app-ops.md), decision 1 |
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
-| G6 | First database export; where exports live and for how long | The deletion promise | Operations review |
+| G6 | Run the first database export, once the main session has set where exports live and for how long (Zach, 2026-12-21) | The deletion promise | Operations review |
 | G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft on Jan 3. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
@@ -96,7 +96,9 @@ them in the weekly summary; Zach can overturn any of them.
 | # | Item | Main session's call |
 |---|---|---|
 | D1 (part) | Tallybin's cut list and the six old drafts; which template additions first; drafting Tallybin's prediction and pass mark for Zach's yes | Decided 2026-12-18 (`decisions.md`): photos out; drafts held; template additions 1, 2, 3 and 5 first; pass mark drafted in the test plan |
-| C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Approving each list as a whole and its openers stays Zach's. | When the pet-sitter test is unparked, and before Tallybin's sends |
+| C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Since 2026-12-21 each list as a whole and its openers too (Zach). | When the pet-sitter test is unparked, and before Tallybin's sends |
+| G6 (part) | Where database exports live and how long they're kept (Zach, 2026-12-21). Running them, and any promise to users, stays Zach's. | To decide before the first export |
+| D10 (part) | Drafting the weekly hours from session times (Zach, 2026-12-21) | From the next weekly summary |
 | D9 | Retire the whiteboard, or keep it in step with `plan.md` | Decided 2026-12-18 (`decisions.md`): retired; `plan.md` is the only plan, the board is left as a Dec 4 snapshot |
 | G9 (part) | Cap of two apps in test; a scheduled health check before Gate 1. The teardown notice rule (a promise to users) stays Zach's. | Decided 2026-12-18 (`decisions.md`): at most two apps with an open test window, parked apps not counted; the health check is already done (`live-health`, scheduled since Dec 15) |
 | G12 | Cron Trigger slots | Decided 2026-12-18: the template preview's daily trigger isn't deployed |
