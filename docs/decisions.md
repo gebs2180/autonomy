@@ -121,6 +121,8 @@ Newest first. Each entry says who decided and when.
     channel (queue B15), titled for the trade's problem so it can be found by search.
   - **Tallybin's generated voice is approved** (Zach, 2026-12-21), made with Kokoro. The video isn't published; it waits
     for the channel (B15).
+  - **Tallybin's background music is approved** (Zach, 2026-12-21): a light, upbeat synth track we generate in code, about
+    21 dB under the voice. No samples or stock music, so it needs no license, and other apps' videos can reuse it.
   - **The email still links the landing page, not YouTube**, since the page is what each test measures (visits and
     the price click) and follow-up 1 carries one link. Linking the video instead can be tried in one trade once the
     basic numbers are known.
