@@ -137,7 +137,7 @@ described in the [free tools README](../outreach/free-tools/README.md).
 |---|---|---|---|---|
 | 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Week of Dec 28 or Jan 4 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
 | 2 | **The dog-walker business group's admin** (P3) | Same week | Ask the admin first whether a "how do you handle holiday overflow?" question is welcome; post only with a yes, from Zach's own account | No admin answer in 7 days closes it. One post; answer comments for two days; no second post |
-| 3 | **Warm intros** | Any time | "Who's your pet sitter?" to friends and family; an introduced sitter gets a personal note, not the template | None needed: two or three asks, then stop |
+| 3 | ~~**Warm intros**~~ | — | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
 | 4 | **The list**: cold email and contact forms | Jan 5 to Jan 21, first notes | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
 
 Links carry the channel: `direct-note` for the list, `host`, `group` and `intro` for the others. The per-channel

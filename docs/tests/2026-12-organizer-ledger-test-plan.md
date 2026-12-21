@@ -147,7 +147,7 @@ the [free tools README](../outreach/free-tools/README.md).
 | 1 | **The host of the coach-run podcast that voiced the problem** (O1 in the research) | One note to the host's published contact route: "your episodes are why I'm looking at this; would you ask your members one question, or let me share a free tracker sheet?" | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
 | 2 | **The YouTube coach who reviews software and teaches "shopping, returns and inventory"** (O2) | Ask whether the returns problem is worth a video or a guest slot, with the free sheet as the demo. An affiliate or revenue-share ask is money: Zach's call | Same as 1 |
 | 3 | **NAPO-Ohio, by asking** | One note to the chapter's program or partner contact asking whether a member survey question is welcome. Never the member directory as a list; the paid partner membership is Zach's call | No answer in 14 days closes it |
-| 4 | **Warm intros** | "Have you hired an organizer?" to friends and family | Two or three asks, then stop |
+| 4 | ~~**Warm intros**~~ | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
 | 5 | **The list**: cold email and contact forms | The notes below, from the Workspace mailbox | The [envelope template's](envelope-template.md#stop-rules) stop rules: per contact, per test, the cold-email checkpoint and forms |
 
 Links carry the channel: `direct-note` for the list, `host`, `intro` and so on for the others, through the page's

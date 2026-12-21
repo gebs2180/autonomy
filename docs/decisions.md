@@ -2,6 +2,10 @@
 
 Newest first. Each entry says who decided and when.
 
+- **No friend-and-family intros as a channel** (Zach, 2026-12-20). Warm intros from friends and family are dropped
+  from both January tests and from the lab's channels: they can't be repeated across the number of apps the lab
+  plans to test, so a result that leans on them says little about the next app. Amends the C12 entry below.
+
 - **Warm-channel sends, and the January beliefs** (Zach, 2026-12-20; queue C12). The warm-channel drafts in
   `autoshed-private` go as recommended: the two podcast emails from the Workspace mailbox; the free spreadsheets
   attached; no tracked link on pet-sitter drafts until the page is named (C4); the group post the week of Jan 4,
