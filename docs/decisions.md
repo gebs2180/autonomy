@@ -2,6 +2,22 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Standalone app brands, an honest studio footer, a demo video per app** (Zach, 2026-12-21).
+  - **Each app stands on its own** in its name, landing page and outreach, and talks about the trade's problem, not
+    how it was made. Outreach makes no "software factory" pitch. Nothing claims an app was hand-built or built from
+    scratch: the repos are public, and a claim that is found to be false costs more trust than the truth.
+  - **An honest footer or About line** on every app and landing page: made by Autoshed, a small software studio in
+    Ohio, with a real reply address. The page also states what happens if an app is retired (notice and a data
+    export); the wording waits on the teardown notice rule (queue G9).
+  - **A 60 to 90 second demo video per app**, recorded automatically from a scripted Playwright walkthrough with seed
+    data and generated captions, with Zach's voiceover. It goes at the top of the landing page and on a YouTube brand
+    channel (queue B15), titled for the trade's problem so it can be found by search.
+  - **The email still links the landing page, not YouTube**, since the page is what each test measures (visits and
+    the price click) and follow-up 1 carries one link. Linking the video instead can be tried in one trade once the
+    basic numbers are known.
+  - **No factory explainer video for now.** A build-in-public channel about the lab sells to builders, not the trades;
+    it can be revisited once one app has paying customers.
+
 - **Outreach rules before the first send** (Zach and the main session, 2026-12-21). From the "Before the first send"
   rows of the [outreach comparison](research/2026-12-outreach-comparison.md#what-to-adopt) (PR #213):
   - **Zach said yes** (Zach, 2026-12-21) to **N1**: a reply written by a person stops the contact, and a reply from
