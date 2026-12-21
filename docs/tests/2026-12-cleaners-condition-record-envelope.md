@@ -31,7 +31,7 @@ app, so there is one set of notes, the page version.
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. Business days are Monday to Friday except US federal holidays: Martin Luther King Jr. Day (Mon Jan 18) and **Presidents' Day (Mon Feb 15) don't count**, and nothing is sent on them. A form contact gets one follow-up by email if the site publishes an address, or none. |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus this test's additions below |
-| Window | Depends on Tallybin's envelope (queue C20). As Tallybin's is drafted (Tallybin and pet sitters both from Jan 5): first notes Thu 2027-02-25 to Thu 2027-03-25, last follow-up 2 Tue 2027-04-06, result read about Tue 2027-04-20. If Tallybin sends after this test: first notes Wed 2027-01-27 to Thu 2027-02-25, last follow-up 2 Tue 2027-03-09, read about Tue 2027-03-23. Was Jan 26 to Feb 11, Feb 24 and Mar 10 (main session, 2026-12-21), before follow-ups first and MLK Day. |
+| Window | First notes Thu 2027-02-25 to Thu 2027-03-25, after the pet-sitter test's (Zach, 2026-12-21; queue C20); last follow-up 2 Tue 2027-04-06; result read about Tue 2027-04-20. Was Jan 26 to Feb 11, Feb 24 and Mar 10 (main session, 2026-12-21), before follow-ups first and MLK Day. |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, [Open before approval](#open-before-approval)) |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
@@ -39,9 +39,9 @@ app, so there is one set of notes, the page version.
 **The schedule at these caps** (recomputed 2026-12-21): 45 first notes a week no longer fits once follow-ups go
 first. A Thursday's 15 first notes put 15 follow-up 1s and then 15 follow-up 2s on the following Tuesdays, so in
 steady state a Tuesday holds 30 follow-ups and no first notes, and the mailbox sends about 30 first notes a week.
-The pet-sitter test, slowed the same way (and by MLK Day), finishes its first notes on Thu Jan 28 on its own, or on
-Wed Feb 24 with Tallybin beside it from Jan 5. This test starts when the pet-sitter test's first notes are done, so at
-most two tests send first notes at once. Every sending day of all three tests is in the combined table in
+The pet-sitter test, slowed the same way (and by MLK Day) and sharing first notes with Tallybin from Jan 5 (Zach,
+2026-12-21), finishes its first notes on Wed Feb 24. This test starts when the pet-sitter test's first notes are
+done, so at most two tests send first notes at once. Every sending day of all three tests is in the combined table in
 [Tallybin's envelope](2026-12-organizer-ledger-envelope.md#combined-daily-sends), which counts no replies, so it is
 the latest each date can be.
 
@@ -182,7 +182,7 @@ tracked in [Zach's queue](../zach-queue.md), section C.
    Zach, 2026-12-21): this test's real first notes, one per trade, to the four seed mailboxes
    ([checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10) before the first batch; any
    spam folder or authentication fail, and no batch goes.
-7. **The window** moves with Tallybin's envelope (queue C20; [Window](#fields)).
+7. ~~**The window.**~~ Feb 25 to Mar 25, set with Tallybin's envelope (Zach, 2026-12-21; queue C20; [Window](#fields)).
 
 ## Draft log
 

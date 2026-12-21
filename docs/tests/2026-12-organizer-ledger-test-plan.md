@@ -262,7 +262,9 @@ The review's "good luck with the January rush" is dropped from follow-up 2 unles
 
 ### If D1 builds first: a working first version
 
-Only once it's true. "The first ten" must be a real limit, and the demo must open without an account.
+Only once it's true. "The first ten" must be a real limit, and the demo must open without an account. The first
+note's "if those places are gone" clause was added by Zach on 2026-12-21 (`decisions.md`, "Tallybin's first-ten
+wording").
 
 Subjects: `product returns for clients` · `a returns tracker for organizers` · `question from a Columbus developer`
 
@@ -273,7 +275,8 @@ Hi {first_name or "{business} team"},
 spreadsheet, memory?
 
 I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
-for the first ten Ohio organizers who'll tell me what's wrong with it.
+for the first ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
+list for the next ones.
 
 {Zach's first and last name}
 Autoshed · [postal address]
@@ -385,8 +388,10 @@ Times are estimates.
 | 6 | ~~Approve the list and openers~~ (done 2026-12-20, queue C11). Approve the envelope; the six Gmail drafts are redrafted from the new notes. | 15 min |
 | 7 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
 | 8 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
-| 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about three weeks |
+| 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks (Jan 5 to Mar 23) |
 | 10 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 5 to 8 hours over three to five weeks, depending on the list's size, plus the
-one-time mailbox setup.
+Total hands-on time for Zach: about 10 to 13 hours over about eleven weeks (Jan 5 to Mar 23), plus the one-time
+mailbox setup. It was 5 to 8 hours over three to five weeks before the
+[envelope](2026-12-organizer-ledger-envelope.md) set the window (queue C20): sharing the mailbox with the pet-sitter
+test spreads the 117 first notes over eight weeks.

@@ -139,7 +139,7 @@ described in the [free tools README](../outreach/free-tools/README.md).
 | 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Week of Dec 28 or Jan 4 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
 | 2 | **The dog-walker business group's admin** (P3) | Same week | Ask the admin first whether a "how do you handle holiday overflow?" question is welcome; post only with a yes, from Zach's own account | No admin answer in 7 days closes it. One post; answer comments for two days; no second post |
 | 3 | ~~**Warm intros**~~ | — | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
-| 4 | **The list**: cold email and contact forms | Jan 5 to Jan 21, first notes | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
+| 4 | **The list**: cold email and contact forms | Jan 5 to Feb 24, first notes | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
 
 Links carry the channel: `direct-note` for the list, `host` and `group` for the others. The per-channel
 tracked-link format is being built in another session (`autoshed.app/go/<channel>/<campaign>` proposed); until it is
@@ -148,13 +148,15 @@ form the list's notes use is settled through the main session before the envelop
 
 ## Timing
 
-- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, Jan 5 to Jan 21, 2027 (three weekly blocks). Follow-ups
-  three and then five business days later; the last follow-up 2 goes about Feb 2 (Feb 9 if a fourth block is needed
-  to reach 120). The envelope has the schedule.
+- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, Tue Jan 5 to Wed Feb 24, 2027, sharing each day's
+  first notes with Tallybin's test (Zach, 2026-12-21; queue C20). Follow-ups three and then five business days
+  later, going first under the mailbox cap, with Martin Luther King Jr. Day and Presidents' Day skipped; the last
+  follow-up 2 goes about Mon Mar 8. Reaching 120 adds about a week. The envelope has the schedule. (Was Jan 5 to 21,
+  last follow-up 2 about Feb 2, before follow-ups first and MLK Day.)
 - **Why January still works:** the question looks back at the holidays while the memory is fresh, and sitters are
   quieter. PSI says 53% of sitters start taking holiday bookings six months ahead, so summer requests start arriving
   in January and February: the next booking windows are spring break and Easter (2027-03-28), then summer.
-- **Reading the result:** 14 days after the last follow-up 2, about **Feb 16, 2027** (Feb 23 with a fourth block).
+- **Reading the result:** 14 days after the last follow-up 2, about **Mon Mar 22, 2027** (a week later at 120).
 
 ## Before anything is sent
 
@@ -344,7 +346,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
 4. **Name** (queue C4): one of the ideas above or his own, after a USPTO search.
-5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Jan 21 for first notes.
+5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Feb 24 for first notes, beside Tallybin (Zach, 2026-12-21; C20).
 6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
 7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
 8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
@@ -373,9 +375,12 @@ Times are estimates.
 | 4 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
 | 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |
 | 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
-| 7 | Send first notes Tuesday to Thursday mornings, Jan 5 to 21; follow-ups as they fall due. | about 20 min a sending day |
-| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
+| 7 | Send first notes Tuesday to Thursday mornings, Jan 5 to Feb 24; follow-ups as they fall due. | about 20 min a sending day |
+| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks (Jan 5 to Mar 22) |
 | 9 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 8 to 10 hours over six to seven weeks, plus the one-time mailbox setup. More than
-the December plan's 3 to 4, because the list is three times longer and has two follow-ups.
+Total hands-on time for Zach: about 12 to 14 hours over about twelve weeks (the warm channels from Dec 28, the read
+about Mar 22), plus the one-time mailbox setup. More than the December plan's 3 to 4, because the list is three times
+longer and has two follow-ups; and more than the 8 to 10 hours over six to seven weeks planned before 2026-12-21,
+because sharing the mailbox with Tallybin (queue C20) spreads the same sends over nine weeks instead of four, so
+replies are read for longer.
