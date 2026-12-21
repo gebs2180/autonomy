@@ -6,12 +6,13 @@
  *                 failure subject.
  * 3. auto_reply - Auto-Submitted, X-Autoreply and similar headers, Precedence bulk/junk/auto_reply, an
  *                 out-of-office subject, or a no-reply sender.
- * 4. opt_out    - the contact's own new text (quoted history removed) asks to stop: "no thanks", "unsubscribe",
- *                 "remove" and a few close phrasings. Erring towards opt-out is the safe side: it only stops mail.
+ * 4. opt_out    - the contact's own new text (quoted history and our own footer removed) asks to stop: "no thanks",
+ *                 "unsubscribe", "remove" with me, us, my or a list near it, and a few close phrasings. Erring towards
+ *                 opt-out is the safe side for one contact, but a false one suppresses a real answer for every test.
  * 5. reply      - everything else.
  *
- * Opt-out phrases are matched only in the new text, never in the quoted note, because every note's own footer says
- * "Reply 'no thanks'".
+ * Opt-out phrases are matched only in the new text, never in the quoted note or footer, because every note's own footer
+ * says "Reply 'no thanks'" (see dropOwnText).
  */
 import type { Label } from "./schema";
 
@@ -41,7 +42,16 @@ const OPT_OUT = [
   /\bno,? thanks?\b/i,
   /\bno thank you\b/i,
   /\bunsubscribe\b/i,
-  /\bremove\b/i,
+  // "remove" alone is how cleaners describe their work ("we remove pet hair"), so it counts only with me, us or my
+  // close after it, "removed" close after me or us, "be removed", or a list in the same sentence (N5).
+  /\bremove\W+(?:\w+\W+){0,2}?(?:me|us)\b/i,
+  /\bremove\W+(?:\w+\W+)?my\b/i,
+  /\b(?:me|us)\W+(?:\w+\W+)?removed\b/i,
+  /\bbe removed\b/i,
+  // A line that is only the request: "Please remove.", "Remove", "remove this address, thanks".
+  /^[ \t]*(?:please[ \t,]+)?remove(?:[ \t]+(?:this|that|our|the)?[ \t]*(?:email|e-mail|address|business|contact)(?:[ \t]+address)?)?[ \t]*[.!,]*[ \t]*(?:thanks?|thank you)?[ \t.!]*$/im,
+  /\bremoved?\b[^.!?\n]{0,60}\b(?:(?:from|off) (?:your|the|this|ur) list|(?:mailing|email|e-mail|contact) list)\b/i,
+  /\b(?:(?:mailing|email|e-mail|contact) list)\b[^.!?\n]{0,60}\bremoved?\b/i,
   /\bopt(ing)?[- ]?out\b/i,
   /\bstop (emailing|e-mailing|writing|contacting|sending)\b/i,
   /\b(do not|don'?t) (email|e-mail|contact|write to) (me|us)\b/i,
@@ -79,8 +89,30 @@ function isAutoReply({ fromAddress, subject, headers }: TriageInput): boolean {
 function isOptOut(subject: string, newText: string): boolean {
   // The subject counts only when the contact wrote one: "Re: <our subject>" carries nothing of theirs.
   const ownSubject = /^\s*(re|aw|sv|antw)\s*:/i.test(subject) ? "" : subject;
-  const text = `${ownSubject}\n${newText}`;
+  const text = `${ownSubject}\n${dropOwnText(newText)}`;
   return OPT_OUT.some((pattern) => pattern.test(text));
+}
+
+/**
+ * Our footer's opt-out sentence, as clients copy it: straight or curly quotes (or none), either apostrophe.
+ * The notes themselves carry no opt-out wording (checked against every envelope on 2026-12-21); the footer is the
+ * only own text that would match.
+ */
+const OWN_OPT_OUT_SENTENCE = /reply\s+["'“”‘’]?\s*no thanks\s*["'“”‘’]?\s+and\s+i\s+won['’]?t\s+write\s+again\.?/gi;
+/** The footer's address line: "Autoshed · [postal address]". */
+const OWN_ADDRESS_LINE = /^autoshed\s*·/i;
+
+/**
+ * Text the contact may have copied from our own mail, removed before opt-out matching (N5): quoted lines (">"),
+ * our footer's address line, and our footer's opt-out sentence wherever it appears, since some clients quote with no
+ * markers or fold the quote into one line.
+ */
+export function dropOwnText(text: string): string {
+  return text
+    .split("\n")
+    .filter((line) => !/^[ \t]*>/.test(line) && !OWN_ADDRESS_LINE.test(line.trim()))
+    .map((line) => line.replace(OWN_OPT_OUT_SENTENCE, " "))
+    .join("\n");
 }
 
 /**

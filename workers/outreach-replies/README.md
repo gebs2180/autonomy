@@ -47,7 +47,7 @@ Plain keyword rules in [src/triage.ts](src/triage.ts), first match wins. No LLM 
 | `report` | Sent to `dmarc@` (aggregate DMARC reports). |
 | `bounce` | (Few arrive here: see below.) From `mailer-daemon@` or `postmaster@`, a `multipart/report` delivery-status message, an `X-Failed-Recipients` header, or a failure subject with an empty return path. The failed address is read from the report; when it can't be, the digest says so. |
 | `auto_reply` | `Auto-Submitted` (not `no`), `X-Autoreply`, `X-Autorespond`, `Precedence: bulk/junk/auto_reply`, an out-of-office subject, or a no-reply sender. |
-| `opt_out` | The contact's own text (quoted history removed) says "no thanks", "unsubscribe", "remove", "opt out", "not interested", "stop emailing" or "don't email us". A fresh subject counts; a `Re:` subject doesn't. |
+| `opt_out` | The contact's own text (quoted history and our footer removed) says "no thanks", "unsubscribe", "opt out", "not interested", "stop emailing" or "don't email us", or "remove" with "me", "us" or "my" close after it, "be removed", a list in the same sentence ("remove this address from your list"), or a line that is only the request ("Please remove."). "We remove pet hair" is a reply. A fresh subject counts; a `Re:` subject doesn't. |
 | `reply` | Everything else. |
 
 **Bounces reach this Worker.** Mail sent from the Workspace mailbox uses the mailbox as its return path, so delivery
@@ -55,8 +55,11 @@ failures come back there as Google's "Delivery Status Notification" messages, an
 here, labelled `bounce`. **Complaints don't:** a mailbox gets no spam-button reports at this volume. Zach adds a
 complaint he sees (an angry reply, a provider's notice) to the suppression list by hand (command below).
 
-Opt-out wording is matched only outside the quoted note, because every note's footer says "reply 'no thanks'". The
-rules lean towards opt-out on purpose: a false opt-out only stops mail to someone.
+Opt-out wording is matched only outside the quoted note, because every note's footer says "reply 'no thanks'". Before
+matching, the Worker also drops lines starting with `>`, our footer's `Autoshed ·` line and our footer's opt-out
+sentence wherever it appears, since some clients quote with no markers or fold the quote into one line (N5,
+[outreach comparison](../../docs/research/2026-12-outreach-comparison.md#what-to-adopt)). The rules still lean towards
+opt-out, but a false one suppresses a real answer for every test, so "remove" alone no longer counts.
 
 ## Tables
 

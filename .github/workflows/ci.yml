@@ -177,6 +177,14 @@ jobs:
       - name: quote check tests
         run: node --test scripts/check-quotes.test.mjs
 
+      # The outreach domain check (scripts/check-domains.mjs), against a fake resolver: no network.
+      - name: domain check tests
+        run: node --test scripts/check-domains.test.mjs
+
+      # The outreach due list (scripts/due-today.mjs), against made-up logs in scripts/fixtures/due-today/.
+      - name: due list tests
+        run: node --test scripts/due-today.test.mjs
+
   markdown:
     name: markdown
     runs-on: ubuntu-24.04
