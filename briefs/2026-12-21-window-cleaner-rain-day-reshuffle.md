@@ -171,10 +171,15 @@ that product and can't confirm or name it.
 
 Filled in by the critic only.
 
-- **Score:** 1–10 for each: evidence, willingness to pay, ease of building from the template, risk (10 = least risk).
-  An idea that can't launch without a lawyer scores 3 or lower on risk.
-- **Rank:** this brief's place in the current batch.
-- **Verdict:** test | hold | drop, with one sentence.
+Scored by the critic agent, run critic-niches1, 2026-12-21.
+
+- **Score:** evidence 5, willingness to pay 3, ease of building from the template 7, risk 6.
+  - Evidence: four forum threads (2009 to 2019) show the problem and two owners ask peers for "a system" or "some crm feature", but it is one outlet, no frequency number, and many replies say their habits work ("I don't reschedule because of rain", confirmed). Spot-checks passed (rain-dates thread, schedule-tactics thread, the HighLevel request with 3 voters, Jobber Move Visits, RainShift, BuildFolio).
+  - Willingness to pay: cleaners already pay for Jobber ($99 for notifications) and Squeegee (from £15.83), general schedulers that include a bulk move, which caps it at 3; New entrants count 0 for window cleaners but 3 in neighbouring trades.
+  - Ease: typed-in jobs, open slots, a proposed new date per customer and an accept link by email: one non-trivial piece of logic on the template.
+  - Risk: texting consent rules (the brief says unresearched) and any Jobber or weather API would add platform dependence; an email-only first version with typed-in jobs avoids both, and it stores customers' contact details and dates.
+- **Rank:** 2 of 4.
+- **Verdict:** hold. The scout says the three Jobber community threads on mass rescheduling (refused, 403) should be opened before this is ranked; that read, and a window cleaner shown paying or asking for this outside the scheduler they already have, is what's missing.
 
 ## Results
 

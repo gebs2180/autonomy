@@ -179,10 +179,15 @@ proposals and contracts included.
 
 Filled in by the critic only.
 
-- **Score:** 1–10 for each: evidence, willingness to pay, ease of building from the template, risk (10 = least risk).
-  An idea that can't launch without a lawyer scores 3 or lower on risk.
-- **Rank:** this brief's place in the current batch.
-- **Verdict:** test | hold | drop, with one sentence.
+Scored by the critic agent, run critic-niches1, 2026-12-21.
+
+- **Score:** evidence 3, willingness to pay 5, ease of building from the template 9, risk 8.
+  - Evidence: no florist describes the loss in their own words; the sources are one trade-association article (its "huge loss" line is a software founder's), two couples' WeddingWire threads (wrong buyer group) and rental terms that show a practice, and the main research source no longer loads. Spot-checks passed (SAF article, both WeddingWire threads, BYU terms, Semuko, Goodshuffle pricing).
+  - Willingness to pay: Semuko ($39.95) and Goodshuffle Pro Lite ($39, confirmed) sell rental check-in to florists and the $10 guess sits below them, but no florist is shown paying; New entrants count 3, so the gap is filling with paid tools.
+  - Ease: a CRUD app of pieces, events and out/back counts, with no outside service.
+  - Risk: only the personal-data flag (couples' names, dates and venues), no money moves and no platform dependence.
+- **Rank:** 1 of 4. It ranks first only by the batch rule (evidence + willingness to pay ties at 8 with both window briefs, and ease 9 breaks the tie); its evidence score still means drop.
+- **Verdict:** drop. Evidence is 3: nothing shows a florist calling lost hard goods a pain or asking for a fix, and the one trade source the idea rested on could not be read this month.
 
 ## Results
 
