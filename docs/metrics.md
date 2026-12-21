@@ -29,7 +29,7 @@ Stages: `brief` → `testing` (landing page) → `building` → `live` → `reti
 Cost is the API agent runs that worked on the brief, from the run tables below: a run that scored two briefs is split
 evenly between them. The critic calibration runs (`cal1` $0.87, `cal2` $1.44) score the calibration set, not an idea,
 and aren't counted per idea. The Max-plan runs show no cash cost. Cloudflare is on the free plan, so $0 per app. Hours
-stay blank until Zach's weekly line (queue D10).
+stay blank until the week's figure is in (queue D10).
 
 ## Weekly
 
@@ -40,7 +40,7 @@ Written by the main session each Sunday for the week ending that day. Blank mean
 - **Replies:** replies from buyers that week, not auto-replies or opt-outs.
 - **Conversations:** replies that went to a second exchange, a call or an account.
 - **Tests read:** test results read against their pass mark that week.
-- **Zach's hours:** his line for the week (queue D10).
+- **Zach's hours:** drafted by the main session from session times, corrected by him (Zach, 2026-12-21; queue D10).
 - **Cash out (USD):** what the lab paid that week, known items only, with the items named.
 - **Cash in (USD):** live-mode payments minus refunds.
 

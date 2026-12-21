@@ -302,7 +302,8 @@ settled for cold mail through the main session, as for the pet-sitter test).
    - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page.
 7. **The list:** an agent builds 60 rows a trade from owner-run businesses' own sites, Ohio first, with an opener and
    a kind for each; Zach approves it. Built 2026-12-21 in `autoshed-private`
-   (`lists/2026-12-cleaners-outreach-list-ohio.md`), all from Ohio; awaiting his approval.
+   (`lists/2026-12-cleaners-outreach-list-ohio.md`), all from Ohio; awaiting the main session's
+   approval (Zach, 2026-12-21).
 8. **The mailbox and postal address** (queue A1) are ready, as for the earlier tests.
 9. **The envelope** is approved.
 
@@ -462,7 +463,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 4. ~~**Name.**~~ Beforecard (Zach, 2026-12-21; C17). **Still his: the USPTO search** before launch (C19).
 5. ~~**Send window.**~~ Feb 25 to Mar 25, 2027 (Zach, 2026-12-21; C20), replacing Jan 26 to Feb 11 (C18).
 6. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`),
-   awaiting his approval.
+   awaiting the main session's approval (Zach, 2026-12-21).
 7. **The envelope** ([envelope](2026-12-cleaners-condition-record-envelope.md)).
 
 ## Entry for `docs/metrics.md`
@@ -482,7 +483,7 @@ Times are estimates.
 | 1 | ~~Approve the plan, B1, the legal question for the page, the name and the window.~~ Done 2026-12-21. | |
 | 2 | Run the USPTO search on Beforecard (C19). | 15 min |
 | 3 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
-| 4 | A session builds the list (60 a trade) with openers; Zach approves it and the envelope. | 30 min |
+| 4 | A session builds the list (60 a trade) with openers; the main session approves it, and Zach the envelope. | 30 min |
 | 5 | Send first notes Tuesday to Thursday mornings, Feb 25 to Mar 25; follow-ups as they fall due. | about 20 min a sending day |
 | 6 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eight weeks (Feb 25 to Apr 20) |
 | 7 | Read the result once, write it into both briefs, update `docs/metrics.md`, and decide per trade: build, drop or retest. | 45 min |
