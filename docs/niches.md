@@ -5,13 +5,13 @@ Which niches the lab scouts, and how they're chosen. Zach picks the niches; scou
 
 ## Active
 
-Which niches are active now is Zach's call, still open ([queue](zach-queue.md) D8). Until he names them:
+**Professional organizers** (Tallybin, Zach, 2026-12-08) and **pet sitters** (the first O1 test, Zach, 2026-12-10),
+named active by Zach on 2026-12-20. He wants to expand to more niches quickly: the next ones are picked from a sourced
+scoring batch of the long list.
 
-- **Pokémon and trading-card collecting** (first niche, Zach, 2026-12-04). Counterlot, its first test, has been in
-  outreach since 2026-12-07. This niche has many hobbyist developers, so most obvious gaps already have a free tool
-  (see the 2026-12-06 batch).
-- **Being tested:** professional organizers (Tallybin, Zach, 2026-12-08) and pet sitters (the first O1 test, Zach,
-  2026-12-10). The candidates scored below predate the long list.
+**Parked:** Pokémon and trading-card collecting (first niche, Zach, 2026-12-04; parked 2026-12-20 with Counterlot).
+Many hobbyist developers already give most obvious gaps a free tool (see the 2026-12-06 batch). The candidates scored
+below predate the long list.
 
 The full candidate list is in [niches-longlist.md](niches-longlist.md): 249 niches grouped by industry sector, plus
 hobbyists and small organizations. Hard-filtered rows are marked. Score from that list in batches (Zach, 2026-12-07).

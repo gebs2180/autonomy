@@ -26,7 +26,7 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| B3 | Dependabot: approve "minor and patch merge on green"; turn on alerts in the four repos | Nine open PRs and every later one | [Weak points](reviews/2026-12-14-weak-points.md) 5; cleanup review, item 4 |
+| B3 | Dependabot alerts: turn them on in the four repos (`gh api --method PUT repos/gebs2180/<repo>/vulnerability-alerts`, one per repo). Auto-merge of minor and patch updates was approved 2026-12-20 and is being built | Knowing about vulnerable dependencies | [Weak points](reviews/2026-12-14-weak-points.md) 5 |
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 
@@ -35,7 +35,6 @@ link.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | C4 | Pet sitters: a name, and the USPTO search (weak points proposes a working name now and the search only on a pass) | The page or app | Test plan 3; envelope 3 |
-| C6 | Pet sitters: name rival tools on the page, or not (1 minute) | Page copy | Test plan 6 |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 
@@ -43,12 +42,11 @@ link.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D4 | One sentence: is the lab proving autonomous building, or after income? | The critic's revenue floor | Weak points 9 |
 | D7 | Define "the legal gate" for names and imagery, or remove the phrase. Open since Dec 7. | A rule sessions are told to pass and can't | Design review K12 |
-| D8 | Name the active niches (1 minute) | The next scout run; the niche lines in `CLAUDE.md`, `plan.md` and `niches.md` | [`niches.md`](niches.md) |
 | D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with Stripe live mode and Managed Payments the week of Jan 4 (needs A1 first), the terms draft on Jan 10 and the Payment Link on Jan 17. | A first paying customer in late January or February | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. Before the paywall or production, a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
+| D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
 | D10 | Report his hours, one line a week | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |
 
 ## E. Phase 1 agents
@@ -106,6 +104,9 @@ Kept for a month so nobody asks again, then removed.
 
 | # | Ask | Status |
 |---|---|---|
+| D8 | Name the active niches | **Answered** 2026-12-20: organizers and pet sitters; Pokémon parked; expand quickly (`niches.md`). |
+| D4 | Proving autonomous building, or after income | **Answered** 2026-12-20: each app must bring in at least double its own cost (`plan.md`, "Aim"). The critic's floor waits for Gate 1 (D16). |
+| C6 | Name rival tools on the pet-sitter page | **Answered** 2026-12-20: name them, plain description, no logos. |
 | C12 | Warm-channel drafts: mailbox, attachments, page name, group-post timing, podcast pitch | **Answered** 2026-12-20, as recommended (`decisions.md`). Zach sends by hand: friend texts Dec 27 to Jan 2, sitter podcast and group admin Dec 29 to 30, organizer host Jan 4. |
 | C11 | Organizers: approve the list and openers | **Done** 2026-12-20: Zach approved the list (117 rows) and openers as drafted, including rows 11 and 33, the paused row and the four full-name businesses (kept in `autoshed-private` only). |
 | C5 | Pet sitters: approve the list and openers | **Done** 2026-12-20: Zach approved, widest net. The 23 rows outside Ohio, the Ohio cities beyond the big four and the four "not taking clients" rows are in; the eight likely-dead rows go only if their address passes the pre-send check (main session's call, `decisions.md`). |

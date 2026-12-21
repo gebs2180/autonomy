@@ -6,6 +6,12 @@ Copied from the "Autonomous App Lab — Launch Plan" whiteboard
 
 A 12-week plan, starting Fri 2026-12-04. Phase 1 falls over the holidays, so plan for half speed then.
 
+## Aim
+
+Each app the lab runs must bring in at least double its own cost (Zach, 2026-12-20). Its cost is what it takes to
+build and run it: hosting, email, payment fees, monitoring, and the agent tokens spent building and running it; my
+hours are not counted (main session's reading, `decisions.md`). Expand to new niches quickly.
+
 ## Phases and gates
 
 | Phase | Weeks | Work | Gate that ends it |
@@ -26,7 +32,8 @@ expire on **2027-12-06**, so rotate them before then.
 ## Niches
 
 Pokémon collecting was the first niche (Zach, 2026-12-04). Professional organizers (Tallybin) and pet sitters are
-being tested now. Which niches are active is mine to pick ([queue](zach-queue.md) D8; [`niches.md`](niches.md)).
+being tested now; those two are the active niches, and Pokémon collecting is parked (Zach, 2026-12-20). I want to
+expand to more niches quickly ([`niches.md`](niches.md)).
 
 ## Hosting autonomy (ramps alongside the phases)
 
