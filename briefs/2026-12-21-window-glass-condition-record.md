@@ -116,10 +116,13 @@ Arithmetic on guesses, not a forecast.
 - **Free or hobbyist tools:** the supplier's [sample waiver][free-waiver], one cleaner's [own online waiver
   form][own-form], a [window inspection template][jotform-app] meant for inspectors (2 copies made), and
   [CleanProof][cleanproof], a before-and-after photo app for house cleaners that is free apart from a one-off charge
-  for PDFs. None records glass window by window or asks the homeowner to agree.
-- **Funded industry software:** CompanyCam, QuoteIQ, FieldNexus and Daybook, priced above. They are built to run a
-  whole business, so a one-van owner pays for far more than this one job.
+  for PDFs. None records the glass window by window and has the homeowner agree to that record.
+- **Funded industry software:** CompanyCam is a general photo tool for contractors. QuoteIQ, FieldNexus and Daybook
+  run a whole business, so a one-van owner pays for far more than this one job. [Housecall Pro][hcp]'s window cleaning
+  page says crews can "capture before-and-after photos, and complete checklists", but mentions no homeowner sign-off
+  and shows no price. The fetch tool refused Jobber's site, so Jobber is unchecked.
 
+[hcp]: https://www.housecallpro.com/industries/window-cleaning-software/
 [own-form]: https://form.jotform.com/260125296905054
 [jotform-app]: https://www.jotform.com/app-templates/window-inspection-app
 [cleanproof]: https://apps.apple.com/pl/app/cleanproof/id6759206503
