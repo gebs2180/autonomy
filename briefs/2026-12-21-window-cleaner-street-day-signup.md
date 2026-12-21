@@ -24,8 +24,8 @@ give the discount on a promise, or suggest a deposit first.
 ## Evidence
 
 All pages were read on 2026-12-21. The letters say what each source shows: (a) the problem exists, (b) people look for
-or build a fix, (c) someone pays. No source shows (c) directly. The cleaners' own pages are adverts for window
-cleaning, so they show that the offer is common, not that it works.
+or build a fix, (c) someone pays. No source shows (c) directly; the nearest sign is StreetFair, under "Who pays". The
+cleaners' own pages are adverts for window cleaning, so they show that the offer is common, not that it works.
 
 | Source | Date | What it shows |
 |---|---|---|
@@ -42,15 +42,18 @@ cleaning, so they show that the offer is common, not that it works.
 **How often does it come up?** No source gives a rate. Five cleaners' own pages above offer a neighbor or group price,
 found in a handful of searches, so the offer is common. The trouble is much thinner: one 2018 thread about windows,
 one 2023 thread about a neighboring trade, and one association that gave up in 2015 because it couldn't get a cleaner.
-Nobody in these pages asks for a sign-up tool. Reddit wasn't read.
+Nobody in these pages asks for a sign-up tool. Two marketplaces have built the grouping themselves (StreetFair and
+Thumbtack, below), which suggests that a full street has value to a provider, but not that a cleaner would pay for
+their own tool. Reddit wasn't read.
 
 ## Who pays
 
 - **Buyer:** the owner of a small window cleaning business that works suburban streets or homeowners' associations and
   already advertises a neighbor or group discount.
 - **What they pay for it now:** the discount itself, from [10%][jet] to [30%][pp] a home, plus the calls and texts. No
-  source gives hours. The Georgia cleaner uses [AppointmentQuest][aq], whose plans start at $5 a month, but I can't
-  see what they pay. General sign-up sheets are [free][sur].
+  source gives hours. Providers on StreetFair [paid a share of each job][ledger], but that bought new customers, not a
+  sign-up page. The Georgia cleaner uses [AppointmentQuest][aq], whose plans start at $5 a month, but I can't see what
+  they pay. General sign-up sheets are [free][sur].
 - **Price guess:** subscription, $19 a month. It matches the first paid plan of [Windule][windule], a new app that
   runs a window cleaner's whole business, so the same price for one job may be too high. Nothing shows a cleaner
   paying for this.
@@ -86,10 +89,10 @@ Arithmetic on guesses, not a forecast.
 
 | Option | What it does | Where it falls short for this job |
 |---|---|---|
-| [WeNeedThisToo][wntt] | Neighbors join a street or building group with a minimum ("3 of 5 needed to ask for quotes"), then "local providers quote one price." Names window cleaning; free for residents. | Closest in idea, minimum included, but residents start the group: [its page for businesses][wntt-pros] says "We tell you when enough near you ask." Residents pay through the site. It plans no fee on a business's own clients, so it could move to the cleaner's side. |
-| [Neighbrium][nbr] | "Watch your price drop in real-time as more neighbors join your buying group." Names window cleaning; Austin, Texas, in beta. | The platform negotiates the price with [its providers][nbr-pros] and "manages the billing and collection." Whether a cleaner could start a group is unclear. |
-| [Bulqit][bulqit] | Group buying of recurring outdoor services, window washing included, launched in Los Angeles (press release, 2025-09-19). | Homeowners pay the platform, which vets the vendors. |
-| [OneNeighbor][onen] | "Prices drop for everyone in the neighborhood as more homeowners book services." Five US metro areas. | The platform takes the payment, and the page doesn't name window cleaning. [Its app][onenapp] averages 2.2 from 20 ratings. |
+| StreetFair, [bought by Thumbtack][deal] | A neighborhood app with "group discounts if neighbors use the same company" ([2025][ledger]). A link with Housecall Pro could ["add every new Housecall pro scheduled job to StreetFair as a new neighborhood offer"][zap]. | The closest on the cleaner's side, but a marketplace, in three metro areas in 2025, that took a share of each payment. Its own app is gone. Its features were "coming to Thumbtack's app later this year" (2026-04-28); one search found no sign of a launch. |
+| [Thumbtack's 2022 window offer][patch] | $50 off exterior window cleaning for homes in one ZIP code done on the same day. It took a small deposit and went ahead "If there is sufficient interest in the customer's neighborhood" (sponsored post, 2022-09-20). | Ended 2022-12-31. Thumbtack matched each job with a cleaner, and a ZIP code is much wider than a street. |
+| [WeNeedThisToo][wntt] | Neighbors join a street or building group with a minimum ("3 of 5 needed to ask for quotes"), then "local providers quote one price." Names window cleaning; free for residents. | The closest mechanism, minimum included, but residents start the group: [its page for businesses][wntt-pros] says "We tell you when enough near you ask." Residents pay through the site. It plans no fee on a business's own clients, so it could move to the cleaner's side. |
+| Group-buying platforms: [Neighbrium][nbr], [Bulqit][bulqit], [OneNeighbor][onen] | Homeowners join a group for a lower price. Neighbrium: "Watch your price drop in real-time as more neighbors join your buying group." The first two name window cleaning. | The platform runs the group and handles the payment (Neighbrium ["manages the billing and collection"][nbr-pros]), so the homes are its customers, not the cleaner's. Each covers a few places: Austin (in beta), Los Angeles, and five metro areas. [OneNeighbor's app][onenapp] averages 2.2 from 20 ratings. |
 | [Housecall Pro][hcp] | Field-service system: "Let customers book window cleaning services directly from your website". | One customer at a time; no group booking on its window cleaning page, and no price shown. |
 | [AppointmentQuest][aq] | Online booking from $5 a month; the Georgia cleaner above uses it by neighborhood. | No price that falls as homes join. |
 | Free sheets, such as [SignUpReady][sur] | A sign-up list for associations. | A general list with no minimum, cut-off or falling price. |
@@ -99,25 +102,31 @@ Arithmetic on guesses, not a forecast.
 
 - **Free or hobbyist tools:** free sign-up sheets and form builders such as [SignUpReady][sur] and
   [FunForms][funforms]. None found that is made for one cleaner's street day.
-- **Funded industry software:** group-buying platforms ([Bulqit][bulqit], [OneNeighbor][onen]) sit between the cleaner
-  and the customer. One web search for this feature in field-service software gave no match. Jobber's page couldn't be
-  opened by the fetch tool, so Jobber is unchecked.
+- **Funded industry software:** above all Thumbtack, which ran the 2022 window offer and bought StreetFair in April
+  2026, then the group-buying platforms. All of them sit between the cleaner and the customer. One web search for this
+  feature in field-service software gave no match. Jobber's page couldn't be opened by the fetch tool, so Jobber is
+  unchecked.
 
 **New entrants**
 
 - **Count:** 3 in 24 months, all built around homeowners: [Bulqit][bulqit] (launch release 2025-09-19),
   [Neighbrium][nbr] (beta; its page gives a launch around May 2026) and [WeNeedThisToo][wntt] (date not shown,
-  copyright 2026). The gap is filling from the homeowners' side. What I didn't find is a page that one cleaner owns.
+  copyright 2026). The gap is filling from the homeowners' side. StreetFair is older, and its own app closed in 2026.
+  What I didn't find is a page that one cleaner owns.
 - **Who built them:** outside companies. No sign of one built by a cleaner.
 - **Searched:** the five places below, all on 2026-12-21.
   - GitHub, for window cleaning apps: about ten repositories in the results, five opened. None mentions group sign-up.
   - Product Hunt and Indie Hackers: nothing for this job.
   - Alternatives and rival pages: the platforms above. [Huddle Local][huddle] shows only a tagline and The Crowdy's
     page was empty.
-  - App Store: OneNeighbor. Google Play: StreetFair's listing for providers couldn't be loaded, so it is found, not
-    read. It may be the closest rival on the cleaner's side, so check it by hand before any test.
+  - App Store and Google Play: OneNeighbor. StreetFair's listings are gone from both and its site now redirects to
+    Thumbtack, so what I say about it comes from news articles and a Zapier page, not from its own pages.
   - Trade forums, for "I built", "spreadsheet" and the AI builder names in the template: only general software threads.
 
+[deal]: https://grepbeat.com/2026/04/28/charlottes-streetfair-announces-acquisition-by-thumbtack/
+[ledger]: https://www.thecharlotteledger.com/p/charlotte-streetfair-expansion?open=false
+[zap]: https://zapier.com/apps/housecall-pro/integrations/streetfair/1681851/create-streetfair-neighborhood-offers-for-new-housecall-pro-scheduled-jobs
+[patch]: https://patch.com/california/murrieta/want-clean-windows-extra-cash-heres-how-save-big-services
 [wntt]: https://weneedthistoo.com/
 [wntt-pros]: https://weneedthistoo.com/pros
 [nbr]: https://neighbrium.com/
@@ -133,6 +142,8 @@ Arithmetic on guesses, not a forecast.
 
 These are my own doubts, not something a source says.
 
+- Thumbtack is the biggest threat: it has run this offer for windows before and now owns the closest rival. A
+  cleaner's own page wins only if owners care about keeping their own customers and paying no cut.
 - WeNeedThisToo already has the street link and the minimum. If it lets a cleaner start the group, little of this gap
   is left.
 - A cleaner can text the neighbors of a booked customer and fill most of a day without any page.
@@ -144,7 +155,7 @@ These are my own doubts, not something a source says.
 - **Headline:** "Fill one street in one day. The price drops as neighbors confirm."
 - **Page:** three steps (open a date for a street; neighbors claim a slot from one link; the lower price locks only
   when enough homes confirm by your cut-off), the planned price, and a plain note that it isn't built yet. Residents
-  pay the cleaner directly.
+  pay the cleaner directly, and the app takes no cut.
 - **One action:** join the waitlist with an email address, plus one question: "How many homes did your last
   neighborhood day bring in?"
 - **Traffic:** direct notes to cleaners whose sites already advertise a neighbor discount, if Zach agrees to send them,
@@ -158,7 +169,7 @@ Written before the test and never edited after it.
 - **Signup rate expected:** 2% of visitors from the search ad join the waitlist. Direct notes don't count toward it.
 - **Visitors needed:** 200 ad visitors, about 4 signups at the expected rate. Under 100, the result means nothing.
 - **Confidence:** low. The discount is common, but only one thread describes homes backing out, nobody asks for a
-  tool, free sheets exist, and three new platforms are after the same neighbors.
+  tool, free sheets exist, and Thumbtack and three new platforms are after the same neighbors.
 
 ## Flags
 
