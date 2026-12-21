@@ -26,18 +26,21 @@ app, so there is one set of notes, the page version.
 | List rules | Business addresses published on the business's own site; owner-run residential carpet and upholstery cleaners, and residential window cleaners, Ohio first, as the test plan says; no franchise locations of national brands, commercial-only, restoration-only or janitorial firms; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or unread association directories as a list source. No social routes (card shops only, D2). |
 | List | Not built yet: a later session, after Zach approves the plan. 60 rows a trade, each with `trade` and kind of buyer set from the business's own site. Business names, areas and sites only in the repo; addresses, first names and openers in `autoshed-private`. |
 | Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day for this test: the template's default caps, as set for the pet-sitter test (Zach, 2026-12-15). Jan 19–21 overlaps the pet-sitter test's last block, so before each batch Zach checks the mailbox's sends that day across all tests. |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"); a follow-up that would push a day over the cap waits for the next weekday. Before each batch Zach counts the day's sends for every test, Tallybin's and the pet-sitter test's included. |
 | Warm-up | None: the mailbox's warm-up week is Jan 5–7, before this test. |
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets one follow-up by email if the site publishes an address, or none. |
 | Stop rules | The template's table, unchanged, plus this test's additions below |
-| Window | First notes Tue 2027-01-19 to Thu 2027-02-04; last follow-up 2 by Tue 2027-02-16 (Zach, 2026-12-21; test plan, "Timing"). |
+| Window | First notes Tue 2027-01-26 to Thu 2027-02-11; last follow-up 2 by Wed 2027-02-24 (main session, 2026-12-21, after the pet-sitter test fills Jan 19–21 under the mailbox cap; test plan, "Timing"). |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
 **The schedule at these caps:** 45 first notes a week (15 a day, Tuesday to Thursday) for three weeks reaches 120
-in the third week. The last first notes (Thu Feb 4) get follow-up 1 on Tue Feb 9 and follow-up 2 on Tue Feb 16.
-If another test is still sending from the mailbox, its sends count toward the same 30 a day, and the window moves.
+in the third week (Jan 26–28, Feb 2–4, Feb 9–11). The last first notes (Thu Feb 11) get follow-up 1 on Wed Feb 17
+and follow-up 2 on Wed Feb 24, skipping Presidents' Day (Mon Feb 15). The pet-sitter test's follow-ups run to about
+Feb 2 (Feb 9 with a fourth block) and count toward the same 30 sends a day, so a follow-up that doesn't fit waits for
+the next weekday; if the pet-sitter test takes a fourth block (Jan 26–28), the two tests share those days' 15 first
+notes and this window moves out.
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 

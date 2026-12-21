@@ -5,8 +5,9 @@ and on 2026-12-21 approved this plan as written (queue C14), with the size, pred
 price-click target of 4 at $12 a month. His other answers the same day: **demand B1 yes**, a disclosed price click
 on the page (C16, [Price click](#price-click-demand-b1)); **version B** of the page's sign-off step, an emailed copy
 with no customer tap (C15, [Customer sign-off](#customer-sign-off-the-legal-question)); the name **Beforecard**
-(C17), with the USPTO search still his before launch (queue C19); and first notes from **Tue 2027-01-19** under the
-changed cap of two apps in test (C18, [Timing](#timing)). Nothing is built, registered or sent, and no money is spent.
+(C17), with the USPTO search still his before launch (queue C19); and first notes from **Tue 2027-01-26** under the
+changed cap of two apps in test and the per-mailbox cap (C18, [Timing](#timing)). Nothing is built, registered or
+sent, and no money is spent.
 
 **A waitlist test by design**, like the pet-sitter test (D1 for that test, main session, 2026-12-20): cleaners get an
 accurate preview page, not a working app. Building is held for a pass.
@@ -266,18 +267,21 @@ settled for cold mail through the main session, as for the pet-sitter test).
 - **The cap:** the cap of two apps with an open test window (G9) was changed on 2026-12-21 (main session, at Zach's
   yes, `decisions.md`): a third test may run when it is a waitlist preview page with no live app, as this one is.
   The cap still holds for tests with a live app.
-- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, **Tue 2027-01-19 to Thu 2027-02-04** (three weekly
-  blocks: Jan 19–21, Jan 26–28, Feb 2–4), two weeks after the pet-sitter test's first notes (Zach, 2026-12-21).
-  Each batch alternates carpet and window rows so both trades get the same days. Follow-up 1 three business days
-  later, follow-up 2 five business days after that; the last first notes (Thu Feb 4) get follow-up 1 on Tue Feb 9
-  and follow-up 2 on **Tue 2027-02-16**.
-- **Sharing the mailbox:** Jan 19–21 overlaps the pet-sitter test's last weekly block, and Tallybin's sends run in
-  January too. Each test keeps its own envelope's caps; the mailbox's combined daily load is checked before each
-  batch (envelope, "Caps").
+- **The mailbox cap:** at most 15 first notes and 30 sends a day in all, across every test sending from the mailbox
+  (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"). The pet-sitter test's first notes fill
+  Jan 19–21, so this test starts the week after.
+- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, **Tue 2027-01-26 to Thu 2027-02-11** (three weekly
+  blocks: Jan 26–28, Feb 2–4, Feb 9–11; main session, 2026-12-21). Each batch alternates carpet and window rows so
+  both trades get the same days. Follow-up 1 three business days later, follow-up 2 five business days after that,
+  skipping Presidents' Day (Mon Feb 15): the last first notes (Thu Feb 11) get follow-up 1 on Wed Feb 17 and
+  follow-up 2 on **Wed 2027-02-24**.
+- **Sharing the mailbox:** the pet-sitter test's follow-ups (to about Feb 2) and Tallybin's sends count toward the
+  same 30 a day; a follow-up that doesn't fit waits for the next weekday. If the pet-sitter test needs its fourth
+  block (Jan 26–28), the two tests share those days' 15 first notes and this window moves out (envelope, "Caps").
 - **Season:** January is both trades' slow season (window brief, Prediction), so owners have more time to read and
   answer, and few are booking spring work yet. The question looks back at the last complaint, so it doesn't depend
   on the season.
-- **Reading the result:** 14 days after the last follow-up 2, about **Tue 2027-03-02**.
+- **Reading the result:** 14 days after the last follow-up 2, about **Wed 2027-03-10**.
 
 ## Before anything is sent
 
@@ -454,7 +458,7 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 3. ~~**The legal question for the test page.**~~ Version B (Zach, 2026-12-21; C15). Version A stays open for a
    pass ([Customer sign-off](#customer-sign-off-the-legal-question)).
 4. ~~**Name.**~~ Beforecard (Zach, 2026-12-21; C17). **Still his: the USPTO search** before launch (C19).
-5. ~~**Send window.**~~ From Jan 19, 2027, under the changed cap (2026-12-21; C18).
+5. ~~**Send window.**~~ Jan 26 to Feb 11, 2027, under the changed caps (2026-12-21; C18).
 6. **The list and openers**, once built (a later session).
 7. **The envelope** ([envelope](2026-12-cleaners-condition-record-envelope.md)).
 
@@ -476,7 +480,7 @@ Times are estimates.
 | 2 | Run the USPTO search on Beforecard (C19). | 15 min |
 | 3 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | A session builds the list (60 a trade) with openers; Zach approves it and the envelope. | 30 min |
-| 5 | Send first notes Tuesday to Thursday mornings, Jan 19 to Feb 4; follow-ups as they fall due. | about 20 min a sending day |
+| 5 | Send first notes Tuesday to Thursday mornings, Jan 26 to Feb 11; follow-ups as they fall due. | about 20 min a sending day |
 | 6 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
 | 7 | Read the result once, write it into both briefs, update `docs/metrics.md`, and decide per trade: build, drop or retest. | 45 min |
 

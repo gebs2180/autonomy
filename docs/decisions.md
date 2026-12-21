@@ -2,11 +2,19 @@
 
 Newest first. Each entry says who decided and when.
 
+- **One mailbox cap across tests** (main session, 2026-12-21). The outreach mailbox is shared and its reputation
+  carries every test, so its daily cap is per mailbox, not per test: at most 15 first notes and 30 sends a day in
+  all, across every test sending from it (Tallybin, the pet-sitter test, the cleaners' test). The caps Zach set on
+  2026-12-15 keep their numbers; only what they count changes. A follow-up that would push a day over the cap waits
+  for the next weekday. The pet-sitter test's first notes fill Jan 19–21, so the cleaners' condition-record test's
+  first notes move to Tue 2027-01-26 to Thu 2027-02-11; with Presidents' Day (Mon Feb 15) skipped, its last
+  follow-up 2 goes Wed 2027-02-24 and the result is read about Wed 2027-03-10. Both envelopes' Caps rows say so.
+
 - **The two-app cap allows a third waitlist test** (main session, 2026-12-21, at Zach's yes; queue C18). G9's cap
   of two apps with an open test window (main session, 2026-12-18) now lets a third test run when it is a waitlist
-  preview page with no live app, so the cleaners' condition-record test sends from about 2027-01-19, two weeks after
-  the pet-sitter test's first notes. The cap still holds for tests with a live app: at most two of those at once.
-  Each test keeps its own envelope's daily caps, and the mailbox's combined sends are checked before each batch.
+  preview page with no live app, so the cleaners' condition-record test can send in January alongside the pet-sitter
+  test. The cap still holds for tests with a live app: at most two of those at once. Daily sends are capped per
+  mailbox ("One mailbox cap across tests", above).
 
 - **Test a shared condition-record app for carpet and window cleaners** (Zach, 2026-12-21). The critic held both
   briefs for a record of the home's condition before the job (run critic-niches1, PR #206):
@@ -27,8 +35,8 @@ Newest first. Each entry says who decided and when.
   cleaners, the prediction, the pass and drop marks, and the price-click target of 4 at $12 a month); the test page
   uses version B of the sign-off step, an emailed copy of the photos and notes with no customer tap, follow-up 1
   asks cleaners whether they want a customer sign-off, and version A stays open for a pass; the name is
-  **Beforecard**, with Zach's USPTO search still due before launch (queue C19); first notes go from Tue 2027-01-19
-  to Thu 2027-02-04, with the result read about 2027-03-02.
+  **Beforecard**, with Zach's USPTO search still due before launch (queue C19); first notes go from Tue 2027-01-26
+  to Thu 2027-02-11, with the result read about 2027-03-10 (moved from Jan 19 by the per-mailbox cap, same day).
 
 - **Scout the three new niches now** (Zach, 2026-12-20). Lifts the "no scout runs while tests wait" cut (2026-12-18)
   for carpet and upholstery cleaners, independent florists and residential window cleaners, so expansion doesn't
