@@ -24,7 +24,7 @@ app, so there is one set of notes, the page version.
 | Link | Follow-up 1 only, by trade: `https://beforecard.autoshed.app/carpet?utm_source=direct-note` or `https://beforecard.autoshed.app/windows?utm_source=direct-note` (or the lab's tracked-link form, if settled for cold mail before approval). No shorteners, no open or click tracking. |
 | Channels | Cold email and contact forms only. No warm channel (test plan, "Channels"). |
 | List rules | Business addresses published on the business's own site; owner-run residential carpet and upholstery cleaners, and residential window cleaners, Ohio first, as the test plan says; no franchise locations of national brands, commercial-only, restoration-only or janitorial firms; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or unread association directories as a list source. No social routes (card shops only, D2). |
-| List | Not built yet: a later session, after Zach approves the plan. 60 rows a trade, each with `trade` and kind of buyer set from the business's own site. Business names, areas and sites only in the repo; addresses, first names and openers in `autoshed-private`. |
+| List | Built 2026-12-21, awaiting Zach's approval: `lists/2026-12-cleaners-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo, never in this public one (lists rule, Zach and the main session, 2026-12-20). 60 sendable rows a trade, with reserves, each with `trade`, kind of buyer, contact route and opener set from the business's own site. |
 | Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"); a follow-up that would push a day over the cap waits for the next weekday. Before each batch Zach counts the day's sends for every test, Tallybin's and the pet-sitter test's included. |
 | Warm-up | None: the mailbox's warm-up week is Jan 5–7, before this test. |
@@ -165,7 +165,8 @@ tracked in [Zach's queue](../zach-queue.md), section C.
    want a customer sign-off; no note offers one.
 4. **The page:** `beforecard.autoshed.app` live, page-checked ([page-check.md](page-check.md)) and matching the
    notes; Zach's USPTO search on Beforecard done (queue C19).
-5. **The list and openers:** built by a later session, approved by Zach.
+5. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`);
+   awaiting Zach's approval.
 6. **Postal address** (queue A1): written into the footer once Form 1583 is approved.
 
 ## Draft log

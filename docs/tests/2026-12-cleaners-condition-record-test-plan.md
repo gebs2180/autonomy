@@ -300,7 +300,8 @@ settled for cold mail through the main session, as for the pet-sitter test).
      in [The offer](#the-offer).
    - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page.
 7. **The list:** an agent builds 60 rows a trade from owner-run businesses' own sites, Ohio first, with an opener and
-   a kind for each; Zach approves it.
+   a kind for each; Zach approves it. Built 2026-12-21 in `autoshed-private`
+   (`lists/2026-12-cleaners-outreach-list-ohio.md`), all from Ohio; awaiting his approval.
 8. **The mailbox and postal address** (queue A1) are ready, as for the earlier tests.
 9. **The envelope** is approved.
 
@@ -459,7 +460,8 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
    pass ([Customer sign-off](#customer-sign-off-the-legal-question)).
 4. ~~**Name.**~~ Beforecard (Zach, 2026-12-21; C17). **Still his: the USPTO search** before launch (C19).
 5. ~~**Send window.**~~ Jan 26 to Feb 11, 2027, under the changed caps (2026-12-21; C18).
-6. **The list and openers**, once built (a later session).
+6. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`),
+   awaiting his approval.
 7. **The envelope** ([envelope](2026-12-cleaners-condition-record-envelope.md)).
 
 ## Entry for `docs/metrics.md`
