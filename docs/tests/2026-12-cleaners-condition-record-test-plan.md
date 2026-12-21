@@ -484,7 +484,8 @@ Times are estimates.
 | 3 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
 | 4 | A session builds the list (60 a trade) with openers; Zach approves it and the envelope. | 30 min |
 | 5 | Send first notes Tuesday to Thursday mornings, Feb 25 to Mar 25; follow-ups as they fall due. | about 20 min a sending day |
-| 6 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
+| 6 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eight weeks (Feb 25 to Apr 20) |
 | 7 | Read the result once, write it into both briefs, update `docs/metrics.md`, and decide per trade: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 8 to 10 hours over six to seven weeks, as for the pet-sitter test.
+Total hands-on time for Zach: about 10 to 12 hours over about eight weeks (Feb 25 to Apr 20). It was 8 to 10 hours
+over six to seven weeks before the window moved (queue C20): the sends now spread over six weeks instead of four.

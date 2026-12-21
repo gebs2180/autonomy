@@ -376,8 +376,11 @@ Times are estimates.
 | 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |
 | 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
 | 7 | Send first notes Tuesday to Thursday mornings, Jan 5 to Feb 24; follow-ups as they fall due. | about 20 min a sending day |
-| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about four weeks |
+| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks (Jan 5 to Mar 22) |
 | 9 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 8 to 10 hours over six to seven weeks, plus the one-time mailbox setup. More than
-the December plan's 3 to 4, because the list is three times longer and has two follow-ups.
+Total hands-on time for Zach: about 12 to 14 hours over about twelve weeks (the warm channels from Dec 28, the read
+about Mar 22), plus the one-time mailbox setup. More than the December plan's 3 to 4, because the list is three times
+longer and has two follow-ups; and more than the 8 to 10 hours over six to seven weeks planned before 2026-12-21,
+because sharing the mailbox with Tallybin (queue C20) spreads the same sends over nine weeks instead of four, so
+replies are read for longer.
