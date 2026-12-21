@@ -1,5 +1,9 @@
 # Niche quick scores
 
+**Status:** a sourceless pass from 2026-12-07. Superseded for every niche that has a file in
+[research/niches/](research/niches/) (ranked in [2026-12-next-niches.md](research/2026-12-next-niches.md)); kept only
+for the niches without one.
+
 A quick pass from general knowledge (2026-12-07), about a minute per niche, with no sources checked.
 It exists only to pick which niches get an in-depth score like the nine in [niches.md](niches.md).
 Gaps of 1–3 points between totals are noise; read a score as "worth a closer look" or not.
