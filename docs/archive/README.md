@@ -12,3 +12,4 @@ They are kept as the record; nothing here is current guidance. What is still ope
 | [Harness review](harness-review-2026-12.md) | 2026-12-14 | Changes 1–5 approved and applied Dec 8 |
 | [Prompt audit](prompt-audit-2026-12-08.md) | 2026-12-14 | Findings approved and applied Dec 8 |
 | [Reddit experiment](reddit-experiment-2026-12.md) | 2026-12-14 | Closed by Zach's Dec 7 decision |
+| [First agent runs: pilot steps](agent-pilots-2026-12.md) | 2026-12-21 | Pilots and calibration run 1 ran Dec 14; the budget step was dropped Dec 18 |
