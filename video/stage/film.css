@@ -1,0 +1,119 @@
+body {
+  background: #10131a;
+  color: #fff;
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  height: 1080px;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+  width: 1920px;
+}
+
+#set,
+#shade {
+  inset: 0;
+  position: absolute;
+}
+
+/* Keeps the words readable whatever stands behind them. */
+#shade {
+  background: linear-gradient(to top, rgb(12 14 22 / 88%) 0, rgb(12 14 22 / 70%) 15%, transparent 34%);
+}
+
+#line {
+  bottom: 66px;
+  font-size: 68px;
+  font-weight: 700;
+  left: 96px;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  position: absolute;
+  right: 96px;
+}
+
+#line span {
+  display: inline-block;
+  white-space: pre;
+}
+
+#line .key {
+  color: #ffc94d;
+}
+
+#tag {
+  background: rgb(12 14 22 / 78%);
+  border-radius: 99px;
+  font-size: 44px;
+  font-weight: 600;
+  padding: 12px 34px 16px;
+  position: absolute;
+  right: 72px;
+  top: 56px;
+}
+
+#card {
+  color: #1d2433;
+  left: 0;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: 92px;
+}
+
+#card h1 {
+  font-size: 214px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin: 0;
+}
+
+#card p {
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 18px auto 34px;
+  width: 1130px;
+}
+
+#card b {
+  background: #1d2433;
+  border-radius: 99px;
+  color: #ffc94d;
+  display: inline-block;
+  font-size: 66px;
+  font-weight: 700;
+  padding: 14px 52px 22px;
+}
+
+#poster {
+  display: none;
+  font-size: 150px;
+  font-weight: 800;
+  left: 90px;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  position: absolute;
+  text-shadow: 0 6px 40px rgb(0 0 0 / 60%);
+  top: 110px;
+  width: 1000px;
+}
+
+#poster em {
+  color: #ffc94d;
+  display: block;
+  font-style: normal;
+}
+
+#poster i {
+  background: #ffc94d;
+  border-radius: 99px;
+  color: #1d2433;
+  display: inline-block;
+  font-size: 66px;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  margin-top: 64px;
+  padding: 16px 48px 24px;
+  text-shadow: none;
+}

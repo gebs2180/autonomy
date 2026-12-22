@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>How Autoshed works</title>
+    <link rel="stylesheet" href="/node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
+    <link rel="stylesheet" href="/node_modules/@fontsource/patrick-hand/index.css" />
+    <link rel="stylesheet" href="film.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="set" width="1920" height="1080"></canvas>
+    <div id="shade"></div>
+    <div id="tag"></div>
+    <div id="line"></div>
+    <div id="card">
+      <h1>Autoshed</h1>
+      <p>Small web apps for small businesses, from a&nbsp;one&#8209;person lab in Columbus, Ohio</p>
+      <b></b>
+    </div>
+    <div id="poster"><span>How an idea gets built.</span><em>Or dropped.</em><i>Autoshed</i></div>
+    <script type="module" src="film.js"></script>
+  </body>
+</html>
