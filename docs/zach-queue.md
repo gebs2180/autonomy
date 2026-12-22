@@ -21,7 +21,7 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Dec 27** | Tallybin's new name: pick one, then the USPTO search | 10 min | C21 |
+| **Sun Dec 27** | Bowerkeep (Tallybin's new name): the USPTO search | 10 min | C21 |
 | **Before any real critic run** | Critic on Opus 5.6: apply the Terraform, then dispatch `cal3` | 10 min | E6 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Pet sitters: deploy the Sitslot page, approve the envelope | 60 min | C4 |
@@ -56,7 +56,7 @@ What has a date, soonest first. Everything else below can wait.
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
-| C21 | Tallybin: pick a new name, then the USPTO trademark search on it (Classes 9 and 42), plus the App Store and Google Play by name; send back the result. Spoken aloud, the old name is heard as "Taliban". By Sun Dec 27, so the app, page, notes and video can change before its first notes; if they aren't ready, those notes wait. | The rename; Tallybin's sends (A2) | [Candidates](tests/2026-12-organizer-ledger-test-plan.md#new-candidates-2026-12-21) |
+| C21 | Tallybin's new name, **Bowerkeep** (Zach, 2026-12-21): the USPTO trademark search (Classes 9 and 42), on `bowerkeep` and on `bower`; send back the result. By Sun Dec 27, so the app, page, notes and video can change before its first notes; if they aren't ready, those notes wait. | The rename; Tallybin's sends (A2) | [What to look for](tests/2026-12-organizer-ledger-test-plan.md#name-ideas) |
 
 ## D. How the lab works
 

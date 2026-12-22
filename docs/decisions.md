@@ -2,6 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin's new name is Bowerkeep** (Zach, 2026-12-21), if his USPTO search comes back clear (queue C21). The rename
+  starts after that search, so nothing is changed twice (main session, 2026-12-21; Zach can overturn).
+  - **Found after he picked it:** an early-stage iPhone app for tracking Magic cards uses the same name, and
+    `bowerkeep.com` and `.app` were registered together on 2026-08-23. Several BOWER marks are filed for software. All
+    are in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas).
 - **Tallybin gets a new name** (Zach, 2026-12-21). Spoken aloud it is heard as "Taliban": in a test with three voices,
   speech recognition wrote "Taliban" all six times. No note has gone out under the name. Candidates are in the
   [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas); Zach picks and runs the USPTO search (queue C21).
