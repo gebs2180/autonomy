@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The Cron Trigger limit is settled when the next app needs a slot** (Zach, 2026-12-21). All 5 of Workers Free's slots
+  are used. The main session recommends Workers Paid then: $5 a month for the whole account, 1,000 slots, with a
+  spending limit set the same day. The free alternative is merging Counterlot's two schedules into one.
 - **One shared mail Worker sends every app's email** (Zach, 2026-12-21). `autoshed-mail` holds the only app Resend key,
   and apps call it through a Cloudflare service binding, so a new app needs no key of its own. It came from Bowerkeep
   sending no email because Resend refused its key, which the health check didn't notice.
