@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { buildDigest, DIGEST_LIST_LIMIT, loadDigestData, runDigest, type DigestData, type NewMessage } from "../../src/digest";
 import { digest, inboundMessage, LABELS, send, type Label } from "../../src/schema";
-import { db } from "../../src/store";
+import { DAILY_LOG_CAP, db } from "../../src/store";
 
 const database = db(env.DB);
 const now = new Date("2027-01-07T12:00:00Z");
@@ -17,6 +17,7 @@ function empty(overrides: Partial<DigestData> = {}): DigestData {
     newCounts,
     newMessages: [],
     unverified: 0,
+    cappedDays: [],
     maxId: null,
     tests: [],
     suppressionTotal: 0,
@@ -110,6 +111,11 @@ describe("buildDigest", () => {
       withMessages([{ id: 1, receivedAt: now, fromAddress: "a@x.example", subject: "hi\r\nBcc: x@y", label: "reply", testId: null, contactEmail: "a@x.example", snippet: "", senderVerified: true }]),
     );
     expect(text).toContain("Subject: hi Bcc: x@y");
+  });
+
+  it.each(["\u2028", "\u2029", "\u0085", "\f", "\v"])("keeps a subject holding %j on one line", (separator) => {
+    const message: NewMessage = { id: 1, receivedAt: now, fromAddress: "a@x.example", subject: `hi${separator}there`, label: "reply", testId: null, contactEmail: "a@x.example", snippet: "", senderVerified: true };
+    expect(buildDigest(withMessages([message])).text).toContain("Subject: hi there");
   });
 });
 
@@ -215,6 +221,31 @@ describe("loadDigestData and runDigest", () => {
     expect((await database.select().from(inboundMessage)).filter((m) => m.digestedAt === null)).toHaveLength(0);
     const [day] = await database.select().from(digest);
     expect(day?.newMessages).toBe(flood + 1);
+  });
+
+  it("says when logging stopped at the daily limit, also when an earlier digest took part of the day", async () => {
+    const row = (i: number, label: Label, at: string, digested: boolean) => ({
+      messageId: `<cap-${label}-${at}-${i}>`,
+      receivedAt: new Date(at),
+      envelopeFrom: "",
+      fromAddress: "x@evil.example",
+      recipient: "hello@hello.autoshed.app",
+      subject: "s",
+      snippet: "",
+      label,
+      digestedAt: digested ? now : null,
+    });
+    const rows = [
+      ...Array.from({ length: DAILY_LOG_CAP }, (_, i) => row(i, "reply", "2027-01-06T10:00:00Z", i < 200)),
+      ...Array.from({ length: DAILY_LOG_CAP - 1 }, (_, i) => row(i, "reply", "2027-01-07T00:00:00Z", false)),
+      ...Array.from({ length: 5 }, (_, i) => row(i, "report", "2027-01-07T00:00:00Z", false)),
+    ];
+    for (let i = 0; i < rows.length; i += 8) await database.insert(inboundMessage).values(rows.slice(i, i + 8));
+
+    const data = await loadDigestData(database, now, false);
+    expect(data.cappedDays).toEqual(["2027-01-06"]);
+    expect(buildDigest(data).text).toContain("LOGGING LIMIT REACHED on 2027-01-06");
+    expect(buildDigest(empty()).text).not.toContain("LOGGING LIMIT");
   });
 
   it("lists verified senders before an earlier flood of unverified ones", async () => {

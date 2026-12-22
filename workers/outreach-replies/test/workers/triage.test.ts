@@ -61,6 +61,66 @@ Reply "no thanks" and I won't write again.`;
       },
     );
 
+    it.each([
+      "Take me off your list",
+      "please take us off this email list.",
+      "Can you get me off your mailing list?",
+      "Take my name off your list please",
+      "take our email address off the list",
+      "Take off your list",
+      "Take me off, please.",
+      "Take me off this",
+      "take me off your emails",
+      "Stop",
+      "STOP.",
+      "Please stop, thanks",
+      "No more emails please",
+      "Don\u2019t contact me",
+      "Do not send me anything else",
+      "Hi, please don't send us emails",
+      "I don't want your emails",
+      "We no longer wish to receive these messages",
+      "I don\u2019t want to hear from you again",
+      "I don't want any more emails",
+      "I don't want more messages from you, thanks",
+      "Don't send me any more emails.",
+      "Please don't send us anymore",
+      "Take me off all your emails",
+    ])("labels %j as an opt-out", (newText) => {
+      expect(triage(input({ newText }))).toBe("opt_out");
+    });
+
+    it.each([
+      "We take the first name off our waiting list and call them",
+      "When someone cancels we take them off the list",
+      "Clients don't send us photos, we take them ourselves",
+      "It would take me off the road for a day",
+      "We stop taking bookings in December",
+      "I don't want to miss a booking, tell me more",
+      "I take us through the list every Monday",
+      "We don't want more clients than we can handle, but tell me more",
+      "Sounds good. No more emails back and forth, just call me",
+      "Please don't send me attachments, just the link",
+      "Don't send me the link yet, I'm on a job until Friday",
+      "Don't send me messages before 9, I'm with clients",
+      "I don't want more emails to manage, so this app sounds great",
+      "We don't want more messages from clients to track, tell me more",
+      "It would get us off the phone and onto email",
+    ])("labels %j as a reply", (newText) => {
+      expect(triage(input({ newText }))).toBe("reply");
+    });
+
+    it.each(["stop", "take me off", "no more emails", "remove", "please", "don't send me", "reply", "i don't want", "take"])(
+      "stays fast on a long run of spaces or punctuation after %j",
+      (start) => {
+        for (const run of [" ", ".", "!", "-", ". ", ", ", " .", "\n", "\u00a0"]) {
+          const began = performance.now();
+          triage(input({ newText: `${start}${run.repeat(60_000 / run.length)}x` }));
+          expect(performance.now() - began).toBeLessThan(500);
+        }
+      },
+    );
+
     it.each(["We remove pet hair and stains before we start", "We usually remove the stains first, then photograph"])(
       "labels %j as a reply",
       (newText) => {

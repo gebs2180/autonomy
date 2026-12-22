@@ -24,7 +24,7 @@ export async function handleEmail(message: InboundEnvelope, env: Env, now: Date 
       return;
     }
     const result = await recordInbound(db(env.DB), parsed, now);
-    if (result.capped) console.warn("inbound.daily_cap_reached", { label: parsed.label });
+    if (result.capped) console.warn("inbound.daily_cap_reached", { label: parsed.label, suppressed: result.suppressed });
     console.log("inbound.logged", {
       label: parsed.label,
       inserted: result.inserted,

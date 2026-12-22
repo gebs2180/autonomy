@@ -1,4 +1,4 @@
-import { count, desc, eq, gte } from "drizzle-orm";
+import { and, count, desc, eq, gte, ne } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 import type { ParsedInbound } from "./parse";
@@ -11,7 +11,8 @@ export type Db = ReturnType<typeof db>;
 
 /**
  * Most messages logged per UTC day. Past it a message is not logged (the original is still in the mailbox), so a flood can't fill D1
- * or the digest. Verified replies from contacts in `send` are exempt, so a flood can't hide them.
+ * or the digest. Verified replies from contacts in `send` are exempt, so a flood can't hide them, and a verified opt-out
+ * is honoured even when it isn't logged. DMARC reports have a cap of their own, so they can't use up this one.
  */
 export const DAILY_LOG_CAP = 300;
 
@@ -39,11 +40,33 @@ export async function recordInbound(
 ): Promise<RecordResult> {
   const testId = parsed.senderVerified && parsed.contactEmail ? await latestTestFor(database, parsed.contactEmail) : null;
 
+  // Before the cap: an opt-out counts however busy the day is, also from an address that isn't in `send` (yet).
+  const suppress =
+    parsed.senderVerified &&
+    parsed.contactEmail !== null &&
+    (parsed.label === "opt_out" || (parsed.label === "bounce" && testId !== null));
+  if (suppress && parsed.contactEmail) {
+    await database
+      .insert(suppression)
+      .values({
+        email: parsed.contactEmail,
+        reason: parsed.label === "bounce" ? "bounce" : "opt_out",
+        sourceMessageId: parsed.messageId,
+        createdAt: now,
+      })
+      .onConflictDoNothing({ target: suppression.email });
+  }
+
   // A verified contact we wrote to is always logged: there are only as many as `send` has rows.
   if (testId === null) {
     const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-    const [today] = await database.select({ n: count() }).from(inboundMessage).where(gte(inboundMessage.receivedAt, dayStart));
-    if ((today?.n ?? 0) >= dailyCap) return { inserted: false, capped: true, testId: null, suppressed: false };
+    const [today] = await database.select({ n: count() }).from(inboundMessage).where(
+      and(
+        gte(inboundMessage.receivedAt, dayStart),
+        parsed.label === "report" ? eq(inboundMessage.label, "report") : ne(inboundMessage.label, "report"),
+      ),
+    );
+    if ((today?.n ?? 0) >= dailyCap) return { inserted: false, capped: true, testId: null, suppressed: suppress };
   }
 
   const inserted = await database
@@ -64,25 +87,7 @@ export async function recordInbound(
     .onConflictDoNothing({ target: inboundMessage.messageId })
     .returning({ id: inboundMessage.id });
 
-  let suppressed = false;
-  const suppress =
-    parsed.senderVerified &&
-    parsed.contactEmail !== null &&
-    (parsed.label === "opt_out" || (parsed.label === "bounce" && testId !== null));
-  if (suppress && parsed.contactEmail) {
-    await database
-      .insert(suppression)
-      .values({
-        email: parsed.contactEmail,
-        reason: parsed.label === "bounce" ? "bounce" : "opt_out",
-        sourceMessageId: parsed.messageId,
-        createdAt: now,
-      })
-      .onConflictDoNothing({ target: suppression.email });
-    suppressed = true;
-  }
-
-  return { inserted: inserted.length > 0, capped: false, testId, suppressed };
+  return { inserted: inserted.length > 0, capped: false, testId, suppressed: suppress };
 }
 
 async function latestTestFor(database: Db, contactEmail: string): Promise<string | null> {

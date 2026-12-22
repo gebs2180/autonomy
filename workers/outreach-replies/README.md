@@ -15,7 +15,7 @@ Setup, deploy and secrets are in Zach's [O1 setup checklist](../../docs/tests/ou
 
 | Handler | What happens |
 | --- | --- |
-| `email` | Reads the first 64 KiB of the message, checks the sender (below), labels it, writes `inbound_message` (unique per Message-ID, so a redelivered copy logs once) and adds verified opt-outs and bounces to `suppression`. It never forwards and never throws: a rejected copy could make Google send a delivery failure naming this address to the original sender, a contact. A logging error goes to the Worker's logs. After 300 messages in a UTC day it stops logging (the originals are still in the mailbox). |
+| `email` | Reads the first 64 KiB of the message, checks the sender (below), labels it, writes `inbound_message` (unique per Message-ID, so a redelivered copy logs once) and adds verified opt-outs and bounces to `suppression`. It never forwards and never throws: a rejected copy could make Google send a delivery failure naming this address to the original sender, a contact. A logging error goes to the Worker's logs. After 300 messages in a UTC day it stops logging (the originals are still in the mailbox) and the digest says so; DMARC reports have a limit of 300 of their own. Verified opt-outs are honoured past the limit. |
 | `scheduled` (12:00 UTC daily) | Emails `DIGEST_TO`: new messages by label, the first 100 new messages' sender, subject and snippet ("and N more" past that), and per-test totals (contacts, sends in 24 hours, reply, opt-out and bounce counts and rates). Marks every counted message digested only after Resend accepts it. One digest a day, even if the cron retries. |
 
 ## Sender authentication
@@ -25,7 +25,8 @@ The From header is whatever the sender typed, so the Worker checks it before act
 with authserv-id `mx.cloudflare.net` before it calls the Worker
 ([Cloudflare docs](https://developers.cloudflare.com/email-routing/email-workers/runtime-api/)). The Worker reads only
 the first such field in the raw message and calls the sender verified when DMARC passes for the From domain, or a DKIM
-signature passes whose domain is the From domain or a parent of it.
+signature passes whose domain is the From domain or a parent of it. A DMARC failure is final, and a field that could be
+read in more than one way (quotes, unpaired parentheses, two DMARC results) verifies nobody.
 
 **On a copy**, Email Routing's SPF result is about Google's servers, not the original sender, so in practice a message
 is verified by the original sender's DKIM signature, which survives an unchanged copy. Most business mail is
@@ -36,7 +37,8 @@ adds to `suppression`. The digest marks it `[UNVERIFIED sender]`; if it's real, 
 below). A bounce suppresses its failed address only when the bounce itself is verified and the address is a contact
 in `send`. That still lets anyone with their own authenticated domain fake a delivery report about a contact; the
 worst it does is stop mail to that contact and raise the bounce rate (which pauses the test), both on the safe side.
-Logging stops at 300 messages a UTC day, except for verified replies from contacts in `send`.
+Logging stops at 300 messages a UTC day, except for verified replies from contacts in `send`. A verified opt-out past
+that still goes on `suppression`.
 
 ## Triage labels
 
@@ -47,7 +49,7 @@ Plain keyword rules in [src/triage.ts](src/triage.ts), first match wins. No LLM 
 | `report` | Sent to `dmarc@` (aggregate DMARC reports). |
 | `bounce` | (Few arrive here: see below.) From `mailer-daemon@` or `postmaster@`, a `multipart/report` delivery-status message, an `X-Failed-Recipients` header, or a failure subject with an empty return path. The failed address is read from the report; when it can't be, the digest says so. |
 | `auto_reply` | `Auto-Submitted` (not `no`), `X-Autoreply`, `X-Autorespond`, `Precedence: bulk/junk/auto_reply`, an out-of-office subject, or a no-reply sender. |
-| `opt_out` | The contact's own text (quoted history and our footer removed) says "no thanks", "unsubscribe", "opt out", "not interested", "stop emailing" or "don't email us", or "remove" with "me", "us" or "my" close after it, "be removed", a list in the same sentence ("remove this address from your list"), or a line that is only the request ("Please remove."). "We remove pet hair" is a reply. A fresh subject counts; a `Re:` subject doesn't. |
+| `opt_out` | The contact's own text (quoted history and our footer removed) says "no thanks", "unsubscribe", "opt out", "not interested", "stop emailing", "don't email us", "take me off your list", "I don't want your emails" or a line that is only "Stop" or "No more emails", or "remove" with "me", "us" or "my" close after it, "be removed", a list in the same sentence ("remove this address from your list"), or a line that is only the request ("Please remove."). "We remove pet hair" is a reply. A fresh subject counts, decoded first; a `Re:` subject doesn't. |
 | `reply` | Everything else. |
 
 **Bounces reach this Worker.** Mail sent from the Workspace mailbox uses the mailbox as its return path, so delivery

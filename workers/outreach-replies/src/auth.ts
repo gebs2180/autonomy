@@ -10,7 +10,14 @@
  *   From domain, or when a DKIM signature passes whose signing domain (header.d) is the From domain or a parent
  *   of it (DMARC's relaxed alignment, without the Public Suffix List; a signature for a bare TLD can't exist).
  *
+ * - A DMARC failure for the From domain is final: no DKIM result outweighs it.
+ *
  * The From header must also appear exactly once and hold one address: DMARC is undefined otherwise.
+ *
+ * Parts of that field repeat what the sender chose (the envelope address, a DKIM identity). So a field that can be
+ * read in more than one way verifies nobody: quotes or backslashes, parentheses that don't pair up, or more than one
+ * DMARC result. The same goes for an envelope address that needs quoting. No ordinary address or domain causes any
+ * of these; when it happens anyway, the message is logged as unverified and Zach decides.
  */
 
 export const CLOUDFLARE_AUTHSERV_ID = "mx.cloudflare.net";
@@ -49,6 +56,19 @@ export function rawHeaderFields(rawText: string): Array<[string, string]> {
     fields.push([line.slice(0, colon).trim().toLowerCase(), line.slice(colon + 1).trim()]);
   }
   return fields.filter(([name]) => name !== "");
+}
+
+/** Characters an address only has when its local part is quoted, or that end a comment or a result. */
+const NEEDS_QUOTING = /["\\()<>;,\s]/;
+
+/** True when the field's parentheses pair up, so every comment ends where it seems to. */
+function commentsPairUp(value: string): boolean {
+  let depth = 0;
+  for (const ch of value) {
+    if (ch === "(") depth++;
+    if (ch === ")" && --depth < 0) return false;
+  }
+  return depth === 0;
 }
 
 /** Removes RFC 5322 comments, nested ones included, outside quoted strings. */
@@ -139,9 +159,9 @@ function aligned(signingDomain: string, fromDomain: string): boolean {
 
 /**
  * Decides whether `fromAddress` (the address in the single From header) is authenticated, from the raw text of
- * the message. `fromAddress` must already be lowercased.
+ * the message. `fromAddress` must already be lowercased. `envelopeFrom` is the SMTP sender, empty for bounces.
  */
-export function authenticateSender(rawText: string, fromAddress: string): SenderAuth {
+export function authenticateSender(rawText: string, fromAddress: string, envelopeFrom = ""): SenderAuth {
   const fields = rawHeaderFields(rawText);
   const fromDomain = fromAddress.includes("@") ? domainOf(fromAddress) : "";
   if (!fromDomain) return { verified: false, reason: "no from address" };
@@ -154,13 +174,18 @@ export function authenticateSender(rawText: string, fromAddress: string): Sender
 
   const first = fields.find(([name]) => name === "authentication-results");
   if (!first) return { verified: false, reason: "no authentication-results" };
+  if (/["\\]/.test(first[1]) || !commentsPairUp(first[1]) || NEEDS_QUOTING.test(envelopeFrom)) {
+    return { verified: false, reason: "authentication-results ambiguous" };
+  }
   const parsed = parseAuthenticationResults(first[1]);
   if (!parsed) return { verified: false, reason: "authentication-results unparsable" };
   if (parsed.authservId !== CLOUDFLARE_AUTHSERV_ID) return { verified: false, reason: "authentication-results not from cloudflare" };
 
-  for (const result of parsed.results) {
-    if (result.method !== "dmarc" || result.result !== "pass") continue;
-    const headerFrom = result.props.get("header.from");
+  const dmarc = parsed.results.filter((result) => result.method === "dmarc");
+  if (dmarc.length > 1) return { verified: false, reason: "authentication-results ambiguous" };
+  if (dmarc[0]?.result === "fail") return { verified: false, reason: "no aligned pass: dmarc=fail" };
+  if (dmarc[0]?.result === "pass") {
+    const headerFrom = dmarc[0].props.get("header.from");
     if (headerFrom === undefined || domainOf(headerFrom) === fromDomain) return { verified: true, reason: "dmarc=pass" };
   }
   for (const result of parsed.results) {
