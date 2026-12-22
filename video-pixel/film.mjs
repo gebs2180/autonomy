@@ -3,7 +3,7 @@
  * so a changed line moves the picture with it.
  */
 import { name } from "./buildings.mjs";
-import { checklist, checks, lineByLine, notices, template, tick, truth, weighing } from "./closeups.mjs";
+import { checklist, checks, lineByLine, notices, template, tick, weighing, writing } from "./closeups.mjs";
 import { FLOOR } from "./nature.mjs";
 import * as P from "./places.mjs";
 import { C, GLOW, H, rand, textWidth, W, write } from "./px.mjs";
@@ -224,22 +224,25 @@ export function film(scenes, length) {
     const [read] = at.read;
     const [none] = at.none;
     const take = pickEnd - 0.75;
+    const rings = mix(pick, pickEnd, 0.36); // "on a schedule": the little clock over the board goes off
     const leaves = walk([[s0, 1006, 2], [take + 0.45, 1006, 2], [take + 2.45, 896, 2]]).turn([s0, 1]);
     const doorL = leftDoor([leaves], [s0, s1]);
     const walkOut = take + 1.75;
+    cue(rings, "chime");
     cue(take, "hook");
     cue(take + 0.55, "door");
     shot("Zach picks a trade", s0, walkOut, {
       cam: () => 898, hour: still("clearing"), clouds: () => 0.5,
       build(stage, t) {
         const pose = using(stage, "scout", leaves, t, { tool: "lamp", take, state: { lit: t > take + 0.35 } });
-        world(stage, t, 898, { shed: { left: doorL(t), away: t > take ? ["lamp"] : [] } });
-        const up = ease(part(t, pick - 0.1, pick + 0.35));
+        world(stage, t, 898, { shed: { left: doorL(t), away: t > take ? ["lamp"] : [], alarm: t > rings && t < rings + 1.1 } });
+        // Zach only holds up the card. The clock sends the scout, not he.
+        const up = ease(part(t, pick - 0.1, pick + 0.35)) - ease(part(t, rings - 0.1, rings + 0.4));
         const card = carrying(stage, "Zach", "card", { x: 1157, z: 1.5, dir: -1 }, [12, Math.round(mix(-19, -31, up))], (g, x, y) => P.card(g, x, y, "clock"), [[12, mix(-19, -31, up)]]);
-        const send = between(t, pick + 1.6, take + 1);
-        actor(stage, "Zach", "zach", { x: 1157, z: 1.5, dir: -1 }, t, { hands: [card.hands[0], send ? { x: -15, y: -21 } : { x: 3, y: -19 }], lean: 0 });
-        if (between(t, pick + 0.35, walkOut)) bubble(stage, 1144, 124, "Clock shops", t - pick - 0.4, { side: -26, ink: C.r1 });
-        actor(stage, "scout", "scout", leaves, t, { ...pose, eyes: t < take - 0.3 ? (t < pick + 1.4 ? "up" : "open") : "happy", hop: Math.sin(part(t, pick + 1.9, pick + 2.2) * Math.PI) * 4 });
+        actor(stage, "Zach", "zach", { x: 1157, z: 1.5, dir: -1 }, t, { hands: [card.hands[0], { x: 3, y: -19 }], lean: 0 });
+        if (between(t, pick + 0.2, rings)) bubble(stage, 1144, 124, "Clock shops", t - pick - 0.25, { side: -26, ink: C.r1 });
+        actor(stage, "scout", "scout", leaves, t, { ...pose, eyes: between(t, rings + 0.1, rings + 0.9) ? "up" : t < take - 0.3 ? "open" : "happy", hop: Math.sin(part(t, rings + 0.15, rings + 0.45) * Math.PI) * 4 });
+        if (between(t, rings + 0.35, take + 0.5)) bubble(stage, 1006, 150, "Time to look!", t - rings - 0.35, { side: 6, ink: C.t0 });
       },
     });
     // Along the wall of notices, reading as it goes.
@@ -366,7 +369,7 @@ export function film(scenes, length) {
     shot("Zach drops it", weighed, s1, {
       cam: yardCam, rosa: true, rosaFrom: s0 - 2, hour: turning("clearing", "noon", weighed, s1), clouds: () => 0.35,
       build(stage, t) {
-        world(stage, t, yardCam(t), { yard: { lid: lid(t), slate: ["Ideas", { text: "1: enough", c: C.g4 }, { text: "2: too light", c: C.r3, shown: Math.ceil((t - drop) * 24) }] } });
+        world(stage, t, yardCam(t), { yard: { lid: lid(t), slate: ["Ideas", { text: "Clocks: OK", c: C.g4 }, { text: "Next: light", c: C.r3, shown: Math.ceil((t - drop) * 24) }] } });
         const shake = between(t, drop + 0.5, drop + 1.7) ? Math.round(Math.sin((t - drop) * 13)) : 0;
         stage.put("scales held by critic", [1, 3.1], (g) => {
           tool(g, "scales", 742, feet(2) - 21, -1, { tilt: -Math.round(ease(part(t, weighed + 0.1, weighed + 0.8)) * 4) });
@@ -411,7 +414,7 @@ export function film(scenes, length) {
     const [s0, s1] = at.test;
     const [small] = at.small;
     const [mark] = at.mark;
-    const [send, sendEnd] = at.send;
+    const [send] = at.send;
     const [reach] = at.reach;
     const cam = (t) => mix(790, 748, ease(part(t, mark - 1.2, mark + 0.6)));
     const place = small + 3.7;
@@ -419,24 +422,41 @@ export function film(scenes, length) {
     const take = small + 4.5;
     const plant = mark + 0.85;
     const zach = walk([
-      [s0, 1160, 1.5], [take - 1.9, 1160, 1.5], [take - 0.5, 1052, 1.5], [take + 0.45, 1052, 1.5], [plant - 0.4, 951, 2], [plant + 1.6, 951, 2], [plant + 1.85, 957, 7],
-      [send - 0.05, 866, 7], [sendEnd + 0.15, 866, 7], [reach + 1.2, 962, 7.5], [s1, 962, 7.5],
-    ], -1).turn([sendEnd + 0.4, 1], [reach + 1.25, -1]);
+      [s0, 1160, 1.5], [take - 1.9, 1160, 1.5], [take - 0.5, 1052, 1.5], [take + 0.45, 1052, 1.5], [plant - 0.4, 951, 2], [plant + 1.6, 951, 2], [plant + 2.1, 962, 7.5], [s1, 962, 7.5],
+    ], -1).turn([plant + 2.15, -1]);
+    // The limits, close up, in Zach's own writing. Then an agent posts the notes.
+    const limits = send - 0.1;
+    const posting = send + 3.6;
+    const sender = walk([[posting - 0.6, 922, 1.5], [posting + 0.6, 863, 1.5], [s1, 863, 1.5]], -1).turn([reach + 0.4, 1]);
+    const written = [
+      { text: "Limits for this test", y: 46, c: C.r1, from: limits - 9, till: limits - 8 },
+      { text: "Who: clock shops only", y: 82, from: send + 0.95, till: send + 1.5 },
+      { text: "How many: 40 at most", y: 110, from: send + 1.75, till: send + 2.3 },
+      { text: "What it says: only this note", y: 138, from: send + 2.5, till: send + 3.25 },
+    ];
+    for (const { from, till } of written.slice(1)) cue(from, "chalk", { long: till - from });
     const doorL = leftDoor([builder, zach], [s0, s1], 34);
     cue(s0 + 0.35, "door");
     cue(place, "wood");
     cue(take, "hook");
     cue(plant, "wood");
     cue(plant + 0.8, "ribbon");
-    const notes = [0, 1, 2, 3].map((i) => send + 0.45 + i * 0.68);
+    const notes = [0, 1, 2, 3].map((i) => posting + 0.95 + i * 0.5);
     notes.forEach((n) => cue(n + 0.1, "post"));
     // Replies: six by "he can stop there", and three more to the mark.
-    const falls = [...Array(6)].map((_, i) => reach - 0.1 + i * 0.3).concat([...Array(4)].map((_, i) => reach + 2.75 + i * 0.32));
+    const falls = [...Array(6)].map((_, i) => reach + 0.2 + i * 0.26).concat([...Array(4)].map((_, i) => reach + 2.75 + i * 0.32));
     falls.forEach((n, i) => cue(n + 0.45, "letter", { n: i }));
     const full = falls.at(-1) + 0.5;
     cue(full, "chime");
-    shot("a page, a mark, and notes", s0, s1, {
-      cam, hour: still("noon"), clouds: () => 0.3, rosa: true,
+    shot("limits, in Zach's hand", limits, posting, {
+      inset: true, hour: still("noon"), rosa: true, rosaFrom: s0,
+      build(stage, t) {
+        writing(stage, t, written, { paper: true });
+        stage.light(190, 90, 240, 0.8);
+      },
+    });
+    const yard = {
+      cam, hour: still("noon"), clouds: () => 0.3, rosa: true, rosaFrom: s0,
       build(stage, t) {
         const stickPose = using(stage, "Zach", zach, t, { tool: "stick", take: t < plant ? take : -99, hang: t < plant ? Infinity : -50 });
         world(stage, t, cam(t), { shed: { left: doorL(t), away: t > take ? ["stick"] : [], crate: true, lit: 0.6 } });
@@ -455,20 +475,25 @@ export function film(scenes, length) {
         if (t >= plant) stage.put("measuring stick", [3.1, 4], (g) => tool(g, "stick", STICK.x, STICK.y + 2, 1, { ribbon: t > plant + 0.8 ? MARK : 0 }));
         const z = zach(t);
         let pose = stickPose;
+        if (between(t, s0 + 0.15, s0 + 2)) bubble(stage, 1158, 121, "Clocks: test it!", t - s0 - 0.15, { side: -42, ink: C.r1 });
         if (between(t, plant, plant + 1.5)) {
           const tie = ease(part(t, plant + 0.1, plant + 0.6)) - ease(part(t, plant + 1.15, plant + 1.45));
           pose = { hands: [{ x: mix(-10, -8, tie), y: mix(-24, -32, tie) }, { x: mix(-4, -8, tie), y: mix(-14, -30, tie) }] };
-          if (t > plant + 0.95) bubble(stage, 940, 137, "Pass mark", t - plant - 0.95, { ink: C.r1 });
+          if (t > plant + 0.95) bubble(stage, 940, 137, "Pass mark: 10 replies", t - plant - 0.95, { ink: C.r1 });
         }
-        // The notes, one at a time, by his own hand.
-        if (t > send - 0.45 && t < notes.at(-1) + 0.3) {
+        // The limits hang beside the post box, and the agent posts the notes one at a time.
+        if (t >= posting) {
+          stage.put("limits on the post box", [-1.1, 0.4], (g) => {
+            g.line(837, FLOOR - 32, 829, FLOOR - 26, C.k1);
+            P.note(g, 829, FLOOR - 10);
+          });
+          const a = sender(t);
           const left = notes.filter((n) => t < n).length;
-          const i = notes.findIndex((n) => t < n + 0.25);
-          const n = notes[i] ?? notes.at(-1);
-          const go = ease(part(t, n - 0.22, n)) - ease(part(t, n + 0.12, n + 0.3));
-          const [hx, hy] = [mix(z.dir * 9, 847 - z.x, go), mix(-22, FLOOR - 34 - feet(z.z), go)];
-          if (left > 0) stage.put("notes held by Zach", [z.z - 1, z.z + 1.15], (g) => { for (let k = Math.min(left - 1, 2); k >= 0; k--) P.envelope(g, Math.round(z.x + z.dir * 6) + k, feet(z.z) - 13 - k * 2); }, { moves: true });
-          if (between(t, n - 0.22, n)) stage.put("note held by Zach", [mix(z.z - 1, -1.1, go), z.z + 1.15], (g) => P.envelope(g, Math.round(z.x + hx), feet(z.z) + Math.round(hy) + 4), { moves: true });
+          const n = notes.find((at) => t < at + 0.22) ?? notes.at(-1);
+          const go = ease(part(t, n - 0.22, n)) - ease(part(t, n + 0.1, n + 0.24));
+          const [hx, hy] = [mix(-9, 847 - a.x, go), mix(-15, FLOOR - 29 - feet(a.z), go)];
+          if (left > 0) stage.put("notes held by sender", [a.z - 1, a.z + 1.15], (g) => { for (let k = Math.min(left - 1, 2); k >= 0; k--) P.envelope(g, Math.round(a.x) + 9 + k, feet(a.z) - 11 - k * 2); }, { moves: true });
+          if (between(t, n - 0.22, n)) stage.put("note held by sender", [mix(a.z - 1, -1.1, go), a.z + 1.15], (g) => P.envelope(g, Math.round(a.x + hx), feet(a.z) + Math.round(hy) + 3), { moves: true });
           else if (between(t, n, n + 0.14)) {
             const slot = FLOOR - 27;
             stage.put("note in the slot", [-1.1, 0.4], (g) => {
@@ -480,11 +505,12 @@ export function film(scenes, length) {
               for (let j = slot; j < slot + 12; j++) for (let k = 839; k < 854; k++) g.set(k, j, held[m++]);
             }, { moves: true });
           }
-          pose = { hands: [{ x: hx, y: hy }, { x: z.dir * 5, y: -14 }] };
+          const busy = between(t, notes[0] - 0.25, notes.at(-1) + 0.26);
+          actor(stage, "sender", "mate", a, t, { hands: busy ? [{ x: hx, y: hy }, { x: 9, y: -12 }] : left > 0 ? [undefined, { x: 9, y: -12 }] : [], eyes: t > full ? "happy" : "open" });
         }
         if (between(t, full - 0.1, s1)) pose = { hands: [{ x: -9, y: -36 }] };
         actor(stage, "Zach", "zach", z, t, pose);
-        if (t > full + 0.1) bubble(stage, 960, 134, "Build it!", t - full - 0.15, { side: 10, ink: C.g1 });
+        if (t > full + 0.1) bubble(stage, 960, 134, "10! Build it!", t - full - 0.15, { side: 10, ink: C.g1 });
         // The replies, dropping on the pile beside the stick.
         falls.forEach((from, i) => {
           if (t < from) return;
@@ -497,9 +523,11 @@ export function film(scenes, length) {
             g.rect(x - 1, fy - 2, 2, 1, C.r2);
           }, { moves: true });
         });
-        if (between(t, falls[5] + 0.55, falls[6] + 0.3)) bubble(stage, 926, 148, "Not enough", t - falls[5] - 0.6, { side: -10 });
+        if (between(t, falls[5] + 0.55, falls[6] + 0.3)) bubble(stage, 926, 148, "6: not enough", t - falls[5] - 0.6, { side: -10 });
       },
-    });
+    };
+    shot("a page and a mark", s0, limits, yard);
+    shot("notes, inside the limits", posting, s1, yard);
   }
 
   /* ---------------- the builders take the template */
@@ -569,7 +597,7 @@ export function film(scenes, length) {
     lampsAt.forEach((n, i) => cue(n + 0.25, "lamp", { n: i }));
     cue(click + 0.95, "click");
     cue(bad, "wrong");
-    const back = redEnd + 0.15;
+    const back = mix(red, redEnd, 0.4);
     shot("five lamps, close", close, back, {
       inset: true, hour: still("gold"), rosa: true, rosaFrom: rest,
       build(stage, t) {
@@ -581,20 +609,22 @@ export function film(scenes, length) {
       },
     });
     // The wrench from the shed puts it right.
-    const fix = back + 2.1;
-    const mender = walk([[back - 0.6, 1165, 7], [back + 0.15, 1186, 7], [fix - 0.35, 1300, 2.4], [s1, 1300, 2.4]]);
-    const benchDoor = rightDoor([mender], [back, s1]);
-    asides.push({ text: "Mend it, then *check it all again*.", from: back + 0.95, till: s1 - 0.1 });
-    const again = [0, 1, 2, 3, 4].map((i) => fix + 0.75 + i * 0.13);
-    cue(back + 0.1, "door");
+    const fix = back + 1.1;
+    const live = redEnd - 0.15;
+    const mender = walk([[back - 1.8, 1110, 7], [back - 0.1, 1226, 7], [fix - 0.2, 1300, 2.4], [s1, 1300, 2.4]]);
+    const benchDoor = rightDoor([mender], [back - 1, s1]);
+    const again = [0, 1, 2, 3, 4].map((i) => fix + 0.55 + i * 0.1);
+    cue(live, "on");
     for (const d of [0, 0.22, 0.44]) cue(fix + d, "tap");
     again.forEach((n, i) => cue(n, "lamp", { n: i }));
-    shot("mended with the wrench", back, s1, {
+    shot("mended, and put live", back, s1, {
       cam: benchCam, hour: still("gold"), clouds: () => 0.3, rosa: true, rosaFrom: rest,
       build(stage, t) {
         const done = t > again[4];
-        world(stage, t, 1130, { shed: { right: benchDoor(t), away: ["stick", "wrench"], crate: false, lit: 0.9 }, bench: t < fix + 0.5 ? [1, 1, 1, 1, 2] : again.map((n) => (t > n ? 1 : 0)) });
-        onBench(stage, done ? "on" : "half");
+        world(stage, t, 1130, { shed: { right: benchDoor(t), away: ["stick", "wrench"], crate: false, lit: 0.9 }, bench: t < fix + 0.45 ? [1, 1, 1, 1, 2] : again.map((n) => (t > n ? 1 : 0)) });
+        onBench(stage, t > live ? "on" : "half");
+        glint(stage, 1348, 130, t - live);
+        if (t > live + 0.15) bubble(stage, 1327, 139, "Live!", t - live - 0.15, { ink: C.g1 });
         const spot = mender(t);
         const work = between(t, fix - 0.3, fix + 0.6);
         const wy = work ? Math.round(Math.abs(Math.sin((t - fix) * 14)) * 5) : 0;
@@ -603,8 +633,8 @@ export function film(scenes, length) {
           tool(g, "wrench", hx, hy, 1);
           g.rect(hx, hy, 2, 2, C.s5);
         }, { moves: true });
-        actor(stage, "builder", "builder", spot, t, { hands: [{ x: 9, y: -19 - wy }], eyes: done ? "happy" : "open", hop: Math.abs(Math.sin(part(t, again[4], again[4] + 0.7) * Math.PI * 2)) * 5 });
-        actor(stage, "second builder", "mate", { x: 1370, z: 2, dir: -1 }, t, { eyes: done ? "happy" : "open", hop: Math.abs(Math.sin(part(t, again[4] + 0.1, again[4] + 0.8) * Math.PI * 2)) * 5 });
+        actor(stage, "builder", "builder", spot, t, { hands: [{ x: 9, y: -19 - wy }], eyes: done ? "happy" : "open", hop: Math.abs(Math.sin(part(t, live + 0.1, live + 0.8) * Math.PI * 2)) * 5 });
+        actor(stage, "second builder", "mate", { x: 1370, z: 2, dir: -1 }, t, { eyes: done ? "happy" : "open", hop: Math.abs(Math.sin(part(t, live + 0.2, live + 0.9) * Math.PI * 2)) * 5 });
       },
     });
   }
@@ -612,33 +642,38 @@ export function film(scenes, length) {
   /* ---------------- the gate */
   {
     const [s0, s1] = at.launch;
-    const [real, realEnd] = at.real;
-    const [invite, inviteEnd] = at.invite;
-    const close = real - 0.2;
-    const cam = (t) => mix(1120, 1140, ease(part(t, s0, close)));
-    shot("the shut gate", s0, close, {
+    const [gate, gateEnd] = at.gate;
+    const [his, hisEnd] = at.his;
+    const close = his - 0.15;
+    const push = mix(gate, gateEnd, 0.62);
+    const opens = (t) => ease(part(t, push, push + 0.9));
+    const cam = (t) => mix(1120, 1150, ease(part(t, s0, close)));
+    cue(push, "door");
+    shot("the shut gate, and Zach", s0, close, {
       cam, hour: turning("gold", "dusk", s0 - 1.5, s0 + 1.8), clouds: () => 0.3, rosa: true, rosaFrom: s0 - 2,
       build(stage, t) {
-        world(stage, t, cam(t), { shed: { away: ["stick"], crate: false }, green: { open: 0, screen: null, wire: true }, bench: [1, 1, 1, 1, 1] });
+        world(stage, t, cam(t), { shed: { away: ["stick", "wrench"], crate: false }, green: { open: opens(t), screen: null, wire: true }, bench: [1, 1, 1, 1, 1] });
         stage.put("app on the bench", [-1.1, -0.4], (g) => P.app(g, 1327, P.BENCH.top - 1, "on"));
         stage.light(1327, 140, 50, 0.8);
-        actor(stage, "Zach", "zach", { x: 1411, z: 2, dir: 1 }, t, { hands: [{ x: 15, y: -31 }], nod: between(t, s0 + 1.3, s0 + 2.2) ? 1 : 0 });
-        actor(stage, "builder", "builder", { x: 1290, z: 2, dir: 1 }, t, { eyes: "open" });
-        actor(stage, "second builder", "mate", { x: 1366, z: 2, dir: 1 }, t);
+        const lets = ease(part(t, push, push + 0.25));
+        actor(stage, "Zach", "zach", { x: 1411, z: 2, dir: 1 }, t, { hands: [{ x: mix(15, 12, lets), y: mix(-31, -26, lets) }], nod: between(t, push - 0.9, push - 0.1) ? 1 : 0 });
+        called(stage, 1432, 126, opens(t) > 0.5 ? "open" : "shut", t - s0 - 0.2, opens(t) > 0.5 ? C.g1 : C.r1);
+        actor(stage, "builder", "builder", { x: 1290, z: 2, dir: 1 }, t, { eyes: t > push + 0.6 ? "happy" : "open" });
+        actor(stage, "second builder", "mate", { x: 1366, z: 2, dir: 1 }, t, { eyes: t > push + 0.6 ? "happy" : "open" });
       },
     });
-    const w = (u) => mix(real, realEnd, u);
-    const lines = [
-      { text: "In real life, December 2026", y: 42, c: C.y3, from: real + 0.1, till: real + 1.5 },
-      { text: "Market tests finished: 0", y: 76, from: w(0.45), till: w(0.45) + 0.95 },
-      { text: "Apps launched: 0", y: 104, from: w(0.74), till: w(0.74) + 0.95 },
-      { text: "Ready to try, by invitation: 1", y: 138, c: C.g4, from: invite + 0.2, till: inviteEnd - 0.6 },
+    const w = (u) => mix(his, hisEnd, u);
+    const kept = [
+      { text: "Always Zach's", y: 46, c: C.y3, from: close - 9, till: close - 8 },
+      { text: "Money", y: 82, from: w(0), till: w(0.16) },
+      { text: "Accounts", y: 110, from: w(0.22), till: w(0.42) },
+      { text: "Anything legal", y: 138, from: w(0.5), till: w(0.84) },
     ];
-    lines.forEach(({ from, till }) => cue(from, "chalk", { long: till - from }));
-    shot("what is true in real life", close, s1, {
+    kept.slice(1).forEach(({ from, till }) => cue(from, "chalk", { long: till - from }));
+    shot("what stays with Zach", close, s1, {
       inset: true, hour: still("dusk"),
       build(stage, t) {
-        truth(stage, t, lines);
+        writing(stage, t, kept);
         stage.light(190, 90, 240, 1.35);
       },
     });
@@ -649,15 +684,17 @@ export function film(scenes, length) {
     const [s0, s1] = at.ops;
     const [round] = at.round;
     const [four, fourEnd] = at.four;
-    const [dark, darkEnd] = at.dark;
-    const [cause, causeEnd] = at.cause;
+    const [dark] = at.dark;
+    const [cause] = at.cause;
     const [fix, fixEnd] = at.fix;
     const [well] = at.well;
+    const [hand] = at.hand;
+    const out1 = ["stick", "wrench"]; // still in use elsewhere
     const greenCam = 1392;
     const shedCam = 950;
     const evening = still("night");
     // 1. The app is online: the gate stands open, the booth is lit.
-    const lantern = round + 1.95;
+    const lantern = round + 1.5;
     const rosaLooks = walk([[s0 - 1, 1660, 2], [s0 + 0.6, 1625, 2]], -1);
     shot("Rosa's app is online", s0, lantern, {
       cam: () => greenCam, hour: turning("dusk", "night", s0 - 2, s0 + 1.4), stars: (t) => part(t, s0, s0 + 1.4) * 0.9, clouds: () => 0.2, rosa: true, rosaFrom: s0,
@@ -668,10 +705,10 @@ export function film(scenes, length) {
     });
     cue(s0 + 0.2, "chime");
     // 2. The checker takes the lantern.
-    const take = lantern + 0.55;
+    const take = lantern + 0.5;
     const goes = walk([[lantern, 1086, 1.5], [take + 0.4, 1086, 1.5], [take + 0.85, 1112, 7.5], [take + 2.8, 1230, 7.5]]);
     const doorR = rightDoor([goes], [lantern, take + 4]);
-    const walks = take + 2.1;
+    const walks = take + 1.75;
     const zachDesk = (stage, t, more = {}) => actor(stage, "Zach", "zach", { x: 1157, z: 1.5, dir: -1 }, t, { hands: [{ x: -7, y: -20 }, { x: 4, y: -20 }], nod: 1, ...more });
     cue(take, "hook");
     cue(take + 0.75, "door");
@@ -679,32 +716,32 @@ export function film(scenes, length) {
       cam: () => shedCam, hour: evening, stars: () => 0.9, clouds: () => 0.2,
       build(stage, t) {
         const pose = using(stage, "checker", goes, t, { tool: "lantern", take, state: { lit: t > take + 0.3 } });
-        world(stage, t, shedCam, { shed: { right: doorR(t), away: t > take ? ["lantern"] : [], crate: true } });
+        world(stage, t, shedCam, { shed: { right: doorR(t), away: t > take ? [...out1, "lantern"] : out1, crate: true } });
         const lx = pose.tool;
         if (lx && t > take + 0.3) stage.light(lx.x, lx.y + 8, 44, 1.2);
         zachDesk(stage, t);
         actor(stage, "checker", "checker", goes, t, pose);
-        called(stage, goes(t).x, 145, "checker", t < walks ? t - lantern - 0.1 : -1, C.g1);
+        called(stage, goes(t).x - 16, 145, "checker", t < take + 0.7 ? t - lantern - 0.1 : -1, C.g1);
       },
     });
     // 3. Four questions, close up.
-    const q = [0, 0.19, 0.46, 0.7].map((u) => mix(four, fourEnd, u));
-    const night = dark - 0.25;
-    q.forEach((n) => cue(n + 0.75, "tick"));
+    const q = [0.16, 0.64, 0.86, 1.06].map((u) => mix(four, fourEnd, u));
+    const night = dark - 0.6;
+    q.forEach((n) => cue(n, "tick"));
     shot("four questions, close", walks, night, {
       inset: true, hour: evening, rosa: true, rosaFrom: walks - 0.2,
       build(stage, t) {
-        const ticks = q.filter((n) => t > n + 0.75).length;
+        const ticks = q.filter((n) => t > n).length;
         checklist(stage, { ticks, shut: (t % 3.1) < 0.12, sway: Math.round(Math.sin(t * 2.4) * 1.2) });
         stage.light(170, 130, 330, 1.7);
       },
     });
     // 4. A stormy night. The screen goes dark; the checker does not touch it, it rings.
-    const out = dark + 1.05;
-    const pull = darkEnd - 1.35;
-    const comes = walk([[night - 0.2, 1432, 2], [out + 0.35, 1512, 2], [pull - 1.05, 1512, 2], [pull - 0.75, 1511, 2], [pull + 3, 1511, 2]]).turn([out + 0.4, 1], [pull - 0.8, -1]);
-    const rings = pull + 0.75;
-    const stormy = (t) => ([out - 0.12, out + 0.08, cause + 2.1].some((n) => between(t, n, n + 0.07)) ? 1 : 0);
+    const out = dark + 0.75;
+    const pull = dark + 2.65;
+    const comes = walk([[night - 0.5, 1432, 2], [out + 0.35, 1512, 2], [pull - 1.05, 1512, 2], [pull - 0.75, 1511, 2], [pull + 3, 1511, 2]]).turn([out + 0.4, 1], [pull - 0.8, -1]);
+    const rings = pull + 0.55;
+    const stormy = (t) => ([out - 0.12, out + 0.08, cause + 1.7].some((n) => between(t, n, n + 0.07)) ? 1 : 0);
     cue(out - 0.1, "thunder");
     cue(out, "off");
     cue(pull, "rope");
@@ -730,34 +767,32 @@ export function film(scenes, length) {
         if (between(t, out + 0.5, pull - 0.6)) bubble(stage, 1512, 140, "No answer!", t - out - 0.5, { side: 6, ink: C.r1 });
       },
     });
-    // 5. The bell by Zach's desk; Zach sends an agent, and it takes the magnifying glass.
-    const glass = causeEnd - 1.15;
-    const agent = walk([[rings, 960, 7], [cause - 0.5, 960, 7], [cause + 1.35, 1060, 7], [glass - 0.55, 1060, 2], [glass + 0.45, 1060, 2], [glass + 0.9, 1084, 7.5], [glass + 3.3, 1230, 7.5]]);
-    const doorIn = leftDoor([agent], [rings, fix]);
-    const doorOut = rightDoor([agent], [rings, fix]);
-    const lampOn = rings + 0.5;
+    // 5. The bell rings in the shed. Nobody is at the desk: the ops agent gets up by itself and takes the glass.
+    const glass = cause + 1.05;
+    const stand = hookAt("glass").x + 9;
+    const agent = walk([[rings - 1, 1122, 1.5], [rings + 1.0, 1122, 1.5], [glass - 0.5, stand, 1.5], [glass + 0.4, stand, 1.5], [glass + 0.8, stand + 14, 7.5], [glass + 3.2, 1230, 7.5]], 1).turn([rings + 0.95, -1], [glass + 0.42, 1]);
+    const lampOn = rings + 0.75;
     for (const d of [0, 0.4]) cue(rings + d, "bell");
     cue(lampOn, "click");
-    cue(cause - 0.35, "door");
     cue(glass, "hook");
-    const read = fix - 0.2;
-    shot("Zach sends an agent", rings, read, {
+    const read = glass + 1.75;
+    const doorOut = rightDoor([agent], [rings, read]);
+    shot("the ops agent picks it up", rings, read, {
       cam: () => shedCam, hour: still("storm"), rain: () => 1, clouds: () => 1, flash: stormy, rosa: true, rosaFrom: walks,
       build(stage, t) {
-        const pose = using(stage, "builder", agent, t, { tool: "glass", take: glass });
+        const pose = using(stage, "ops", agent, t, { tool: "glass", take: glass });
         const awake = t > lampOn;
-        world(stage, t, shedCam, { shed: { left: doorIn(t), right: doorOut(t), away: ["lantern", ...(t > glass ? ["glass"] : [])], crate: true, lit: awake ? 1 : 0.35, desk: awake ? 1 : 0.2, ringing: t < rings + 1.2 } });
-        const points = between(t, cause + 0.7, glass - 0.4);
-        zachDesk(stage, t, awake ? { nod: 0, hands: points ? [{ x: -16, y: -24 }, { x: 4, y: -20 }] : [{ x: -7, y: -20 }, { x: 4, y: -20 }] } : { shut: false, nod: 1 });
-        if (between(t, rings + 0.65, cause + 0.5)) bubble(stage, 1157, 121, "!", t - rings - 0.65, { ink: C.r1 });
-        if (between(t, cause + 0.7, glass - 0.3)) bubble(stage, 1151, 121, "Find out why", t - cause - 0.7, { side: -22 });
-        actor(stage, "builder", "builder", agent, t, { ...pose, eyes: between(t, cause + 1.4, glass - 0.6) ? "up" : "open" });
+        world(stage, t, shedCam, { shed: { right: doorOut(t), away: [...out1, "lantern", ...(t > glass ? ["glass"] : [])], crate: true, lit: awake ? 1 : 0.5, desk: 0.2, ringing: t < rings + 1.1 } });
+        const spot = agent(t);
+        if (between(t, rings + 0.45, cause - 0.05)) bubble(stage, 1122, 146, "I'm on it.", t - rings - 0.45, { side: -8, ink: C.n1 });
+        if (t > cause) called(stage, spot.x, 145, "ops agent", t - cause, C.n1);
+        actor(stage, "ops", "ops", spot, t, { ...pose, eyes: t < rings + 0.15 ? "shut" : t < rings + 0.8 ? "wide" : "open", hop: Math.sin(part(t, rings + 0.15, rings + 0.45) * Math.PI) * 5 });
       },
     });
     // 6. The last change, line by line.
-    const found = fix + 1.0;
-    const mended = mix(fix, fixEnd, 0.5);
-    const five = mix(fix, fixEnd, 0.63) - 0.1;
+    const found = read + 1.35;
+    const mended = fix + 0.75;
+    const five = mix(fix, fixEnd, 0.36);
     const lensAt = [[read, 90, 60], [read + 0.45, 210, 56], [read + 0.75, 110, 82], [found - 0.1, 206, 110], [mended - 0.25, 206, 110], [mended + 0.15, 300, 160]];
     cue(found, "wrong");
     cue(mended, "tick");
@@ -771,26 +806,27 @@ export function film(scenes, length) {
         stage.light(190, 90, 260, 1.5);
       },
     });
-    const ups = [0.2, 0.55, 0.9, 1.25].map((d) => five + d);
-    const live = fixEnd + 0.2;
-    const lastUp = five + 1.95;
+    const ups = [0.2, 0.5, 0.8, 1.1].map((d) => five + d);
+    const live = mix(fix, fixEnd, 0.78);
+    const lastUp = five + 1.7;
     [...ups, lastUp].forEach((n, i) => cue(n, "lamp", { n: i }));
     shot("the same five checks", five, live, {
       inset: true, hour: still("night"), rosa: true, rosaFrom: five - 0.3,
       build(stage, t) {
         const state = [...ups, lastUp].map((n) => (t > n ? 1 : 0));
-        checks(stage, { state, pointer: t > lastUp ? 0.8 : Math.min(0.7, part(t, five + 0.9, lastUp)) });
+        checks(stage, { state, pointer: t > lastUp ? 0.8 : Math.min(0.7, part(t, five + 0.75, lastUp)) });
         stage.light(190, 80, 260, 1.4);
       },
     });
     // 7. Live again; the round comes by, and the app answers.
-    const on = live + 0.65;
-    const seen = well + 2.3;
-    const again = walk([[live - 0.2, 1418, 2], [seen - 0.3, 1514, 2], [s1, 1514, 2]]);
+    const on = live + 0.45;
+    const seen = well + 1.3;
+    const report = well + 2.35;
+    const again = walk([[live - 0.2, 1418, 2], [seen - 0.3, 1514, 2], [report, 1514, 2]]);
     cue(on, "on");
-    [0, 1, 2, 3].forEach((i) => cue(seen + 0.1 + i * 0.22, "tick"));
-    shot("all well", live, s1, {
-      cam: () => greenCam, hour: turning("night", "dawn", live - 0.8, s1), rain: (t) => 0.5 * (1 - part(t, live, live + 1.6)), clouds: () => 0.5, stars: (t) => 0.5 * (1 - part(t, live, live + 2)), rosa: true, rosaFrom: five - 0.3,
+    [0, 1, 2, 3].forEach((i) => cue(seen + 0.1 + i * 0.16, "tick"));
+    shot("all well", live, report, {
+      cam: () => greenCam, hour: turning("night", "dawn", live - 0.8, report), rain: (t) => 0.5 * (1 - part(t, live, live + 1.6)), clouds: () => 0.5, stars: (t) => 0.5 * (1 - part(t, live, live + 2)), rosa: true, rosaFrom: five - 0.3,
       build(stage, t) {
         world(stage, t, greenCam, { green: { open: 1, screen: t > on ? "on" : "dark" } });
         const spot = again(t);
@@ -800,13 +836,67 @@ export function film(scenes, length) {
           g.rect(hx, hy, 2, 2, C.s5);
         }, { moves: true });
         stage.light(hx, hy + 8, 56, 1.1);
-        const good = t > seen + 0.9;
-        actor(stage, "checker", "checker", spot, t, { hands: [{ x: 10, y: -17 }], eyes: good ? "happy" : "open", hop: Math.sin(part(t, seen + 0.9, seen + 1.25) * Math.PI) * 6 });
+        const good = t > seen + 0.8;
+        actor(stage, "checker", "checker", spot, t, { hands: [{ x: 10, y: -17 }], eyes: good ? "happy" : "open", hop: Math.sin(part(t, seen + 0.75, seen + 1.05) * Math.PI) * 6 });
         glint(stage, 1580, 128, t - on);
         if (t > seen) stage.label((g) => {
           g.box(1461, 118, 62, 17, C.s5 + GLOW, C.k1 + GLOW);
-          for (let i = 0; i < 4; i++) if (t > seen + 0.1 + i * 0.22) tick(g, 1465 + i * 14, 122, C.g2 + GLOW);
+          for (let i = 0; i < 4; i++) if (t > seen + 0.1 + i * 0.16) tick(g, 1465 + i * 14, 122, C.g2 + GLOW);
         });
+      },
+    });
+    // 8. In the morning Zach gets a short report, and the one thing the agent will not decide.
+    const given = report + 1.35;
+    const handed = hand + 2.6;
+    const enters = walk([[report - 0.8, 1086, 1.5], [report + 0.75, 1126, 1.5], [s1, 1126, 1.5]]);
+    const desk = { x: 1157, z: 1.5, dir: -1 };
+    cue(given, "paper");
+    cue(hand + 0.5, "letter", { n: 0 });
+    cue(handed, "paper");
+    shot("a report, and a refund", report, s1, {
+      cam: () => shedCam, hour: still("dawn"), clouds: () => 0.3, rosa: true, rosaFrom: five - 0.3,
+      build(stage, t) {
+        world(stage, t, shedCam, { shed: { away: [...out1, "lantern"], crate: true, lit: 0.8 } });
+        const spot = enters(t);
+        // One paper after the other goes from the agent's hand to Zach's.
+        const offer = ease(part(t, given - 0.6, given - 0.2));
+        const show = ease(part(t, hand + 0.3, hand + 0.7));
+        const offer2 = ease(part(t, handed - 0.5, handed - 0.1));
+        const off = ease(part(t, given + 0.05, given + 0.4));
+        const aside = ease(part(t, handed - 1.1, handed - 0.6));
+        const off2 = ease(part(t, handed + 0.05, handed + 0.4));
+        // Both hold a paper by its own edge while it changes hands: the agent on the left, Zach on the right.
+        const [MEET, LOW] = [1142, -17];
+        const mine = [undefined, undefined];
+        const his = [{ x: mix(-5, -7, t < given ? offer : 1 - off), y: -20 }, { x: 4, y: -20 }];
+        const paper = (what, who, z, x, y, draw) => stage.put(`${what} held by ${who}`, [z - 1, z + 1.1], (g) => draw(g, Math.round(x), feet(z) + Math.round(y)), { moves: true });
+        const reportCard = (g, x, y) => P.note(g, x, y, true);
+        if (t < given) {
+          const x = mix(spot.x + 8, MEET, offer);
+          mine[0] = { x: x - 6 - spot.x, y: LOW - 5 };
+          paper("report", "ops", spot.z, x, LOW, reportCard);
+        } else {
+          const x = mix(mix(MEET, 1151, off), 1169, aside);
+          const y = mix(mix(LOW, LOW - 3, off), LOW - 1, aside);
+          his[aside > 0 ? 1 : 0] = { x: x + (aside > 0 ? -4 : mix(7, 3, off)) - desk.x, y: y - 5 };
+          if (aside > 0) his[0] = { x: mix(-5, -7, clamp(offer2 - off2)), y: mix(-20, -21, off2) };
+          paper("report", "Zach", desk.z, x, y, reportCard);
+        }
+        if (t < handed) {
+          const x = mix(mix(spot.x - 8, spot.x + 8, show), MEET, offer2);
+          const y = mix(-9, LOW - 1, show);
+          mine[show > 0.5 ? 0 : 1] = { x: x - 5 - spot.x, y: y - 3 };
+          paper("letter", "ops", spot.z, x, y, P.envelope);
+        } else {
+          const x = mix(MEET, 1151, off2);
+          his[0] = { x: x + mix(6, 2, off2) - desk.x, y: LOW - 4 };
+          paper("letter", "Zach", desk.z, x, LOW - 1, P.envelope);
+        }
+        actor(stage, "ops", "ops", spot, t, { hands: mine, eyes: between(t, given, given + 1.2) ? "happy" : "open" });
+        actor(stage, "Zach", "zach", desk, t, { hands: his, nod: between(t, given + 0.5, given + 1.3) || t > handed + 0.4 ? 1 : 0 });
+        if (between(t, report + 0.4, hand - 0.1)) bubble(stage, 1126, 146, "Found it, fixed it.", t - report - 0.4, { side: -24, ink: C.n1 });
+        if (between(t, hand + 0.6, handed)) bubble(stage, 1126, 146, "A refund request.", t - hand - 0.6, { side: -22, ink: C.n1 });
+        if (t > handed + 0.25) bubble(stage, 1157, 122, "That's for me.", t - handed - 0.25, { side: -12, ink: C.r1 });
       },
     });
   }
@@ -820,7 +910,7 @@ export function film(scenes, length) {
     const one = s0 + 1.0;
     const two = s0 + 2.0;
     const three = s0 + 2.9;
-    // Zach hangs the stick, the builder the glass, the checker the lantern; the others are home already.
+    // Zach hangs the stick, the builder the wrench, the checker the lantern; the others are home already.
     const zach = walk([[s0, 1034, 1.5], [one - 0.4, 1046, 1.5], [one + 0.45, 1046, 1.5], [one + 1.1, 1022, 1.5]], 1).turn([one + 1.15, 1]);
     const builder = walk([[s0 - 1, 1140, 7], [two - 0.45, 1072, 4], [two + 0.45, 1072, 4], [two + 0.9, 1060, 7.5]], -1).turn([two + 0.95, 1]);
     const checker = walk([[s0, 1240, 7.4], [three - 0.75, 1122, 7.4], [three - 0.45, 1104, 4], [three + 0.45, 1104, 4], [three + 0.6, 1108, 5]], -1).turn([three + 0.65, -1]);
@@ -838,11 +928,11 @@ export function film(scenes, length) {
       build(stage, t) {
         const front = 1 - ease(part(t, ...shuts));
         const a = using(stage, "Zach", zach, t, { tool: "stick", take: s0 - 9, hang: one, state: {} });
-        const b = using(stage, "builder", builder, t, { tool: "glass", take: s0 - 9, hang: two });
+        const b = using(stage, "builder", builder, t, { tool: "wrench", take: s0 - 9, hang: two });
         const c = using(stage, "checker", checker, t, { tool: "lantern", take: s0 - 9, hang: three, state: { lit: t < three - 0.3 } });
         const away = [];
         if (t < one) away.push("stick");
-        if (t < two) away.push("glass");
+        if (t < two) away.push("wrench");
         if (t < three) away.push("lantern");
         world(stage, t, cam(t), { shed: { front, right: doorR(t), away, crate: true } });
         if (front < 0.02) return void title(stage, t);

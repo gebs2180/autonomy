@@ -226,7 +226,7 @@ export function putYard(stage, t, { slate = ["Ideas"], lid = 0 } = {}) {
  * The shed. `away` names the tools that are not on their hooks, `crate` says whether the template is on its shelf,
  * `front` is how far the front is lifted, `lit` how bright the lamps inside are.
  */
-export function putShed(stage, t, { left = 0, right = 0, front = 1, away = [], crate = true, lit = 1, desk = lit, ringing = false, order } = {}) {
+export function putShed(stage, t, { left = 0, right = 0, front = 1, away = [], crate = true, lit = 1, desk = lit, ringing = false, alarm = false, order } = {}) {
   const S = PLACE;
   stage.put("shed back wall", [-10, -4], (g) => {
     const sky = [];
@@ -241,6 +241,7 @@ export function putShed(stage, t, { left = 0, right = 0, front = 1, away = [], c
   });
   for (const id of Object.keys(HOOKS)) if (!away.includes(id)) stage.put(`${id} on its hook`, [-1.8, -1.2], (g) => tool(g, id, hookAt(id).x, hookAt(id).y, 1, HOOKS[id].state));
   if (crate) stage.put("template on its shelf", [-3, -1.2], (g) => tool(g, "crate", P.SHELF.x, P.SHELF.y));
+  stage.put("shed clock", [-3, -2], (g) => P.shedClock(g, t, alarm));
   stage.put("bell", [-2, 12], (g) => P.bell(g, t, ringing));
   stage.put("hanging lamp", [-2, 12], (g) => P.hangingLamp(g, 1056, lit > 0.3));
   stage.put("desk", [P.DESK.z0, P.DESK.z1], (g) => P.desk(g, desk > 0.3));

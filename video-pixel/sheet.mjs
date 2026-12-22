@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import ffmpeg from "ffmpeg-static";
 
 /** How far into each line the most telling moment is; the middle unless named here. */
-const MOMENT = { meet: 0.6, ready: 0.4, big: 0.9, look: 0.85, who: 0.7, tools: 0.6, pick: 0.7, read: 0.75, none: 0.5, fetch: 0.4, ask: 0.95, drop: 1.05, small: 0.6, mark: 0.6, send: 0.85, reach: 0.9, template: 0.6, checks: 0.8, red: 0.5, gate: 0.6, real: 0.95, invite: 0.9, round: 0.95, four: 0.7, dark: 0.95, cause: 0.8, fix: 0.6, well: 1.1, home: 0.5, name: 1.9 };
+const MOMENT = { meet: 0.6, ready: 0.4, big: 0.9, look: 0.85, who: 0.7, tools: 0.6, pick: 0.7, read: 0.75, none: 0.5, fetch: 0.4, ask: 0.95, drop: 1.05, small: 0.6, mark: 0.6, send: 0.85, reach: 0.9, template: 0.6, checks: 0.8, red: 0.5, gate: 0.6, his: 0.95, round: 0.95, four: 0.7, dark: 0.95, cause: 0.8, fix: 0.6, well: 0.6, hand: 0.95, home: 0.5, name: 1.9 };
 const COLUMNS = 5;
 
 const out = fileURLToPath(new URL("out/", import.meta.url));

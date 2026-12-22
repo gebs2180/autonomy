@@ -155,7 +155,7 @@ function bigCritic(g, x, y, { shut = false, look = 0, nod = 0 } = {}) {
   g.poly([[x + 18, y - 18], [x + 4, y - 11], [x + 4, y - 7], [x + 18, y]], C.r1);
   g.rect(x - 3, y - 13, 8, 9, C.r3);
 }
-const WORDS = ["real?", "pay?", "build?", "risks?"];
+const WORDS = ["real?", "pay?", "build?", "safe?"];
 /** `stones` is how many of the four questions are weighed; the fraction is the next one in the critic's mitt. */
 export function weighing(stage, { stones = 0, shut = false, nod = 0, lean = 1 }) {
   const put = layers(stage);
@@ -390,7 +390,7 @@ function lampsAndApp(g, { state, pointer = 0, title = "" }) {
   }
 }
 
-/* ---------------------------------------------------------------- the board of what is true */
+/* ---------------------------------------------------------------- what Zach writes down */
 
 const slateBack = bake(W, H, (g) => {
   boards(g, 0, 0, W, FOOT, [C.w1, C.w3, C.w3, C.w4], { wide: 14, seed: 80 });
@@ -403,10 +403,18 @@ const slateBack = bake(W, H, (g) => {
     for (let k = 0; k < 60; k++) if (rand(i, k, 82) < 0.35) g.set(x + k, y + Math.sin(k / 14) * 4, C.t1);
   }
 });
-function chalkHand(g, x, y) {
-  // Zach's hand, with the chalk's tip at x, y and the sleeve going off to the lower right.
-  g.line(x, y, x + 7, y + 7, C.k1, 5);
-  g.line(x + 1, y + 1, x + 8, y + 8, C.s5, 3);
+function chalkHand(g, x, y, pencil) {
+  // Zach's hand, with the tip of the chalk or the pencil at x, y and the sleeve going off to the lower right.
+  if (pencil) {
+    g.line(x + 1, y + 1, x + 18, y + 18, C.k1, 7);
+    g.line(x + 5, y + 5, x + 18, y + 18, C.y2, 5);
+    g.line(x + 3, y + 3, x + 5, y + 5, C.h3, 3);
+    g.rect(x, y, 3, 3, C.k1);
+    [x, y] = [x + 8, y + 8];
+  } else {
+    g.line(x, y, x + 7, y + 7, C.k1, 5);
+    g.line(x + 1, y + 1, x + 8, y + 8, C.s5, 3);
+  }
   g.poly([[x + 24, y + 30], [x + 44, y + 22], [x + 212, y + 218], [x + 166, y + 230]], C.k1);
   g.poly([[x + 26, y + 31], [x + 43, y + 24], [x + 210, y + 218], [x + 168, y + 228]], C.r1);
   g.poly([[x + 38, y + 26], [x + 43, y + 24], [x + 210, y + 218], [x + 198, y + 222]], C.r2);
@@ -418,10 +426,18 @@ function chalkHand(g, x, y) {
     g.line(x + dx + 2, y + dy + 5, x + dx + 9, y + dy + 5, C.h1);
   }
 }
-/** `lines` are {text, y, c, from, till}; the hand follows whichever is being written. */
-export function truth(stage, t, lines) {
+const paperBack = bake(W, H, (g) => {
+  boards(g, 0, 0, W, FOOT, [C.w2, C.w4, C.w4, C.w5], { wide: 200, seed: 83, nails: false });
+  g.box(27, 13, 306, 168, C.w1, C.w1);
+  g.box(24, 10, 306, 168, C.s5, C.k1);
+  g.rect(25, 11, 304, 2, C.s4);
+  for (const y of [90, 118, 146]) g.hline(40, 313, y, C.s3);
+  g.vline(35, 11, 176, C.r3);
+});
+/** `lines` are {text, y, c, from, till}; the hand follows whichever is being written, in chalk or on paper. */
+export function writing(stage, t, lines, { paper = false } = {}) {
   const put = layers(stage);
-  put("big slate", [-9, -6], (g) => g.blit(slateBack, 0, 0));
+  put(paper ? "big sheet" : "big slate", [-9, -6], (g) => g.blit(paper ? paperBack : slateBack, 0, 0));
   let hand = [250, 190];
   let last = null;
   for (const line of lines) {
@@ -429,7 +445,7 @@ export function truth(stage, t, lines) {
     if (u <= 0) break;
     const shown = Math.ceil(u * line.text.length);
     const x = line.x ?? 40;
-    put("chalk writing", [-6, -5], (g) => write(g, line.text, x, line.y, line.c ?? C.s5, { shown, name: line.name }));
+    put("chalk writing", [-6, -5], (g) => write(g, line.text, x, line.y, line.c ?? (paper ? C.k1 : C.s5), { shown, name: line.name }));
     const at = x + textWidth(line.text.slice(0, shown), line.name);
     const here = [at, line.y - 6 + Math.round(Math.sin(t * 34) * 3)];
     hand = u < 1 ? here : [at, line.y - 6];
@@ -442,7 +458,7 @@ export function truth(stage, t, lines) {
     const u = next ? (t - last.line.till) / Math.max(0.2, next.from - last.line.till) : (t - last.line.till) / 0.7;
     hand = [mix(last.hand[0], to[0], u), mix(last.hand[1], to[1], u)];
   } else if (!last) hand = [mix(300, lines[0].x ?? 40, (t - lines[0].from + 0.5) / 0.5), mix(190, lines[0].y - 6, (t - lines[0].from + 0.5) / 0.5)];
-  put("Zach's hand with the chalk", [2, 3], (g) => chalkHand(g, ...hand), true);
+  put(paper ? "Zach's hand with the pencil" : "Zach's hand with the chalk", [2, 3], (g) => chalkHand(g, ...hand, paper), true);
 }
 
 /* ---------------------------------------------------------------- the checker's list */
@@ -488,7 +504,7 @@ function bigLantern(g, x, y, lit = true) {
   for (const dx of [-14, 12]) g.rect(x + dx, y - 24, 3, 34, C.g1);
   block(g, x - 17, y + 9, 34, 9, [C.g0, C.g1, C.g2], 3);
 }
-const QUESTIONS = ["Does it answer?", "Private pages locked?", "Newest version live?", "Email key working?"];
+const QUESTIONS = ["Does it answer?", "Private pages locked?", "Latest version live?", "Can it send email?"];
 const BUSHES = (g) => {
   for (let i = 0; i < 9; i++) leaves(g, i * 50 - 6, 134 + rand(i, 90) * 14, 40, 34, [C.g0, C.g0, C.g1, C.g1, C.g2], 90 + i, 9);
   g.rect(0, 150, W, 34, C.g1);
@@ -531,7 +547,7 @@ const INKS = { p: C.p3, b: C.n4, o: C.y1, w: C.s4, g: C.g4 };
 export function lineByLine(stage, { lens, found = 0, fixed = false }) {
   const put = layers(stage);
   put("the last change", [-9, -6], (g) => lastChange(g, found, fixed));
-  if (lens) put("big magnifying glass", [2, 3], (g) => bigGlass(g, ...lens, found && !fixed ? "raedy" : ""), true);
+  if (lens) put("big magnifying glass", [2, 3], (g) => bigGlass(g, ...lens, found && !fixed && lens[1] < 114 ? "[0]" : ""), true);
 }
 function lastChange(g, found, fixed) {
   boards(g, 0, 0, W, FOOT, [C.w0, C.w1, C.w2, C.w2], { wide: 27, seed: 100 });
@@ -544,7 +560,7 @@ function lastChange(g, found, fixed) {
   CODE.forEach(([deep, words], n) => {
     let at = x + 34 + deep * 18;
     write(g, String(n + 1), x + 10, row(n) + 7, C.k3, { name: "small" });
-    if (n === 4) return;
+    if (n === 4 || (n === 7 && found > 0)) return; // line 8 makes room for the note
     for (const [w, c] of words) {
       g.rect(at, row(n), w, 5, INKS[c]);
       at += w + 7;
@@ -555,9 +571,20 @@ function lastChange(g, found, fixed) {
     g.rect(x + 1, bad - 7, 326, 18, fixed ? C.g1 : C.r0);
     g.rect(x + 1, bad - 7, 4, 18, fixed ? C.g4 : C.r2);
   }
+  if (fixed) {
+    g.box(x + 34, y + 141, 150, 19, C.n3, C.n4);
+    tick(g, x + 41, y + 146, C.g4);
+    write(g, "Fix by: ops agent", x + 59, y + 154, C.s5);
+  }
   write(g, "5", x + 10, bad + 7, C.s4, { name: "text" });
-  write(g, fixed ? "show(clock.ready)" : "show(clock.raedy)", x + 72, bad + 7, found > 0 ? C.s5 : C.s3);
-  if (found > 0 && !fixed) for (let i = 0; i < 38; i++) g.set(x + 147 + i, bad + 10 + (i % 4 < 2 ? 0 : 1), C.r3);
+  // It works until somebody has no clocks at all: the kind of fault that five checks can miss.
+  write(g, fixed ? "show(clocks[0]?.name)" : "show(clocks[0].name)", x + 72, bad + 7, found > 0 ? C.s5 : C.s3);
+  if (found > 0 && !fixed) {
+    g.box(x + 10, y + 145, 172, 19, C.r0, C.r2);
+    write(g, "Breaks on an empty list", x + 18, y + 158, C.s5);
+  }
+  const from = x + 72 + textWidth("show(clocks");
+  if (found > 0 && !fixed) for (let i = 0; i < textWidth("[0]"); i++) g.set(from + i, bad + 10 + (i % 4 < 2 ? 0 : 1), C.r3);
 }
 /** A brighter disc over the page, a brass rim and a red handle. */
 function bigGlass(g, lx, ly, word) {
@@ -570,7 +597,7 @@ function bigGlass(g, lx, ly, word) {
       if ((i + j === -34 || i + j === -35 || i + j === -39) && i < -4 && j < -4) g.set(lx + i, ly + j, C.n4);
     }
   if (word) {
-    // The misspelt word, large in the glass.
+    // The part that breaks, large in the glass.
     for (let j = -19; j <= 18; j++) for (let i = -R; i <= R; i++) if (i * i + j * j <= R * R) g.set(lx + i, ly + j, C.r0);
     write(g, word, lx + 1, ly + 8, C.s5, { align: 0.5, name: "title" });
   }

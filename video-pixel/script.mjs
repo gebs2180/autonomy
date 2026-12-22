@@ -30,11 +30,11 @@ export const SCENES = [
   {
     id: "scout",
     title: "The scout takes the lamp",
-    show: "Zach holds up a card with a clock on it. The teal scout lifts the lamp off its hook, waits for the door, and walks out to the wall of notices. Its light finds Rosa's tag. It walks home with an idea sheet; the slate by the gate shows that an earlier trip found nothing.",
+    show: "Zach holds up a card with a clock on it: that is the trade. A little clock on the shed's shelf rings by itself, and the teal scout lifts the lamp off its hook, waits for the door, and walks out to the wall of notices. Its light finds Rosa's tag. It walks home with an idea sheet; the slate by the gate shows that an earlier trip found nothing.",
     lines: [
-      { key: "pick", say: "Zack picks a trade, and sends out the scout. It takes the lamp.", caption: "Zach picks a trade, and sends out the scout. It takes the lamp.", screen: "Zach picks a trade. The *scout* takes the lamp." },
+      { key: "pick", say: "Zack picks the trades. Then the scout goes out on a schedule, unasked, and takes the lamp.", caption: "Zach picks the trades. Then the scout goes out on a schedule, unasked, and takes the lamp.", screen: "The *scout* goes out *on a schedule*." },
       { key: "read", say: "It reads forums, reviews and trade articles, and writes up the problems it finds, with links and dates.", screen: "It writes up problems *with links and dates*." },
-      { key: "none", say: "Some trips, it comes home with nothing. That's fine.", screen: "Home with nothing? *That's fine.*" },
+      { key: "none", say: "Some trips, it comes home with nothing. That's fine.", screen: "Some trips find nothing. *That's fine.*" },
     ],
   },
   {
@@ -43,58 +43,58 @@ export const SCENES = [
     show: "The plum critic carries the scales out to the stump. Close up, a stone goes in the pan for each question the idea can answer. The next idea is too light. Zach comes out of the shed, takes the card from the critic, and drops it in the compost himself.",
     lines: [
       { key: "fetch", say: "The critic takes the scales. It checks the sources, and weighs each idea.", screen: "The *critic* checks sources and weighs ideas." },
-      { key: "ask", say: "Is the problem real? Would anyone pay? Can it be built? What could go wrong?", screen: "Real? Worth paying for? Buildable? *Risky?*" },
+      { key: "ask", say: "Is the problem real? Would anyone pay? Can it be built? What could go wrong?", screen: "Real? Worth paying for? Buildable? *Safe?*" },
       { key: "drop", say: "Too light, and the critic says drop it. But it only advises. Zack decides.", caption: "Too light, and the critic says drop it. But it only advises. Zach decides.", screen: "The critic advises. *Zach decides.*" },
     ],
   },
   {
     id: "test",
     title: "The test, and the measuring stick",
-    show: "Noon, and the sun is out. A builder carries a web page out of the shed and stands it on an easel. Zach fetches the measuring stick, plants it and ties a red ribbon on it: the pass mark. Only then does he post the notes, one at a time. Replies pile up beside the stick, stop short, and then reach the ribbon.",
+    show: "Noon, and the sun is out. A builder carries a web page out of the shed and stands it on an easel. Zach fetches the measuring stick, plants it and ties a red ribbon on it: the pass mark. Close up, he writes the limits for this test on a sheet of paper. An agent posts the notes, one at a time, with the limits hanging beside it. Replies pile up beside the stick, stop short, and then reach the ribbon.",
     lines: [
       { key: "small", say: "Next comes a small test: a web page, sometimes an early version, and a short note to shops like Rosa's.", screen: "A small test: *a web page and a short note*" },
       { key: "mark", say: "The pass mark goes up first, before a single note goes out.", screen: "The *pass mark* goes up first." },
-      { key: "send", say: "Zack approves the wording, and sends every note himself.", caption: "Zach approves the wording, and sends every note himself.", screen: "*Zach sends* every note himself." },
+      { key: "send", say: "Zack sets the limits: who, how many, and what the notes say. Inside them, an agent sends.", caption: "Zach sets the limits: who, how many, and what the notes say. Inside them, an agent sends.", screen: "*Zach sets the limits.* An agent sends." },
       { key: "reach", say: "If the replies fall short, he can stop there. If they reach the mark, he can say: build it.", screen: "Short? *He can stop.* Enough? *He can build.*" },
     ],
   },
   {
     id: "build",
     title: "The builders take the template",
-    show: "Late afternoon. Two yellow builders carry the template crate out of the shed and set it on the workbench: sign-in, database and payments are already fitted, with payments in test mode. Five lamps hang over the bench. Four go green and the last goes red. A builder fetches the wrench, mends it, and all five go green.",
+    show: "Late afternoon. Two yellow builders carry the template crate out of the shed and set it on the workbench: sign-in, database and payments are already fitted, with payments in test mode. Five lamps hang over the bench. Four go green and the last goes red. A builder fetches the wrench and mends it, all five go green, and the builders put the app live behind the shut gate.",
     lines: [
       { key: "template", say: "Builders start from the template on the shelf. Sign-in, a database and payments are already fitted. Agents write the rest.", screen: "Agents build *from a template*." },
       { key: "checks", say: "Every change has to pass five checks: types, style, tests, build, and a real browser clicking through the app.", screen: "Every change has to pass *five checks*." },
-      { key: "red", say: "One red light, and it doesn't go in.", screen: "One red light? *It doesn't go in.*" },
+      { key: "red", say: "One red light, and it doesn't go in. All five green, and the agents put it live.", screen: "Red? *It doesn't go in.* Five green? *It goes live.*" },
     ],
   },
   {
     id: "launch",
     title: "The gate",
-    show: "Dusk. The finished app waits on the bench. Zach stands at the garden gate with a hand on it, and it stays shut. Close up, Zach chalks what is true in real life on a board: no test finished, nothing launched, one app ready to try by invitation.",
+    show: "Dusk. The app is on, but the garden gate is shut. Zach walks up to it and pushes it open himself. Close up, he chalks what stays with him on a board: money, accounts, anything legal.",
     lines: [
-      { key: "gate", say: "Opening it to everyone is Zack's decision too.", caption: "Opening it to everyone is Zach's decision too.", screen: "Opening to everyone: *Zach's decision*" },
-      { key: "real", say: "In real life, that hasn't happened yet. No test has finished, and nothing has launched.", screen: "In real life, *nothing has launched yet*." },
-      { key: "invite", say: "One real app is ready to try, by invitation only.", screen: "One real app to try, *by invitation only*" },
+      { key: "gate", say: "But the gate stays shut until Zack opens it to everyone.", caption: "But the gate stays shut until Zach opens it to everyone.", screen: "Live, but shut *until Zach opens it*." },
+      { key: "his", say: "Money, accounts and anything legal stay his, too.", screen: "Money, accounts, legal: *Zach's too*" },
     ],
   },
   {
     id: "ops",
     title: "The night round",
-    show: "Night, and rain again. Rosa's app stands lit in a booth on the green. The green checker takes the lantern and makes its round, then makes it again: the screen is dark. It does not touch the app. It pulls the bell rope, and the light comes on by Zach, who sends a builder. The builder takes the magnifying glass, and close up we see it find one bad line, write the fix, and turn all five lamps green. At dawn the checker comes round again and the app answers.",
+    show: "Night, and rain again. Rosa's app stands lit in a booth on the green. The green checker takes the lantern and makes its round, then makes it again: the screen is dark. It pulls the bell rope. Zach's chair is empty; an ops agent in navy comes in by itself, takes the magnifying glass off its hook, finds one bad line in the last change, writes its own fix, and all five lamps turn green. The checker comes round again and the app answers. In the morning the ops agent hands Zach a short report, and then a letter about a refund, which is his to answer.",
     lines: [
-      { key: "round", say: "Now, say Rosa's app is online. A check keeps coming round.", screen: "Once an app is online, *a check keeps coming round*." },
-      { key: "four", say: "Does it answer? Are the private pages locked? Is it the newest version? Does its email key still work?", screen: "Four questions, *every round*" },
-      { key: "dark", say: "One night, Rosa's app stops answering. The check doesn't touch it. It rings for Zack.", caption: "One night, Rosa's app stops answering. The check doesn't touch it. It rings for Zach.", screen: "Something's wrong? *It rings for Zach.*" },
-      { key: "cause", say: "Zack sends an agent to find out why. It takes the magnifying glass.", caption: "Zach sends an agent to find out why. It takes the magnifying glass.", screen: "*Zach sends* an agent to find the cause." },
-      { key: "fix", say: "One bad line, in the last change. The agent writes a fix, and the fix has to pass the same five checks.", screen: "One bad line. The fix has to *pass five checks*." },
-      { key: "well", say: "Then it goes live. The check comes round again, and Rosa's app answers.", screen: "The check comes round again: *all well*." },
+      { key: "round", say: "Once it's open, a check keeps coming round.", screen: "Once it's open, *a check keeps coming round*." },
+      { key: "four", say: "Does it answer? Are the private pages locked?", screen: "The same questions, *every round*" },
+      { key: "dark", say: "One night, Rosa's app stops answering. An ops agent picks it up, unasked.", screen: "Something's wrong? *An ops agent picks it up.*" },
+      { key: "cause", say: "It takes the magnifying glass from the shed, and finds one bad line in the last change.", screen: "It fetches a tool, and *finds the cause*." },
+      { key: "fix", say: "It opens its own fix. The fix has to pass the same five checks, and then it goes live.", screen: "It opens *its own fix*. Same *five checks*." },
+      { key: "well", say: "The check comes round again: all well. Zack gets a short report.", caption: "The check comes round again: all well. Zach gets a short report.", screen: "All well. *Zach gets a short report.*" },
+      { key: "hand", say: "And when somebody writes in about a refund, the agent hands that to Zack.", caption: "And when somebody writes in about a refund, the agent hands that to Zach.", screen: "Refunds, or anything legal? *That goes to Zach.*" },
     ],
   },
   {
     id: "end",
     title: "Everything back on its hook",
-    show: "Sunrise. The last tool goes back on its painted outline and the board is full. The front of the shed comes down, the window stays lit, and the name stands in the morning sky.",
+    show: "Sunrise. The stick, the wrench and the lantern go back on their painted outlines and the board is full. The front of the shed comes down, the window stays lit, and the name stands in the morning sky.",
     lines: [
       { key: "home", say: "And every tool goes back on its hook, ready for the next small problem.", screen: "Ready for *the next small problem*" },
       { key: "name", say: "Auto shed. Small web apps for small businesses.", caption: "Autoshed. Small web apps for small businesses.", screen: "" },
@@ -107,9 +107,9 @@ export const SCENES = [
 const PAUSE = {
   before: 0.3,
   between: 0.35,
-  after: { shop: 1.2, shed: 0.6, scout: 0.6, critic: 1.2, test: 0.9, build: 4.2, launch: 0.6, ops: 0.9, end: 2.8 },
+  after: { shop: 1.2, shed: 0.6, scout: 0.6, critic: 1.2, test: 0.9, build: 1.2, launch: 0.6, ops: 0.9, end: 2.8 },
   /** Extra seconds after one line, where the picture needs them. */
-  hold: {},
+  hold: { round: 1.2, four: 0.5, send: 0.6, fix: 0.3, gate: 0.6 },
 };
 
 /** Every scene with its start, end and lines' times, from the length of each spoken line (seconds). */

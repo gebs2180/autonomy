@@ -1,7 +1,9 @@
 # Autoshed's explainer video, in pixel art
 
-The source of a 2:39 film that explains how Autoshed works: script, pictures, voice, music, captions and checks. It is
-one of several versions for Zach to choose from; the first is in [`video/`](../video/README.md). Everything is drawn and
+The source of a 2:40 film that explains how Autoshed works: script, pictures, voice, music, captions and checks. It
+shows the lab in its final state, with every gate passed and agents opening their own fixes; [`claims.md`](claims.md)
+says which parts are planned and what unlocks them. It is one of several versions for Zach to choose from; the first is
+in [`video/`](../video/README.md). Everything is drawn and
 played by code. Nothing is filmed, bought or drawn by an image model. The rendered files stay out of git, and nothing
 here is published or linked from the site.
 
@@ -106,9 +108,9 @@ strip meets the door's is. When something moves more than three pixels in one fr
 as well, so nothing can leap over a wall between two frames.
 
 Some things are meant to touch, and are listed by name in `overlap.mjs`: a hand and the thing it holds (telephone, tag,
-card, lamp, idea sheet, scales, page, stick, notes, template, wrench, lantern, glass), the card while the critic hands
-it to Zach, the notes in Zach's stack, Zach's hand on the garden gate, and each door with the one-pixel hinge it swings
-on. The check prints how long and how far each of them touches, so an odd one stands out.
+card, lamp, idea sheet, scales, page, stick, notes, template, wrench, lantern, glass, report, letter), the card while
+the critic hands it to Zach, two things in the same hands, Zach's hand on the garden gate, and each door with the
+one-pixel hinge it swings on. The check prints how long and how far each of them touches, so an odd one stands out.
 
 `doors.mjs` finds every moment a door moves or something is picked up, handed over or put down, and saves close stills at
 twelve a second, for a person to look at.
@@ -119,7 +121,7 @@ twelve a second, for a person to look at.
   job begins with somebody going into the shed to fetch the right tool, and every tool has a painted outline that stays
   empty while it is out. It won because the shed does the work of the story, not the scenery: with the sound off you can
   still see who took what, what it is for, and that it comes back. Watching over a live app also falls naturally at
-  night, in the rain.
+  night, in the rain, when nobody is at the desk and an agent has to pick the problem up by itself.
 - **The seed**: ideas are seeds, grown in the garden beside the shed. Strong on dropping weak ideas early, but the shed
   becomes a backdrop, and a plant doesn't say "web app".
 - **Told by the shed**: the whole film from the shelf, looking out as hands take tools and bring them back. Cosy, but it

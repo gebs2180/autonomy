@@ -48,13 +48,14 @@ function limb(g, x0, y0, x1, y1, c, bend = 0, t = 2) {
   g.line(mx, my, x1, y1, c, t);
 }
 
-/** The four kinds of helper: body dark, body, body light, trim. */
+/** The kinds of helper: body dark, body, body light, trim. */
 const KINDS = {
   scout: { body: [C.t0, C.t1, C.t2, C.t3], boot: C.w1, boots: C.w3, leg: C.t0 },
   critic: { body: [C.p0, C.p1, C.p2, C.p3], boot: C.k0, boots: C.k3, leg: C.p0 },
   builder: { body: [C.y0, C.y1, C.y2, C.y3], boot: C.w1, boots: C.w2, leg: C.y0 },
   mate: { body: [C.r1, C.y0, C.y1, C.y2], boot: C.k2, boots: C.k3, leg: C.r1 },
   checker: { body: [C.g0, C.g2, C.g3, C.g4], boot: C.w1, boots: C.w3, leg: C.g0 },
+  ops: { body: [C.n2, C.n3, C.n4, C.n5], boot: C.k2, boots: C.k3, leg: C.n2 },
 };
 
 /**
@@ -151,6 +152,18 @@ export function helper(grid, kind, x, y, pose = {}) {
       g.rect(-dir * 8 - 1, top + 1, 3, 2, C.g2);
       g.rect(-7, top + 10, 14, 2, C.s4);
       g.rect(-1, top + 12, 2, 3, C.y2);
+    }
+    if (kind === "ops") {
+      // A headset over a flat cap of its own colour, and a red neckerchief.
+      g.rect(-6, top - 2, 12, 2, C.s4);
+      g.rect(-4, top - 4, 8, 2, C.s5);
+      g.rect(dir > 0 ? -8 : 6, top + 3, 3, 6, C.r2);
+      g.rect(dir > 0 ? -8 : 7, top + 3, 1, 6, C.r3);
+      g.vline(dir > 0 ? -7 : 6, top - 1, top + 2, C.k2);
+      g.line(dir * -6, top + 9, dir * 2, top + 11, C.k2);
+      g.rect(dir * 2, top + 10, 2, 2, C.r3);
+      g.rect(-6, top + 13, 12, 1, C.w3);
+      g.rect(-1, top + 13, 2, 1, C.y3);
     }
     // Near arm over the body.
     limb(g, dir * 5 - 1, by - 7, near.x, near.y, body[2], hands[0] ? 0 : dir * 1);

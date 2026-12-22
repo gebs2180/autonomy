@@ -328,6 +328,22 @@ export function page(grid, x, y) {
     g.hline(-6, 5, -5, C.s5);
   });
 }
+/** A sheet of Zach's: the limits for a test, or a report with every line ticked. Held by its lower edge. */
+export function note(grid, x, y, ticked = false) {
+  outlined(grid, x, y, (g) => {
+    g.rect(-6, -16, 12, 16, C.s5);
+    g.rect(-6, -1, 12, 1, C.s3);
+    g.rect(-4, -14, 8, 2, ticked ? C.n3 : C.r2);
+    for (const j of [-10, -7, -4]) {
+      if (ticked) {
+        g.set(-4, j, C.g3);
+        g.set(-3, j + 1, C.g3);
+        g.set(-2, j - 1, C.g3);
+        g.hline(0, 3, j, C.k3);
+      } else g.hline(-4, j === -7 ? 1 : 3, j, C.k3);
+    }
+  });
+}
 /** A card with an idea on it, held by its lower edge. */
 export function card(grid, x, y, face = "clock") {
   outlined(grid, x, y, (g) => {
@@ -406,6 +422,23 @@ export function windowFrame(grid) {
   for (const [a, b, c, d] of [[x - 2, y - 2, w + 4, 2], [x - 2, y + h, w + 4, 2], [x - 2, y, 2, h], [x + w, y, 2, h], [x + w / 2 - 1, y, 1, h], [x, y + h / 2, w, 1]]) grid.rect(a, b, c, d, C.w4);
   grid.hline(x - 2, x + w + 1, y - 2, C.w5);
   grid.hline(x - 3, x + w + 2, y + h + 2, C.w1);
+}
+/** The little clock that sends the scout out. Its two bells shake while it goes off. */
+export const CLOCK = { x: 1013, y: 101 };
+export function shedClock(grid, t, going) {
+  const x = CLOCK.x + (going ? Math.round(Math.sin(t * 40)) : 0);
+  const { y } = CLOCK;
+  for (const i of [-4, 4]) {
+    grid.disc(x + i, y - 7, 2.4, C.k1);
+    grid.disc(x + i, y - 7, 1.5, C.y3);
+  }
+  grid.disc(x, y, 7, C.k1);
+  grid.disc(x, y, 6, C.r2);
+  grid.disc(x, y, 4.6, C.s5);
+  grid.line(x, y, x, y - 3, C.k1);
+  grid.line(x, y, x + 2, y + 1, C.k1);
+  for (const i of [-4, 3]) grid.rect(x + i, y + 6, 2, 1, C.k1);
+  if (going) for (const s of [-1, 1]) for (const [a, b] of [[10, -4], [11, 0], [10, 4]]) grid.line(x + s * a, y + b, x + s * (a + 2), y + b * 1.4, C.y4 + GLOW);
 }
 export function bell(grid, t, ringing) {
   const s = ringing ? Math.sin(t * 24) * 2.5 : 0;

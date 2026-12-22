@@ -151,7 +151,8 @@ TUNE = [
 ]
 PICK = [0, 1, 2, 3, 2, 1, 2, 3]
 opens = first("flap")
-dark, lit, healed = first("off"), cues["click"][-1]["t"], first("on")
+dark, lit = first("off"), cues["click"][-1]["t"]
+healed = next(cue["t"] for cue in cues["on"] if cue["t"] > dark)  # an earlier "on" is the app first going live
 
 
 def parts_at(s):

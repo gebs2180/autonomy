@@ -26,19 +26,19 @@ its own painted outline.
 | 0:19.7 | It's one developer, Zach, in Columbus, Ohio, with software agents to help. | One developer, Zach, and his software agents |
 | 0:24.8 | The shed is where the tools live. Every job starts with somebody coming in to fetch the right one. | Every job starts with a tool from the shed. |
 
-## 3. The scout takes the lamp (0:30.9 to 0:45.0)
+## 3. The scout takes the lamp (0:30.9 to 0:46.7)
 
-Zach holds up a card with a clock on it. The teal scout lifts the lamp off its hook, waits for the door, and walks out
-to the wall of notices. Its light finds Rosa's tag. It walks home with an idea sheet; the slate by the gate shows that
-an earlier trip found nothing.
+Zach holds up a card with a clock on it: that is the trade. A little clock on the shed's shelf rings by itself, and the
+teal scout lifts the lamp off its hook, waits for the door, and walks out to the wall of notices. Its light finds Rosa's
+tag. It walks home with an idea sheet; the slate by the gate shows that an earlier trip found nothing.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 0:31.2 | Zach picks a trade, and sends out the scout. It takes the lamp. | Zach picks a trade. The scout takes the lamp. |
-| 0:34.9 | It reads forums, reviews and trade articles, and writes up the problems it finds, with links and dates. | It writes up problems with links and dates. |
-| 0:41.6 | Some trips, it comes home with nothing. That's fine. | Home with nothing? That's fine. |
+| 0:31.2 | Zach picks the trades. Then the scout goes out on a schedule, unasked, and takes the lamp. | The scout goes out on a schedule. |
+| 0:36.6 | It reads forums, reviews and trade articles, and writes up the problems it finds, with links and dates. | It writes up problems with links and dates. |
+| 0:43.3 | Some trips, it comes home with nothing. That's fine. | Some trips find nothing. That's fine. |
 
-## 4. The critic takes the scales (0:45.0 to 1:00.1)
+## 4. The critic takes the scales (0:46.7 to 1:01.8)
 
 The plum critic carries the scales out to the stump. Close up, a stone goes in the pan for each question the idea can
 answer. The next idea is too light. Zach comes out of the shed, takes the card from the critic, and drops it in the
@@ -46,70 +46,72 @@ compost himself.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 0:45.3 | The critic takes the scales. It checks the sources, and weighs each idea. | The critic checks sources and weighs ideas. |
-| 0:49.8 | Is the problem real? Would anyone pay? Can it be built? What could go wrong? | Real? Worth paying for? Buildable? Risky? |
-| 0:54.4 | Too light, and the critic says drop it. But it only advises. Zach decides. | The critic advises. Zach decides. |
+| 0:47.0 | The critic takes the scales. It checks the sources, and weighs each idea. | The critic checks sources and weighs ideas. |
+| 0:51.5 | Is the problem real? Would anyone pay? Can it be built? What could go wrong? | Real? Worth paying for? Buildable? Safe? |
+| 0:56.1 | Too light, and the critic says drop it. But it only advises. Zach decides. | The critic advises. Zach decides. |
 
-## 5. The test, and the measuring stick (1:00.1 to 1:20.7)
+## 5. The test, and the measuring stick (1:01.8 to 1:25.4)
 
 Noon, and the sun is out. A builder carries a web page out of the shed and stands it on an easel. Zach fetches the
-measuring stick, plants it and ties a red ribbon on it: the pass mark. Only then does he post the notes, one at a time.
-Replies pile up beside the stick, stop short, and then reach the ribbon.
+measuring stick, plants it and ties a red ribbon on it: the pass mark. Close up, he writes the limits for this test on a
+sheet of paper. An agent posts the notes, one at a time, with the limits hanging beside it. Replies pile up beside the
+stick, stop short, and then reach the ribbon.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 1:00.4 | Next comes a small test: a web page, sometimes an early version, and a short note to shops like Rosa's. | A small test: a web page and a short note |
-| 1:07.3 | The pass mark goes up first, before a single note goes out. | The pass mark goes up first. |
-| 1:11.1 | Zach approves the wording, and sends every note himself. | Zach sends every note himself. |
-| 1:14.6 | If the replies fall short, he can stop there. If they reach the mark, he can say: build it. | Short? He can stop. Enough? He can build. |
+| 1:02.1 | Next comes a small test: a web page, sometimes an early version, and a short note to shops like Rosa's. | A small test: a web page and a short note |
+| 1:09.1 | The pass mark goes up first, before a single note goes out. | The pass mark goes up first. |
+| 1:12.8 | Zach sets the limits: who, how many, and what the notes say. Inside them, an agent sends. | Zach sets the limits. An agent sends. |
+| 1:19.3 | If the replies fall short, he can stop there. If they reach the mark, he can say: build it. | Short? He can stop. Enough? He can build. |
 
-## 6. The builders take the template (1:20.7 to 1:42.4)
+## 6. The builders take the template (1:25.4 to 1:46.9)
 
 Late afternoon. Two yellow builders carry the template crate out of the shed and set it on the workbench: sign-in,
 database and payments are already fitted, with payments in test mode. Five lamps hang over the bench. Four go green and
-the last goes red. A builder fetches the wrench, mends it, and all five go green.
+the last goes red. A builder fetches the wrench and mends it, all five go green, and the builders put the app live
+behind the shut gate.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 1:21.0 | Builders start from the template on the shelf. Sign-in, a database and payments are already fitted. Agents write the rest. | Agents build from a template. |
-| 1:28.9 | Every change has to pass five checks: types, style, tests, build, and a real browser clicking through the app. | Every change has to pass five checks. |
-| 1:36.2 | One red light, and it doesn't go in. | One red light? It doesn't go in. |
+| 1:25.7 | Builders start from the template on the shelf. Sign-in, a database and payments are already fitted. Agents write the rest. | Agents build from a template. |
+| 1:33.6 | Every change has to pass five checks: types, style, tests, build, and a real browser clicking through the app. | Every change has to pass five checks. |
+| 1:40.9 | One red light, and it doesn't go in. All five green, and the agents put it live. | Red? It doesn't go in. Five green? It goes live. |
 
-## 7. The gate (1:42.4 to 1:55.2)
+## 7. The gate (1:46.9 to 1:55.1)
 
-Dusk. The finished app waits on the bench. Zach stands at the garden gate with a hand on it, and it stays shut. Close
-up, Zach chalks what is true in real life on a board: no test finished, nothing launched, one app ready to try by
-invitation.
+Dusk. The app is on, but the garden gate is shut. Zach walks up to it and pushes it open himself. Close up, he chalks
+what stays with him on a board: money, accounts, anything legal.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 1:42.7 | Opening it to everyone is Zach's decision too. | Opening to everyone: Zach's decision |
-| 1:45.9 | In real life, that hasn't happened yet. No test has finished, and nothing has launched. | In real life, nothing has launched yet. |
-| 1:51.2 | One real app is ready to try, by invitation only. | One real app to try, by invitation only |
+| 1:47.2 | But the gate stays shut until Zach opens it to everyone. | Live, but shut until Zach opens it. |
+| 1:51.5 | Money, accounts and anything legal stay his, too. | Money, accounts, legal: Zach's too |
 
-## 8. The night round (1:55.2 to 2:27.4)
+## 8. The night round (1:55.1 to 2:28.4)
 
 Night, and rain again. Rosa's app stands lit in a booth on the green. The green checker takes the lantern and makes its
-round, then makes it again: the screen is dark. It does not touch the app. It pulls the bell rope, and the light comes
-on by Zach, who sends a builder. The builder takes the magnifying glass, and close up we see it find one bad line, write
-the fix, and turn all five lamps green. At dawn the checker comes round again and the app answers.
+round, then makes it again: the screen is dark. It pulls the bell rope. Zach's chair is empty; an ops agent in navy
+comes in by itself, takes the magnifying glass off its hook, finds one bad line in the last change, writes its own fix,
+and all five lamps turn green. The checker comes round again and the app answers. In the morning the ops agent hands
+Zach a short report, and then a letter about a refund, which is his to answer.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 1:55.5 | Now, say Rosa's app is online. A check keeps coming round. | Once an app is online, a check keeps coming round. |
-| 1:59.3 | Does it answer? Are the private pages locked? Is it the newest version? Does its email key still work? | Four questions, every round |
-| 2:05.6 | One night, Rosa's app stops answering. The check doesn't touch it. It rings for Zach. | Something's wrong? It rings for Zach. |
-| 2:11.0 | Zach sends an agent to find out why. It takes the magnifying glass. | Zach sends an agent to find the cause. |
-| 2:15.6 | One bad line, in the last change. The agent writes a fix, and the fix has to pass the same five checks. | One bad line. The fix has to pass five checks. |
-| 2:22.4 | Then it goes live. The check comes round again, and Rosa's app answers. | The check comes round again: all well. |
+| 1:55.4 | Once it's open, a check keeps coming round. | Once it's open, a check keeps coming round. |
+| 1:59.3 | Does it answer? Are the private pages locked? | The same questions, every round |
+| 2:02.6 | One night, Rosa's app stops answering. An ops agent picks it up, unasked. | Something's wrong? An ops agent picks it up. |
+| 2:07.7 | It takes the magnifying glass from the shed, and finds one bad line in the last change. | It fetches a tool, and finds the cause. |
+| 2:13.3 | It opens its own fix. The fix has to pass the same five checks, and then it goes live. | It opens its own fix. Same five checks. |
+| 2:19.4 | The check comes round again: all well. Zach gets a short report. | All well. Zach gets a short report. |
+| 2:23.5 | And when somebody writes in about a refund, the agent hands that to Zach. | Refunds, or anything legal? That goes to Zach. |
 
-## 9. Everything back on its hook (2:27.4 to 2:39.1)
+## 9. Everything back on its hook (2:28.4 to 2:40.1)
 
-Sunrise. The last tool goes back on its painted outline and the board is full. The front of the shed comes down, the
-window stays lit, and the name stands in the morning sky.
+Sunrise. The stick, the wrench and the lantern go back on their painted outlines and the board is full. The front of the
+shed comes down, the window stays lit, and the name stands in the morning sky.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 2:27.7 | And every tool goes back on its hook, ready for the next small problem. | Ready for the next small problem |
-| 2:31.9 | Autoshed. Small web apps for small businesses. |  |
-| 2:35.1 | autoshed.app |  |
+| 2:28.7 | And every tool goes back on its hook, ready for the next small problem. | Ready for the next small problem |
+| 2:32.9 | Autoshed. Small web apps for small businesses. |  |
+| 2:36.1 | autoshed.app |  |
