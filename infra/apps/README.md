@@ -37,6 +37,10 @@ A first `plan` for one new app shows **10 to add, 0 to change, 0 to destroy**. N
 
 ## Adding an app
 
+**Before the PR, count the account's Cron Triggers.** Workers Free allows 5, and all 5 are used (2026-12-21). An app with
+a scheduled job fails its first deploy without a free slot, so tell the main session: Zach decides on Workers Paid then
+(`docs/decisions.md`, 2026-12-21).
+
 One file per app, `app-<slug>.tf`, in this folder. A build session adds it by PR from the test's brief, once Zach has
 picked the name (his USPTO search, factory stage 5). This is the whole file for a made-up app, Kennelnote:
 
