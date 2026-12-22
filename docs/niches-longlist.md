@@ -356,7 +356,8 @@ Buyer: owner-operator, small team (2–10 people), organizer (runs an event, lea
 
 ## Notes
 
-- Status: "briefed" rows come from `briefs/`; "scored" and "dropped" rows from `docs/niches.md` (2026-12-07).
+- Status: "briefed" rows come from `briefs/`; "scored" and "dropped" rows from
+  `docs/archive/niche-scores-2026-12-07.md`.
 - NAICS codes are 2022 vintage at the most specific level known; a few are best guesses (marked by 4-digit codes).
 - Sector choice follows the 2022 sector totals and the detailed counts below; 62 is included by request, clinical
   niches left out.

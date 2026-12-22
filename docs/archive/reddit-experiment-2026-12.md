@@ -1,7 +1,7 @@
 # Reddit experiment, December 2026: cut short at 1 of 4
 
 > **Archived 2026-12-14** (moved from `docs/research/`): closed by Zach's 2026-12-07 decision. The API application it
-> led to is queue F1.
+> led to was dropped on 2026-12-18 (queue F1).
 
 **Result: cut short at 1 of 4 niches, by hand. Zach judged Reddit valuable on the screen-printer evidence (Zach,
 2026-12-07).** Claude's browsers block reddit.com, so no session could run the design below. Zach then read threads
@@ -92,7 +92,7 @@ software products, many pitched by vendors in the comments, so vendor replies on
 
 - Reddit adds evidence the web-only method misses, but a hand-run step can't be part of an autonomous lab.
 - Zach applies for Reddit's Data API, the only approved route for unattended reading. The draft application is in
-  `docs/research/reddit-api-application.md`.
+  `docs/archive/reddit-api-application.md`.
 - Until then, scouts don't read Reddit, and every brief has a required New entrants block (`docs/scout-brief.md`). It
   measures the main thing Reddit showed here, tools appearing for the job, from sources scouts can read.
 - Zach skims Reddit by hand only for the niche he is about to pick: a gate, not a research step.
