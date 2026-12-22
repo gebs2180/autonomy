@@ -23,6 +23,13 @@
       "repo": "gebs2180/app-template",
       "branch": "main",
       "drift": "warn"
+    },
+    {
+      "name": "sitslot",
+      "url": "https://sitslot.autoshed.app",
+      "repo": "gebs2180/sitslot",
+      "branch": "main",
+      "drift": "warn"
     }
   ],
   "pages": [
