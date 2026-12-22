@@ -2,7 +2,7 @@
  * Who and what moves. Every function draws in its own small space: x to the right, y down, (0, 0) on the ground
  * between the feet (for things that are carried: at the hand that holds them).
  */
-import { arc, bend, box2, clamp, crook, hash, lerp, noise, part, PENCIL, RED, smooth, soft, tube, WASH_LIGHT, WASH_RED, WASH_SHADE } from "./ink.js";
+import { arc, bend, box2, clamp, crook, hash, INK, lerp, noise, part, PENCIL, RED, smooth, soft, tube, WASH_LIGHT, WASH_RED, WASH_SHADE } from "./ink.js";
 import { letter } from "./letters.js";
 
 const { PI, abs, cos, max, min, sin } = Math;
@@ -468,13 +468,28 @@ export function tagShape(pen, x, y, size, turn = 0, rows = 2, blank = false) {
   pen.pop();
 }
 
+/** Two releases, the new one crossed out, and an arrow back to the one before it. */
+export function rollback(pen, x, y) {
+  pen.push(x, y, -0.02, 1.25);
+  for (const [cx, word] of [[-74, "last"], [74, "new"]]) {
+    pen.shape(box2(cx - 46, -32, 92, 72), { w: 3, over: 1.5 });
+    pen.stroke([[cx - 46, -14], [cx + 46, -14]], { w: 2 });
+    letter(pen, word, cx, 70, 25, { w: 2.8 });
+  }
+  tick(pen, -76, 16, 40, 1, 0, 5);
+  cross(pen, 74, 13, 40, 1, 0, 5);
+  pen.curve([[70, -46], [40, -84], [-30, -86], [-68, -48]], { w: 3.4 });
+  pen.stroke([[-66, -72], [-69, -46], [-44, -55]], { w: 3.4 });
+  pen.pop();
+}
+
 /** A tag drawn large on the empty paper, as a note to what the agent finds: it says when a pair is ready, or doesn't. */
 export function bigTag(pen, x, y) {
   pen.push(x, y, 0.05);
   pen.shape([[-62, -46], [-34, -82], [34, -82], [62, -46], [62, 82], [-62, 82]], { w: 3, over: 1.5 });
   pen.stroke(arc(0, -58, 8, 8, 0, 2 * PI, 0, 9), { w: 2.4, calm: 0.4 });
   pen.curve([[0, -62], [8, -96], [30, -112]], { w: 2 });
-  letter(pen, "ready", 0, 2, 34, { w: 3.4 });
+  letter(pen, "ready on", 0, 0, 22, { w: 2.8 });
   const [w, h, y0] = [42, 44, 20];
   const edge = (a, b, n) => {
     for (let i = 0; i < n; i++) pen.stroke([[lerp(a[0], b[0], (i + 0.15) / n), lerp(a[1], b[1], (i + 0.15) / n)], [lerp(a[0], b[0], (i + 0.75) / n), lerp(a[1], b[1], (i + 0.75) / n)]], { w: 2.4 });
@@ -634,4 +649,37 @@ export function bird(pen, x, y, { flap = null, dir = 1, t = 0 } = {}) {
   if (flap === null) pen.curve([[-14, -12], [-5, -8], [5, -14]], { w: 1.8 });
   else pen.shape([[-8, -14], [-14, -16 - 24 * flap], [-4, -18 - 20 * flap], [5, -17]], { w: 2 });
   pen.pop();
+}
+
+/** What Zach allows a sender: three lines on a card, and his tick at each. The left bottom corner region is held. */
+export function limits(pen, x, y, ticks) {
+  pen.shape(box2(x - 39, y - 57, 78, 86), { w: 2.6, over: 1.5 });
+  ["who", "how many", "words"].forEach((word, i) => {
+    letter(pen, word, x - 19, y - 35 + i * 27, 10.8, { align: 0, w: 1.9 });
+    pen.shape(box2(x - 35, y - 45 + i * 27, 13, 13), { w: 1.6, over: 0.5 });
+    tick(pen, x - 33, y - 40 + i * 27, 20, ticks[i], RED, 4.5);
+  });
+}
+/** A letter that asks for money back. */
+export function refund(pen, x, y) {
+  pen.shape(box2(x - 27, y - 29, 54, 58), { w: 2.5, over: 1.5 });
+  letter(pen, "refund?", x, y - 8, 13, { w: 1.9 });
+  letter(pen, "$", x, y + 21, 24, { w: 2.8 });
+}
+/** What Zach gets to read afterwards: what broke, and that it is mended. */
+export function report(pen, x, y) {
+  pen.shape(box2(x - 25, y - 30, 50, 60), { w: 2.5, over: 1.5 });
+  letter(pen, "report", x, y - 13, 13, { w: 1.9 });
+  for (let i = 0; i < 2; i++) pen.stroke([[x - 17, y - 3 + i * 9], [x + 17 - i * 9, y - 3 + i * 9]], { w: 1.8, c: PENCIL });
+  tick(pen, x, y + 19, 17, 1, INK, 3.2);
+}
+/** The clock's hammer, and the noise it makes. */
+export function ringing(pen, x, y, k) {
+  const d = sin(k * 90) * 6;
+  pen.stroke([[x + d * 0.4, y - 25], [x + d, y - 35]], { w: 2.6 });
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
+    const a = -PI / 2 + s * (0.95 + i * 0.36);
+    const r = 38 + 3 * sin(k * 60 + i);
+    pen.stroke([[x + r * cos(a), y + r * sin(a)], [x + (r + 13) * cos(a), y + (r + 13) * sin(a)]], { w: 3 });
+  }
 }

@@ -32,9 +32,9 @@ export const SCENES = [
   {
     id: "scout",
     title: "The scout takes the spyglass",
-    show: "Zach dabs red on a job slip and the scout sets off: into the shed, spyglass off its hook, out of the door again and in among trees whose leaves are pages. It reads, and comes back with a few of them.",
+    show: "Zach ticks a trade on his stand in red. The clock on the shed wall rings, and the scout walks in by itself, takes the spyglass off its hook and goes out again, in among trees whose leaves are pages. It reads, and comes back with a few of them.",
     lines: [
-      { key: "pick", say: "First, Zack picks a trade, and starts the scout.", caption: "First, Zach picks a trade, and starts the scout.", screen: "*Zach* picks a trade and starts the scout." },
+      { key: "pick", say: "Zack picks which trades to look at. The scout goes out on a schedule. Nobody has to start it.", caption: "Zach picks which trades to look at. The scout goes out on a schedule. Nobody has to start it.", screen: "*Zach picks the trades.* The scout goes out on a schedule." },
       { key: "read", say: "It takes the spyglass, and goes reading: forums, reviews, trade articles.", screen: "The scout reads forums, reviews and trade articles." },
       { key: "bring", say: "It brings back problems, with links and dates. If there's nothing good, it brings back nothing, and that's fine.", screen: "It brings back problems, with links and dates." },
     ],
@@ -57,46 +57,49 @@ export const SCENES = [
   {
     id: "test",
     title: "A small test",
-    show: "An agent carries a page on an easel out of the other door of the shed. Zach paints a red line on an empty jar, the pass mark, before any note goes out. Then he seals each note in red and sends it. Replies drop into the jar, up towards the line.",
+    show: "An agent carries a page on an easel out of the other door of the shed. Zach paints a red line on an empty jar, the pass mark, before any note goes out. An agent holds up a card with three boxes, who, how many and words, and Zach ticks each in red. Then the agent sends the notes. Replies drop into the jars, up towards the line.",
     lines: [
       { key: "small", say: "A test is small: a web page, sometimes an early version, and a short note to shops like Rosa's.", screen: "A small test: a web page and a short note" },
       { key: "mark", say: "The pass mark goes on first, before any note goes out.", screen: "The *pass mark* goes on first." },
-      { key: "send", say: "Zack approves the wording, and sends every note himself.", caption: "Zach approves the wording, and sends every note himself.", screen: "*Zach* approves the wording and sends every note." },
+      { key: "send", say: "Zack sets the limits: who gets a note, how many, and what it says. Inside those limits, an agent does the sending.", caption: "Zach sets the limits: who gets a note, how many, and what it says. Inside those limits, an agent does the sending.", screen: "*Zach sets the limits.* Inside them, an agent sends the notes." },
       { key: "stop", say: "If too few say yes, he can drop the idea right there.", screen: "Too few say yes? *He can drop it.*" },
     ],
   },
   {
     id: "build",
     title: "Built from the shed's parts",
-    show: "Agents go back into the shed and come out carrying a plain kiosk, the template, with a lock, a drawer and a till already on it. They pin the rest on. On its cart it rolls through five arches. At the fifth the bar stays down: it is mended, and goes through.",
+    show: "Agents go back into the shed and come out carrying a plain kiosk, the template, with a lock, a drawer and a till on it. They pin the rest on. On its cart it rolls through five arches. At the fifth the bar stays down: it is mended, and goes through.",
     lines: [
       { key: "go", say: "If he says build, the agents go back to the shed for the template.", screen: "If *he says build*: back to the shed for the template" },
-      { key: "parts", say: "Sign-in, payments and a database are already fitted. Agents write the rest.", screen: "Sign-in, payments, database: already fitted" },
+      { key: "parts", say: "Sign-in, payments and a database come with it. Agents write the rest.", screen: "Sign-in, payments and a database come with it." },
       { key: "checks", say: "Every change goes through five checks: types, style, tests, build, and a real browser clicking through it.", screen: "Every change goes through five checks." },
-      { key: "fail", say: "If one fails, it doesn't go in.", screen: "If one fails, it doesn't go in." },
+      { key: "fail", say: "If one fails, it doesn't go in.", screen: "One fails? It doesn't go in." },
+      { key: "pass", say: "When all five pass, the agents put it live.", screen: "All five pass? Agents put it live." },
+      { key: "back", say: "A bad release rolls itself back.", screen: "A bad release rolls itself back." },
     ],
   },
   {
     id: "launch",
     title: "The last gate",
-    show: "A closed gate across the lane, with Zach beside it and the pot of red. The app waits. A note in the margin says what has happened in real life so far.",
+    show: "A closed gate across the lane, with Zach beside it and the pot of red. The app waits, and a bird lands on the gate.",
     lines: [
-      { key: "gate", say: "Opening an app to everyone is Zack's decision too.", caption: "Opening an app to everyone is Zach's decision too.", screen: "Opening to everyone: *Zach's decision*" },
-      { key: "honest", say: "In real life, that hasn't happened yet. No test has finished, and nothing has launched. One app is ready to try, by invitation only.", screen: "In real life, December 2026: no test finished, nothing launched, one app to try by invitation" },
+      { key: "gate", say: "But opening a new app to everyone is Zack's decision.", caption: "But opening a new app to everyone is Zach's decision.", screen: "Live, but still closed. *Zach decides when it opens.*" },
     ],
   },
   {
     id: "ops",
     title: "Looking after it",
-    show: "In the story, Zach paints the gate open and the app stands next to Rosa's shop with its light on. A small tin watchdog trots round it and looks at four things. Another round: the light is out. The dog touches nothing. It runs to Zach and barks. Zach dabs a job slip red; the fixer fetches the lantern from the shed, finds a tag with no date, and carries the fix through the same five arches. The light comes on, and the dog comes round and finds it well.",
+    show: "In the story, Zach paints the gate open and the app, its light on, stands next to Rosa's shop. A small tin watchdog trots round it and looks at three things. Another round: the light is out. The dog touches nothing. It runs to the shed and barks. An agent looks up, fetches the lantern from inside, finds a tag with no date, writes a new one and carries it through the same five arches. The light comes on, and the dog comes round and finds it well. The agent hands Zach a short report. It sends off an answer to the mail; the letter that asks for a refund, it hands to Zach.",
     lines: [
-      { key: "open", say: "Say he opens hers. Now it needs looking after.", screen: "*Say he opens* Rosa's. Now it needs looking after." },
-      { key: "round", say: "The watchdog is a scheduled check. Does it answer? Are private pages still locked? Is the newest code live? Is the email key still good?", screen: "Answers? Locked? Newest code? Email key?" },
-      { key: "down", say: "One day, it doesn't answer.", screen: "One day, it doesn't answer." },
-      { key: "tell", say: "The check only looks. It changes nothing. It goes and tells Zack.", caption: "The check only looks. It changes nothing. It goes and tells Zach.", screen: "The check only looks. It tells Zach." },
-      { key: "cause", say: "Zack sends an agent to find the cause. It takes the lantern, and there it is: a tag with no date.", caption: "Zach sends an agent to find the cause. It takes the lantern, and there it is: a tag with no date.", screen: "*Zach sends* an agent. The cause: a tag with no date." },
-      { key: "fix", say: "It writes a fix, and the fix goes through the same five checks.", screen: "The fix goes through the same five checks." },
-      { key: "well", say: "The fix goes live. The check comes round again, and this time, the app answers.", screen: "Next time round, it answers." },
+      { key: "open", say: "Say he opens hers. From then on, the agents look after it.", screen: "*Say he opens* Rosa's. The agents look after it." },
+      { key: "round", say: "The watchdog is a scheduled check. Does it answer? Are private pages locked? Is the newest code live?", screen: "Answers? Locked? Newest code?" },
+      { key: "down", say: "Say one day it doesn't answer.", screen: "Say one day it doesn't answer." },
+      { key: "pickup", say: "Nobody has to ask. An agent fetches the lantern from the shed.", screen: "Nobody has to ask an agent to look." },
+      { key: "cause", say: "It finds the cause: a tag with no date.", screen: "The cause: a tag with no date" },
+      { key: "fix", say: "It opens its own fix. The fix goes through the same five checks, and goes live.", screen: "It opens its own fix. Same five checks, then live." },
+      { key: "well", say: "Next time round, the app answers.", screen: "Next time round, it answers." },
+      { key: "report", say: "And Zack gets a short report.", caption: "And Zach gets a short report.", screen: "Zach gets a short report." },
+      { key: "mail", say: "The agent answers the mail, too. But a refund is money, so that goes to Zack.", caption: "The agent answers the mail, too. But a refund is money, so that goes to Zach.", screen: "It answers the mail. But money? *That's for Zach.*" },
     ],
   },
   {
@@ -104,7 +107,7 @@ export const SCENES = [
     title: "The whole drawing",
     show: "The camera pulls back until the whole drawing is one page of a sketchbook: the trees, the shed, the arches, the gate, Rosa's street. The name is lettered across the sky.",
     lines: [
-      { key: "worth", say: "An idea can stop at any step. What's left should be worth Rosa's time.", screen: "" },
+      { key: "worth", say: "An idea can stop at any step. What's left should be worth Rosa's time.", screen: "An idea can stop at any step. What's left should be worth Rosa's time." },
       { key: "name", say: "Auto shed. Small web apps for small businesses.", caption: "Autoshed. Small web apps for small businesses.", screen: "Autoshed. Small web apps for small businesses." },
       { key: "address", say: "Auto shed dot app.", caption: "autoshed.app", screen: ADDRESS },
     ],
@@ -115,9 +118,9 @@ export const SCENES = [
 export const PAUSE = {
   before: 0.25,
   between: 0.32,
-  after: { rosa: 0.5, shed: 0.4, scout: 0.4, critic: 0.4, decide: 0.6, test: 0.4, build: 0.5, launch: 0.4, ops: 0.6, end: 3 },
+  after: { rosa: 0.5, shed: 0.4, scout: 0.4, critic: 0.4, decide: 0.6, test: 0.4, build: 0.5, launch: 0.4, ops: 0.6, end: 2.7 },
   /** Extra seconds after one line, where the picture needs them. */
-  hold: { cause: 0.9 },
+  hold: { fail: 0.7, cause: 0.7, well: 0.6 },
 };
 
 /** Every scene with its start, end and lines' times, from the length of each spoken line (seconds). */

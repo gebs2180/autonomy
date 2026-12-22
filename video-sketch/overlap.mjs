@@ -26,18 +26,18 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const MEANT = [
   ["hand", /^(maker|runner|fixer|scout|critic|zach): (left|right) hand$/, /^(left|right) door$/, "pushes the door open"],
   ["hinge", /door$/, /wall, far part$/, "the door hangs on the wall"],
-  ["paint", /^brush$/, /^(pot of red|job slip \d|the good page|note \d|stool \d with its jar)$/, "dips into the paint, or marks the paper or the glass"],
+  ["paint", /^brush$/, /^(pot of red|job slip|the good page|the limits card|stool \d with its jar)$/, "dips into the paint, or marks the paper or the glass"],
   ["dip", /^zach: right hand$/, /^pot of red$/, "takes the brush out of the pot, puts it back, or takes the pot along"],
   ["pan", /page$/, /^scales$/, "lies on a pan of the scales"],
   ["pan", /^(critic: (left|right)|scout: left) hand$/, /^scales$/, "lays a page on a pan or takes it off"],
   ["pages", /page$/, /page$/, "one page on the other, in one hand"],
+  ["pages", /^zach: left hand$/, /^the refund page$/, "takes the report off the letter behind it"],
   ["box", /page$/, /^dropped box$/, "drops into the box"],
   ["notes", /^note/, /^note/, "a fan of notes in one hand"],
   ["easel", /^maker: (left|right) hand$/, /^web page on its easel$/, "carries it"],
   ["app", /^(maker|runner): (left|right) hand$/, /^the app$/, "carries it, builds on it or pushes it", (t) => t > film.lift - 0.5],
   ["cart", /^the app$/, /^the cart$/, "stands on it"],
-  ["note", /^note \d$/, /^runner: left hand$/, "the fan of notes is in that hand"],
-  ["note", /^zach: right hand$/, /^runner: left hand$/, "takes a note out of the fan"],
+  ["note", /^note \d$/, /^runner: right hand$/, "the fan of notes is in that hand"],
   ["shoe", /^Rosa's shoe$/, /^the tag that falls$/, "the tag is tied to the shoe"],
   ["shoe", /^rosa: left hand$/, /^Rosa's (shoe|boot)$/, "holds the shoe while she mends it"],
 ];
@@ -172,6 +172,18 @@ const found = new Map();
 const touched = new Map();
 let unseen = 0;
 let moments = 0;
+/** Somebody who is moved to another place must be out of the picture before and after, or they seem to vanish. */
+const inView = (x, z, t) => {
+  const cam = film.camera(t);
+  return Math.abs(x + 0.45 * z - cam.x) < 960 / cam.zoom + 90;
+};
+const vanished = [];
+for (const who of Object.values(film.people)) for (let n = 1; n <= film.length * RATE; n++) {
+  const [t0, t1] = [(n - 1) / RATE, n / RATE];
+  if (t0 < who.from) continue;
+  const [a, b] = [who.at(t0), who.at(t1)];
+  if (Math.abs(b.x - a.x) > 60 && (inView(a.x, a.z, t0) || inView(b.x, b.z, t1))) vanished.push(`${who.id} at ${t1.toFixed(2)}: ${a.x.toFixed(0)} to ${b.x.toFixed(0)}`);
+}
 let pairs = 0;
 for (let n = 0; n <= film.length * RATE; n++) {
   const t = n / RATE;
@@ -216,4 +228,6 @@ console.log(`\nOther meant contacts: ${meant.length}`);
 for (const f of meant) console.log(`  ${show(f)}\n     ${why(f)}`);
 console.log(`\nOverlaps that are not meant: ${wrong.length}`);
 for (const f of wrong) console.log(`  ${show(f)}`);
-process.exit(wrong.length ? 1 : 0);
+console.log(`\nMoved while in the picture: ${vanished.length}`);
+for (const v of vanished) console.log(`  ${v}`);
+process.exit(wrong.length || vanished.length ? 1 : 0);

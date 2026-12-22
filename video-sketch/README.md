@@ -32,26 +32,32 @@ files stay out of git, and nothing here is published or linked from the site.
 
 ## The rules of the drawing
 
-- **Red is a decision, and only Zach's brush makes it**: the job slips that send an agent out, the tick on the idea,
-  the pass mark, the seals on the notes, the open gate. His hat is the same red. Lettering is red only where the words
-  are about what he decides. The other colours are a yellow for a light that is on and a grey-brown wash for shade.
+- **Red is a decision, and only Zach's brush makes it**: the trade he picks, the tick on the idea, the pass mark, the
+  three limits for the notes, the cross or tick on a tested idea, the open gate. His hat is the same red. Lettering is
+  red only where the words are about what he decides. The other colours are a yellow for a light that is on and a
+  grey-brown wash for shade.
 - **The camera never cuts.** It travels over one page, and by the end the whole page is drawn.
-- **The scheduled check is a tin watchdog.** It looks, and it barks to Zach. It carries no tools and touches nothing.
+- **The scheduled check is a tin watchdog.** It looks, and it barks at the shed, where an agent hears it. It carries no
+  tools and touches nothing.
 - **The agents are tin cans with paper hats**, so nobody takes them for people.
+- **It shows the lab with every gate passed** (Zach, 2026-12-22): the scout goes out on a schedule, agents send the
+  notes inside Zach's limits, put changes live and open their own fixes. What isn't running yet is marked "planned" in
+  `claims.md`, with what unlocks it, and the film never says "now" about it.
 
 ## Nothing passes through anything
 
 `overlap.mjs` follows everybody and everything that moves as boxes in the drawing's own space, and compares them with
 the walls, door leaves, posts, bars, tables, trees and one another. It looks 60 times for each second of film: every
-frame, and the moment half-way to the next. It exits with 1 when it finds a contact that isn't meant.
+frame, and the moment half-way to the next. It also looks for anybody who jumps to another place while in the picture.
+It exits with 1 when it finds a contact that isn't meant, or such a jump.
 
 These contacts are meant:
 
 - **A hand and the thing it picks up, puts down or carries**: hammer, box of parts, spyglass, scales, lantern, pages,
-  job slips, notes, easel, brush, pot, Rosa's shoe, and the app being built and pushed.
+  report, letter, limits card, notes, easel, brush, pot, Rosa's shoe, and the app being built and pushed.
 - **Two hands** as a thing goes from one to the other.
 - **A hand on a door leaf** it pushes, and **a door leaf on the post** it hangs from.
-- **The brush** in the pot, and on what it marks: slips, page, jar, notes.
+- **The brush** in the pot, and on what it marks: stand, page, jars, limits card, gate.
 - **Things resting on or in others**: a page on the scales, on another page or in the dropped box, notes in a fan, the
   app on its cart, a tag tied to a shoe.
 

@@ -2,7 +2,7 @@
 import { shoe, tagShape } from "./cast.js";
 import { arc, at, box2, hash, lerp, PENCIL, Pen, random, smooth, WASH_LIGHT, WASH_SHADE } from "./ink.js";
 import { letter } from "./letters.js";
-import { ARCHES, BENCH, CARD, COUNTER, CRATES, DOOR, DROPPED, EASEL, GATE, HOOK, MACHINE, SHED, SHOP, STOOLS, TABLE, TEMPLATE, TREES } from "./place.js";
+import { ARCHES, BENCH, CARD, CLOCK, COUNTER, CRATES, DOOR, DROPPED, EASEL, GATE, HOOK, MACHINE, SHED, SHOP, STOOLS, TABLE, TEMPLATE, TREES } from "./place.js";
 
 const { PI, abs, cos, sin } = Math;
 /** A flat piece facing us at depth z: corners from left, right, bottom, top. */
@@ -222,6 +222,22 @@ function shedInside(pen) {
   pen.arc(wx, wy, 42, 42, 0, 2 * PI, { w: 3 });
   pen.arc(wx, wy, 34, 34, 0, 2 * PI, { w: 2 });
   for (let i = 0; i < 4; i++) pen.stroke([[wx + 33 * cos(i * 0.785), wy + 33 * sin(i * 0.785)], [wx - 33 * cos(i * 0.785), wy - 33 * sin(i * 0.785)]], { w: 2 });
+}
+
+/** An alarm clock on a hook, with what it is for written beside it. */
+function clock(pen, cx, cy) {
+  letter(pen, "scout goes out", cx + 36, cy + 12, 24, { align: 0, w: 2.6 });
+  pen.push(cx, cy, 0, 0.72);
+  const [x, y] = [0, 0];
+  pen.shape(arc(x, y, 34, 34), { w: 3 });
+  for (const d of [-1, 1]) pen.shape(arc(x + d * 19, y - 35, 13, 10, 0, 2 * PI, d * 0.5), { w: 2.4 });
+  for (let i = 0; i < 12; i++) {
+    const [c, n] = [cos((i * PI) / 6), sin((i * PI) / 6)];
+    pen.stroke([[x + 28 * c, y + 28 * n], [x + (i % 3 ? 25 : 21) * c, y + (i % 3 ? 25 : 21) * n]], { w: 1.8 });
+  }
+  pen.stroke([[x, y], [x - 12, y - 8]], { w: 3.4 });
+  pen.stroke([[x, y], [x + 2, y - 23]], { w: 2.6 });
+  pen.pop();
 }
 
 /** The tool board: a grey outline stays where each tool hangs, so a missing one shows. */
@@ -531,6 +547,7 @@ export function world(T) {
   add("yard ground", 900, T.shed - 1.9, 1.8, (p) => ground(p, -760, 2310, 6, true));
   add("shed inside", 700, T.shed + 1.6, 0.5, shedInside);
   add("tool board", 690, T.shed + 1.8, 0.5, toolBoard);
+  add("clock", 689, T.shed + 1.9, 0.5, (p) => clock(p, ...at(CLOCK.x, CLOCK.h, SHED.deep - 6)));
   add("shelves", 689, T.shed + 1.8, 0.5, shelves);
   add("template", 688, T.shed + 2.3, 0.5, (p) => letter(p, "template", ...at(TEMPLATE.x + 84, 258, SHED.deep - 4), 25, { w: 3 }));
   add("bench", BENCH.near + 20, T.shed + 1.8, 0.5, bench);

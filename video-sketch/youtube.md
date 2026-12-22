@@ -13,9 +13,9 @@ Nothing is uploaded, and there is no channel yet. Zach decides whether and where
 ```text
 Autoshed is a one-person lab in Columbus, Ohio that builds small web apps for small businesses.
 
-This is how it works, in one drawing. Software agents look for problems, weigh them, write the code and find the cause
-when something breaks. One person, Zach, decides what gets tested, what gets built and what opens to everyone. Those
-decisions are the red in the picture.
+This is how it works, in one drawing. Software agents look for problems, weigh them, build the apps and look after
+them: when something breaks, an agent finds the cause and opens its own fix. One person, Zach, decides what gets
+tested, what gets built and what opens to everyone. Those decisions are the red in the picture.
 
 https://autoshed.app
 
@@ -24,8 +24,8 @@ About this video
   customer or product.
 - The narration is a computer-generated voice (Kokoro), not a recording of a person.
 - The drawing and the music are made in code.
-- It describes Autoshed as of December 2026. At that point no app had opened to everyone; one was ready to try, by
-  invitation only.
+- It shows the lab as it is designed to work, with every step in place. The agents take over each step only after they
+  have earned it, so some of what you see comes later.
 ```
 
 ## Settings

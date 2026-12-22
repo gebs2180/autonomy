@@ -4,7 +4,7 @@
  *
  * Each cue is { kind, t, long, pan, gain }: pan is -1 (left edge of the picture) to 1, gain falls off out of sight.
  */
-import { ARCHES, DOOR, GATE, LANE } from "./stage/place.js";
+import { ARCHES, CLOCK, DOOR, GATE, LANE } from "./stage/place.js";
 import { world } from "./stage/world.js";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -72,7 +72,8 @@ export function cues(film) {
     }
   }
 
-  // The checks, the hammer, the light and the dog.
+  // The clock, the checks, the hammer, the light and the dog.
+  cue("ring", film.rung, CLOCK.x);
   for (const key of ["app", "fix"]) film.passed.forEach((p, i) => p[key] < length && cue("pass", p[key], ARCHES[i].x, LANE, { long: i }));
   cue("stuck", film.broke, ARCHES[4].x);
   for (let n = 0; n < 3; n++) cue("knock", film.mend + (n * Math.PI) / 11 + 0.02, ARCHES[4].x);

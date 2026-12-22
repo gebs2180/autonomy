@@ -96,28 +96,28 @@ window.start = ({ scenes, address, thumbnail = false }) => {
     .filter((l) => l.screen && !["name", "address"].includes(l.key))
     .map((l, i, all) => {
       const next = lines[lines.indexOf(l) + 1];
-      return { ...l, from: l.start + (l.key === "well" ? 1.1 : -0.05), until: min(l.end + 0.9, (next?.start ?? 999) - 0.32), rows: rows(l.screen, 52, 1600), n: i, last: i === all.length - 1 };
+      return { ...l, from: l.start + (l.key === "well" ? 0.4 : -0.05), until: min(l.end + 0.9, (next?.start ?? 999) - 0.32), rows: rows(l.screen, 52, 1600), n: i, last: i === all.length - 1 };
     });
-  const checks = ["Answers?", "Locked?", "Newest code?", "Email key?"];
+  const checks = ["Answers?", "Locked?", "Newest code?"];
 
   function lettering(t, boil) {
     for (const l of texts) {
       if (t < l.from || t > l.until + 0.3) continue;
       const alpha = 1 - soft((t - l.until) / 0.28);
       if (l.key === "round") {
-        const x = [330, 700, 1090, 1540];
+        const x = [430, 900, 1440];
         const named = b.look[0] - 0.45;
         const who = still("watchdog", (p) => letter(p, "The watchdog is a scheduled check.", 960, 962, 52, { w: 5.2 }));
         if (t < named + 0.3) paint(g1, g2, who, { k: part(t, l.from, 1.1), boil, a: 1 - soft((t - named) / 0.28), pens: 0.03 });
         checks.forEach((word, i) => {
-          const from = [b.look[0] - 0.3, b.look[1] - 0.3, b.look[2] - 0.3, b.look[3] - 0.3][i];
+          const from = b.look[i] - 0.3;
           paint(g1, g2, still(`check ${i}`, (p) => letter(p, word, x[i], 962, 50, { w: 5 })), { k: part(t, from, 0.5), boil, a: alpha });
           const half = width(word, 50) / 2;
           paint(g1, g2, still(`checked ${i}`, (p) => cast.tick(p, x[i] + half + 34, 944, 36, 1, 0, 6)), { k: part(t, from + 0.75, 0.3), boil, a: alpha });
         });
         continue;
       }
-      const pen = still(`line ${l.key}`, (p) => l.rows.forEach((row, i) => letter(p, row, 960, l.rows.length > 1 ? 902 + i * 66 : 962, 52, { w: 5.2 })));
+      const pen = still(`line ${l.key}`, (p) => l.rows.forEach((row, i) => letter(p, row, 960, (l.rows.length > 1 ? 902 + i * 66 : 962) - (l.key === "worth" ? 28 : 0), 52, { w: 5.2 })));
       paint(g1, g2, pen, { k: part(t, l.from, min(1.7, 0.35 + l.screen.length * 0.026)), boil, a: alpha, pens: 0.03 });
     }
     // The label, whenever the invented shop or its app is in the picture.
@@ -126,8 +126,7 @@ window.start = ({ scenes, address, thumbnail = false }) => {
       if (k > 0 && t < to + 0.4) paint(g1, g2, still("label", (p) => letter(p, "Rosa's story is invented", 84, 1040, 35, { align: 0, w: 3.6 })), { k, boil, a: 1 - soft((t - to) / 0.4) });
     };
     label(1.7, s("look", 1.2));
-    label(s("small", 2.2), s("go", 1));
-    label(b.add.awning, s("worth", 1.7));
+    label(s("choose", 0.1), s("worth", 1.7));
   }
 
   /** The still for the thumbnail: two agents on their way out with their tools, and Zach with the brush up. */
@@ -243,7 +242,7 @@ window.start = ({ scenes, address, thumbnail = false }) => {
     const sky = (id, from, long, make) => paint(g1, g2, still(id, make), { k: part(t, from, long), boil, thin, pens: 0.03 });
     sky("name", s("name", -0.25), 1.5, (p) => big(p, "Autoshed", -1850, 620, 6, { w: 15.5, calm: 2.4 }));
     sky("tagline", s("name", 1.0), 1.5, (p) => big(p, "Small web apps for small businesses", -1540, 172, 3, { w: 6.6 }));
-    sky("sky label", s("worth", 1.9), 0.9, (p) => letter(p, "Rosa's story is invented", 4180, 560, 105, { align: 1, w: 8 }));
+    sky("sky label", s("worth", 1.9), 0.9, (p) => letter(p, "Rosa's story is invented", 4180, 600, 105, { align: 1, w: 8 }));
     sky("address", s("address", -0.1), 0.9, (p) => big(p, address, -1230, 190, 3, { w: 8.6 }));
 
     for (const g of [g1, g2]) g.setTransform(1, 0, 0, 1, 0, 0);

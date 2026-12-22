@@ -334,6 +334,9 @@ for c in timeline["cues"]:
         add(fx, at, knock(120, 0.3), 0.11 * gain, pan)
     elif kind == "pass":
         add(fx, at, ding((74, 76, 78, 81, 86)[int(long)], 1.1), 0.4 * gain, pan)
+    elif kind == "ring":
+        for i in range(9):
+            add(fx, at + 0.11 * i, ding((86, 90)[i % 2], 0.5), 0.22 * gain, pan)
     elif kind == "stuck":
         add(fx, at, knock(95, 0.4), 0.8 * gain, pan)
         for i, p in enumerate((65, 59)):

@@ -1,5 +1,7 @@
 /** Where everything stands: x along the page, h up, z away from the viewer. The check for overlaps reads this too. */
 export const SHED = { left: -640, right: 640, wall: 460, ridge: 900, eave: 722, deep: 300, thick: 18 };
+/** The clock that sends the scout out hangs on the back wall, above the tools. */
+export const CLOCK = { x: -548, h: 291 };
 /** The doors are in the side walls; the leaf hangs on the far post and swings both ways. */
 export const DOOR = { near: 80, far: 230, high: 380 };
 /** The line everybody walks along, through both doors, the arches and the gate. */

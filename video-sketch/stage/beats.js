@@ -3,9 +3,9 @@
  * draws on a canvas, so the check for overlaps (overlap.mjs) runs the same story without a browser.
  */
 import * as cast from "./cast.js";
-import { clamp, KX, KZ, lerp, part, soft } from "./ink.js";
+import { at, clamp, KX, KZ, lerp, part, soft } from "./ink.js";
 import { Actor, openings, put, take, Thing, Track } from "./move.js";
-import { APP, ARCHES, BENCH, CARD, CART, COUNTER, DOOR, DROPPED, EASEL, GATE, HOME, HOOK, LANE, SHED, STOOLS, TABLE, TEMPLATE } from "./place.js";
+import { APP, ARCHES, BENCH, CARD, CART, CLOCK, COUNTER, CRATES, DOOR, DROPPED, EASEL, GATE, HOME, HOOK, LANE, SHED, STOOLS, TABLE, TEMPLATE } from "./place.js";
 import { gateBox, hammer as drawHammer, jarAt, leafPage, tickAt } from "./world.js";
 
 const { PI, cos, max, min, sin } = Math;
@@ -56,14 +56,14 @@ export function direct(scenes) {
     street: 0.15,
     machine: s("big", 0),
     machineGone: e("big", -0.45),
-    shed: s("look", 1.3),
-    sign: s("look", 2.5),
+    shed: s("look", 0.5),
+    sign: s("look", 1.9),
     reveal: s("look", 4.9),
     left: s("read", -0.5),
     critic: s("ask", -1.2),
     yard: s("small", 1.2),
     arches: s("checks", -2.4),
-    gate: e("fail", -1.6),
+    gate: e("back", -1.6),
   };
 
   /* ---------- who ---------- */
@@ -233,36 +233,17 @@ export function direct(scenes) {
   const card = { x: CARD[0] - 17, h: CARD[1] - 8, z: CARD[2] - 6 };
   /** Straight out from the stand, so that nothing sweeps through the pot. */
   const cardOut = { ...card, h: card.h + 6, z: 184 };
-  const slips = [0, 1].map((n) => {
-    const t0 = n ? s("cause", 0.35) : s("pick", 0.45);
-    const slip = new Thing(`job slip ${n + 1}`, [-2, 36, -36, 16, -2, 2], sheet((t) => ({ lines: 3, mark: part(t, t0, 0.45) })), { from: n ? s("tell", 1.2) : T.reveal - 0.1 }).lie(0, card);
-    things.push(slip);
-    return slip;
-  });
+  const slip = new Thing("job slip", [-2, 36, -36, 16, -2, 2], sheet((t) => ({ lines: 3, mark: part(t, s("pick", 0.45), 0.45) })), { from: T.reveal - 0.1 }).lie(0, card);
+  slip.until = s("read", 2.4);
+  things.push(slip);
+  /** Where a page goes from a hand on Zach's left into his. */
   const HAND = { x: -232, h: 165, z: 205 };
-  /** Zach ticks what is on the stand, takes it and hands it to whoever stands on his left. */
-  const sendOff = (t, slip, who) => {
-    paintAt(t, 0.45, [[CARD[0] - 14, 172, 230], [CARD[0] - 6, 162, 230], [CARD[0] + 16, 184, 230]], 0.12, 0.3);
-    rest(t + 0.95);
-    take(zach, 1, slip, t + 1.35, [20, 172, 56], { reach: 0.3, back: 0.25, via: cardOut });
-    zach.hand(0, t + 1.35, [-2, 172, 56], 0.25);
-    slip.go(t + 1.62, zach, 0);
-    zach.hand(1, t + 1.62, null, 0.3);
-    zach.hand(0, t + 1.62, HAND, 0.32);
-    zach.face(t + 1.3, -1);
-    who.hand(1, t + 1.6, HAND, 0.35);
-    slip.go(t + 2.05, who, 1);
-    zach.hand(0, t + 2.08, null, 0.35);
-    // It goes under the hat, and the hands are free again.
-    who.hand(1, t + 2.05, [10, 104], 0.25);
-    who.hand(0, t + 2.05, [6, 104], 0.25);
-    slip.go(t + 2.32, who, 0);
-    who.hand(1, t + 2.32, null, 0.2);
-    who.hand(0, t + 2.32, [-34, 146], 0.25).hand(0, t + 2.62, null, 0.3);
-    slip.until = t + 2.6;
-  };
-  scout.show(s("tools", 2)).go(s("red", 1.2), [[-640, LANE], [-300, 196]], { v: 330 });
-  sendOff(s("pick", 0.45), slips[0], scout);
+  // Zach picks the trade. The scout needs no more than the clock.
+  paintAt(s("pick", 0.45), 0.45, [[CARD[0] - 14, 172, 230], [CARD[0] - 6, 162, 230], [CARD[0] + 16, 184, 230]], 0.12, 0.3);
+  rest(s("pick", 1.4));
+  const rung = s("pick", 2.0);
+  marks.push({ z: SHED.deep - 8, t: rung, until: rung + 1.3, long: 1.3, draw: (pen, k) => cast.ringing(pen, ...at(CLOCK.x, CLOCK.h, SHED.deep - 8), k) });
+  scout.show(s("tools", 2)).go(rung + 0.35, [[-640, LANE], [-300, 196]], { v: 470 });
   const spyOn = hung(HOOK.spyglass, 16);
   const spyUp = keys([s("read", 1.9), 0], [s("read", 2.2), 1], [s("bring", -0.5), 1], [s("bring", -0.2), 0]);
   const spyglass = new Thing("spyglass", [-40, 64, -14, 14, -14, 14], (pen, t, pose) => {
@@ -272,8 +253,9 @@ export function direct(scenes) {
     cast.spyglass(pen, lerp(-1.35, -0.16 + 0.1 * sin(t * 2.3), spyUp(t)));
     pen.pop();
   }, { over: true }).lie(0, spyOn);
-  take(scout, 1, spyglass, s("read", 0.55), [62, 82], { reach: 0.35, back: 0.3 });
-  scout.go(s("read", 0.85), [[-620, LANE], [-1330, LANE]], { v: 480 });
+  const spyTaken = max(scout.free + 0.3, s("pick", 4.7));
+  take(scout, 1, spyglass, spyTaken, [62, 82], { reach: 0.35, back: 0.3 });
+  scout.go(spyTaken + 0.3, [[-620, LANE], [-1330, LANE]], { v: 480 });
   // Walks on past the trees, reading, and takes two pages down.
   const first = scout.free;
   scout.hand(1, first - 0.4, (t) => [-52, 128 + 2 * sin(t * 2)], 0.3);
@@ -412,7 +394,7 @@ export function direct(scenes) {
 
   zach.go(s("small", 0.45), [[-198, 200], [-190, LANE], [560, LANE], [800, 112], [1008, 168]], { v: 335 });
   // One pass mark on each jar, before anything is sent.
-  const [throws, stands] = [1426, 1608];
+  const [throws, stands] = [1440, 1748];
   /** A place on the front of a jar; the brush and the hand stay before the glass. */
   const jarFace = (i, x, h) => [STOOLS[i].x + x + KX * 20, STOOLS[i].high + h + KZ * 20, 202];
   const line = (i, t) => {
@@ -428,49 +410,52 @@ export function direct(scenes) {
   zach.hand(1, s("mark", 2.7), [50, 186, 30], 0.25);
   zach.go(s("mark", 2.75), [[throws, LANE]], { v: 420 });
 
-  // The runner brings three notes; Zach seals each in red and throws it himself.
+  // The runner brings the limits on a card, and three notes. Zach ticks the limits; the runner does the sending.
   runner.jump(e("read", 2), 104, 96);
   runner.go(s("small", 2.6), [[600, LANE], [700, 116], [860, 84], [1500, 84], [stands, LANE]], { v: 390 });
-  runner.face(runner.free, -1);
-  const fan = (n) => [-86 + n * 3, 132 + n * 17];
-  runner.hand(0, runner.free, [-86, 126], 0.3);
-  const seals = [0, 1, 2].map((n) => s("send", 0.35 + n * 0.32));
-  seals.forEach((t, n) => {
-    const p = [stands + fan(n)[0] + 6 + KX * 20, fan(n)[1] + 4 + KZ * 20, LANE - 26];
-    paintAt(t, 0.12, [p, [p[0] + 4, p[1] - 3, p[2]]], 0.05, n ? 0.2 : 0.32);
+  const arrived = runner.free;
+  runner.face(arrived, -1);
+  runner.hand(0, arrived, [-84, 156], 0.3).hand(1, arrived, [70, 118], 0.3);
+  const allowed = [0.75, 1.75, 2.75].map((d) => s("send", d));
+  const limits = new Thing("the limits card", [-79, 1, -30, 84, -2, 2], (pen, t) => cast.limits(pen, -39, -27, allowed.map((a) => part(t, a, 0.3))), { from: arrived - 3.9 }).go(arrived - 3.8, runner, 0);
+  allowed.forEach((t, n) => {
+    const p = [stands - 84 - 57, 156 + 57 - n * 27, LANE - 8];
+    paintAt(t, 0.3, [[p[0] - 8, p[1], p[2]], [p[0] - 3, p[1] - 7, p[2]], [p[0] + 9, p[1] + 8, p[2]]], 0.05, 0.3);
   });
-  rest(s("send", 1.55));
+  rest(s("send", 3.5));
+  runner.feel(s("send", 3.2), s("send", 3.8), { nod: 1.4 });
+  runner.hand(0, s("send", 3.7), [-64, 92], 0.35);
+  runner.face(s("send", 3.9), 1);
   const notes = [2, 1, 0].map((n, k) => {
-    const grab = s("send", 1.95 + k * 0.5);
-    const off = grab + 0.3;
-    const note = new Thing(`note ${k + 1}`, [-24, 30, -9, 14, -3, 3], (pen, t, pose) => {
-      if (pose === undefined || pose.hat) {
-        const u = clamp((t - off) / 1.3);
-        pen.push(0, 0, t < off ? -2.9 + 0.1 * n : -0.62 + u * 0.75 + 0.06 * sin(t * 9));
-      } else pen.push(0, 0, lerp(-2.9 + 0.1 * n, -0.3, soft((t - grab) / 0.25)));
-      cast.dart(pen, part(t, seals[n], 0.12));
+    const off = s("send", 4.55 + k * 0.55);
+    const note = new Thing(`note ${k + 1}`, [-24, 30, -9, 14, -3, 3], (pen, t) => {
+      const u = clamp((t - off) / 1.3);
+      pen.push(0, 0, t < off ? -0.5 - 0.13 * n : lerp(-0.5 - 0.13 * n, -0.45, clamp(u * 8)) + u * 0.6);
+      cast.dart(pen, 0);
       pen.pop();
-    }, { from: runner.free - 3.9 });
-    note.lie(0, (t) => {
+    }, { from: arrived - 3.9 });
+    const held = (t) => {
       const p = runner.pose(t);
-      const [hx, hh] = p.hands[0] ?? [-57, 40];
-      return { x: p.x + hx + n * 3, h: hh + 6 + n * 17, z: p.z - 2, by: runner };
-    });
-    take(zach, 1, note, grab, [40, 262], { reach: 0.2, back: 0.16 });
-    zach.hand(1, grab + 0.17, [84, 284], 0.13);
+      const [hx, hh] = p.hands[1] ?? [57, 40];
+      return { x: p.x + hx + 10 - n * 2, h: hh + 6 + n * 13, z: p.z - 2, by: runner };
+    };
+    note.lie(0, held);
+    runner.hand(1, off - 0.3, [48, 206], 0.2).hand(1, off - 0.08, [92, 236], 0.1);
     note.lie(off, (t) => {
-      const u = t - off;
-      return { x: throws + 84 + 820 * u, h: 284 + 330 * u - 60 * u * u, z: LANE + 40 * u };
+      const [u, p] = [t - off, held(off)];
+      return { x: p.x + 820 * u, h: p.h + 330 * u - 60 * u * u, z: p.z + 40 * u };
     });
     note.until = off + 1.5;
     return note;
   });
-  zach.hand(1, s("send", 3.4), null, 0.3);
-  zach.feel(s("send", 1.9), s("send", 3.3), { look: [0.7, -0.6], mood: 0.8 });
+  const sent = s("send", 5.65);
+  runner.hand(1, sent + 0.15, null, 0.3);
+  runner.feel(s("send", 4.2), sent + 0.4, { look: [0.8, -0.6], mood: 0.8 });
+  things.push(limits);
   things.push(hammer, toolbox, spyglass, pageA, pageB, scales, easel, ...notes);
 
   // Answers come back: one in the first jar, enough to pass the line in the second.
-  const replies = [[1, 3.6], [1, 3.9], [0, 4.2], [1, 4.4], [1, 4.65], [1, 5.0], [1, 5.3]].map(([i, d], n) => {
+  const replies = [[1, 6.1], [1, 6.4], [0, 6.7], [1, 6.9], [1, 7.15], [1, 7.45], [1, 7.7]].map(([i, d], n) => {
     const inJar = [0, 1, 2, 3, 4, 5, 6].slice(0, n).filter((m) => [1, 1, 0, 1, 1, 1, 1][m] === i).length;
     const lands = s("send", d);
     const [jx, jy] = jarAt(i);
@@ -493,16 +478,16 @@ export function direct(scenes) {
   });
 
   // Too few: he can drop it.
-  zach.go(s("send", 3.95), [[1008, 168]], { v: 420 });
+  zach.go(s("send", 4.0), [[1008, 168]], { v: 420 });
   zach.face(zach.free, 1);
-  dip(s("stop", 1.75));
+  dip(s("stop", 0.95));
   const [cx, cy] = jarAt(0);
-  const crossAt = s("stop", 2.15);
+  const crossAt = s("stop", 1.35);
   paintAt(crossAt, 0.75, [jarFace(0, -34, 80), jarFace(0, 34, 12), jarFace(0, 34, 80), jarFace(0, -34, 12)], 0, 0.3);
   marks.push({ z: 234, t: crossAt, long: 0.75, draw: (pen, k) => cast.cross(pen, cx, cy - 44, 74, k, 1, 9) });
   zach.hand(1, crossAt + 0.8, [66, 176], 0.25);
   zach.feel(crossAt + 0.8, crossAt + 1.4, { nod: 2 });
-  zach.go(crossAt + 0.85, [[1242, 168]], { v: 380 });
+  zach.go(e("stop", 0.1), [[1242, 168]], { v: 380 });
   const [tx, ty] = jarAt(1);
   const passAt = s("go", 0.45);
   paintAt(passAt, 0.45, [jarFace(1, -6, 170), jarFace(1, 4, 154), jarFace(1, 34, 196)], -0.25);
@@ -519,9 +504,13 @@ export function direct(scenes) {
   const [side, aside, afore] = [138, 152, 150];
   const back = s("small", 4.7);
   maker.go(back, [[700, LANE], [TEMPLATE.x - side, LANE], [TEMPLATE.x - side, 228]], { v: 310 });
-  runner.go(s("send", 3.3), [[1570, 84], [860, 84], [700, LANE], [440, LANE]], { v: 470 });
-  // Lets the door close before it goes round to the far side.
-  runner.go(runner.free + 0.4, [[TEMPLATE.x + side, 172], [TEMPLATE.x + side, 228]], { v: 330 });
+  runner.go(sent + 0.35, [[1570, 84], [860, 84], [700, LANE], [440, LANE]], { v: 470 });
+  runner.hand(0, runner.free - 0.1, [40, 130, 50], 0.35);
+  // Lets the door close before it goes round to the far side, and leaves the card on the crates.
+  runner.go(runner.free + 0.4, [[496, 172], [496, 214]], { v: 330 });
+  runner.face(runner.free, 1);
+  put(runner, 0, limits, runner.free + 0.75, { x: 634, h: 58, z: CRATES.near - 5 }, null, { reach: 0.35, via: [80, 140, 50] });
+  runner.go(runner.free + 0.9, [[TEMPLATE.x + side, 228]], { v: 200 });
   runner.face(s("go", 1.1), -1);
   maker.face(maker.free, 1);
   const lift = s("go", 1.35);
@@ -579,13 +568,6 @@ export function direct(scenes) {
   maker.go(again, [[CART.waits - aside, LANE]], { by: s("gate", 2.1), ramp: 0.4 });
   // Along the front of the checks, never between them.
   runner.go(s("gate", 0.95), [[2102, 40]], { v: 260 });
-  runner.feel(s("honest", 1), s("honest", 7), { look: [0.8, -0.4] });
-  // While nothing opens, they wait: a stretch, a look at the bird, a hand to the hat.
-  maker.hand(1, s("honest", 0.4), null, 0.4).hand(0, s("honest", 0.4), null, 0.4);
-  runner.hand(0, s("honest", 1.3), (t) => [-74, 168 + 5 * sin(t * 9)], 0.4).hand(0, s("honest", 2.4), null, 0.45);
-  maker.feel(s("honest", 2.2), s("honest", 6.6), { look: [0.7, -1], mood: 0.8 });
-  maker.hand(0, s("honest", 4.4), [-30, 178], 0.5).hand(0, s("honest", 5.7), null, 0.5);
-  maker.hand(1, s("honest", 7.1), pushing, 0.4).hand(0, s("honest", 7.1), (t) => [34, 104], 0.4);
 
   /* ---------- the gate ---------- */
   const opens = s("open", 0.55);
@@ -599,7 +581,7 @@ export function direct(scenes) {
   marks.push({ z: GATE.near - 17, t: opens, long: 0.45, draw: (pen, k) => cast.tick(pen, gx, gy - 1, 44, k, 1, 8) });
   rest(opens + 1.05);
   // A bird sits on the sign for as long as nobody touches it.
-  const lands = s("honest", 2.6);
+  const lands = s("gate", 1.5);
   const leaves = opens - 0.75;
   const birdLong = 1.6 + leaves - lands + 1.4;
   marks.push({
@@ -628,10 +610,9 @@ export function direct(scenes) {
 
   /* ---------- looking after it ---------- */
   const outAt = s("down", 0.1);
-  const onAt = s("well", 1.2);
+  const onAt = s("well", 0.5);
   const light = (t) => {
-    if (t < opens + 2.7) return 0;
-    if (t < outAt) return soft((t - opens - 2.7) / 0.4);
+    if (t < outAt) return soft((t - s("pass", 1.7)) / 0.4);
     if (t < onAt) return t < outAt + 0.5 ? (Math.floor((t - outAt) * 14) % 2 ? 0.7 : 0.1) : 0;
     return t < onAt + 0.4 ? (Math.floor((t - onAt) * 12) % 2 ? 0.3 : 1) : 1;
   };
@@ -640,38 +621,33 @@ export function direct(scenes) {
   const ahead = APP - 10;
   dog.show(s("round", 0.4));
   dog.go(s("round", 0.42), [[left, 38]], { v: 640 });
-  const look = [s("round", 2.45), s("round", 3.75), s("round", 5.5), s("round", 7.0)];
+  const look = [s("round", 2.45), s("round", 3.65), s("round", 5.2)];
   dog.feel(look[0] - 0.15, look[0] + 0.8, { nose: 1, sit: 1 });
   dog.go(look[0] + 0.85, [[ahead, 38]], { v: 330 });
   dog.feel(look[1] + 0.05, look[1] + 1.0, { nose: 0.3 });
   dog.go(look[1] + 1.05, [[right, 38]], { v: 300 });
   dog.face(dog.free, -1);
   dog.feel(look[2], look[2] + 0.75, { nose: 0.7 });
-  dog.go(look[2] + 0.8, [[left, 38]], { by: look[3] + 0.3 });
-  dog.face(dog.free - 0.1, 1);
   const bark = (from, to) => heard.barks.push({ from, to }) && dog.feel(from, to, { bark: (t) => max(0, sin((t - from) * 15)) * (((t - from) * 1.6) % 1 < 0.62 ? 1 : 0), nose: 0.6 }, 0.05);
-  // Round again: no answer. It looks, and goes to tell Zach.
-  dog.feel(s("round", 8.1), s("down", 0.4), { nose: 0.4 });
+  // No answer. It looks, and runs to the shed; an agent that waits beside the door hears it.
   dog.feel(s("down", 0.4), e("down", -0.1), { nose: 1, sit: 1 });
-  dog.go(e("down", -0.1), [[900, 38], [700, 112], [20, 108]], { by: s("tell", 2.9), stride: 140, ramp: 0.35 });
-  bark(s("tell", 2.85), s("tell", 4.1));
-  dog.feel(s("tell", 4.2), s("cause", 5), { sit: 1, nose: 0.5 });
+  dog.go(e("down", -0.1), [[940, 38]], { by: s("pickup", 1.45), stride: 140, ramp: 0.35 });
+  bark(s("pickup", 1.3), s("pickup", 2.3));
+  dog.feel(s("pickup", 2.4), s("pickup", 6), { sit: 1, nose: 0.5 });
   zach.jump(s("round", 3), ...HOME);
-  zach.face(s("round", 3), 0.7);
+  zach.face(s("round", 3), 0.4);
   pot.lie(s("round", 3), potPlace);
   zach.hand(0, s("round", 3), null, 0.01).hand(1, s("round", 3), null, 0.01);
-  zach.feel(s("tell", 2.7), s("tell", 4), { look: [0.8, 0.9], nod: 1.2 });
-  dip(s("cause", -0.06));
-  fixer.show(s("round", 3)).face(s("round", 3), 1);
-  sendOff(s("cause", 0.35), slips[1], fixer);
-  zach.face(s("cause", 2.7), 0.8);
-  fixer.go(s("cause", 2.35), [[-300, LANE], [200, LANE], [268, 192]], { v: 580 });
+  fixer.show(s("round", 3)).jump(s("round", 3), 770, LANE);
+  fixer.face(s("round", 3), 1);
+  fixer.feel(s("pickup", 1.35), s("pickup", 1.85), { look: [0.9, 0.5], nod: 1.2 });
+  fixer.go(s("pickup", 1.8), [[430, LANE], [268, 192]], { v: 600 });
   const lanternOn = hung(HOOK.lantern, 20);
   const lit = (t) => clamp((t - lanternTaken - 0.1) / 0.3) * (t < s("fix", 1) ? 1 : 0);
   const lanternTaken = fixer.free + 0.2;
   const lantern = new Thing("lantern", [-20, 20, -53, 4, -18, 18], (pen, t, pose) => cast.lantern(pen, t > lanternTaken && t < onAt + 1 ? max(lit(t), 0.8) : 0, pose ? 0.1 * sin(t * 6) : 0)).lie(0, lanternOn);
   take(fixer, 1, lantern, lanternTaken, [70, 128], { reach: 0.25, back: 0.25 });
-  fixer.go(lanternTaken + 0.15, [[430, LANE], [780, LANE]], { v: 560 });
+  fixer.go(lanternTaken + 0.15, [[430, LANE], [715, LANE]], { v: 600 });
   fixer.jump(fixer.free + 0.05, 2590, LANE);
   fixer.go(fixer.free, [[APP - aside - 14, LANE]], { v: 430 });
   /** Past the gate post the light comes round to our side of the app. */
@@ -683,19 +659,21 @@ export function direct(scenes) {
   fixer.feel(there + 0.7, s("fix", 0), { look: [1, -0.5], mood: -0.3 });
   // It writes the fix on a new tag.
   const wrote = s("fix", 0.1);
-  const newTag = new Thing("the fix", [-15, 15, -22, 22, -3, 3], (pen, t) => cast.tagShape(pen, 0, -12, 1.15, -0.06, Math.floor(1.4 + 2.6 * clamp((t - wrote) / 0.7)), t < wrote + 0.5), { from: wrote, over: true }).go(wrote, fixer, 0);
+  const newTag = new Thing("the fix", [-23, 23, -20, 38, -3, 3], (pen, t) => cast.tagShape(pen, 0, -12, 1.6, -0.06, Math.floor(1.4 + 2.6 * clamp((t - wrote) / 0.7)), t < wrote + 0.5), { from: wrote, over: true }).go(wrote, fixer, 0);
   fixer.hand(1, s("fix", -0.35), [70, 100, 66], 0.3);
   fixer.hand(0, s("fix", -0.3), [-66, 134], 0.3);
   fixer.feel(s("fix", 0), s("fix", 0.9), { look: [-0.9, 0.4] });
-  fixer.jump(s("fix", 1.15), 1290, LANE);
-  fixer.hand(0, s("fix", 1.1), [-66, 138], 0.05);
-  fixer.go(s("fix", 1.15), [[APP - aside, LANE]], { by: s("well", 0.4), ramp: 0.2 });
-  fixer.hand(1, s("fix", 1.15), [70, 104], 0.01);
+  // Back to the start of the checks while neither place is in the picture.
+  const again5 = s("fix", 1.4);
+  fixer.jump(again5, 930, LANE);
+  fixer.hand(0, again5 - 0.05, [-66, 138], 0.05);
+  fixer.go(again5, [[APP - aside, LANE]], { by: e("fix", 0), ramp: 0.2 });
+  fixer.hand(1, again5, [70, 104], 0.01);
   const hang = { x: APP + 31, h: 34 + 205 - 66, z: 104 };
-  fixer.hand(1, pastGate(1290), [66, 92, 66], 0.2);
-  newTag.until = s("well", 1.0);
-  fixer.hand(0, s("well", 0.2), [24, 160, 56], 0.3).hand(0, s("well", 0.51), { ...hang, x: APP - 60, z: 98 }, 0.38).hand(0, s("well", 1.05), null, 0.35);
-  fixer.feel(onAt, s("well", 4), { mood: 1, look: [0.8, -0.4] });
+  fixer.hand(1, pastGate(930), [66, 92, 66], 0.2);
+  newTag.until = s("well", 0.45);
+  fixer.hand(0, e("fix", -0.15), [24, 160, 56], 0.22).hand(0, e("fix", 0.1), { ...hang, x: APP - 60, z: 98 }, 0.35).hand(0, s("well", 0.5), null, 0.35);
+  fixer.feel(onAt, s("well", 1.6), { mood: 1, look: [0.8, -0.4] });
   // What it finds, drawn large beside the app for as long as the light is on it.
   const [noteX, noteY] = [APP + 78, -466];
   marks.push({ z: 30, t: there + 0.4, until: s("fix", 1.0), long: 1.1, draw: (pen) => cast.bigTag(pen, noteX, noteY) });
@@ -703,17 +681,67 @@ export function direct(scenes) {
   for (const t of [hammer, toolbox, spyglass, scales, lantern]) t.from = T.reveal - 0.1;
   pageB.until = s("round", 3);
   // And round comes the check.
-  dog.jump(s("well", 0.6), 1840, 38);
-  dog.face(s("well", 0.6), 1);
-  dog.go(s("well", 0.65), [[right + 20, 38]], { by: s("well", 2.75) });
-  dog.face(s("well", 2.75), -1);
-  dog.feel(s("well", 2.8), s("well", 3.3), { nose: 1 });
-  bark(s("well", 3.1), s("well", 4.1));
+  dog.jump(s("well", 0.1), 1840, 38);
+  dog.face(s("well", 0.1), 1);
+  dog.go(s("well", 0.15), [[right + 20, 38]], { by: s("well", 1.2) });
+  dog.face(s("well", 1.2), -1);
+  dog.feel(s("well", 1.2), s("well", 1.45), { nose: 1 });
+  bark(s("well", 1.4), s("well", 2.2));
   for (const who of [maker, runner]) {
-    who.feel(outAt + 0.4, s("tell", 1), { look: [1, -0.1], mood: -0.8 });
+    who.feel(outAt + 0.4, s("pickup", 1), { look: [1, -0.1], mood: -0.8 });
     who.feel(onAt + 0.2, length, { look: [0.9, -0.2], mood: 1 });
   }
-  dog.feel(s("well", 4.15), length, { sit: 1, nose: 0.7 });
+  dog.feel(s("well", 2.3), length, { sit: 1, nose: 0.7 });
+
+  /* ---------- the report, and what is not the agent's to answer ---------- */
+  fixer.go(s("well", 1.6), [[2790, LANE]], { v: 300 });
+  const home = max(fixer.free + 0.01, s("report", -0.05));
+  fixer.jump(home, 330, LANE);
+  lantern.lie(home, lanternOn);
+  // Both papers in one hand, the letter behind the report; the other hand does the answering.
+  const refund = new Thing("the refund page", [-2, 54, -44, 18, -2, 2], (pen, t) => {
+    pen.push(0, 0, -0.32 * (1 - part(t, given, 0.3)));
+    cast.refund(pen, 26, -13);
+    pen.pop();
+  }, { from: home }).go(home, fixer, 1);
+  const report = new Thing("the report page", [-2, 50, -44, 18, -2, 2], (pen) => cast.report(pen, 24, -13), { from: home }).go(home, fixer, 1);
+  fixer.hand(1, home, [66, 150], 0.01).hand(0, home, null, 0.01);
+  fixer.go(home + 0.02, [[-300, LANE], [-300, 196]], { v: 680 });
+  fixer.face(fixer.free, 1);
+  const given = max(fixer.free + 0.35, s("report", 1.3));
+  /** Fixer holds a page out; Zach has it at t. */
+  const passes = (page, t) => {
+    fixer.hand(1, t - 0.35, HAND, 0.33).hand(1, t + 0.03, [58, 138], 0.3);
+    zach.face(t - 0.8, -1);
+    zach.hand(0, t - 0.35, HAND, 0.33);
+    page.go(t, zach, 0);
+  };
+  passes(report, given);
+  zach.hand(0, given + 0.02, [6, 176, 56], 0.25).hand(1, given + 0.02, [10, 176, 56], 0.25);
+  zach.feel(given + 0.25, given + 1.0, { nod: 1.5, mood: 0.8 });
+  report.go(given + 0.3, zach, 1);
+  zach.hand(0, given + 0.95, null, 0.3);
+  put(zach, 1, report, given + 1.2, card, null, { reach: 0.24, via: cardOut });
+  // The answer it may give itself goes off like the notes did, past Zach's front and out over the yard.
+  const folded = s("mail", 0.1);
+  const answered = s("mail", 1.1);
+  fixer.hand(0, folded, [-62, 160, 60], 0.35).hand(0, answered - 0.4, [-74, 214, 70], 0.28).hand(0, answered - 0.1, [-24, 262, 80], 0.12).hand(0, answered + 0.2, null, 0.4);
+  const answer = new Thing("the answer", [-24, 30, -9, 14, -3, 3], (pen) => {
+    pen.push(0, 0, -0.35);
+    cast.dart(pen, 0);
+    pen.pop();
+  }, { from: folded }).go(folded, fixer, 0);
+  answer.lie(answered, (t) => ({ x: -318 + 860 * (t - answered), h: 268 + 190 * (t - answered) - 60 * (t - answered) ** 2, z: 112 - 150 * (t - answered) }));
+  answer.until = answered + 1.0;
+  // Money: that letter goes to Zach.
+  fixer.hand(1, s("mail", 1.9), [66, 178], 0.4);
+  const passedOn = s("mail", 3.3);
+  passes(refund, passedOn);
+  fixer.hand(1, passedOn + 0.35, null, 0.35);
+  zach.hand(0, passedOn + 0.03, [-62, 205, 56], 0.35);
+  zach.feel(passedOn + 0.35, passedOn + 2, { look: [-0.4, 0.6] });
+  fixer.feel(passedOn + 0.2, length, { look: [0.8, -0.4], mood: 0.6 });
+  things.push(refund, report, answer);
 
   // Until then she mends on.
   const mending = [s("fail", 0), opens - 0.6];
@@ -817,27 +845,29 @@ export function direct(scenes) {
       for (let t = from; t < length; t += 1 / 60) if (m.at(t).x > a.x - 60) return t;
       return length;
     };
-    return { app: cross(kiosk, roll), fix: cross(fixer, s("fix", 1.15)), i };
+    return { app: cross(kiosk, roll), fix: cross(fixer, again5), i };
   });
   passed[4].app = mend + 0.85;
   ARCHES.forEach((_, i) => {
     const [bx, by] = tickAt(i);
-    marks.push({ z: 73, t: passed[i].app, until: s("round", 4), long: 0.3, draw: (pen, k) => cast.tick(pen, bx, by, 34, k, 0, 6) });
+    marks.push({ z: 73, t: passed[i].app, until: s("pickup", 1.6), long: 0.3, draw: (pen, k) => cast.tick(pen, bx, by, 34, k, 0, 6) });
     marks.push({ z: 73, t: passed[i].fix, long: 0.25, draw: (pen, k) => cast.tick(pen, bx, by, 34, k, 0, 6) });
   });
   const [fx, fy] = tickAt(4);
+  // What a bad release does, as a note on the empty paper: the last good one comes back.
+  marks.push({ z: 30, t: s("back", 0.1), until: s("gate", 1.6), long: 1.2, draw: (pen) => cast.rollback(pen, 2535, -505) });
   marks.push({ z: 73, t: broke, until: mend + 0.75, long: 0.35, draw: (pen, k) => cast.cross(pen, fx, fy, 24, k, 0, 5) });
 
   /* ---------- the camera ---------- */
   const shots = [
     [0, 3345, 1.28], [s("tags", 0), 3335, 1.32], [s("tags", 3.2), 3318, 1.42], [e("tags", -0.6), 3290, 1.36], [s("big", 0.9), 3040, 0.76], [e("big", 0), 3030, 0.74],
-    [s("look", 2.0), 70, 0.78], [s("look", 5.6), 40, 0.8], [s("who", 0.6), -70, 1.28], [s("who", 2.6), -70, 1.3], [s("who", 4.2), 0, 0.92], [s("tools", 2.0), 0, 0.94], [e("tools", -0.6), 0, 0.98],
-    [s("red", 0.9), -120, 1.85], [e("red", 0.1), -130, 1.8], [s("pick", 1.6), -190, 1.6], [s("read", 0.2), -300, 1.35], [first - 0.3, -1330, 1.02], [first + 1.3, -1640, 1.05], [both + 0.1, -1840, 1.5], [s("bring", 2.5), -1830, 1.5],
-    [s("bring", 5.3), -1020, 1.15], [s("ask", 0.1), -720, 1.02], [s("ask", 2.4), -985, 1.5], [e("ask", 0), -950, 1.6], [s("advise", 1.6), -900, 1.5], [s("advise", 2.2), -850, 1.35], [s("choose", -0.5), -230, 1.5], [s("choose", 0.7), -150, 1.8], [e("choose", 0.3), -150, 1.8],
-    [s("small", 2.2), 640, 0.98], [s("small", 4.2), 930, 1.1], [s("mark", 0.1), 1080, 1.42], [s("mark", 2.2), 1290, 1.4], [s("send", 0.6), 1480, 1.35], [s("send", 1.7), 1520, 1.2], [s("send", 3.4), 1400, 1.08], [s("stop", 1.7), 1180, 1.3], [passAt, 1300, 1.3], [passAt + 0.6, 1300, 1.28],
-    [lift + 0.1, 470, 1.05], [onCart - 1.5, 900, 1.1], [onCart + 0.5, 1195, 1.55], [e("parts", 0), 1195, 1.5], [roll + 1.5, 1560, 1.02], [s("checks", 5.4), 2100, 1.05], [s("checks", 6.3), 2150, 1.45], [mend + 1, 2150, 1.45], [s("gate", 1.4), 2490, 1.08], [s("honest", 0.6), 2610, 1.0], [s("honest", 2.4), 2640, 1.02], [e("honest", 0), 2660, 1.3],
-    [opens, 2640, 1.36], [opens + 0.9, 2650, 1.28], [opens + 2.8, 2940, 1.08], [s("round", 2), 2950, 1.12], [e("round", 0), 2950, 1.16], [e("down", 0.1), 2930, 1.3], [s("tell", 0.4), 2850, 1.25], [s("tell", 1.55), 1500, 0.9], [s("tell", 2.85), -40, 1.22], [s("cause", 0.5), -110, 1.4], [s("cause", 2.3), -100, 1.3], [lanternTaken, 250, 1.35], [lanternTaken + 0.55, 520, 1.3],
-    [there + 0.35, APP + 10, 1.32], [s("fix", 0.65), APP - 10, 1.3], [s("fix", 1.45), 1540, 1.1], [e("fix", 0), 2330, 1.05], [s("well", 0.7), 2895, 1.25], [s("well", 2.4), 2935, 1.16], [e("well", 0.2), 2935, 1.18], [s("worth", 3.9), 915, 0.255], [length, 915, 0.25],
+    [s("look", 1.6), 70, 0.78], [s("look", 5.6), 40, 0.8], [s("who", 0.6), -70, 1.28], [s("who", 2.6), -70, 1.3], [s("who", 4.2), 0, 0.92], [s("tools", 2.0), 0, 0.94], [e("tools", -0.6), 0, 0.98],
+    [s("red", 0.9), -120, 1.73], [e("red", 0.1), -130, 1.72], [s("pick", 1.6), -190, 1.72], [s("read", 0.2), -300, 1.35], [first - 0.3, -1330, 1.02], [first + 1.3, -1640, 1.05], [both + 0.1, -1840, 1.5], [s("bring", 2.5), -1830, 1.5],
+    [s("bring", 5.3), -1020, 1.15], [s("ask", 0.1), -720, 1.02], [s("ask", 2.4), -985, 1.5], [e("ask", 0), -950, 1.6], [s("advise", 1.6), -900, 1.5], [s("advise", 2.2), -850, 1.35], [s("choose", -0.5), -230, 1.5], [s("choose", 0.7), -150, 1.74], [e("choose", 0.3), -150, 1.74],
+    [s("small", 2.2), 640, 0.98], [s("small", 4.2), 930, 1.1], [s("mark", 0.1), 1080, 1.42], [s("mark", 2.2), 1290, 1.4], [s("send", 0.5), 1570, 1.5], [s("send", 3.3), 1575, 1.5], [s("send", 4.5), 1660, 1.15], [s("send", 5.6), 1590, 1.05], [s("stop", 0.2), 1220, 1.2], [s("stop", 1.7), 1180, 1.3], [passAt, 1300, 1.3], [passAt + 0.6, 1300, 1.28],
+    [lift + 0.1, 470, 1.05], [onCart - 1.5, 900, 1.1], [onCart + 0.5, 1195, 1.55], [e("parts", 0), 1195, 1.5], [roll + 1.5, 1560, 1.02], [s("checks", 5.4), 2100, 1.05], [s("checks", 6.3), 2150, 1.45], [mend + 1, 2150, 1.45], [s("gate", 1.4), 2520, 1.05], [e("gate", 0), 2630, 1.25],
+    [opens, 2640, 1.36], [opens + 0.9, 2650, 1.28], [opens + 2.8, 2940, 1.08], [s("round", 2), 2950, 1.12], [e("round", 0), 2950, 1.16], [e("down", 0.1), 2930, 1.3], [s("pickup", 0.1), 2700, 1.2], [s("pickup", 1.35), 760, 1.1], [s("pickup", 1.9), 640, 1.15], [lanternTaken, 330, 1.25], [lanternTaken + 0.55, 520, 1.25],
+    [there + 0.35, APP + 10, 1.32], [s("fix", 0.65), APP - 10, 1.3], [s("fix", 1.35), 1770, 1.42], [e("fix", -1.0), 2330, 1.05], [e("fix", 0.05), 2895, 1.25], [s("well", 1.2), 2935, 1.18], [s("well", 2.05), 2925, 1.18], [s("report", 0.6), -140, 1.45], [s("mail", 0.2), -120, 1.44], [s("mail", 1.3), -110, 1.45], [s("mail", 2.6), -170, 1.74], [e("mail", 0.3), -160, 1.72], [s("worth", 3.9), 915, 0.255], [length, 915, 0.25],
   ];
   shots.forEach((k, i) => {
     if (i && k[0] <= shots[i - 1][0]) throw new Error(`camera: ${k} is not after ${shots[i - 1]}`);
@@ -848,9 +878,9 @@ export function direct(scenes) {
   const camera = (t) => ({ x: camX(t), zoom: Math.exp(camZ(t)), y: lerp(812, 790, wide(t)) });
 
   return {
-    length, T, L, s, e, heard, people, things, marks, replies, doors, bars, gateLeaf, camera, light, lock, add, kiosk, kioskLift, roll, passed, onCart, broke, mend, opens, look, outAt, onAt, wrote, away, lift, zach, dog, fixer, maker, runner, lantern, there,
+    length, T, L, s, e, heard, people, things, marks, replies, doors, bars, gateLeaf, camera, light, lock, add, kiosk, kioskLift, roll, passed, onCart, broke, mend, opens, rung, look, outAt, onAt, wrote, away, lift, zach, dog, fixer, maker, runner, lantern, there,
     /** The app: what is on it, by the second. */
-    app: (t) => ({ light: light(t), broken: lock(t), tagK: t > opens - 20 ? t : 0, tagBlank: t > outAt && t < s("well", 1.0), awning: part(t, add.awning, 0.55), sign: part(t, add.sign, 0.5), lamp: part(t, add.lamp, 0.4) }),
+    app: (t) => ({ light: light(t), broken: lock(t), tagK: t > opens - 20 ? t : 0, tagBlank: t > outAt && t < s("well", 0.45), awning: part(t, add.awning, 0.55), sign: part(t, add.sign, 0.5), lamp: part(t, add.lamp, 0.4) }),
     cart: { from: lift + 0.6, long: 0.9 },
     hides: { template: 0 },
     leafPage,
