@@ -42,7 +42,7 @@ checks the gate without anyone's judgment, where something does.
 | 3 | **Critic** | Critic agent / session | Scores, rank, verdict in each brief's Critic section | — | `check-briefs --role critic` (evidence ≤3 is drop) | Critic picks vs. results (Gate 1) |
 | 4 | **Deep check** | Research session | Sourced verdict test / hold / drop in `docs/research/` | Zach picks which to test | — | — |
 | 5 | **Test prep** | Research session | Test plan, outreach list, mockup in `docs/tests/`; build or preview, by the four-part rule (`decisions.md`, 2026-12-18) | Zach: go-ahead, prediction, pass mark, name (after his USPTO search), list | — | — |
-| 6 | **First version or preview page** | Build session from `gebs2180/app-template` | `<name>.autoshed.app` | Zach runs one `terraform apply` in [`infra/apps`](../infra/apps/README.md) (repo, ruleset, preview database, Turnstile widget) and sets the secrets, the preview-deploy token among them; CI then deploys preview on each merge | Template CI (typecheck, lint, test, build, e2e, banned terms); smoke test; [page check](tests/page-check.md) | Days from decision to live |
+| 6 | **First version or preview page** | Build session from `gebs2180/app-template` | `<name>.autoshed.app` | Zach sets up the repo, ruleset, preview database, Turnstile widget and secrets, by hand so far; the Terraform for all but the secrets ([`infra/apps`](../infra/apps/README.md)) is built but not yet used. Once he sets the preview-deploy token, CI deploys preview on each merge | Template CI (typecheck, lint, test, build, e2e, banned terms); smoke test; [page check](tests/page-check.md) | Days from decision to live |
 | 7 | **Outreach** | Zach (O0–O1), agent within an envelope (O2+) | Sends, replies, sign-ups | Zach approves each test's [envelope](tests/envelope-template.md) | The envelope in code from O2; reply Worker's suppression list | Reply and sign-up rates, Zach's minutes |
 | 8 | **Read the result** | Main session drafts; Zach decides | Result against the pass mark, in the test plan and [`metrics.md`](metrics.md) | Zach: build, hold or drop | — | Critic agreement (Gate 1) |
 | 9 | **Build** (Phase 2) | Build sessions, later builder agents | MVP from the template | Zach approves which ideas get built | Template CI, smoke test, design audit | Days to live, manual fixes per deploy |
@@ -58,12 +58,13 @@ and the sheets kept in `autoshed-private` (Zach, 2026-12-20).
 
 ## Automations
 
-**Running now:** CI on every PR (`.github/workflows/ci.yml`). The `live-health` check on a schedule since
-2026-12-15: the cron asks for every 30 minutes, but GitHub starts it about every 5 hours ([guards](guards.md),
-"Live health check"). In Bowerkeep and `app-template`, CI deploys `main` to preview on every merge, with the smoke
-test, since 2026-12-19. The outreach reply Worker (deployed 2026-12-15) logs replies and sends a daily digest. Scout
-and critic runs go through `.github/workflows/agent-run.yml`, started only by Zach's manual dispatch (live since
-2026-12-14). None of them creates work unasked: the health check and the deploys only report.
+**Running now:** CI on every PR (`.github/workflows/ci.yml`). The `live-health` check on a schedule since 2026-12-15:
+the cron asks for every 30 minutes, but GitHub starts it about every 5 hours ([guards](guards.md), "Live health
+check"). In Bowerkeep and `app-template`, CI deploys `main` to preview on every merge, with the smoke test, since
+2026-12-19. The outreach reply Worker (deployed 2026-12-15) logs replies and sends a daily digest. Critic runs go
+through `.github/workflows/agent-run.yml` (live since 2026-12-14) and scout runs through scheduled tasks on the Max
+plan (since 2026-12-18), each started only by Zach. None of them creates work unasked: the health check and the
+deploys only report.
 
 **Planned, each only after its gate** (`plan.md`: don't build automation for a later phase early):
 
