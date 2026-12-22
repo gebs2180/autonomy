@@ -12,13 +12,13 @@ locals {
 
   # Read by the session that runs `npm run new-app` (`gh variable list`), which writes the database ID and site key
   # into wrangler.jsonc. Also there for the CI preview deploy. None of these is a secret; the Turnstile site key is
-  # served in every page. The module's own names win over extra_actions_variables.
-  actions_variables = merge(var.extra_actions_variables, {
+  # served in every page.
+  actions_variables = {
     PREVIEW_HOST               = local.preview_host
     PREVIEW_D1_DATABASE_NAME   = cloudflare_d1_database.preview.name
     PREVIEW_D1_DATABASE_ID     = cloudflare_d1_database.preview.id
     PREVIEW_TURNSTILE_SITE_KEY = cloudflare_turnstile_widget.preview.sitekey
-  })
+  }
 }
 
 # ---------------------------------------------------------------------------------------------------------------- GitHub

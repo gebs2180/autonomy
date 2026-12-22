@@ -18,6 +18,7 @@ Reviews aren't edited after they merge; what is still open from each is in [Zach
 | [Slop review](2026-12-21-slop-review.md), 2026-12-21 | Duplicated, dead and finished code, docs and agent rules in all five repos | Not decided yet: 12 proposed PRs, and E1 settled on 2026-12-21 (bounces over 5%; the Worker deploy is A7). |
 | [Scout comparison](2026-12-21-scout-comparison.md), 2026-12-21 | Three scouts on Opus 5.6 against Fable's runs in the same niches | Provisional: the critic's scores wait for `cal3`. Then Zach decides whether scouts stay on Fable. |
 | [Jan 5 rehearsal](2026-12-22-jan5-rehearsal.md), 2026-12-22 | A paper walk through the pet-sitter and organizer launches: notes, dates, lists, counts, reply Worker, live pages | Not decided yet: 4 blockers for Jan 4–5, 5 fixes by Jan 8, 6 later, and 4 questions for Zach. |
+| [Prompt audit](2026-12-22-prompt-audit.md), 2026-12-22 | The scout and critic prompts, the brief template, the agent rules and the `state-review` skill, against Anthropic's guidance for Opus 5.6 and Fable 5.2 | Not decided yet: five questions for Zach. List A is the main session's; list B waits for Gate 1 (D16) or Zach's OK. |
 
 A private security report (2026-12-14) sits outside the repo in `~/projects/autoshed-private`; its open ask is B4 in the
 queue (B2 is done).
