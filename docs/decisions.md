@@ -2,6 +2,16 @@
 
 Newest first. Each entry says who decided and when.
 
+- **One shared mail Worker sends every app's email** (Zach, 2026-12-21). `autoshed-mail` holds the only app Resend key,
+  and apps call it through a Cloudflare service binding, so a new app needs no key of its own. It came from Bowerkeep
+  sending no email because Resend refused its key, which the health check didn't notice.
+  - **Set by the main session** (Zach can overturn): at most 50 emails a day for each app and 90 for all of them, under
+    the free plan's 100; the health check fails when Resend refuses the key; the Worker has no public address.
+  - **Cost of it:** if the Worker or its key breaks, email stops for every app.
+  - **Order:** the Worker and the template first. Bowerkeep, Sitslot, Counterlot and the reply Worker keep their own
+    keys until each is moved.
+  - **Rejected:** a script that creates a key per app (it needs a full-access key to an account other projects use),
+    Cloudflare's Secrets Store (beta, no per-app limit) and Cloudflare's email sending (beta, needs Workers Paid).
 - **Sitslot takes the free plan's last Cron Trigger slot** (main session, 2026-12-21; Zach can overturn). Its first
   deploy hit Cloudflare's limit of 5, because the template's preview was still using the one we gave up on 2026-12-18
   (G12); its config now turns that off. The next app needs a slot freed or Workers Paid ($5 a month, Zach's call).
