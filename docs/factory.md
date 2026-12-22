@@ -91,7 +91,7 @@ queue's [Delegated](zach-queue.md#delegated-to-the-main-session) section.
 - Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes.
 - `/code-review` before committing: medium by default, high for money, auth, security and anything that sends email.
   Docs-only changes skip it.
-- At most five heavy writing sessions at once; check the 5-hour meter first.
+- At most ten heavy writing sessions at once (Zach, 2026-12-21); check the 5-hour meter first.
 - All of Zach's input goes through the main session.
 - Lab apps share nothing with Rawmark or Combpatible. Names and imagery pass the legal gate (`AGENTS.md`): no other
   company's marks or art, a USPTO search on the name before launch, Zach's sign-off. Every name is also checked spoken
