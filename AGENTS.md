@@ -30,6 +30,10 @@ research session brief starts from `docs/templates/session-brief.md`.
 - **The legal gate** (Zach, 2026-12-20), for any app name, logo or image: no other company's names, marks, logos or
   art (a rival named in plain words on a page is fine, no logos); a free USPTO trademark search on the name before
   launch, recorded in the test plan; Zach signs off. Pokémon names, logos and card art stay out.
+- **App names are checked spoken aloud** (Zach, 2026-12-21), before any is proposed to him: in a sentence, at normal
+  speed, in at least three voices, with speech recognition writing down what it hears. Drop a name that comes back
+  as another word, or that a person could mishear as something crude, offensive or frightening. Record the result in
+  the test plan's name table.
 
 ## Known pitfalls
 
