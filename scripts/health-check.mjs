@@ -7,7 +7,8 @@
 //
 // For each app it runs the same four checks as the apps' own smoke script (scripts/smoke.ts in app-template and each
 // app, identical in all three on 2026-12-15), then compares the commit /healthz reports with the app repo's main
-// branch (deploy drift). For each other page it checks the status and, for a redirect, where it points.
+// branch (deploy drift). For each other page it checks the status and, for a redirect, where it points. Last, it reads
+// whether Resend accepts the key the apps send email with.
 // Exit 0 when nothing failed (warnings and skips allowed), 1 when a check failed, 2 on a bad config.
 // GITHUB_TOKEN, if set, is sent to api.github.com only (for its higher rate limit) and is never printed.
 // See docs/guards.md, "Live health check".
@@ -45,6 +46,10 @@ export function validateConfig(config) {
     if (!page.name || !/^https:\/\//.test(page.url ?? "")) problems.push(`page ${page.name ?? "?"}: needs a name and an https url`);
     if (!["GET", "HEAD"].includes(page.method)) problems.push(`page ${page.name}: method must be GET or HEAD`);
     if (!Number.isInteger(page.status)) problems.push(`page ${page.name}: status must be a number`);
+  }
+  // Optional, so a run against another config needn't have it.
+  if (config.mail !== undefined && (!config.mail?.name || !/^https:\/\//.test(config.mail?.url ?? ""))) {
+    problems.push("mail: needs a name and an https url");
   }
   if (problems.length) throw new Error(`bad config: ${problems.join("; ")}`);
   return config;
@@ -230,6 +235,32 @@ export async function checkPage(page, options) {
   }
 }
 
+const MAIL_ANSWERS = {
+  ok: { status: "pass", detail: "Resend accepts the key" },
+  refused: {
+    status: "fail",
+    detail: "Resend refuses the key, so no app can send email: replace the key (workers/autoshed-mail/README.md)",
+  },
+  unknown: { status: "warn", detail: "no clear answer from Resend or the mail Worker; the key wasn't checked" },
+};
+
+/**
+ * Checks the key the lab's apps send email with, through the site's status page. A refused key fails; "unknown" only
+ * warns, so a Resend outage pages nobody. Any other answer fails: the page is ours, and without it nothing watches the key.
+ */
+export async function checkMail(mail, options) {
+  const base = { host: new URL(mail.url).host, check: mail.name };
+  try {
+    const response = await fetchWithRetry(mail.url, { headers: { "User-Agent": USER_AGENT } }, options);
+    const answer = (await response.text()).trim();
+    if (response.status !== 200) return { ...base, status: "fail", detail: `status ${response.status}, expected 200` };
+    if (!Object.hasOwn(MAIL_ANSWERS, answer)) return { ...base, status: "fail", detail: "the answer isn't ok, refused or unknown" };
+    return { ...base, ...MAIL_ANSWERS[answer] };
+  } catch (error) {
+    return { ...base, status: "fail", detail: `no answer: ${error.message}` };
+  }
+}
+
 export async function runAll(config, { fetch = globalThis.fetch, now = new Date(), token, attempts = 3, delayMs = 5000 } = {}) {
   const options = { fetch, attempts, delayMs };
   // Hosts in parallel (checks within an app stay in order), so a hanging host can't push the run past its timeout.
@@ -242,7 +273,8 @@ export async function runAll(config, { fetch = globalThis.fetch, now = new Date(
     return [...smoke, drift];
   });
   const pages = config.pages.map((page) => checkPage(page, options));
-  return [...(await Promise.all(apps)).flat(), ...(await Promise.all(pages))];
+  const mail = config.mail ? [checkMail(config.mail, options)] : [];
+  return [...(await Promise.all(apps)).flat(), ...(await Promise.all([...pages, ...mail]))];
 }
 
 /** Escapes a value for a GitHub workflow command (::error::), so text from a response can't start a new command. */

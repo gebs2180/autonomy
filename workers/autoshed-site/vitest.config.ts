@@ -14,6 +14,17 @@ export default defineConfig({
       wrangler: { configPath: "./wrangler.jsonc" },
       miniflare: {
         bindings: { TEST_MIGRATIONS: await readD1Migrations("./migrations") },
+        // Stands in for the shared mail Worker, under the name the local binding uses.
+        workers: [
+          {
+            name: "autoshed-mail-local",
+            modules: true,
+            compatibilityDate: "2026-12-01",
+            script: `import { WorkerEntrypoint } from "cloudflare:workers";
+              export class MailStatus extends WorkerEntrypoint { keyStatus() { return "ok"; } }
+              export default {};`,
+          },
+        ],
       },
     })),
   ],

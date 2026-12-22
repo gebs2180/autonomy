@@ -9,6 +9,7 @@ at runtime:
 | --- | --- |
 | `GET /` on `autoshed.app` | The "who runs this" page: what Autoshed is, that Zach Gebhardt in Columbus, Ohio runs it, how to reach him, how to opt out. Plain HTML, no scripts, no cookies, no third-party requests. |
 | `GET /go/<channel>/<campaign>` | A 302 to that campaign's test page with `utm_source=<channel>&utm_campaign=<campaign>`, and one click counted. Only names in the allow-list work. |
+| `GET /status/mail` | One word, `ok`, `refused` or `unknown`: whether Resend accepts the key in the shared [mail Worker](../autoshed-mail/README.md), asked over a service binding that can't send. `unknown` also covers an outage of either. The live health check reads it. |
 | `GET /robots.txt` | Lets crawlers index the page, keeps them off `/go/`. |
 | Anything on `hello.autoshed.app` | A 302 to `https://autoshed.app/` (temporary, so the host can get its own page later). |
 | Anything else | 404 (405 for methods other than GET and HEAD). |
@@ -112,7 +113,9 @@ npx.cmd wrangler whoami
    npm.cmd run db:migrate:production
    ```
 
-3. Deploy. This also creates the DNS records and certificates for both hostnames:
+3. Deploy [autoshed-mail](../autoshed-mail/README.md) first if it isn't there yet: the site's `MAIL_STATUS` binding
+   needs it, and the deploy fails without it. Then deploy the site, which also creates the DNS records and certificates
+   for both hostnames:
 
    ```powershell
    npm.cmd run deploy:production
@@ -136,9 +139,15 @@ npx.cmd wrangler whoami
 
    Then open https://autoshed.app/ in a browser and read the page once.
 
+   This prints `ok` once the mail Worker's key works:
+
+   ```powershell
+   curl.exe -sS https://autoshed.app/status/mail
+   ```
+
 ### Later deploys
 
-After a merged change to `src/config.ts` or the page, in `~\projects\autonomy\workers\autoshed-site` on an
+After a merged change to `src/` or `wrangler.jsonc`, in `~\projects\autonomy\workers\autoshed-site` on an
 up-to-date `main` (with the database ID committed):
 
 ```powershell

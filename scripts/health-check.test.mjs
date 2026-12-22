@@ -1,10 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   DEFAULT_CONFIG,
   USER_AGENT,
   checkDrift,
+  checkMail,
   checkPage,
   escapeCommand,
   matchesAny,
@@ -202,6 +207,65 @@ test("pages: status, Location and Content-Type are checked", async () => {
   const html = { name: "home", url: "https://autoshed.app/", method: "GET", status: 200, contentType: "text/html" };
   const plain = fakeFetch({ [html.url]: () => new Response("x", { status: 200, headers: { "content-type": "text/plain" } }) });
   assert.equal((await checkPage(html, { fetch: plain.fetch, attempts: 1, delayMs: 0 })).status, "fail");
+});
+
+const mail = { name: "app email", url: "https://autoshed.app/status/mail" };
+const mailAnswer = (body, status = 200) => fakeFetch({ [mail.url]: () => new Response(body, { status }) });
+
+test("mail: a refused key fails, an unknown one only warns, a good one passes", async () => {
+  const once = { attempts: 1, delayMs: 0 };
+  const check = async (body, status) => checkMail(mail, { ...once, fetch: mailAnswer(body, status).fetch });
+  assert.equal((await check("ok\n")).status, "pass");
+  assert.equal((await check("unknown\n")).status, "warn");
+  const refused = await check("refused\n");
+  assert.equal(refused.status, "fail");
+  assert.match(refused.detail, /replace the key/i);
+  assert.equal(refused.host, "autoshed.app");
+});
+
+test("mail: a page that doesn't say one of the three words fails", async () => {
+  const check = async (body, status) => checkMail(mail, { attempts: 1, delayMs: 0, fetch: mailAnswer(body, status).fetch });
+  assert.equal((await check("Not found\n", 404)).status, "fail");
+  assert.equal((await check("ok\n", 500)).status, "fail");
+  assert.equal((await check("<html>ok</html>")).status, "fail");
+  const down = async () => {
+    throw new Error("ENOTFOUND");
+  };
+  assert.equal((await checkMail(mail, { attempts: 1, delayMs: 0, fetch: down })).status, "fail");
+});
+
+test("mail: the check runs when the config names it, and the committed config does", async () => {
+  const { fetch } = mailAnswer("refused\n");
+  const results = await runAll({ driftGraceHours: 72, apps: [], pages: [], mail }, { ...fast, fetch });
+  assert.deepEqual(results.map((r) => r.status), ["fail"]);
+  assert.equal(JSON.parse(readFileSync(DEFAULT_CONFIG, "utf8")).mail.url, mail.url);
+  assert.throws(() => validateConfig({ driftGraceHours: 72, driftIgnore: [], apps: [], pages: [], mail: { name: "x", url: "http://x" } }), /mail.*https url/);
+});
+
+/** Runs the script itself, with fetch replaced, and returns its exit code and output. */
+function runScript(answer) {
+  const dir = mkdtempSync(join(tmpdir(), "health-check-"));
+  try {
+    const configFile = join(dir, "hosts.json");
+    writeFileSync(configFile, JSON.stringify({ driftGraceHours: 72, driftIgnore: [], apps: [], pages: [], mail }));
+    const stub = `data:text/javascript,${encodeURIComponent(`globalThis.fetch = async () => new Response(${JSON.stringify(answer)});`)}`;
+    const script = fileURLToPath(new URL("./health-check.mjs", import.meta.url));
+    const env = { ...process.env, GITHUB_ACTIONS: "true", GITHUB_STEP_SUMMARY: "" };
+    const run = spawnSync(process.execPath, ["--import", stub, script, "--config", configFile], { encoding: "utf8", env });
+    return { code: run.status, out: run.stdout };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("the script exits non-zero on a refused key and only warns on an unknown one", () => {
+  const refused = runScript("refused\n");
+  assert.equal(refused.code, 1, refused.out);
+  assert.match(refused.out, /^::error /m);
+  const unknown = runScript("unknown\n");
+  assert.equal(unknown.code, 0, unknown.out);
+  assert.match(unknown.out, /^::warning /m);
+  assert.equal(runScript("ok\n").code, 0);
 });
 
 test("workflow command text can't break out of its annotation", () => {
