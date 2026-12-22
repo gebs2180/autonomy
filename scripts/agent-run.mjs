@@ -24,8 +24,8 @@ import {
   runStatus, stripSection, taskMessage, turnEnd, utcDate, validateInputs,
 } from "./agent-run-lib.mjs";
 import { sanitizeMarkdown } from "./agent-text.mjs";
-import { parseFrontMatter, parseSections, templateSections } from "./check-briefs.mjs";
-import { calibrationSet, resetCritic } from "./critic-calibration.mjs";
+import { templateSections } from "./check-briefs.mjs";
+import { calibrationSet, criticText, resetCritic } from "./critic-calibration.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -72,11 +72,6 @@ function readBriefs() {
   return Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith(".md"))
     .map((f) => [f.slice(0, -3), readFileSync(join(dir, f), "utf8")]));
 }
-
-const criticText = (text) => {
-  const s = parseSections(parseFrontMatter(text).body).find((x) => x.title === "Critic");
-  return s ? s.lines.join("\n").trim() : null;
-};
 
 // ---- validate -------------------------------------------------------------------------------------------------------
 
@@ -300,7 +295,7 @@ async function finishRun({ api, session, state, inputs, role, baseSha, outDir, b
   let plan = planOutputs({ role, files: await collectOutputs(api, session.id), existing, batch });
   let check = applyAndCheck({ role, baseSha, plan, originals });
   let retried = false;
-  const decision = decideRetry({ checkPassed: check.passed, retried, stopReason, nowMs: Date.now(), deadlineMs });
+  const decision = decideRetry({ checkPassed: check.passed, stopReason, nowMs: Date.now(), deadlineMs });
   log(`check-briefs ${check.passed ? "passed" : "failed"}; retry: ${decision.retry} (${decision.reason}).`);
   if (!check.passed) log(check.output);
   if (decision.retry) {
