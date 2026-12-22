@@ -2,8 +2,11 @@
 
 Newest first. Each entry says who decided and when.
 
-- **Tallybin's new name is Bowerkeep** (Zach, 2026-12-21), if his USPTO search comes back clear (queue C21). The rename
-  starts after that search, so nothing is changed twice (main session, 2026-12-21; Zach can overturn).
+- **Bowerkeep keeps Tallybin's internal names** (main session, 2026-12-21; Zach can overturn). Everything a person sees
+  says Bowerkeep, at `bowerkeep.autoshed.app`, and the old address redirects there. The GitHub repo, the Workers and the
+  databases stay `tallybin`: renaming them means moving data, secrets or access, and nobody outside sees them.
+- **Tallybin's new name is Bowerkeep** (Zach, 2026-12-21). His USPTO search the same day had no hits, and he confirmed
+  the name.
   - **Found after he picked it:** an early-stage iPhone app for tracking Magic cards uses the same name, and
     `bowerkeep.com` and `.app` were registered together on 2026-08-23. Several BOWER marks are filed for software. All
     are in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas).

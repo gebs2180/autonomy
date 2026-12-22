@@ -21,7 +21,7 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Dec 27** | Bowerkeep (Tallybin's new name): the USPTO search | 10 min | C21 |
+| **Sun Dec 27** | Bowerkeep: add its address to the Turnstile widget, then label its PR | 10 min | C22 |
 | **Before any real critic run** | Critic on Opus 5.6: apply the Terraform, then dispatch `cal3` | 10 min | E6 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Pet sitters: deploy the Sitslot page, approve the envelope | 60 min | C4 |
@@ -56,7 +56,7 @@ What has a date, soonest first. Everything else below can wait.
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
-| C21 | Tallybin's new name, **Bowerkeep** (Zach, 2026-12-21): the USPTO trademark search (Classes 9 and 42), on `bowerkeep` and on `bower`; send back the result. By Sun Dec 27, so the app, page, notes and video can change before its first notes; if they aren't ready, those notes wait. | The rename; Tallybin's sends (A2) | [What to look for](tests/2026-12-organizer-ledger-test-plan.md#name-ideas) |
+| C22 | Bowerkeep (was Tallybin): in Cloudflare, add the hostname `bowerkeep.autoshed.app` to the existing Turnstile widget and keep `tallybin.autoshed.app`. Then label and merge the rename PR when the main session sends it: the merge deploys it. | The renamed page; its first notes from Jan 5 | [Decision](decisions.md) |
 
 ## D. How the lab works
 
@@ -126,6 +126,7 @@ Kept for a month so nobody asks again, then removed.
 | C15 | Cleaners' condition record: the legal flag on the customer sign-off | **Answered** 2026-12-21: version B on the test page, an emailed copy with no customer tap (Zach). Follow-up 1 asks cleaners whether they want a sign-off; version A stays open for a pass ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#customer-sign-off-the-legal-question)). |
 | C17 | Cleaners' condition record: the name | **Answered** 2026-12-21: Beforecard (Zach). The USPTO search stays open as C19. |
 | C18 | Cleaners' condition record: the send window | **Answered** 2026-12-21: first notes Jan 26 to Feb 11, 2027, read about Mar 10, under the changed two-app cap and the per-mailbox cap (`decisions.md`) ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#timing)). **Moved by C20** the same day: first notes Feb 25 to Mar 25, read about Apr 20. |
+| C21 | Tallybin's new name and its USPTO search | **Done** 2026-12-21: Bowerkeep, no hits (Zach), recorded in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas). |
 | C20 | Tallybin: approve its send envelope and window, and what "free for the first ten" means | **Answered** 2026-12-21 (Zach): [envelope](tests/2026-12-organizer-ledger-envelope.md) approved with Tallybin from Jan 5 beside the pet-sitter test (pet sitters' first notes Jan 5 to Feb 24, Tallybin's Jan 5 to Feb 25, the cleaners' Feb 25 to Mar 25); the eleventh and later organizers are told the ten free places are taken and go on the waitlist, invited as places open; all of N1 confirmed; no follow-up 2 after an account is created (`decisions.md`, "Tallybin's envelope and the three send windows"). |
 | C16 | Cleaners' condition record: demand B1, a disclosed price click on the page | **Answered** 2026-12-21: yes (Zach). The page counts "Choose plan" and says nothing is for sale and nothing was charged; the `app-template` mechanism is a separate build session ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#price-click-demand-b1)). |
 | D17 | Pick the next niches | **Answered** 2026-12-20: the top three, carpet and upholstery cleaners, independent florists and residential window cleaners (`niches.md`). |

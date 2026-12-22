@@ -356,9 +356,9 @@ prediction. If replies give a second outlet for the pain, add them to the resear
 ## Name ideas
 
 **Being replaced** (Zach, 2026-12-21): spoken aloud, Tallybin is heard as "Taliban". He chose **Bowerkeep** the
-same day, if his USPTO search is clear (queue C21).
+same day; his USPTO search had no hits, and he confirmed the name.
 
-What a closer look at Bowerkeep found, for that search:
+What a closer look at Bowerkeep found before that search:
 
 - A public GitHub project of the same name, started 2026-08-29: a personal iPhone app for tracking Magic cards, in early
   development and not on the App Store.
@@ -381,7 +381,7 @@ web search and an App Store search surfaced nothing; USPTO and Google Play weren
 | **Clientbins** | the bins you buy, by client | "client bins", every time | No hit. `.com` and `.app` unregistered. | Descriptive, so a weaker trademark; "bins" can mean trash bins. |
 | **Shelfslip** | the receipt for what went on the shelf | "shelf slip", every time | No hit. `.com` and `.app` unregistered. | The meaning takes a moment. |
 | **Returnbasket** | what still goes back | "return basket", every time | No hit. `.com` unregistered. | Leans on returns, not the billing. |
-| **Bowerkeep** | the bowerbird gathers objects and arranges them; "keep" is what the client keeps | "Bowerkeep", every time | No hit at first; see the closer look above. `.com` and `.app` registered, neither loading. | **Chosen**, if USPTO is clear. Needs a line of explanation. |
+| **Bowerkeep** | the bowerbird gathers objects and arranges them; "keep" is what the client keeps | "Bowerkeep", every time | No hit at first; see the closer look above. `.com` and `.app` registered, neither loading. | **Chosen** (Zach, 2026-12-21). Needs a line of explanation. |
 | **Evenbasket** | getting even on the baskets you bought | "even basket", every time | No hit. `.com` and `.app` unregistered. | A little basketball. |
 | **Sundrybook** | sundries: the small things bought for a job | "sundry book", every time | No hit. `.com` and `.app` unregistered. | An old-fashioned word. |
 
