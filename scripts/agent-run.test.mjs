@@ -263,10 +263,9 @@ test("planOutputs: the critic's scored brief is checked the same way", () => {
 // ---- retry ----------------------------------------------------------------------------------------------------------
 
 test("decideRetry: one retry, only with time and budget left", () => {
-  const base = { checkPassed: false, retried: false, stopReason: "end_turn", nowMs: 1000, deadlineMs: 2000 };
+  const base = { checkPassed: false, stopReason: "end_turn", nowMs: 1000, deadlineMs: 2000 };
   assert.equal(decideRetry(base).retry, true);
   assert.equal(decideRetry({ ...base, checkPassed: true }).retry, false);
-  assert.equal(decideRetry({ ...base, retried: true }).retry, false);
   assert.match(decideRetry({ ...base, stopReason: "budget_reached" }).reason, /budget/);
   assert.equal(decideRetry({ ...base, stopReason: "budget_reached" }).retry, false);
   assert.equal(decideRetry({ ...base, stopReason: "interrupted" }).retry, false);

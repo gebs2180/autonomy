@@ -3,7 +3,8 @@
   "template": "C:/Users/chief/projects/app-template",
   "apps": [
     { "name": "counterlot", "path": "C:/Users/chief/projects/counterlot" },
-    { "name": "tallybin", "path": "C:/Users/chief/projects/tallybin" }
+    { "name": "tallybin", "path": "C:/Users/chief/projects/tallybin" },
+    { "name": "sitslot", "path": "C:/Users/chief/projects/sitslot" }
   ],
   "shared": [
     ".agents/**",

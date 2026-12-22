@@ -66,8 +66,8 @@ Agents, apps, infra and the template.
 
 ## 4. Progress (cap 4)
 
-- Against `plan.md`: the phase, each gate's date and its wording, the days left. Is Gate 1 (Jan 15) still dated by
-  calendar or by an event, and can it be passed with what is running?
+- Against `plan.md`: the phase, each gate's date and its wording, the days left. Is Gate 1 still tied to
+  its event (three tests read), what is its earliest date now, and can it be passed with what is running?
 - Against `metrics.md`: buyers contacted, replies, tests read, since the last state review.
 - What shipped since the last state review (merged PRs per repo, grouped), and what was planned but didn't.
 - The queue's oldest open items and how long each has been open.

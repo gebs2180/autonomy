@@ -55,18 +55,3 @@ variable "required_checks" {
     error_message = "Require at least one check: main takes no unchecked merges."
   }
 }
-
-variable "extra_actions_variables" {
-  description = <<-EOT
-    More non-secret GitHub Actions variables for the repository, added to the ones this module always sets. For
-    settings a workflow reads, such as the CI preview deploy's. Never a secret: variables are readable by anyone
-    with read access to the repository, and this repository is public.
-  EOT
-  type        = map(string)
-  default     = {}
-
-  validation {
-    condition     = alltrue([for k in keys(var.extra_actions_variables) : can(regex("^[A-Z][A-Z0-9_]*$", k)) && !startswith(k, "GITHUB_")])
-    error_message = "Variable names are UPPER_SNAKE_CASE and can't start with GITHUB_."
-  }
-}

@@ -191,9 +191,9 @@ test("a reply from anyone at the business ends every contact there for that test
 });
 
 test("a test whose bounces pass 5% of first notes is stopped and lists no follow-ups", () => {
-  const rows = (bounces) => {
+  const rows = (bounces, sent = 20) => {
     const out = [];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < sent; i++) {
       const reply = i < bounces ? "bounce" : "none";
       out.push(`2027-01-fixture-e,p${i}@t${i}.example,T${i},first,2027-01-07T09:${String(10 + i)}:00-05:00,none,,cold email,${reply}`);
     }
@@ -205,6 +205,15 @@ test("a test whose bounces pass 5% of first notes is stopped and lists no follow
   const atFive = dueToday(log(...rows(1)), "2027-01-12"); // exactly 5%: not over
   assert.equal(atFive.followUps.length, 19);
   assert.deepEqual(atFive.testsStopped, []);
+  // Before 20 notes the rate means little: one bounce doesn't stop a test, two do.
+  for (const sent of [3, 19]) {
+    const one = dueToday(log(...rows(1, sent)), "2027-01-12");
+    assert.deepEqual(one.testsStopped, []);
+    assert.equal(one.followUps.length, sent - 1);
+    const two = dueToday(log(...rows(2, sent)), "2027-01-12");
+    assert.deepEqual(two.testsStopped.map((t) => t.test_id), ["2027-01-fixture-e"]);
+    assert.equal(two.followUps.length, 0);
+  }
 });
 
 test("a form contact gets at most one follow-up", () => {

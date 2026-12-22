@@ -7,9 +7,9 @@ Nothing is sent from it until Zach approves it in a PR. The first test under O1 
 [outreach autonomy plan](../outreach-autonomy.md) (Zach, 2026-12-10).
 
 **D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, not a
-working app. The notes below come in both versions from the
-[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3; the page version is the one that
-applies, and the working-first-version set is deleted before approval.
+working app. The notes below are the page version from the
+[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3. The working-first-version set was deleted
+on 2026-12-22, because no working version exists.
 
 ## Fields
 
@@ -24,8 +24,8 @@ applies, and the working-first-version set is deleted before approval.
 | Attachments | None. The mockup is on the page follow-up 1 links to. |
 | Link | Follow-up 1 only: the test plan's page link, recording `direct-note` as the source |
 | Channels | Cold email and contact forms, under this envelope. The warm channels (the sitter podcast's guest form, the dog-walker group's admin) are Zach's own messages and are in the test plan. |
-| List rules | Business addresses published on the sitter's own site; independent in-home pet sitters in Columbus, then Cleveland, Cincinnati and Dayton, as the test plan says; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or association directories as a list source. No social routes (card shops only, D2). |
-| List | [2026-12-petsitter-outreach-list-columbus.md](2026-12-petsitter-outreach-list-columbus.md) (32 rows), plus rows from the other cities to reach 100 to 120, all approved by Zach |
+| List rules | Business addresses published on the sitter's own site; independent in-home pet sitters in Columbus, then Cleveland, Cincinnati and Dayton, then the 23 outside Ohio, sent last (Zach, 2026-12-22); no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or association directories as a list source. No social routes (card shops only, D2). |
+| List | The sitter list in the private `gebs2180/autoshed-private` repo (110 rows: 87 in Ohio, 23 outside it), approved with its openers by Zach on 2026-12-20. Never in this public repo. |
 | Size | 100 to 120 contacts (D2) |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day, set by Zach on 2026-12-15; since 2026-12-21 the cap is **per mailbox**, across every test sending from it that day (main session, `decisions.md`, "One mailbox cap across tests"): Bowerkeep's and the cleaners' sends count inside it. **Follow-ups first** (N4, main session, 2026-12-21): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left. |
 | Warm-up | 5 first notes a day **across the mailbox** in its first sending week (Tue Jan 5 to Thu Jan 7, 2027), not per test (N3). This test's share: 3, 2 and 3 (8); Bowerkeep's [envelope](2026-12-organizer-ledger-envelope.md) takes the rest. |
@@ -79,7 +79,7 @@ Hi {first_name or "{business} team"},
 the slot? A list, texts, whoever asked first?
 
 I'm a software developer in Columbus, deciding whether to build a small holiday waitlist for sitters: regulars first,
-and a freed slot offered to the next client automatically. Nothing exists yet and there's nothing to buy. A one-line
+and a freed slot offered to the next client in line. Nothing exists yet and there's nothing to buy. A one-line
 answer would really help.
 
 {Zach's first and last name}
@@ -122,49 +122,10 @@ Autoshed · [postal address]
 Reply "no thanks" and I won't write again.
 ```
 
-## Notes: working first version (if D1 builds first)
-
-From the review, "Pet sitters, if a working first version exists". Only once it's true: "the first ten" must be a real
-limit, and the demo must open without an account.
-
-Subjects: `holiday cancellations` · `a holiday waitlist for sitters` · `question from a Columbus developer`
-
-### First note: first version
-
-```text
-Hi {first_name or "{business} team"},
-
-{opener} When someone cancelled over Christmas, how did you decide who got the slot?
-
-I'm a software developer in Columbus and I built a small holiday waitlist for sitters: regulars first, and a freed
-slot offered to the next client automatically. It's new, and free through spring break for the first ten Ohio
-sitters who'll tell me what's wrong with it.
-
-{Zach's first and last name}
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-### Follow-up 1: first version
-
-```text
-Here it is, with sample data and no sign-up needed to look around: [demo link from the test plan]
-
-If you'd try it for spring break, reply "yes" and I'll set up your list with you.
-
-Zach
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-### Follow-up 2: first version
-
-The same letters as the page version above.
-
 ## Contact-form sitters
 
 A form goes straight to the owner at most solo businesses, so it is often the better route, not the fallback. Same
-note, same length, from the version D1 picks; the sender's own name, email and phone go in the form's own fields, and
+note, same length; the sender's own name, email and phone go in the form's own fields, and
 the opt-out line stays. A form can't thread: one follow-up by email if the site publishes an address, or none. Forms
 count toward the size and the daily caps, and are recorded with `channel = form`.
 

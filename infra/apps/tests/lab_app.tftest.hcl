@@ -124,26 +124,6 @@ run "creates_one_app" {
   }
 }
 
-run "extra_variables_cannot_override" {
-  command = apply
-
-  module {
-    source = "./modules/lab-app"
-  }
-
-  variables {
-    extra_actions_variables = {
-      PREVIEW_HOST  = "elsewhere.example"
-      DEPLOY_REGION = "auto"
-    }
-  }
-
-  assert {
-    condition     = github_actions_variable.app["PREVIEW_HOST"].value == "kennelnote.autoshed.app" && github_actions_variable.app["DEPLOY_REGION"].value == "auto"
-    error_message = "The module's own variables win; extra ones are added."
-  }
-}
-
 run "rejects_bad_slug" {
   command = plan
 

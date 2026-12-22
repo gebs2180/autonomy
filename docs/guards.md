@@ -1,18 +1,16 @@
 # Guards: checks that used to be done by hand
 
-Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the brief check and critic calibration added
-the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on
-auto-merge for minor and patch bumps; the only file any of them writes is the calibration batch, in a folder outside
-`briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
-(`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Bowerkeep were copied.
-Counterlot, which is parked, still lacks it (cleanup review 2026-12-14, item 10); Bowerkeep and apps made from the
-template since then have it.
+The first of these were chosen by Zach on 2026-12-08; the table lists them all. None changes a repository or a
+setting, except the Dependabot auto-merge workflow, which turns on auto-merge for minor and patch bumps; the only file
+any of them writes is the calibration batch, in a folder outside `briefs/`. A further guard, the banned-terms check,
+lives in `gebs2180/app-template` and runs in its CI (`scripts/check-banned-terms.ts` there). It was added on
+2026-12-08, after Counterlot and Bowerkeep were copied. Counterlot, which is parked, still lacks it (cleanup review
+2026-12-14, item 10); Bowerkeep and apps made from the template since then have it.
 
 | Guard | Command | When |
 |---|---|---|
 | Template drift report | `node scripts/template-drift.mjs` | Before porting a fix between apps (the weekly run was cut, Zach, 2026-12-18) |
 | Repository settings check | `node scripts/check-repo.mjs <repo>` | Right after Zach creates a repo, and after he changes its settings |
-| Home-folder commit guard | `.githooks/pre-commit` | On every commit, in a clone where it is turned on (on in `autonomy`) |
 | Brief check | `node scripts/check-briefs.mjs` | In CI on every PR; after each scout or critic run, with `--role` |
 | Quote check | `node scripts/check-quotes.mjs` | By hand on each scout run's PR, before merging it; report-only (adopted 2026-12-20) |
 | Outreach domain check | `node scripts/check-domains.mjs <batch file>` | By hand before each outreach batch ([below](#outreach-domain-check)) |
@@ -24,6 +22,13 @@ template since then have it.
 | Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
+
+**The lab's public repos**, wherever this page says "every repo": `autonomy`, `app-template` and the app repos `tallybin`
+(Bowerkeep), `counterlot` and `sitslot`.
+
+On Zach's computer the user environment variable `GIT_CEILING_DIRECTORIES` is `C:\Users\chief`, so git never walks up
+into the home folder looking for a repository (the first `git init` for this repo ran there). A command run in the home
+folder itself would still find one.
 
 ## Template drift report
 
@@ -39,9 +44,9 @@ node scripts/template-drift.mjs
 node scripts/template-drift.mjs --json
 ```
 
-- **Input:** with no arguments it reads `scripts/template-drift.config.json`: the template folder, the apps
-  (Counterlot and Bowerkeep today) and the lists below. Folders given on the command line replace the config's apps;
-  `--template <dir>` and `--config <file>` replace the others.
+- **Input:** with no arguments it reads `scripts/template-drift.config.json`: the template folder, every app repo and
+  the lists below. Folders given on the command line replace the config's apps; `--template <dir>` and
+  `--config <file>` replace the others.
 - **What is compared:** the working trees on disk, on whatever branch each folder has checked out (the report prints
   the branch, commit and number of uncommitted files). The template's files are its tracked files; an app's are its
   tracked and untracked files, minus ignored ones. Line endings don't count as a change.
@@ -107,37 +112,6 @@ node scripts/check-repo.mjs --checks=typecheck,lint,test,build counterlot
 Seeing `allow_auto_merge` and `delete_branch_on_merge` needs a token with admin access to the repo, which Zach's `gh`
 login has. The rules come from `GET /repos/{owner}/{repo}/rules/branches/{branch}`, which lists only rules from active
 rulesets; classic branch protection isn't counted.
-
-## Home-folder commit guard
-
-The first `git init` for this repo ran in `C:\Users\chief`. `.githooks/pre-commit` refuses a commit whose
-`git rev-parse --show-toplevel` is `C:/Users/chief`, in any letter case and with either slash style (including Git
-Bash's `/c/Users/chief`).
-
-Turn it on once in each clone, from the repository root (Zach):
-
-```powershell
-git config core.hooksPath .githooks
-```
-
-Linked worktrees share the clone's config, so one run covers them too.
-
-**What it doesn't cover:** a hook only runs in a repository whose `core.hooksPath` points at it. A repository whose
-top level is the home folder is a different repository, with its own empty hooks, so this hook never runs there. It
-catches the mistake only in a clone that someone set up, which is exactly where the mistake can't happen. On
-2026-12-08 `C:\Users\chief\.git` is an empty folder, which git doesn't treat as a repository.
-
-Two further steps were proposed, both Zach's:
-
-1. **Done:** the user environment variable `GIT_CEILING_DIRECTORIES` is set to `C:\Users\chief`. Git then never walks
-   up into the home folder looking for a repository, so a command run in a project folder that isn't a repo fails with
-   "not a git repository" instead of finding a home-folder repo. A command run in the home folder itself still finds
-   one.
-2. **Done** (2026-12-19): the empty `C:\Users\chief\.git` folder is deleted, so no leftover can be mistaken for a
-   repository. The home-folder pitfall is retired from `AGENTS.md` and the session-brief template.
-
-A global `core.hooksPath` pointing at this hook would cover the home folder too, but it would replace every other
-repo's own hooks (Rawmark's and Combpatible's included), so it isn't proposed.
 
 ## Brief check
 
@@ -267,7 +241,8 @@ It reads the private send log ([envelope template](tests/envelope-template.md#se
   carried to the next business day.
 - **First notes** that fit: follow-ups go first (N4), and sends already logged that day count. Zero outside Tuesday
   to Thursday. `--first-cap 5` sets the warm-up week's lower limit; `--send-cap` changes the daily total.
-- **Stops**: contacts a stop rule has ended and tests stopped by 2 complaints or bounces over 5% of first notes,
+- **Stops**: contacts a stop rule has ended and tests stopped by 2 complaints or by bounces (over 5% of first notes
+  once 20 have gone, 2 before that),
   whose follow-ups aren't listed. A person's reply (`referral`, `opt-out`, `no`, `answer`, `yes`), a bounce or a
   complaint ends the contact for its test, and a person's reply ends every other contact at the same business (the
   same `business` name, case ignored, or the same email domain unless it is free mail such as gmail.com) for that
@@ -345,10 +320,10 @@ starts scheduled runs far less often: 14 runs between 2026-12-16 and 12-19 came 
 every host in
 [scripts/live-hosts.json](../scripts/live-hosts.json), the one list of live hosts:
 
-- **Each app** (Bowerkeep, Counterlot, the template's preview): the four checks of the apps' own smoke script
-  (`scripts/smoke.ts`, identical in all three): `/healthz` answers ok, the home page has its security headers,
-  `/dashboard` sends anonymous visitors to sign-in, and `GET /api/stripe/webhook` is refused. Network errors and 5xx
-  answers are retried twice, 5 seconds apart.
+- **Each app, and the template's preview**: the four checks shared by every copy of the apps' own smoke script
+  (`scripts/smoke.ts`): `/healthz` answers ok, the home page has its security headers, `/dashboard` sends anonymous
+  visitors to sign-in, and `GET /api/stripe/webhook` is refused. Network errors and 5xx answers are retried twice, 5
+  seconds apart.
 - **Deploy drift**: the commit `/healthz` reports, compared with the app repo's `main` through GitHub's public compare
   API (the repos are public, so no token is needed; the run's own `GITHUB_TOKEN` only raises the rate limit). `main`
   ahead of the deployed commit passes for 72 hours from the first undeployed merge (`driftGraceHours`), then fails:
@@ -410,12 +385,13 @@ teardown in each app's `docs/deploy.md` says so). What to do when a check fails 
 
 ## Dependabot auto-merge
 
-`.github/workflows/dependabot-automerge.yml` runs on Dependabot's pull requests in all four repos (autonomy,
-app-template, tallybin, counterlot). It reads the update type with `dependabot/fetch-metadata` (pinned to a commit) and
-turns on auto-merge (`gh pr merge --auto --merge`) when the highest update in the PR is minor or patch; GitHub then
-merges once every required check passes. Majors, and groups with a major in them, get no action and wait for a person
-(Zach, 2026-12-20; queue B3). Autonomy leaves `/infra/anthropic` (the beta provider) manual, as its `dependabot.yml`
-says. A person pushing to a Dependabot branch turns auto-merge off. Alerts are separate and Zach's.
+`.github/workflows/dependabot-automerge.yml` runs on Dependabot's pull requests in every repo. It reads the update
+type with `dependabot/fetch-metadata` (pinned to a commit) and turns on auto-merge (`gh pr merge --auto --merge`) when
+the highest update in the PR is minor or patch; GitHub then merges once every required check passes. Majors, and
+groups with a major in them, get no action and wait for a person (Zach, 2026-12-20; queue B3). Autonomy leaves
+`/infra/anthropic` (the beta provider) manual, as its `dependabot.yml` says. It also leaves
+`/workers/autoshed-site` manual until its check is required on `main`. A person pushing to a Dependabot branch
+turns auto-merge off. Alerts are separate and Zach's.
 
 ## Claude Code deny rules
 

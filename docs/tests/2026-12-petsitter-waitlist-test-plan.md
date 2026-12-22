@@ -179,11 +179,12 @@ form the list's notes use is settled through the main session before the envelop
 
 For the "page" option of D1. Draft for the page, in the order it appears. The name is Sitslot (Zach, 2026-12-21).
 
-**Headline:** Your holiday waitlist: regulars first, cancellations offered in order, automatically.
+**Headline:** Your holiday waitlist: regulars first, cancellations offered in order.
 
 **Subheading:** For pet sitters: when you're full for Christmas, every cancellation turns into texts and callbacks.
-Sitslot keeps one list for each holiday and offers a freed slot to the right client, in your order, while you work.
-("For pet sitters" added by the main session, 2026-12-21, after the blind test.)
+Sitslot will keep one list for each holiday and email a freed slot to the right client, in your order, while you work.
+("For pet sitters" added by the main session, 2026-12-21, after the blind test; "will" and "email", and the headline
+without "automatically", 2026-12-22, because nothing is built yet.)
 
 **Badge:** Not built yet. Join the early list to shape it.
 
@@ -193,11 +194,11 @@ Sitslot keeps one list for each holiday and offers a freed slot to the right cli
    clients; they see which days are open and which are full.
 2. **Requests line up in your order.** Regulars first, then by when they asked. You can move anyone by hand. You
    approve every booking; nothing is booked until you say yes.
-3. **A cancellation offers itself.** When a slot frees, the next client gets an email offer. If they don't answer in
-   time, it goes to the next one.
+3. **A cancellation offers itself.** When a slot frees, the next client gets an email offer. If they say yes, you approve
+   the booking. If they don't answer in time, it goes to the next one.
 
-**Works beside your booking tool:** keep using Time To Pet, Precise Petcare or whatever you use now. Sitslot holds the
-holiday list; you enter the confirmed booking in your own tool as you do today. (Plain about the double entry, on
+**Works beside your booking tool:** keep using Time To Pet, Precise Petcare or whatever you use now. Sitslot will hold
+the holiday list; you enter the confirmed booking in your own tool as you do today. (Plain about the double entry, on
 purpose: the answers tell us whether that's a deal-breaker.)
 
 **Planned price:** $8 a month for your business. Nothing to pay now.
@@ -268,7 +269,8 @@ without the other.
   terms and isn't the business's own route); Facebook groups and Nextdoor; PSI's member locator (terms unread); the
   Central Ohio Professional Pet Sitters Network site (refused reading, terms unread). A group appears above only as a
   warm channel, through its admin, from Zach's own account.
-- **Ohio only:** a shared Ohio postal address and a local sender line.
+- **Ohio first:** a shared Ohio postal address and a local sender line. The approved list has 110 rows; the 23 outside
+  Ohio are sent last (Zach, 2026-12-22).
 
 ## Who sends
 

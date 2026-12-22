@@ -6,6 +6,11 @@ an agent"). Decided and dated in `docs/decisions.md`.
 
 ## Settings
 
+The table is the API agent's (`agent-run.yml`), kept as the fallback. Real scout runs are Claude Code scheduled tasks on
+the Max plan, one per niche, which Zach starts with Run now (Zach, 2026-12-18), pinned to `claude-fable-5-2` (Zach,
+2026-12-20). Each reads the system prompt below through a task prompt whose differences win: no `run_status` and no
+dollar budget; at most 12 candidates screened, 5 researched and 3 written up; 120 minutes; its own branch and PR.
+
 | Setting | Value |
 |---|---|
 | Workspace | `scouts` |

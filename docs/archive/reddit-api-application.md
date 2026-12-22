@@ -1,8 +1,10 @@
-# Reddit Data API application: draft
+# Reddit Data API application: draft, never sent
 
-Draft for Zach to check and submit himself (decided 2026-12-07; see `docs/decisions.md`). Nothing here has been sent.
-The account, the terms and any contract are Zach's.
-**Status (2026-12-14):** proposed for dropping, waiting on Zach's OK ([queue](../zach-queue.md) F1).
+> **Archived 2026-12-21** (moved from `docs/research/`): Zach dropped the application on 2026-12-18
+> ([queue](../zach-queue.md) F1 and F2). It was never sent.
+
+Draft for Zach to check and submit himself (decided 2026-12-07; see `docs/decisions.md`). The account, the terms and
+any contract are Zach's.
 
 ## Before applying
 

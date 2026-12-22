@@ -30,7 +30,8 @@
  *     there for that test.
  *   - An auto-reply or out-of-office (auto, ooo) doesn't end the contact (N1, Zach, 2026-12-21). With a return date,
  *     the next touch moves to the first business day on or after it; without one it keeps its date.
- *   - A test with 2 complaints, or bounces over 5% of its first notes, is stopped: none of its follow-ups are listed.
+ *   - A test with 2 complaints is stopped: none of its follow-ups are listed. So is one with bounces over 5% of its
+ *     first notes once 20 have gone, or 2 bounces before that (Zach, 2026-12-22).
  *   - First notes go Tuesday to Thursday only.
  * The suppression list in D1 and the digest are still checked before each batch; this reads the log only.
  */
@@ -219,7 +220,7 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
     if (ENDS_EVERYWHERE.has(row.reply) && !everywhere.has(row.email)) everywhere.set(row.email, `${row.reply} in ${row.test_id}`);
   }
 
-  // Test-level stop: 2 complaints, or bounces over 5% of first notes.
+  // Test-level stop: 2 complaints, or too many bounces. workers/outreach-replies/src/digest.ts has the same rule.
   const tests = new Map();
   for (const [, touches] of contacts) {
     const { test_id } = touches[0];
@@ -233,7 +234,11 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
   for (const t of tests.values()) {
     const reasons = [];
     if (t.complaint >= 2) reasons.push(`${t.complaint} complaints`);
-    if (t.first > 0 && t.bounce / t.first > 0.05) reasons.push(`${t.bounce} bounces of ${t.first} first notes, over 5%`);
+    if (t.first < 20) {
+      if (t.bounce >= 2) reasons.push(`${t.bounce} bounces in the first ${t.first} first notes`);
+    } else if (t.bounce / t.first > 0.05) {
+      reasons.push(`${t.bounce} bounces of ${t.first} first notes, over 5%`);
+    }
     if (reasons.length > 0) testsStopped.push({ test_id: t.test_id, reason: reasons.join("; ") });
   }
   const stoppedTests = new Set(testsStopped.map((t) => t.test_id));

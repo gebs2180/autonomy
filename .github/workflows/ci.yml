@@ -147,8 +147,8 @@ jobs:
       - name: check briefs
         run: node scripts/check-briefs.mjs
 
-  # The agent run workflow's scripts (.github/workflows/agent-run.yml). No network: the API client is tested against a
-  # fake fetch. Not a required check.
+  # The agent run workflow's scripts (.github/workflows/agent-run.yml), the live health check's
+  # (.github/workflows/live-health.yml) and the ones run by hand (docs/guards.md). A required check: keep the job name.
   agent-run-scripts:
     name: agent-run-scripts
     runs-on: ubuntu-24.04
@@ -162,28 +162,15 @@ jobs:
         with:
           node-version: 24
 
+      # One process per file, and every file runs even when an earlier one fails. No network: API answers, pages and DNS
+      # are canned or faked, and the due list reads made-up logs in scripts/fixtures/due-today/.
+      # `ls` fails the step when a listed file is gone: given several files, `node --test` skips a missing one and passes.
       - name: script tests
-        run: node --test scripts/agent-run.test.mjs
-
-      # The live health check's script (.github/workflows/live-health.yml), against a fake fetch: no network.
-      - name: health check tests
-        run: node --test scripts/health-check.test.mjs
-
-      # The repository settings check (scripts/check-repo.mjs), against canned API answers: no network.
-      - name: repo check tests
-        run: node --test scripts/check-repo.test.mjs
-
-      # The quote check (scripts/check-quotes.mjs), against fixture pages and a fake fetch: no network.
-      - name: quote check tests
-        run: node --test scripts/check-quotes.test.mjs
-
-      # The outreach domain check (scripts/check-domains.mjs), against a fake resolver: no network.
-      - name: domain check tests
-        run: node --test scripts/check-domains.test.mjs
-
-      # The outreach due list (scripts/due-today.mjs), against made-up logs in scripts/fixtures/due-today/.
-      - name: due list tests
-        run: node --test scripts/due-today.test.mjs
+        run: |
+          files="scripts/agent-run.test.mjs scripts/health-check.test.mjs scripts/check-repo.test.mjs
+            scripts/check-quotes.test.mjs scripts/check-domains.test.mjs scripts/due-today.test.mjs"
+          ls $files
+          node --test $files
 
   markdown:
     name: markdown
