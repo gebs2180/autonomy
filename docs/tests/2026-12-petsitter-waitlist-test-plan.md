@@ -269,7 +269,8 @@ without the other.
   terms and isn't the business's own route); Facebook groups and Nextdoor; PSI's member locator (terms unread); the
   Central Ohio Professional Pet Sitters Network site (refused reading, terms unread). A group appears above only as a
   warm channel, through its admin, from Zach's own account.
-- **Ohio only:** a shared Ohio postal address and a local sender line.
+- **Ohio first:** a shared Ohio postal address and a local sender line. The approved list has 110 rows; the 23 outside
+  Ohio are sent last (Zach, 2026-12-22).
 
 ## Who sends
 
