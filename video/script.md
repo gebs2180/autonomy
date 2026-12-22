@@ -68,7 +68,7 @@ Nell's jar fills past its string.
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
 | 0:59.8 | A test is small: a web page, sometimes an early version, and a short note to businesses like hers. | The test: a page and short notes |
-| 1:06.4 | Before any note goes out, he signs off the pass mark. | The pass mark comes first. |
+| 1:06.4 | Before any note goes out, he signs off the pass mark. | The pass mark is set before any note goes. |
 | 1:09.8 | Zach approves the wording, and sends every note himself. | Zach sends every note himself. |
 | 1:13.2 | If the test falls short, he can drop it now, not after months of work. | Falls short? It can stop here. |
 
@@ -105,7 +105,7 @@ outside. Zach lifts the key, and a yellow beetle comes to mend it.
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
 | 1:47.5 | Once an app is online, a check keeps coming back. Does it answer? Are its private pages locked? | Online, a check keeps coming back. |
-| 1:53.4 | If something's wrong, it tells Zach. It doesn't touch the app. | It tells Zach. A builder agent fixes it. |
+| 1:53.4 | If something's wrong, it tells Zach. It doesn't touch the app. | It tells Zach. He sends a builder. |
 
 ## 10. The whole shed (1:57.0 to 2:13.9)
 
