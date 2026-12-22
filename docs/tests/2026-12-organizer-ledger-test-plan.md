@@ -369,8 +369,17 @@ web search and an App Store search surfaced nothing; USPTO and Google Play weren
 | **Clientbins** | the bins you buy, by client | "client bins", every time | No hit. `.com` and `.app` unregistered. | Descriptive, so a weaker trademark; "bins" can mean trash bins. |
 | **Shelfslip** | the receipt for what went on the shelf | "shelf slip", every time | No hit. `.com` and `.app` unregistered. | The meaning takes a moment. |
 | **Returnbasket** | what still goes back | "return basket", every time | No hit. `.com` unregistered. | Leans on returns, not the billing. |
+| **Bowerkeep** | the bowerbird gathers objects and arranges them; "keep" is what the client keeps | "Bowerkeep", every time | No hit. `.com` and `.app` registered, `.com` not loading. | Needs a line of explanation. |
+| **Evenbasket** | getting even on the baskets you bought | "even basket", every time | No hit. `.com` and `.app` unregistered. | A little basketball. |
+| **Sundrybook** | sundries: the small things bought for a job | "sundry book", every time | No hit. `.com` and `.app` unregistered. | An old-fashioned word. |
 
-Dropped: **Basketslip** (Basket Slip, a shopping-trip app, reached the App Store on 2026-12-07); **Shelftally**,
+Dropped in the second round: **Keepsies** (a home-journal app); **Spoonbill** (an invoicing app); **Trunkful**,
+**Tuckaway**, **Keepnook** and **Bowerly** (apps with those names); **Bowerbook** (a letter from Apple's PowerBook);
+**Evenshelf** (a letter from EverShelf, a food-storage app); **Nookpenny** ("Nook" is Barnes & Noble's e-reader); and
+heard wrongly: **Sundrykeep** ("sundry cap"), **Restbasket** ("wrist basket"), **Wickertab** ("Wicca tab") and
+**Tidypenny** ("tidy pony").
+
+Dropped in the first round: **Basketslip** (Basket Slip, a shopping-trip app, reached the App Store on 2026-12-07); **Shelftally**,
 **Binledger**, **Keepledger**, **Keepslip**, **Haulbook** and **Tidytab** (apps with those names); **Cubbyledger**
 (several storage and home-inventory apps are called Cubby); **Pantryslip** and **Closetslip** (close to underwear when
 spoken); **Keptlist** (one voice came back as "Keplist"); **Binslip** ("Ben slip"); **Keptandbilled** ("Captain
