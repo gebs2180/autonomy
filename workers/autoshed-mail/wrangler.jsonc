@@ -49,8 +49,8 @@
         {
           "binding": "DB",
           "database_name": "autoshed-mail",
-          // Filled in by the create command in README.md ("First deploy", step 1).
-          "database_id": "REPLACE_WITH_DATABASE_ID",
+          // Created by Zach on 2026-12-22 (README.md, "First deploy", step 1). Not a secret.
+          "database_id": "385f155e-41e2-4948-ba37-56331cf196d9",
           "migrations_dir": "migrations",
         },
       ],
