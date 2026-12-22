@@ -5,7 +5,7 @@ notes are sent (Zach, 2026-12-09). It catches the page that says nothing a buyer
 looks like every other generated page. It takes about ten minutes and needs no tools beyond a screenshot and a fresh
 agent.
 
-Record the result in the test's pre-send check (for Tallybin, `2026-12-tallybin-validation.md`) or in its test plan's
+Record the result in the test's pre-send check (for Bowerkeep, `2026-12-tallybin-validation.md`) or in its test plan's
 "Before anything is sent" list.
 
 ## 1. Headline against the brief

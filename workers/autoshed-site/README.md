@@ -18,10 +18,10 @@ at runtime:
 The allow-list is in [src/config.ts](src/config.ts):
 
 - **Channels** (D2): `direct-note`, `host`, `group`, `intro`, `social`.
-- **Campaigns**, one per test page: `tallybin` → `https://tallybin.autoshed.app/`.
+- **Campaigns**, one per test page: `bowerkeep` → `https://bowerkeep.autoshed.app/`.
 
-So the link for an organizer who replied to a note is `https://autoshed.app/go/direct-note/tallybin`, and the one for
-the podcast host's show notes is `https://autoshed.app/go/host/tallybin`.
+So the link for an organizer who replied to a note is `https://autoshed.app/go/direct-note/bowerkeep`, and the one for
+the podcast host's show notes is `https://autoshed.app/go/host/bowerkeep`.
 
 The destination always comes from the config, never from the request: the query string is ignored, names must be
 lowercase `a-z0-9-`, and every destination must be `https` on a subdomain of `autoshed.app` (a test checks every
@@ -60,7 +60,7 @@ Choices (build session, 2026-12-15):
   needs an API token and its SQL API.
 - **No first-touch cookie.** The attribution travels in the redirect's `utm_source` and `utm_campaign`, which the
   test page stores with the sign-up, so nothing needs remembering here. A cookie on `autoshed.app` wouldn't reach
-  `tallybin.autoshed.app` without being shared across all subdomains. If a first-touch cookie is wanted (P1 mentions
+  `bowerkeep.autoshed.app` without being shared across all subdomains. If a first-touch cookie is wanted (P1 mentions
   one), it belongs in the app, which sees the visit and the sign-up.
 - **DNS by wrangler, not Terraform.** The `routes` in [wrangler.jsonc](wrangler.jsonc) are custom domains, as in the
   apps: `wrangler deploy` creates the proxied records and certificates for `autoshed.app` and `hello.autoshed.app`.
@@ -119,7 +119,7 @@ npx.cmd wrangler whoami
    ```
 
 4. Check it. The page answers 200, `hello.autoshed.app` answers 302 to the root, and the tracked link answers 302 to
-   Tallybin (curl counts as a bot click, so the real count stays clean). A new certificate can take a few minutes: if
+   Bowerkeep (curl counts as a bot click, so the real count stays clean). A new certificate can take a few minutes: if
    the first command fails with a TLS error, wait and run it again.
 
    ```powershell
@@ -131,7 +131,7 @@ npx.cmd wrangler whoami
    ```
 
    ```powershell
-   curl.exe -sSI https://autoshed.app/go/direct-note/tallybin
+   curl.exe -sSI https://autoshed.app/go/direct-note/bowerkeep
    ```
 
    Then open https://autoshed.app/ in a browser and read the page once.

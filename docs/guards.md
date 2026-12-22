@@ -4,8 +4,8 @@ Three scripts and a hook in this repo, chosen by Zach on 2026-12-08, and the bri
 the same day. None changes a repository or a setting, except the Dependabot auto-merge workflow, which turns on
 auto-merge for minor and patch bumps; the only file any of them writes is the calibration batch, in a folder outside
 `briefs/`. A further guard, the banned-terms check, lives in `gebs2180/app-template` and runs in its CI
-(`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Tallybin were copied.
-Counterlot, which is parked, still lacks it (cleanup review 2026-12-14, item 10); Tallybin and apps made from the
+(`scripts/check-banned-terms.ts` there). It was added on 2026-12-08, after Counterlot and Bowerkeep were copied.
+Counterlot, which is parked, still lacks it (cleanup review 2026-12-14, item 10); Bowerkeep and apps made from the
 template since then have it.
 
 | Guard | Command | When |
@@ -40,7 +40,7 @@ node scripts/template-drift.mjs --json
 ```
 
 - **Input:** with no arguments it reads `scripts/template-drift.config.json`: the template folder, the apps
-  (Counterlot and Tallybin today) and the lists below. Folders given on the command line replace the config's apps;
+  (Counterlot and Bowerkeep today) and the lists below. Folders given on the command line replace the config's apps;
   `--template <dir>` and `--config <file>` replace the others.
 - **What is compared:** the working trees on disk, on whatever branch each folder has checked out (the report prints
   the branch, commit and number of uncommitted files). The template's files are its tracked files; an app's are its
@@ -68,8 +68,8 @@ the apps are out of scope until the report has been used for a while.
 
 ## Repository settings check
 
-Tallybin's repository was created with auto-merge off, and nobody noticed until `gh pr merge --auto` failed. This
-script checks a new repo against the lab's rules:
+Bowerkeep's repository (`tallybin`) was created with auto-merge off, and nobody noticed until `gh pr merge --auto`
+failed. This script checks a new repo against the lab's rules:
 
 ```powershell
 node scripts/check-repo.mjs tallybin
@@ -345,7 +345,7 @@ starts scheduled runs far less often: 14 runs between 2026-12-16 and 12-19 came 
 every host in
 [scripts/live-hosts.json](../scripts/live-hosts.json), the one list of live hosts:
 
-- **Each app** (Tallybin, Counterlot, the template's preview): the four checks of the apps' own smoke script
+- **Each app** (Bowerkeep, Counterlot, the template's preview): the four checks of the apps' own smoke script
   (`scripts/smoke.ts`, identical in all three): `/healthz` answers ok, the home page has its security headers,
   `/dashboard` sends anonymous visitors to sign-in, and `GET /api/stripe/webhook` is refused. Network errors and 5xx
   answers are retried twice, 5 seconds apart.
@@ -359,12 +359,12 @@ every host in
   If GitHub's API doesn't answer, or `/healthz` failed, the drift check is skipped, not failed. The template's
   preview is set to `warn`: it holds no users, so its drift shows in the run's summary without failing it.
 - **The `autoshed.app` pages**: the home page answers 200 with HTML, the tracked link
-  `/go/direct-note/tallybin` answers 302 to Tallybin's page with its UTM tags, and `hello.autoshed.app` answers 302
+  `/go/direct-note/bowerkeep` answers 302 to Bowerkeep's page with its UTM tags, and `hello.autoshed.app` answers 302
   to `https://autoshed.app/`. The site Worker has no `/healthz`, so its drift isn't checked.
 
 It only sends GET and HEAD requests and stores nothing. Its User-Agent starts with `smoke-test/`, so the apps don't
 count its visits as page views. One side effect: the tracked-link check is a HEAD request, which
-the site Worker counts as a **bot click** (48 a day in `link_click.bot_clicks` for `direct-note`/`tallybin`). Human
+the site Worker counts as a **bot click** (48 a day in `link_click.bot_clicks` for `direct-note`/`bowerkeep`). Human
 `clicks` aren't touched, and bot clicks are kept apart for this reason. A run starts no work and fixes nothing.
 
 Each run's page shows a table of every check (the job summary), and each failure or warning is an annotation. Exit 0

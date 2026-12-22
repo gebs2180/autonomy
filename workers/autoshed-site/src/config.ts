@@ -24,7 +24,7 @@ export const CHANNELS: ReadonlySet<string> = new Set(["direct-note", "host", "gr
  */
 export const CAMPAIGNS: ReadonlyMap<string, string> = new Map([
   // Professional organizers: purchase ledger test (docs/tests/2026-12-organizer-ledger-test-plan.md).
-  ["tallybin", "https://tallybin.autoshed.app/"],
+  ["bowerkeep", "https://bowerkeep.autoshed.app/"],
 ]);
 
 /** Shape of a channel or campaign name: lowercase letters, digits and single hyphens, at most 40 characters. */

@@ -18,7 +18,7 @@ Draft for Zach, 2026-12-09. This plan, the
 [mockup](assets/2026-12-petsitter-app-mockup.html) exist so that notes can go out when Zach says. Nothing is built,
 registered or sent, and no money is spent.
 
-Modelled on Tallybin's plan ([2026-12-organizer-ledger-test-plan.md](2026-12-organizer-ledger-test-plan.md)), with
+Modelled on Bowerkeep's plan ([2026-12-organizer-ledger-test-plan.md](2026-12-organizer-ledger-test-plan.md)), with
 the lab's lessons kept: no paid ads, no in-person outreach, no link in the first note, nothing shown as built that
 isn't, a postal address in each note, and no people-named emails in this public repo.
 
@@ -69,13 +69,13 @@ at 110 contacts (D2), from the outreach review's ranges for hand-sent notes to o
 
 - Of about 110 sitters contacted from the list: **about 12 reply, 5 show interest, 2 sign up.** At least 3 replies
   describe deciding who gets a freed slot, or turning regulars away, in their own words.
-- **Confidence:** low. The evidence is stronger than Tallybin's and January is quieter than the rush, but cold notes
+- **Confidence:** low. The evidence is stronger than Bowerkeep's and January is quieter than the rush, but cold notes
   from a stranger draw few replies and the page offers something unbuilt.
 - Fewer than 60 contacted means nothing yet.
 
 ### Pass mark (set by Zach, 2026-12-15, before any note was sent)
 
-Gate 1's success measure, separate from the prediction. Unlike Tallybin, this would be a critic-style pick (the deep
+Gate 1's success measure, separate from the prediction. Unlike Bowerkeep, this would be a critic-style pick (the deep
 check said test), not an override of a hold. Counted on the list (cold email and forms); the warm channels' answers
 and sign-ups are reported beside it by channel, so the list's result stays comparable with other tests.
 
@@ -150,7 +150,7 @@ form the list's notes use is settled through the main session before the envelop
 ## Timing
 
 - **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, Tue Jan 5 to Wed Feb 24, 2027, sharing each day's
-  first notes with Tallybin's test (Zach, 2026-12-21; queue C20). Follow-ups three and then five business days
+  first notes with Bowerkeep's test (Zach, 2026-12-21; queue C20). Follow-ups three and then five business days
   later, going first under the mailbox cap, with Martin Luther King Jr. Day and Presidents' Day skipped; the last
   follow-up 2 goes about Mon Mar 8. Reaching 120 adds about a week. The envelope has the schedule. (Was Jan 5 to 21,
   last follow-up 2 about Feb 2, before follow-ups first and MLK Day.)
@@ -165,7 +165,7 @@ form the list's notes use is settled through the main session before the envelop
 2. ~~**Prediction and pass mark.**~~ Set by Zach, 2026-12-15 (above).
 3. **Name:** Sitslot, chosen by Zach, 2026-12-21. His USPTO search came back clear the same day.
 4. **The page (or the demo) exists** at `sitslot.autoshed.app`, built from `gebs2180/app-template`, with the copy
-   below. Zach creates the repo and deploys, as for Tallybin.
+   below. Zach creates the repo and deploys, as for Bowerkeep.
 5. **The page matches the notes and the mockup.** Read them together before sending.
    - **Page check passed:** the headline and blind test in [page-check.md](page-check.md).
    - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page (D2).
@@ -228,7 +228,7 @@ purpose: the answers tell us whether that's a deal-breaker.)
 
 Notes for whoever builds the page:
 
-- Same build as Tallybin's: app template, preview environment, Turnstile and a honeypot, `utm_source` recorded so
+- Same build as Bowerkeep's: app template, preview environment, Turnstile and a honeypot, `utm_source` recorded so
   sign-ups can be counted by channel. The page may be indexed, so a sitter who
   searches the name finds it (main session, 2026-12-21, `decisions.md`).
 - Naming Time To Pet and Precise Petcare is plain description of what a sitter already uses, with no logos and no
@@ -239,7 +239,7 @@ Notes for whoever builds the page:
 ## The mockup
 
 [assets/2026-12-petsitter-app-mockup.html](assets/2026-12-petsitter-app-mockup.html), rendered the same way as
-Tallybin's (headless Edge at 1040×720). It carries the banner "Mockup of the planned app: not built yet. Sample data."
+Bowerkeep's (headless Edge at 1040×720). It carries the banner "Mockup of the planned app: not built yet. Sample data."
 and shows `[App name]` until a name is chosen. Clients are "Client 11" and so on, with no names. Under D2 it appears
 on the page only, not in any note.
 
@@ -355,7 +355,8 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
 4. ~~**Name**~~ Sitslot (Zach, 2026-12-21). USPTO search clear (Zach, 2026-12-21).
-5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Feb 24 for first notes, beside Tallybin (Zach, 2026-12-21; C20).
+5. ~~**Send window.**~~ January (2026-12-10); now Jan 5 to Feb 24 for first notes, beside Bowerkeep (Zach, 2026-12-21;
+   C20).
 6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
 7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
 8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
@@ -391,5 +392,5 @@ Times are estimates.
 Total hands-on time for Zach: about 12 to 14 hours over about twelve weeks (the warm channels from Dec 28, the read
 about Mar 22), plus the one-time mailbox setup. More than the December plan's 3 to 4, because the list is three times
 longer and has two follow-ups; and more than the 8 to 10 hours over six to seven weeks planned before 2026-12-21,
-because sharing the mailbox with Tallybin (queue C20) spreads the same sends over nine weeks instead of four, so
+because sharing the mailbox with Bowerkeep (queue C20) spreads the same sends over nine weeks instead of four, so
 replies are read for longer.
