@@ -30,7 +30,7 @@ or build a fix, (c) someone pays. No source shows (c).
 
 | Source | Date | What it shows |
 |---|---|---|
-| <https://windowcleaningforums.co.uk/threads/scratched-customers-glass.39027/> | 2024-05-15 | (a) UK trade forum. A long-standing customer cancelled over a scratch: "Customer insists it wasn’t there before the latest clean". The owner couldn't prove it either way. New glass was put at about £100 a pane. |
+| <https://windowcleaningforums.co.uk/threads/scratched-customers-glass.39027/> | 2024-05-15 | (a) UK trade forum. A long-standing customer cancelled over a scratch: "Customer insists it wasn’t there before the latest clean". The owner couldn't prove it either way. Another member gave about £100 a pane as a general figure for new glass, not the cost in this case. |
 | <https://windowcleaningforums.co.uk/threads/scratched-windows.36416/> | 2022-04-07 | (a) Same forum, another owner: "Obviously she wants all glass to be replaced by me or by my insurance." The owner denied it and stopped cleaning for that customer. |
 | <https://www.diynot.com/diy/threads/been-blamed-for-scratched-window-how-do-i-handle-this.499020/> | 2018-03-06 | (a) UK home-repair forum. A cleaner was blamed for patio doors at about £300 a panel and wasn't paid. The advice: "Tell him you didn't scratch his windows, tell him that in writing." |
 | <https://community.windowcleaner.com/t/scratches-on-windows/48735> | 2018-12-01 | (a) US trade forum. A customer called ten days later about five door panes. A waiver had been signed, but "he said he signed that without knowing what he was signing". Another cleaner "paid 4000 for replacement of the doors" (2018-12-02). |
