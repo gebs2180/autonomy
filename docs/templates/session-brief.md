@@ -56,7 +56,7 @@ a check script). For research: the verdict and where it's written.>
 
 **Shared files and merge order:** <files another session may also touch, and which PR merges first. "None" if so.>
 
-**Report:** send to the Autoshed main session, in this order:
+**Report:** send to the Autonomy main session, in this order:
 
 1. `Failed or skipped:` each test, check or step that failed or did not run, or "none".
 2. `Also changed:` each test, CI step, config or file outside the brief, with its reason, or "none".
@@ -69,7 +69,7 @@ a check script). For research: the verdict and where it's written.>
 
 ## Standing rules (every brief, word for word)
 
-- **Input from Zach** goes through the Autoshed main session. If you need a decision, data or an action from him,
+- **Input from Zach** goes through the Autonomy main session. If you need a decision, data or an action from him,
   message the main session and wait. Don't ask Zach directly.
 - **PRs:** write the body to a file and open with `--body-file`; turn on `gh pr merge <n> --merge --auto`; don't
   poll checks; `main` takes no direct pushes. Delete the branch, remote and local, once merged.

@@ -21,7 +21,7 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
+| **Sun Jan 3** | Read Bowerkeep's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Pet sitters: check the Sitslot page by hand, approve the envelope | 30 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
@@ -32,7 +32,7 @@ What has a date, soonest first. Everything else below can wait.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Parked by Zach, 2026-12-18. **If it isn't done by Mon Jan 4, the Jan 5 sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; every send date then moves by the same number of weeks. | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
-| A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
+| A2 | Bowerkeep (was Tallybin): send the six Columbus drafts, then the rest of the list. Waits on A1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
 
 ## B. Accounts, servers and settings
@@ -43,7 +43,7 @@ What has a date, soonest first. Everything else below can wait.
 | B15 | Create a YouTube brand channel named Autoshed (a brand account, not the personal channel), for one demo video per app. Not needed before Jan 5; Tallybin's video goes up in January. | The per-app demo videos on YouTube | `decisions.md`, 2026-12-21, "Standalone app brands" |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 | B16 | Three security items for Zach, about 12 minutes; the main session prepares the PRs and settings lines | Safer merges and tokens | `autoshed-private`, state review private report, 2026-12-21 |
-| B17 | Shared mail Worker: create its database, set its Resend key and deploy it, once. Being built since 2026-12-21; the main session sends the commands when it is ready. | New apps send email without a key of their own | `decisions.md`, 2026-12-21 |
+| B17 | Shared mail Worker: create its database, set its Resend key and deploy it, once. Built 2026-12-22 (#249) and ready for Zach; the main session sends the commands. The database ID goes in by PR with #251 before the site is deployed. | New apps send email without a key of their own | `decisions.md`, 2026-12-21 |
 
 ## C. The live tests
 
@@ -75,11 +75,10 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| G1 | Do the first three operations gaps before Tallybin's first invite, or move its sends to Jan 5. Goes with D1. | A2 | [Operations review](reviews/2026-12-14-live-app-ops.md), decision 1 |
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | Run the first database export, once the main session has set where exports live and for how long (Zach, 2026-12-21) | The deletion promise | Operations review |
-| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft on Jan 3. One sitting with G1. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
+| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft on Jan 3. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -140,7 +139,7 @@ Kept for a month so nobody asks again, then removed.
 | D8 | Name the active niches | **Answered** 2026-12-20: organizers and pet sitters; Pokémon parked; expand quickly (`niches.md`). |
 | D4 | Proving autonomous building, or after income | **Answered** 2026-12-20: each app must bring in at least double its own cost (`plan.md`, "Aim"). The critic's floor waits for Gate 1 (D16). |
 | C6 | Name rival tools on the pet-sitter page | **Answered** 2026-12-20: name them, plain description, no logos. |
-| C12 | Warm-channel drafts: mailbox, attachments, page name, group-post timing, podcast pitch | **Answered** 2026-12-20, as recommended (`decisions.md`). Zach sends by hand: friend texts Dec 27 to Jan 2, sitter podcast and group admin Dec 29 to 30, organizer host Jan 4. |
+| C12 | Warm-channel drafts: mailbox, attachments, page name, group-post timing, podcast pitch | **Answered** 2026-12-20, as recommended (`decisions.md`). Zach sends by hand (the friend texts were dropped later that day): sitter podcast and group admin Dec 29 to 30, organizer host Jan 4. |
 | C11 | Organizers: approve the list and openers | **Done** 2026-12-20: Zach approved the list (117 rows) and openers as drafted, including rows 11 and 33, the paused row and the four full-name businesses (kept in `autoshed-private` only). |
 | C5 | Pet sitters: approve the list and openers | **Done** 2026-12-20: Zach approved, widest net. The 23 rows outside Ohio, the Ohio cities beyond the big four and the four "not taking clients" rows are in; the eight likely-dead rows go only if their address passes the pre-send check (main session's call, `decisions.md`). |
 | D6 | Repos public or private; where outreach lists live | **Done** 2026-12-20: repos stay public; lists and private reports live in the private `autoshed-private` repo, and the three public lists are stubs. |

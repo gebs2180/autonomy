@@ -20,14 +20,15 @@ there instead of keeping their own lists.
 | **Build sessions** | A brief from [the template](templates/session-brief.md) | Code, Terraform, docs; one PR each with auto-merge | Same; never secrets |
 | **Research sessions** | Same template | Niche research, deep checks, test prep; docs PRs only | Same |
 | **App-template orchestrator** | Its own session in `~/projects/app-template` | Template changes and their build sessions | Same |
-| **Scout agent** | [`agents/scout.md`](../agents/scout.md) | Researches one niche, files 0–3 briefs | None (Phase 1 design: no GitHub credential) |
+| **Scout agent** | [`agents/scout.md`](../agents/scout.md) | Researches one niche, files 0–3 briefs | Real runs push their own branch through Claude Code's GitHub access; the API fallback has none |
 | **Critic agent** | [`agents/critic.md`](../agents/critic.md) | Scores, ranks and gives verdicts on a batch of briefs | None |
 
-The scout and critic run when Zach dispatches `.github/workflows/agent-run.yml` by hand. They first ran on
-2026-12-14: the critic's calibration run `cal1` and two scout pilots, `pilot1` and `pilot2` (`decisions.md`). How to
-run them is in [`agents/README.md`](../agents/README.md); the wiring was decided on 2026-12-10 from the
-[Phase 1 readiness memo](archive/phase1-readiness-2026-12.md), now archived. Builder and ops agents are Phase 2 and 3
-and aren't drafted.
+The critic runs when Zach dispatches `.github/workflows/agent-run.yml` by hand. The scout runs as a Claude Code scheduled
+task on the Max plan, one per niche, which Zach starts with Run now; the workflow's scout is the fallback (Zach,
+2026-12-18). Both first ran on 2026-12-14: the critic's calibration run `cal1` and two scout pilots, `pilot1` and
+`pilot2` (`decisions.md`). How to run them is in [`agents/README.md`](../agents/README.md); the wiring was
+decided on 2026-12-10 from the [Phase 1 readiness memo](archive/phase1-readiness-2026-12.md), now archived. Builder
+and ops agents are Phase 2 and 3 and aren't drafted.
 
 ## Workflow
 
