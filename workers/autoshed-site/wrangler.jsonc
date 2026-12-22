@@ -30,6 +30,9 @@
       "migrations_dir": "migrations",
     },
   ],
+  // The shared mail Worker (../autoshed-mail), asked only whether Resend accepts its key. Without it running, the
+  // status page says "unknown".
+  "services": [{ "binding": "MAIL_STATUS", "service": "autoshed-mail-local", "entrypoint": "MailStatus" }],
 
   "env": {
     // -------------------------------------------------------------- production
@@ -55,6 +58,8 @@
           "migrations_dir": "migrations",
         },
       ],
+      // MailStatus can't send. Deploying this Worker fails if autoshed-mail doesn't exist.
+      "services": [{ "binding": "MAIL_STATUS", "service": "autoshed-mail", "entrypoint": "MailStatus" }],
     },
   },
 }

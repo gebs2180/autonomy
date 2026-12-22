@@ -361,6 +361,11 @@ every host in
 - **The `autoshed.app` pages**: the home page answers 200 with HTML, the tracked link
   `/go/direct-note/bowerkeep` answers 302 to Bowerkeep's page with its UTM tags, and `hello.autoshed.app` answers 302
   to `https://autoshed.app/`. The site Worker has no `/healthz`, so its drift isn't checked.
+- **The email key**: `https://autoshed.app/status/mail` says whether Resend accepts the key in the shared
+  [mail Worker](../workers/autoshed-mail/README.md), found out without sending an email. `refused` fails the run: no
+  app can send, and the apps' own failure alerts can't either, because they use the same key. `unknown` (a Resend
+  outage, a rate limit, the mail Worker down) only warns. Resend is asked at most once every ten minutes. Until the
+  apps that still hold their own Resend key have moved to the mail Worker, this says nothing about those keys.
 
 It only sends GET and HEAD requests and stores nothing. Its User-Agent starts with `smoke-test/`, so the apps don't
 count its visits as page views. One side effect: the tracked-link check is a HEAD request, which

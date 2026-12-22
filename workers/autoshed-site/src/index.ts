@@ -1,5 +1,6 @@
 import { SITE_ORIGIN } from "./config";
 import { countClick, looksAutomated, resolveLink } from "./links";
+import { mailKeyStatus } from "./mail-status";
 import { HOME_PAGE, ROBOTS_TXT } from "./page";
 
 /** Sent with every response. The page has no scripts, so the policy allows none. */
@@ -42,6 +43,16 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
 
   if (url.pathname === "/robots.txt") {
     return respond(ROBOTS_TXT, 200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" });
+  }
+
+  // Read by scripts/health-check.mjs.
+  if (url.pathname === "/status/mail") {
+    const headers = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
+    if (request.method === "HEAD") return respond(null, 200, headers);
+    const status = mailKeyStatus(env.MAIL_STATUS);
+    // A visitor who disconnects must not cut the check short: until it ends, the mail Worker answers "unknown".
+    ctx.waitUntil(status);
+    return respond(`${await status}\n`, 200, headers);
   }
 
   const link = resolveLink(url.pathname);

@@ -184,6 +184,62 @@ describe("tracked links", () => {
   });
 });
 
+describe("mail status", () => {
+  const status = async (keyStatus: () => Promise<unknown>, init?: RequestInit) => {
+    const ctx = createExecutionContext();
+    const fake = { ...env, MAIL_STATUS: { keyStatus } as unknown as Service };
+    return handleRequest(new Request("https://autoshed.app/status/mail", init), fake, ctx, now);
+  };
+
+  it.each(["ok", "refused", "unknown"])("says %s and nothing else", async (answer) => {
+    const response = await status(async () => answer);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.text()).toBe(`${answer}\n`);
+  });
+
+  it("says unknown when the mail Worker is down", async () => {
+    const response = await status(async () => {
+      throw new Error("internal detail");
+    });
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe("unknown\n");
+  });
+
+  it("lets the check finish when the visitor disconnects", async () => {
+    // The mail Worker stores "unknown" until its check ends, so a check cut short would hide a refused key.
+    const kept: Promise<unknown>[] = [];
+    const ctx = { waitUntil: (promise: Promise<unknown>) => void kept.push(promise) } as unknown as ExecutionContext;
+    const binding = { keyStatus: async () => "refused" } as unknown as Service;
+    await handleRequest(new Request("https://autoshed.app/status/mail"), { ...env, MAIL_STATUS: binding }, ctx, now);
+    expect(await Promise.all(kept)).toEqual(["refused"]);
+  });
+
+  it("never passes on an answer it doesn't know", async () => {
+    expect(await (await status(async () => "re_secret")).text()).toBe("unknown\n");
+  });
+
+  it("reaches MailStatus through the binding in wrangler.jsonc", async () => {
+    // vitest.config.ts runs a stand-in mail Worker whose MailStatus says "ok".
+    expect(await (await get("https://autoshed.app/status/mail")).text()).toBe("ok\n");
+  });
+
+  it("is read-only, and only at that path on that host", async () => {
+    let calls = 0;
+    const counted = async () => {
+      calls += 1;
+      return "ok";
+    };
+    expect((await status(counted, { method: "POST" })).status).toBe(405);
+    expect((await status(counted, { method: "HEAD" })).body).toBeNull();
+    expect(calls).toBe(0);
+    expect((await get("https://autoshed.app/status")).status).toBe(404);
+    expect((await get("https://autoshed.app/status/mail/x")).status).toBe(404);
+    expect((await get("https://hello.autoshed.app/status/mail")).status).toBe(302);
+  });
+});
+
 describe("allow-list", () => {
   it("has the five channels decided on 2026-12-15", () => {
     expect([...CHANNELS].sort()).toEqual(["direct-note", "group", "host", "intro", "social"]);
