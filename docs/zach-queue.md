@@ -23,7 +23,7 @@ What has a date, soonest first. Everything else below can wait.
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
 | **Sun Dec 27** | Bowerkeep: add its address to the Turnstile widget, then label its PR | 10 min | C22 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
-| **Mon Jan 4** | Pet sitters: finish deploying the Sitslot page, approve the envelope | 60 min | C4 |
+| **Mon Jan 4** | Pet sitters: check the Sitslot page by hand, approve the envelope | 30 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
@@ -49,7 +49,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the page is built, with its database and Turnstile widget set up (2026-12-21). **By Mon Jan 4:** create the tables, set the six secrets, deploy, test the page and approve the envelope. About 60 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
+| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the page is live at `sitslot.autoshed.app` (2026-12-21; smoke test passed). **By Mon Jan 4:** make the admin account, check the page by hand and approve the envelope. About 30 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |

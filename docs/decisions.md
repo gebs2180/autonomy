@@ -2,6 +2,9 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Sitslot takes the free plan's last Cron Trigger slot** (main session, 2026-12-21; Zach can overturn). Its first
+  deploy hit Cloudflare's limit of 5, because the template's preview was still using the one we gave up on 2026-12-18
+  (G12); its config now turns that off. The next app needs a slot freed or Workers Paid ($5 a month, Zach's call).
 - **The critic stays on Opus 5.6** (main session, 2026-12-21; Zach can overturn). Calibration run cal3 matched 3 of
   Zach's 4 verdicts with no pair out of order, inside the bar set before the run. Notes are in
   [`agents/critic.md`](../agents/critic.md#calibration-runs).
