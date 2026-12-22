@@ -13,3 +13,5 @@ They are kept as the record; nothing here is current guidance. What is still ope
 | [Prompt audit](prompt-audit-2026-12-08.md) | 2026-12-14 | Findings approved and applied Dec 8 |
 | [Reddit experiment](reddit-experiment-2026-12.md) | 2026-12-14 | Closed by Zach's Dec 7 decision |
 | [First agent runs: pilot steps](agent-pilots-2026-12.md) | 2026-12-21 | Pilots and calibration run 1 ran Dec 14; the budget step was dropped Dec 18 |
+| [First nine niche scores](niche-scores-2026-12-07.md) | 2026-12-21 | Superseded by the sourced niche files and the Dec 20 ranking |
+| [Reddit API application](reddit-api-application.md) | 2026-12-21 | Dropped by Zach Dec 18, never sent |
