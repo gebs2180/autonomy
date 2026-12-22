@@ -21,7 +21,7 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Dec 27** | Bowerkeep: add its address to the Turnstile widget, then label its PR | 10 min | C22 |
+| **Sun Dec 27** | Bowerkeep: deploy the `autoshed.app` site, for its new tracked link | 5 min | C22 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Pet sitters: check the Sitslot page by hand, approve the envelope | 30 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
@@ -53,7 +53,7 @@ What has a date, soonest first. Everything else below can wait.
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
-| C22 | Bowerkeep (was Tallybin): in Cloudflare, add the hostname `bowerkeep.autoshed.app` to the existing Turnstile widget and keep `tallybin.autoshed.app`. Then label and merge the rename PR when the main session sends it: the merge deploys it. | The renamed page; its first notes from Jan 5 | [Decision](decisions.md) |
+| C22 | Bowerkeep (was Tallybin) is live at `bowerkeep.autoshed.app` (2026-12-21) and the old address redirects there. **Left:** deploy the `autoshed.app` site so the tracked link `/go/direct-note/bowerkeep` works. Until then the health check fails on that link. | The tracked link in Bowerkeep's notes; a green health check | [Site Worker](../workers/autoshed-site/README.md) |
 
 ## D. How the lab works
 
