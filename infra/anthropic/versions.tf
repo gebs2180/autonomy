@@ -7,7 +7,7 @@ terraform {
       # The only official source. A provider from any other address could read the org credential.
       source = "anthropics/anthropic"
       # Exact pin: the provider is in beta and may break in a minor release.
-      version = "= 0.1.0"
+      version = "0.4.0"
     }
   }
 
