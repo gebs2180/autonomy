@@ -21,7 +21,6 @@ What has a date, soonest first. Everything else below can wait.
 | By | Ask | Time | Row |
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Dec 27** | Bowerkeep: deploy the `autoshed.app` site, for its new tracked link | 5 min | C22 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
 | **Mon Jan 4** | Pet sitters: check the Sitslot page by hand, approve the envelope | 30 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
@@ -53,7 +52,6 @@ What has a date, soonest first. Everything else below can wait.
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
-| C22 | Bowerkeep (was Tallybin) is live at `bowerkeep.autoshed.app` (2026-12-21) and the old address redirects there. **Left:** deploy the `autoshed.app` site so the tracked link `/go/direct-note/bowerkeep` works. Until then the health check fails on that link. | The tracked link in Bowerkeep's notes; a green health check | [Site Worker](../workers/autoshed-site/README.md) |
 
 ## D. How the lab works
 
@@ -123,6 +121,7 @@ Kept for a month so nobody asks again, then removed.
 | C15 | Cleaners' condition record: the legal flag on the customer sign-off | **Answered** 2026-12-21: version B on the test page, an emailed copy with no customer tap (Zach). Follow-up 1 asks cleaners whether they want a sign-off; version A stays open for a pass ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#customer-sign-off-the-legal-question)). |
 | C17 | Cleaners' condition record: the name | **Answered** 2026-12-21: Beforecard (Zach). The USPTO search stays open as C19. |
 | C18 | Cleaners' condition record: the send window | **Answered** 2026-12-21: first notes Jan 26 to Feb 11, 2027, read about Mar 10, under the changed two-app cap and the per-mailbox cap (`decisions.md`) ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#timing)). **Moved by C20** the same day: first notes Feb 25 to Mar 25, read about Apr 20. |
+| C22 | Bowerkeep (was Tallybin): put the new address live | **Done** 2026-12-21 (Zach): `bowerkeep.autoshed.app` and its tracked link work, and a test sign-up got both emails. Resend had been refusing the app's key as invalid, so it sent no email until he set a new one. |
 | C21 | Tallybin's new name and its USPTO search | **Done** 2026-12-21: Bowerkeep, no hits (Zach), recorded in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas). |
 | A7 | Deploy the reply Worker with the 5% bounce rule | **Done** 2026-12-21 (Zach). |
 | E7 | Move the critic to Opus 5.6 and run `cal3` | **Done** 2026-12-21: it passed, so 5.6 stays (`agents/critic.md`). |
