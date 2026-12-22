@@ -10,10 +10,10 @@
  * queries, and marks every message up to the newest one it saw as digested in one statement. A flood can't make it
  * too large or too slow to send, which would otherwise leave the rows undigested and fail every later run too.
  */
-import { and, asc, count, desc, countDistinct, eq, isNull, lte, max, ne, sql } from "drizzle-orm";
+import { and, asc, count, desc, countDistinct, eq, gte, isNull, lte, max, min, ne, sql, type SQL } from "drizzle-orm";
 
 import { digest, inboundMessage, LABELS, send, suppression, type Label } from "./schema";
-import type { Db } from "./store";
+import { DAILY_LOG_CAP, type Db } from "./store";
 
 export interface NewMessage {
   id: number;
@@ -53,6 +53,8 @@ export interface DigestData {
   newMessages: NewMessage[];
   /** New messages from senders that failed authentication (src/auth.ts). */
   unverified: number;
+  /** UTC days with new messages on which logging stopped at DAILY_LOG_CAP. */
+  cappedDays: string[];
   /** The newest message id included, so runDigest marks exactly what was counted. Null when nothing is new. */
   maxId: number | null;
   tests: TestTotals[];
@@ -102,6 +104,8 @@ export async function loadDigestData(database: Db, now: Date, outreachEnabled: b
     .select({ n: count() })
     .from(inboundMessage)
     .where(and(pending, eq(inboundMessage.label, "bounce"), isNull(inboundMessage.contactEmail)));
+
+  const cappedDays = await loadCappedDays(database, pending);
 
   const sendRows = await database
     .select({
@@ -153,11 +157,28 @@ export async function loadDigestData(database: Db, now: Date, outreachEnabled: b
     newCounts,
     newMessages,
     unverified: unverifiedRow?.n ?? 0,
+    cappedDays,
     maxId,
     tests: [...tests.values()].sort((a, b) => a.testId.localeCompare(b.testId)),
     suppressionTotal: suppressionRow?.n ?? 0,
     unmatchedBounces: unmatchedRow?.n ?? 0,
   };
+}
+
+/** The UTC days, from the oldest undigested message on, that reached DAILY_LOG_CAP. Whole days: a digest splits one. */
+async function loadCappedDays(database: Db, pending: SQL | undefined): Promise<string[]> {
+  const [oldest] = await database.select({ at: min(inboundMessage.receivedAt) }).from(inboundMessage).where(pending);
+  if (!oldest?.at) return [];
+  const from = new Date(`${oldest.at.toISOString().slice(0, 10)}T00:00:00Z`);
+  const day = sql<string>`date(${inboundMessage.receivedAt} / 1000, 'unixepoch')`;
+  const rows = await database
+    .select({ day })
+    .from(inboundMessage)
+    .where(and(gte(inboundMessage.receivedAt, from), ne(inboundMessage.label, "report")))
+    .groupBy(day)
+    .having(gte(count(), DAILY_LOG_CAP))
+    .orderBy(day);
+  return rows.map((row) => row.day);
 }
 
 const LABEL_NAMES: Record<Label, string> = {
@@ -178,7 +199,7 @@ function percent(part: number, whole: number): string {
 
 /** Keeps attacker-controlled header text on one short line. */
 function oneLine(value: string, max = 120): string {
-  const flat = value.replace(/[\r\n\t]+/g, " ").trim();
+  const flat = value.replace(/[\s\u0085]+/g, " ").trim();
   return flat.length <= max ? flat : `${flat.slice(0, max - 1)}…`;
 }
 
@@ -199,6 +220,11 @@ export function buildDigest(data: DigestData): { subject: string; text: string }
   if (data.unverified > 0) {
     lines.push(
       `  ${plural(data.unverified, "message")} from unverified senders: not matched to a test and not suppressed. Check it in the mailbox; suppress by hand if it is real.`,
+    );
+  }
+  if (data.cappedDays.length > 0) {
+    lines.push(
+      `  LOGGING LIMIT REACHED on ${data.cappedDays.join(", ")} (${DAILY_LOG_CAP} messages a UTC day). Later messages that day are only in your inbox, except replies from contacts. Verified opt-outs still went on the suppression list; look for unverified ones there.`,
     );
   }
   lines.push("");

@@ -7,8 +7,9 @@
  * 3. auto_reply - Auto-Submitted, X-Autoreply and similar headers, Precedence bulk/junk/auto_reply, an
  *                 out-of-office subject, or a no-reply sender.
  * 4. opt_out    - the contact's own new text (quoted history and our own footer removed) asks to stop: "no thanks",
- *                 "unsubscribe", "remove" with me, us, my or a list near it, and a few close phrasings. Erring towards
- *                 opt-out is the safe side for one contact, but a false one suppresses a real answer for every test.
+ *                 "unsubscribe", "remove" with me, us, my or a list near it, "take me off your list", and a few close
+ *                 phrasings. Erring towards opt-out is the safe side for one contact, but a false one suppresses a
+ *                 real answer for every test.
  * 5. reply      - everything else.
  *
  * Opt-out phrases are matched only in the new text, never in the quoted note or footer, because every note's own footer
@@ -54,7 +55,20 @@ const OPT_OUT = [
   /\b(?:(?:mailing|email|e-mail|contact) list)\b[^.!?\n]{0,60}\bremoved?\b/i,
   /\bopt(ing)?[- ]?out\b/i,
   /\bstop (emailing|e-mailing|writing|contacting|sending)\b/i,
-  /\b(do not|don'?t) (email|e-mail|contact|write to) (me|us)\b/i,
+  /\b(do not|don['’]?t) (email|e-mail|contact|write to|message) (me|us)\b/i,
+  // Only as a request (a sentence of its own, or after "please"), and only for mail or nothing named: "clients don't
+  // send us photos" and "please don't send me attachments, just the link" are answers.
+  /(?:^|[.!?]\s*|\bplease,?\s+)(?:do not|don['’]?t)\s+send\s+(?:me|us)\s+(?:(?:any|more|further|these|your|such)\s+){0,2}(?:e-?mails?|messages?|mailings?|anything|stuff)\b(?!\s+(?:until|before|yet))/im,
+  /(?:^|[.!?]\s*|\bplease,?\s+)(?:do not|don['’]?t)\s+send\s+(?:me|us)(?:\s+(?:any\s*more|again))?\s*(?:[.!]|$)/im,
+  // "Take me off your list", "get our address off this mailing list", "take off your list".
+  /\b(?:take|get)\W+(?:me|us)\W+off\W+(?:of\W+)?(?:(?:your|the|this|these|that|all|any)\W+){0,2}(?:\w+\W+){0,2}?(?:lists?|e-?mails?|mailings?)\b/i,
+  /\b(?:take|get)\W+(?:my|our|this|that)\W+(?:\w+\W+){0,2}?(?:name|e-?mail|address|business|company|contact)\W+(?:address\W+)?off\b[^.!?\n]{0,40}\blists?\b/i,
+  /\btake\W+off\W+(?:of\W+)?(?:your|the|this)\W+(?:\w+\W+)?list\b/i,
+  // Lines that are only the request: "Take me off, please.", "Stop.", "No more emails please".
+  /^[ \t]*(?:please[ \t,]+)?(?:take|get)[ \t]+(?:me|us)[ \t]+off(?:[ \t]+(?:of[ \t]+)?(?:this|it|here))?[ \t.!,]*(?:please|thanks?|thank you)?[ \t.!]*$/im,
+  /^[ \t]*(?:please[ \t,]+)?(?:stop|no more (?:e-?mails?|messages?))[ \t.!,]*(?:please|thanks?|thank you)?[ \t.!]*$/im,
+  // "I don't want your emails", "we no longer wish to receive these messages", "I don't want to hear from you".
+  /\b(?:i|we)\W+(?:do not|don['’]?t|no longer)\W+(?:want|wish)\W+(?:to\W+(?:receive|get)\W+(?:\w+\W+){0,3}?(?:e-?mails?|messages?)|to\W+hear\W+from\W+you|(?:any\W+)?more\W+(?:e-?mails?|messages?)(?=\s+from\s+you\b|\s*,?\s*(?:please|thanks?|thank you)?\s*(?:[.!]|$))|your\W+(?:e-?mails?|messages?)\b)/im,
   /\bnot interested\b/i,
 ];
 
@@ -89,8 +103,20 @@ function isAutoReply({ fromAddress, subject, headers }: TriageInput): boolean {
 function isOptOut(subject: string, newText: string): boolean {
   // The subject counts only when the contact wrote one: "Re: <our subject>" carries nothing of theirs.
   const ownSubject = /^\s*(re|aw|sv|antw)\s*:/i.test(subject) ? "" : subject;
-  const text = `${ownSubject}\n${dropOwnText(newText)}`;
+  const text = collapseRuns(`${ownSubject}\n${dropOwnText(collapseRuns(newText))}`);
   return OPT_OUT.some((pattern) => pattern.test(text));
+}
+
+/**
+ * Shortens runs of spaces and punctuation, which carry no meaning here. Several patterns try every way of splitting
+ * such a run, so a message with thousands of dots after "stop" would use up the Worker's CPU time.
+ */
+function collapseRuns(text: string): string {
+  return text
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/\n[\n ]*\n/g, "\n\n")
+    .replace(/[^\w\s>]{4,}/g, (run) => run.slice(0, 3))
+    .replace(/(?:[.!,-] ){3,}/g, (run) => run.slice(0, 4));
 }
 
 /**

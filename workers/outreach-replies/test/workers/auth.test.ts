@@ -54,6 +54,36 @@ describe("authenticateSender", () => {
     expect(result.reason).toContain(reason);
   });
 
+  // The field repeats the envelope address, which the sender chooses.
+  describe("a field that can be read in more than one way", () => {
+    const FAIL = "dmarc=fail header.from=pawsco.example";
+    it.each([
+      ["a quoted local part with an escaped quote", String.raw`spf=pass smtp.mailfrom="a\"; dmarc=pass header.from=pawsco.example \""@evil.example; ${FAIL}`],
+      ["a parenthesis that ends a comment early", `spf=pass (domain of "a) ; dmarc=pass header.from=pawsco.example (b"@evil.example ok) smtp.mailfrom=evil.example; ${FAIL}`],
+      ["the same without quotes", `spf=pass (domain of a) ; dmarc=pass header.from=pawsco.example ; x=y b@evil.example ok) smtp.mailfrom=evil.example; ${FAIL}`],
+      ["two DMARC results, the pass first", `dmarc=pass header.from=pawsco.example; ${FAIL}`],
+      ["two DMARC results, the pass last", `${FAIL}; dmarc=pass header.from=pawsco.example`],
+      ["an aligned DKIM pass beside a DMARC failure", `dkim=pass header.d=pawsco.example; ${FAIL}`],
+    ])("does not verify %s", (_name, results) => {
+      expect(authenticateSender(raw(`${CF} ${results}`, "From: pat@pawsco.example"), "pat@pawsco.example").verified).toBe(false);
+    });
+
+    it("does not verify an envelope address that needs quoting, whatever the field says", () => {
+      const message = raw(`${CF} dmarc=pass header.from=pawsco.example`, "From: pat@pawsco.example");
+      expect(authenticateSender(message, "pat@pawsco.example", '"a;b"@evil.example').verified).toBe(false);
+      expect(authenticateSender(message, "pat@pawsco.example", "a;b@evil.example").verified).toBe(false);
+    });
+
+    it.each(["", "pat@pawsco.example", "bounces+12=ab.c-d@mail.pawsco.example", "o'neil@pawsco.example", "SRS0=Ab/1=XY=pawsco.example=pat@fwd.example"])(
+      "still verifies ordinary mail with the envelope address %j",
+      (envelopeFrom) => {
+        const field = `${CF} spf=pass (mx.cloudflare.net: domain of ${envelopeFrom || "mx.example"} designates 192.0.2.1 as permitted sender) smtp.mailfrom=${envelopeFrom}; dkim=pass header.d=pawsco.example header.s=s1 header.b=a/b+c=; dmarc=pass header.from=pawsco.example policy.dmarc=reject`;
+        const message = raw(field, "From: pat@pawsco.example");
+        expect(authenticateSender(message, "pat@pawsco.example", envelopeFrom).verified).toBe(true);
+      },
+    );
+  });
+
   it("accepts a display name that repeats the address", () => {
     const message = raw(`${CF} dmarc=pass header.from=pawsco.example`, 'From: "Pat@PawsCo.example" <pat@pawsco.example>');
     expect(authenticateSender(message, "pat@pawsco.example").verified).toBe(true);

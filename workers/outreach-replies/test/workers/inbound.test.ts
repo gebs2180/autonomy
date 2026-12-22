@@ -231,6 +231,43 @@ describe("email handler", () => {
     });
   });
 
+  it("reads an encoded subject", async () => {
+    const encoded = `=?utf-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode("Unsubscribe \u2013 caf\u00e9")))}?=`;
+    const { message } = makeMessage({
+      from: "busy@sitter.example",
+      to: "zach@hello.autoshed.app",
+      raw: plainEmail({ from: "busy@sitter.example", subject: encoded, body: "Thank you" }),
+    });
+    await handleEmail(message, env, now);
+    const [row] = await database.select().from(inboundMessage);
+    expect(row).toMatchObject({ subject: "Unsubscribe \u2013 caf\u00e9", label: "opt_out" });
+    expect(await database.select().from(suppression)).toHaveLength(1);
+  });
+
+  it("honours a verified opt-out past the daily cap from an address that isn't in send", async () => {
+    const record = async (from: string, body: string, authResults?: null) => {
+      const { message } = makeMessage({ from, to: "zach@hello.autoshed.app", raw: plainEmail({ from, subject: "Re: hi", body, authResults }) });
+      return recordInbound(database, await parseInbound(message), now, 1);
+    };
+    await record("a@b.example", "hi");
+    expect(await record("other@sitter.example", "No thanks")).toMatchObject({ inserted: false, capped: true, suppressed: true });
+    expect(await record("forged@sitter.example", "No thanks", null)).toMatchObject({ capped: true, suppressed: false });
+    expect((await database.select().from(suppression)).map((row) => row.email)).toEqual(["other@sitter.example"]);
+    expect(await database.select().from(inboundMessage)).toHaveLength(1);
+  });
+
+  it("caps DMARC reports on their own, so they can't use up the limit for replies", async () => {
+    const record = async (to: string, i: number) => {
+      const from = "noreply@reports.example";
+      const { message } = makeMessage({ from, to, raw: plainEmail({ from: to.startsWith("dmarc") ? from : "a@b.example", subject: `r${i}`, body: "hi" }) });
+      return recordInbound(database, await parseInbound(message), now, 2);
+    };
+    const reports = [];
+    for (let i = 0; i < 3; i++) reports.push((await record("dmarc@hello.autoshed.app", i)).capped);
+    expect(reports).toEqual([false, false, true]);
+    expect((await record("zach@hello.autoshed.app", 9)).capped).toBe(false);
+  });
+
   it("stops logging at the daily cap but still forwards", async () => {
     const cap = 3;
     for (let i = 0; i < cap + 2; i++) {

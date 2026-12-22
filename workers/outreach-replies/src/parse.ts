@@ -46,7 +46,7 @@ export async function parseInbound(message: InboundEnvelope): Promise<ParsedInbo
   const recipient = message.to.trim().toLowerCase();
   const envelopeFrom = normaliseEnvelope(message.from);
   const fromAddress = extractAddress(headers.get("from") ?? "") ?? envelopeFrom;
-  const subject = (headers.get("subject") ?? "").slice(0, 300);
+  let subject = headers.get("subject") ?? "";
   const messageId = (headers.get("message-id") ?? "").trim().slice(0, 500) || `missing-${crypto.randomUUID()}`;
 
   let rawText = "";
@@ -55,15 +55,18 @@ export async function parseInbound(message: InboundEnvelope): Promise<ParsedInbo
     const raw = await readCapped(message.raw, RAW_LIMIT);
     rawText = new TextDecoder().decode(raw);
     const email = await PostalMime.parse(raw);
+    // Decoded: a subject with an accent or an emoji arrives as "=?utf-8?B?...?=", which no wording rule can read.
+    subject = email.subject ?? subject;
     bodyText = email.text ?? (email.html ? htmlToText(email.html) : "");
   } catch (error) {
     console.error("parse.failed", { messageId, error: String(error) });
   }
 
+  subject = subject.slice(0, 300);
   const newText = stripQuoted(bodyText);
   const label = triage({ recipient, envelopeFrom, fromAddress, subject, headers, newText });
   const contactEmail = label === "bounce" ? failedRecipient(headers, rawText) : fromAddress || null;
-  const auth = authenticateSender(rawText, fromAddress);
+  const auth = authenticateSender(rawText, fromAddress, envelopeFrom);
 
   return {
     messageId,
