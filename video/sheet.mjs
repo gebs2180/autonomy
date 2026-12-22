@@ -11,7 +11,12 @@ import { fileURLToPath } from "node:url";
 import ffmpeg from "ffmpeg-static";
 
 /** How far into each line the most telling moment is; the middle unless named here. */
-const MOMENT = { meet: 0.7, big: 0.9, look: 0.85, key: 0.62, read: 0.45, none: 0.9, ask: 0.95, drop: 1, choose: 0.8, small: 0.6, mark: 0.9, send: 0.85, stop: 0.95, yes: 0.8, code: 0.9, checks: 0.5, red: 0.5, young: 0.95, round: 0.95, bell: 0.5, earn: 0.95, most: 0.3, name: 1.6 };
+const MOMENT = {
+  ...{ meet: 0.85, big: 0.6, look: 0.9, who: 0.7, shelf: 0.85, key: 0.9, pick: 0.6, read: 0.95, found: 0.9 },
+  ...{ doubt: 0.95, drop: 1.15, choose: 0.9, small: 0.85, mark: 0.7, send: 0.6, stop: 0.95, yes: 0.75, code: 0.62 },
+  ...{ checks: 0.6, live: 0.95, open: 0.9, round: 0.9, wrong: 0.4, sent: 0.6, cause: 0.8, fix: 0.95 },
+  ...{ well: 0.95, report: 0.9, mail: 0.95, most: 0.4, name: 0.9 },
+};
 const COLUMNS = 5;
 
 const out = fileURLToPath(new URL("out/", import.meta.url));
@@ -24,7 +29,8 @@ rmSync(`${out}sheet`, { recursive: true, force: true });
 mkdirSync(`${out}sheet`, { recursive: true });
 seconds.forEach((second, i) => {
   const still = `${out}sheet/${String(i).padStart(2, "0")}.jpg`;
-  execFileSync(ffmpeg, ["-y", "-v", "error", "-ss", `${second}`, "-i", `${out}autoshed-silent.mp4`, "-frames:v", "1", "-q:v", "2", still]);
+  const from = ["-ss", `${second}`, "-i", `${out}autoshed-silent.mp4`];
+  execFileSync(ffmpeg, ["-y", "-v", "error", ...from, "-frames:v", "1", "-q:v", "2", still]);
 });
 execFileSync(ffmpeg, [
   ...["-y", "-v", "error", "-i", `${out}sheet/%02d.jpg`],

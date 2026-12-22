@@ -1,747 +1,1322 @@
-/* The moving: who is where at each moment. seek(t) sets the whole picture from the time alone, so frames can be drawn
-   in any order by several pages at once. */
+/* Everything that moves in the toy-shed film. The picture at any moment depends only on the time, so a frame can be
+   drawn on its own, twice, or out of order. */
 import * as THREE from "three";
 
 import { beats } from "./beats.js";
-import { back, clamp, fall, io, makeLook, mix, out, part, rail, soft, track } from "./look.js";
-import { build, C, random, X } from "./world.js";
+import { back, clamp, fall, io, makeLook, mix, out, part, rail, track } from "./look.js";
+import { carry, drive, grip, reach } from "./motion.js";
+import { C, P, build } from "./world.js";
 
 const $ = (id) => document.getElementById(id);
-const { PI, abs, cos, exp, hypot, max, min, sin } = Math;
-
-/** A jump from one place to another, `high` above the straight line. */
-const leap = (k, from, to, high) => {
-  const p = mix(from, to, k);
-  return [p[0], p[1] + 4 * high * k * (1 - k), p[2]];
-};
-/** Rings out like a struck thing: 1 at the hit, then dying swings. */
-const ring = (since, speed = 18, fade = 4) => (since < 0 ? 0 : cos(since * speed) * exp(-since * fade));
-/** Up and back down once, starting at 0. */
+const { PI, abs, atan2, cos, exp, hypot, max, min, sin } = Math;
+/** Headings: along +x, away from the camera, towards it. */
+const [RIGHT, AWAY, HERE] = [0, PI / 2, -PI / 2];
+/** A wobble that dies away, and a single soft beat. */
+const ring = (since, speed = 18, fade = 4) => (since < 0 ? 0 : sin(since * speed) * exp(-since * fade));
 const pulse = (since, length = 0.5) => (since < 0 || since > length ? 0 : sin((since / length) * PI));
-const put = (o, p, ry) => {
-  o.position.set(...p);
-  if (ry !== undefined) o.rotation.y = ry;
-};
+/** A throw from one point to another, `high` above the straight line. */
+const leap = (k, from, to, high) => [
+  mix(from[0], to[0], k),
+  mix(from[1], to[1], k) + 4 * high * k * (1 - k),
+  mix(from[2], to[2], k),
+];
+const FONT = "'Bricolage Grotesque Variable'";
 
-window.start = async ({ scenes, address, poster = false }) => {
-  await Promise.all(
-    ["700 64px 'Bricolage Grotesque Variable'", "800 64px 'Bricolage Grotesque Variable'", "600 64px 'Bricolage Grotesque Variable'", "500 64px 'Bricolage Grotesque Variable'", "64px 'Patrick Hand'"].map((f) => document.fonts.load(f, "abcXYZ019?,.")),
-  );
+window.start = async ({ scenes, address, poster = false, overlap = false }) => {
+  const fonts = [700, 800, 600, 500].map((weight) => `${weight} 64px ${FONT}`).concat("64px 'Patrick Hand'");
+  await Promise.all(fonts.map((font) => document.fonts.load(font, "abcXYZ019?,.")));
   const w = build();
   const look = makeLook(w, $("set"));
   const b = beats(scenes);
-  const at = b.at;
-  const s = b.start;
+  const { at, start: s, take } = b;
   $("card").querySelector("b").textContent = address;
+  const { slots, app: street, track: lane } = P;
 
-  const rnd = random(8);
-  const hang = w.slips.map((_, i) => {
-    const angle = (i / w.slips.length) * PI * 1.25 - 0.35;
-    const wide = 2 + rnd() * 2.6;
-    return { to: [-16.5 + cos(angle) * wide * 1.05, 1.75 + abs(sin(angle)) * wide * 0.85 + rnd() * 0.5, 1.4 + rnd() * 1.6], turn: [(rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.7, (rnd() - 0.5) * 0.7], sway: rnd() * 6 };
-  });
-  w.key.rotation.order = "ZYX";
-  const goodColour = new THREE.Color(C.good);
-  const badColour = new THREE.Color(C.bad);
-  const off = new THREE.Color("#000000");
-
-  /* ---------- small movers ---------- */
-
-  const drive = (a, t, x, z, ry, moving = 0) => {
-    a.position.set(x, 0, z);
-    a.rotation.y = ry;
-    a.body.position.y = 0.012 * sin(t * 7 + x) + moving * 0.03 * abs(sin(t * 17));
-    a.body.rotation.z = moving * 0.03 * sin(t * 13);
-    a.head.rotation.set(0, 0.1 * sin(t * 0.9 + z), 0.05 * sin(t * 1.3 + x));
-    for (const wheel of a.wheels) wheel.rotation.z = -(x * cos(ry) - z * sin(ry)) / 0.21;
-  };
-  const roll = (wagon, x) => {
-    wagon.position.set(x, 0, 0);
-    wagon.rotation.z = 0;
-    for (const wheel of wagon.wheels) wheel.rotation.z = -x / 0.17;
-  };
-  const speed = (marks, t, ease) => min(1, abs(track(t + 0.05, marks, ease) - track(t - 0.05, marks, ease)) * 4);
-  const person = (p, t, spot, ry, lean = 0) => {
-    put(p, spot, ry);
-    p.rotation.z = lean;
-    p.head.rotation.set(0.05 * sin(t * 1.1 + ry), 0.12 * sin(t * 0.7 + spot[0]), 0.04 * sin(t * 1.7));
-    p.hands[0].position.set(-0.6, 0.72 + 0.015 * sin(t * 2), 0.16);
-    p.hands[1].position.set(0.6, 0.72 + 0.015 * sin(t * 2 + 1), 0.16);
-    p.hands[1].visible = true;
-  };
-  /** Zach's hand puts the key in a door, turns it, and the leaf swings. */
-  const unlock = (t, door, when) => {
-    const hole = door.localToWorld(door.keyhole.clone());
-    const near = [hole.x - 0.8, hole.y + 1.5, hole.z + 0.7]; // over the card, not across it
-    const home = [hole.x - 0.42, hole.y, hole.z];
-    const k = io(part(t, when - 0.75, when));
-    put(w.key, mix(near, home, k));
-    w.key.rotation.set(0, (PI / 2) * io(part(t, when + 0.1, when + 0.42)) + 0.5 * (1 - k), PI / 2);
-    const gone = part(t, when + 0.62, when + 1);
-    if (gone > 0) put(w.key, mix(home, near, io(gone)));
-  };
-  const swing = (t, door, when) => {
-    const since = t - when - 0.55;
-    door.leaf.rotation.y = since < 0 ? 0 : 1.42 * back(part(since, 0, 0.95));
+  /** Where the camera cuts. A thing out of shot may start again from somewhere else at one of these. */
+  const cut = {
+    big: at("big") - 0.1,
+    notices: s.shed - 0.3,
+    who: at("who") - 0.2,
+    inHammer: take.hammer - 1.1,
+    outHammer: take.hammer + 1.0,
+    key: at("key") - 0.35,
+    scout: s.scout,
+    inGlass: take.glass - 0.95,
+    outGlass: take.glass + 1.0,
+    critic: s.critic,
+    outStick: take.stick + 1.05,
+    table: take.stick + 2.35,
+    door1: b.key1 - 0.95,
+    test: s.test,
+    mark: at("mark") - 0.2,
+    send: at("send") - 0.35,
+    stop: at("stop") - 0.3,
+    door2: b.key2 - 0.95,
+    inTemplate: take.template - 0.95,
+    outTemplate: take.template + 1.05,
+    yard: b.placed - 1.45,
+    checks: b.go - 0.15,
+    launch: s.launch,
+    round: s.ops,
+    day2: at("wrong") - 0.5,
+    bell: b.bell - 0.6,
+    inLantern: take.lantern - 1.0,
+    outLantern: take.lantern + 1.05,
+    cause: at("cause") - 0.75,
+    inWrench: take.wrench - 0.75,
+    outWrench: take.wrench + 0.9,
+    third: b.fixGo - 0.35,
+    fitted: b.fitted - 0.7,
+    well: b.fitted + 1.0,
+    hand: s.hand,
+    end: s.end - 0.3,
   };
 
-  /* ---------- the camera: one take ---------- */
+  /* ---------- where everyone goes ---------- */
 
-  const camera = rail(
-    [
-      // time, from x y z, looking at x y z, lens, blur
-      [0, -13.6, 5.4, 4.2, -15.4, 5.1, -4.8, 32, 26],
-      [at("meet", 0.95), -14.6, 5.6, 6.2, -15.6, 4.75, -4.8, 33, 24],
-      [b.hop + 0.85, -17.4, 3.0, 11.2, -17.2, 1.9, 1.6, 34, 20],
-      [at("box", 1), -17.0, 3.1, 12.6, -16.6, 2.9, 1.6, 36, 18],
-      [b.slam, -16.4, 2.5, 17.2, -14.4, 3.7, 1.6, 36, 14],
-      [at("big", 1), -16.8, 2.3, 17.6, -14.6, 3.7, 1.6, 36, 14],
-      [at("look", 0.3), -9.6, 3.2, 14.5, -5.5, 2.7, 0, 38, 14],
-      [b.caught, 4.9, 3.0, 9.6, 6.0, 2.0, -1.4, 36, 18],
-      [at("who", 0.3), 4.6, 2.6, 7.2, 5.4, 1.75, -1.5, 35, 20],
-      [at("who", 1), 8.6, 3.1, 9.6, 8.6, 1.75, -1.5, 36, 18],
-      [at("key", 0.2), 7.0, 4.2, 14, 9.6, 2.2, -1.2, 37, 14],
-      [at("key", 0.56), -2.5, 9.6, 22, 21, 3.0, -1, 36, 5],
-      [at("key", 0.68), -2.2, 9.4, 21.4, 21.6, 3.0, -1, 36, 5],
-      [at("key", 0.97), 4.9, 2.9, 4.4, 5.2, 2.45, -1.4, 34, 26],
-      [s.scout + 0.1, 5.1, 2.9, 4.6, 5.3, 2.5, -1.4, 34, 26],
-      [at("wind", 0.12), 6.6, 3.7, 9.6, 7.0, 3.1, -1.8, 36, 14],
-      [at("wind", 0.46), 6.8, 3.6, 9.2, 7.1, 3.05, -1.8, 36, 14],
-      [b.wind, 7.9, 2.4, 5.4, 7.7, 1.5, -1.7, 34, 24],
-      [at("wind", 1), 8.4, 2.6, 6.6, 8.7, 1.8, -1.9, 35, 22],
-      [b.sheets[0] + 0.3, 10.2, 2.5, 7.4, 11.0, 2.8, -4.4, 37, 14],
-      [b.sheets[1] + 0.3, 13.4, 2.5, 7.4, 14.3, 2.9, -4.4, 37, 14],
-      [b.sheets[2] + 0.3, 15.6, 2.7, 7.0, 16.6, 2.6, -3.2, 37, 16],
-      [b.strips[0], 14.6, 2.5, 6.0, 15.1, 1.55, 0, 34, 22],
-      [at("read", 1), 14.9, 2.5, 5.6, 15.3, 1.5, 0, 34, 22],
-      [at("none", 0.35), 13.6, 2.7, 8.4, 13.8, 1.7, 0, 35, 18],
-      [at("none", 0.9), 15.0, 2.8, 8.6, 15.9, 1.8, 0, 35, 18],
-      [at("doubt", 0.25), 21.4, 3.2, 6.9, 22.3, 2.0, -1.2, 35, 18],
-      [at("doubt", 1), 22.4, 3.0, 6.6, 22.9, 1.85, -1.8, 35, 18],
-      [at("ask", 0.12), 22.0, 3.4, 8.6, 22.8, 2.55, -2.0, 37, 16],
-      [at("ask", 0.85), 22.8, 3.5, 8.8, 23.0, 2.6, -2.0, 37, 16],
-      [b.fail - 0.2, 21.0, 3.5, 9.4, 22.0, 2.3, -0.8, 36, 16],
-      [b.drop, 21.2, 2.9, 9.4, 22.4, 1.2, -0.2, 36, 16],
-      [b.drop + 0.95, 22.2, 0.6, 9.8, 23.2, -1.5, 0.2, 38, 14],
-      [at("drop", 1) + 0.35, 24.0, 0.5, 11.4, 24.6, -1.4, 0.2, 38, 12],
-      [at("choose", 0.08), 18.8, 3.4, 8.8, 26.2, 2.3, 0.5, 34, 18],
-      [b.key1 - 0.2, 20.4, 3.0, 6.8, 26.8, 1.95, 0.9, 32, 22],
-      [b.key1 + 0.6, 20.6, 3.0, 6.9, 27.0, 2.0, 0.8, 32, 22],
-      [s.test + 0.2, 26.6, 3.4, 8.8, 30.2, 2.3, -1.2, 36, 16],
-      [b.page + 0.45, 33.8, 3.1, 5.0, 32.8, 2.35, -3.3, 35, 18],
-      [b.early + 0.8, 34.4, 3.1, 4.8, 33.7, 2.25, -3.2, 35, 18],
-      [b.notes + 0.6, 30.6, 4.4, 8.6, 30.1, 1.4, 1.9, 34, 20],
-      [at("mark", 0.02), 31.2, 4.3, 8.6, 30.5, 1.5, 1.9, 34, 20],
-      [at("mark", 0.42), 37.5, 4.7, 3.5, 37.9, 2.75, -2.4, 35, 18],
-      [at("mark", 0.98), 37.9, 4.6, 3.2, 37.9, 2.75, -2.4, 35, 18],
-      [b.stamps[0] - 0.05, 30.4, 4.3, 8.6, 30.1, 1.5, 1.9, 35, 20],
-      [b.stamps[2] + 0.1, 31.0, 4.0, 9.2, 31.2, 2.0, 1.4, 36, 16],
-      [at("send", 1) + 0.15, 36.0, 3.8, 9.2, 37.0, 3.7, -3.6, 38, 12],
-      [at("stop", 0.2), 36.4, 3.6, 9.4, 37.0, 2.9, -2.0, 38, 13],
-      [b.stop, 35.4, 1.6, 11.2, 35.6, 0.9, -0.4, 38, 10],
-      [at("stop", 0.85), 35.2, 1.2, 11.6, 35.4, 0.1, 0, 38, 10],
-      [at("stop", 1) + 0.25, 34.8, 1.9, 10.6, 35.8, 1.0, -0.2, 37, 12],
-      [b.key2 - 0.2, 33.6, 3.2, 7.4, 40.1, 2.3, 0.7, 33, 20],
-      [b.key2 + 0.7, 34.8, 3.1, 7.4, 40.8, 2.3, 0.4, 33, 18],
-      [at("code", 0.02), 43.0, 3.3, 11.6, 44.8, 2.6, 0, 35, 16],
-      [at("code", 0.45), 45.4, 3.3, 10.6, 45.3, 2.55, 0, 35, 18],
-      [at("code", 0.95), 46.6, 3.1, 9.6, 45.3, 2.35, 0, 35, 20],
-      [b.arches[0], 47.6, 3.7, 13.2, 49.6, 3.6, 0, 38, 12],
-      [b.arches[3], 53.6, 3.8, 13.2, 55.2, 3.6, 0, 38, 12],
-      [b.taps[0], 57.8, 3.4, 8.4, 57.2, 2.75, 0, 36, 16],
-      [b.taps[2], 58.4, 3.4, 8.2, 57.2, 2.8, 0, 36, 16],
-      [b.red, 61.0, 4.0, 11.0, 57.9, 3.55, 0, 37, 14],
-      [b.fix, 61.4, 3.9, 11.2, 57.9, 3.45, 0, 37, 14],
-      [b.again + 0.2, 58.4, 4.0, 13.6, 56.6, 3.1, 0, 37, 11],
-      [b.again + 1.15, 58.0, 4.0, 13.8, 58.4, 3.0, 0, 37, 11],
-      [at("open", 0.35), 59.2, 4.0, 12.0, 67.2, 3.2, 0, 37, 11],
-      [at("open", 0.9), 62.4, 3.6, 10.8, 69.2, 3.55, 0.2, 36, 14],
-      // Real life: Nell's app stays out of the picture.
-      [at("young", 0.22), 67.7, 3.6, 9.8, 71.9, 2.9, -0.2, 36, 14],
-      [at("young", 0.9), 67.9, 3.3, 9.0, 71.8, 2.7, -0.4, 36, 14],
-      [at("invite", 0.4), 66.6, 2.6, 4.9, 69.9, 1.8, -0.9, 36, 18],
-      [at("invite", 1), 66.8, 2.5, 4.3, 69.9, 1.75, -0.9, 36, 18],
-      [at("round", 0.15), 60.6, 4.6, 12.6, 65.8, 2.5, -0.2, 36, 13],
-      [at("round", 0.55), 63.2, 3.8, 11.0, 66.8, 3.0, -0.6, 36, 13],
-      [at("round", 1), 64.4, 3.5, 10.6, 67.0, 3.1, -0.6, 36, 13],
-      [b.bell - 0.1, 63.0, 3.6, 12.2, 65.0, 3.4, -0.2, 37, 13],
-      [at("bell", 0.8), 62.4, 3.5, 11.8, 64.2, 3.4, 0, 37, 13],
-      [at("earn", 0.05), 61.8, 4.0, 11.8, 63.6, 2.0, 1.0, 37, 13],
-      [at("earn", 0.95), 62.4, 4.2, 13.4, 63.8, 1.9, 0.8, 37, 11],
-      [at("most", 0.14), 47, 5.4, 26, 42, 0.6, -1, 38, 4],
-      [at("most", 0.46), 21, 4.6, 25, 17, 0.4, -1, 38, 4],
-      [at("most", 0.84), -9, 5.6, 14, -14.2, 4.2, -4.4, 36, 12],
-      [at("most", 1) + 0.2, -13.4, 5.6, 7.4, -15.4, 4.9, -4.8, 34, 18],
-      [b.title + 0.45, -14.6, 4.6, 9.8, -15.8, 8.5, -4.8, 38, 12],
-      [b.end, -16.6, 4.3, 11.4, -15.9, 9.1, -4.8, 38, 12],
-    ],
-  );
-
-  const daylight = [
-    [0, "gold"],
-    [at("look", 0.2), "gold"],
-    [at("who", 0.3), "dusk"],
-    [at("key", 0.6), "dusk"],
-    [at("wind", 0.5), "evening"],
-    [at("drop", 0.9), "evening"],
-    [at("choose", 0.6), "morning"],
-    [s.test + 1, "morning"],
-    [at("mark", 0.5), "noon"],
-    [b.arches[0], "noon"],
-    [at("open", 0.2), "sunset"],
-    [at("invite", 0.9), "sunset"],
-    [at("round", 0.25), "night"],
-    [at("bell", 0.7), "night"],
-    [at("earn", 0.55), "dawn"],
-    [b.end + 1, "dawn"],
+  /** Marks at a steady speed through some points. */
+  const paced = (points, t0, t1) => {
+    const lengths = points.slice(1).map(([x, z], i) => hypot(x - points[i][0], z - points[i][1]));
+    const all = lengths.reduce((sum, l) => sum + l, 0);
+    let t = t0;
+    return points.slice(1).map((p, i) => [(t += (lengths[i] / all) * (t1 - t0)), ...p]);
+  };
+  const HALL = [0, -4.7]; // just inside the shed's doors
+  /** Up to the doors and in; inside, to a hook and round again with what hung there; out into the yard. */
+  const goIn = (t, x, z) => [
+    [t - 0.5, x, z, AWAY],
+    [t, x, z],
+    ...paced(
+      [
+        [x, z],
+        [0, min(z, -1.2)],
+        [0, -6],
+      ],
+      t,
+      t + (z + 6) / 3.6,
+    ),
+  ];
+  const toHook = (from, tool) => {
+    const [x, when] = [slots[tool], take[tool]];
+    const nose = atan2(2.3, x);
+    return [
+      [from - 0.4, 0, -3.4, AWAY],
+      ...paced([[0, -3.4], HALL, [x, -7]], from - 0.4, when - 0.15),
+      [when + 0.2, x, -7],
+      [when + 0.62, x, -7, nose + (x < 0 ? -PI : PI)],
+      ...paced([[x, -7], HALL, [0, -2.6]], when + 0.62, when + 1.5),
+    ];
+  };
+  const goOut = (from, until, ...points) => [
+    [from - 0.4, 0, -5.4, HERE],
+    ...paced([[0, -5.4], [0, -1.3], ...points], from - 0.4, until),
+  ];
+  const line = { builder: 0, scout: -2, critic: -4, mason: -6, smith: -8, inspector: -10 };
+  const lineUp = (who) => {
+    const x = line[who];
+    const here = at("who") + 2.4 - x * 0.06;
+    return [
+      [cut.who - 0.5, x - 11, 0.7, RIGHT],
+      [here, x, 0.7],
+      [here + 0.5, x, 0.7, HERE],
+    ];
+  };
+  const bays = {
+    scout: [7, -5.4],
+    critic: [9.4, -5.4],
+    inspector: [7, -8],
+    builder: [9.4, -8],
+    mason: [7, -10.4],
+    smith: [9.4, -10.4],
+  };
+  /** Out of shot, in the yard behind the fence. */
+  const park = (who, t) => [
+    [t, ...bays[who], HERE],
+    [t + 1, ...bays[who]],
   ];
 
-  /* ---------- who is where ---------- */
-
-  const wagonRuns = {
-    nell: [[b.sheets[1], 6.5], [b.strips[0] - 0.1, 15.2], [at("read", 1) + 0.1, 15.2], [at("none", 0.9), 20.4], [at("ask", 0.88), 20.4], [b.fail - 0.75, 25.55], [b.key1 + 0.85, 25.55], [b.page + 0.35, 38.3], [b.key2 + 0.85, 38.3], [at("code", -0.02), 42.4]],
-    empty: [[at("read", 0.95), 5.5], [at("none", 0.95), 16.6], [at("doubt", 0.3), 17.5]],
-    soot: [[at("ask", 0.78), 12], [b.fail - 0.2, 20.4]],
-    ladder: [[at("mark", 0.4), 24], [at("mark", 0.95), 31.85]],
+  const BEHIND = 2.3; // how far back of its wagon an agent pushes
+  const NOSE = 0.62; // how far short of a check a wagon is when the lamp comes on
+  const MEND = 12.2; // where the wagon waits to be mended
+  const [a1, a2, a3] = P.arches;
+  const throughAll = (times) => times.map((when, i) => [when, P.arches[i] - NOSE, lane]);
+  const appCart = drive([
+    [0, 11, lane, RIGHT],
+    [b.go, 11, lane],
+    [b.first[0], a1 - NOSE, lane],
+    [b.first[1], a2 - NOSE, lane],
+    [b.red, a3 - 1.5, lane],
+    [b.red + 0.45, a3 - 1.5, lane],
+    [b.red + 1.3, MEND, lane, "back"],
+    [b.again - 0.1, MEND, lane],
+    ...throughAll(b.second),
+    [b.second[4] + 0.55, 23.6, lane],
+    [b.key3 + 1.3, 23.6, lane],
+    [b.key3 + 3.3, street, lane],
+    [b.end, street, lane],
+  ]);
+  const fixCart = drive([
+    [0, 11, lane, RIGHT],
+    [b.fixGo - 0.2, 11, lane],
+    ...throughAll(b.third),
+    [b.third[4] + 0.6, 23.6, lane],
+  ]);
+  const push = (cart, from, to) => {
+    const marks = [];
+    for (let t = from; t <= to; t += 0.1) marks.push([t, cart(t).x - BEHIND, lane, RIGHT]);
+    return marks;
   };
-  const appRun = [[b.go, 45], [b.arches[0], X.arches[0], (k) => k * k], [b.arches[3], X.arches[3], (k) => k], [b.arches[3] + 0.75, 57.05, out], [b.again + 0.8, 57.05], [at("open", 0.45), X.app]];
-  const scoutRun = [[b.wind + 0.55, 7.7], [b.sheets[0], 11.0], [b.sheets[0] + 0.55, 11.3], [b.sheets[1], 14.2], [b.sheets[1] + 0.55, 14.5], [b.sheets[2], 17.3], [b.end, 17.5]];
+  const LIMITS = [-14.05, 0.85, -11.5]; // the card with the limits Zach approves, propped on the desk
+  const SENDER = -16.95; // where the agent stands that sends the notes
+  const [DESK_SIDE, ZACH_SIDE] = [8.95, [5.95, 0.75]]; // at the bench, when the report is handed over
+  const FRONT = [33.7, -10.3]; // where the app is looked at from
+  const lookOver = (from, arrive) => [
+    [from, 28.6, -10.1, RIGHT],
+    [arrive - 0.35, FRONT[0] - 0.7, -10.1],
+    [arrive, ...FRONT, AWAY + 0.3],
+  ];
+  // At the end they drive in one behind the other: a place in the queue, a place in the shed.
+  const queue = {
+    mason: [0, -2.9, -7.3],
+    critic: [1, 2.9, -7.3],
+    scout: [2, 0, -7.2],
+    smith: [3, -2.9, -5.3],
+    builder: [4, 2.9, -5.3],
+    inspector: [5, 0, -5.1],
+  };
+  const home = (who) => {
+    const [place, x, z] = queue[who];
+    const points = [
+      [-13.5, 0.7],
+      [-0.7, 0.7],
+      [0, -0.6],
+      [0, -4],
+      [x, z],
+    ];
+    const lengths = points.slice(1).map((p, i) => hypot(p[0] - points[i][0], p[1] - points[i][1]));
+    let t = cut.end - 0.2 - (12.2 - 2.15 * place) / 4.9;
+    return [[t, ...points[0], RIGHT], ...points.slice(1).map((p, i) => [(t += lengths[i] / 4.9), ...p])];
+  };
+  /** The queue starts before the cut, so it is only used after it. */
+  const after = (marks, t) => {
+    const pose = drive(marks);
+    const steps = [];
+    for (let at = t; at < b.end; at += 0.1) {
+      const p = pose(at);
+      steps.push([at, p.x, p.z, p.ry]);
+    }
+    return steps;
+  };
+  const routes = {
+    builder: [
+      lineUp("builder"),
+      [[at("shelf") - 0.75, 0, 0.7, HERE], ...goIn(at("shelf") - 0.1, 0, 0.7)],
+      toHook(cut.inHammer, "hammer"),
+      goOut(cut.outHammer, at("shelf") + 4.75, [0, 1.5]),
+      park("builder", cut.scout),
+      [
+        [cut.test, -19.0, -12.4, 0.75],
+        [cut.test + 1, -19.0, -12.4],
+      ],
+      park("builder", cut.mark),
+      toHook(cut.inTemplate, "template"),
+      goOut(cut.outTemplate, cut.yard + 0.1, [0.6, 1.6]),
+      [
+        [cut.yard - 0.2, 11, -8.8, AWAY],
+        [b.placed - 0.55, 11, -11.2],
+        [b.placed + 0.15, 11, -11.2],
+        [b.placed + 0.75, 11, -8.6, "back"],
+      ],
+      [
+        [cut.checks, MEND + 0.25, -11.0, AWAY],
+        [cut.launch, MEND + 0.25, -11.0],
+      ],
+      park("builder", cut.launch),
+      // Nobody sends it: it hears the bell, and goes.
+      [[cut.bell, 2.3, 1.7, RIGHT - 0.5], [at("wrong", 0.62), 2.3, 1.7], ...goIn(at("wrong", 0.76), 2.3, 1.7)],
+      toHook(cut.inLantern, "lantern"),
+      goOut(cut.outLantern, cut.cause + 0.1, [0.6, 1.4]),
+      lookOver(cut.cause - 0.6, cut.cause + 0.9),
+      toHook(cut.inWrench, "wrench"),
+      goOut(cut.outWrench, cut.third + 0.1, [0.4, 0.9]),
+      push(fixCart, cut.third - 0.1, cut.fitted),
+      [
+        [cut.fitted, ...FRONT, AWAY + 0.3],
+        [cut.well, ...FRONT],
+      ],
+      park("builder", cut.well),
+      [
+        [cut.hand, 11.4, 0.75, PI],
+        [cut.hand + 0.9, DESK_SIDE, 0.75],
+        [cut.end, DESK_SIDE, 0.75],
+      ],
+      after(home("builder"), cut.end - 0.1),
+    ],
+    scout: [
+      lineUp("scout"),
+      [[cut.scout, 0.3, 1.0, HERE + 0.7], [b.clock, 0.3, 1.0], ...goIn(b.clock + 0.65, 0.3, 1.0)],
+      toHook(cut.inGlass, "glass"),
+      [
+        ...goOut(cut.outGlass, cut.outGlass + 1.35, [-1.6, 0.15], [-4.4, 0.15]),
+        [b.same[0] - 0.3, -7.9, 0.15],
+        [b.same[0] + 0.25, -7.9, 0.15],
+        [b.same[1], -7.0, 0.15, "back"],
+        [b.same[1] + 0.25, -7.0, 0.15],
+        [b.same[2], -5.1, 0.15, "back"],
+        [cut.critic, -5.1, 0.15],
+      ],
+      park("scout", cut.critic),
+      after(home("scout"), cut.end - 0.1),
+    ],
+    critic: [
+      lineUp("critic"),
+      park("critic", cut.scout),
+      toHook(cut.critic - 0.1, "stick"),
+      [
+        ...goOut(cut.outStick, cut.outStick + 1.3, [2.4, 0.04], [4.4, 0.02]),
+        [cut.outStick + 1.6, 5.25, 0.8, AWAY],
+        [at("drop") - 0.45, 5.25, 0.8],
+        [at("drop") - 0.2, 5.4, 0.85, 0.35],
+        [at("drop") + 0.4, 7.3, 0.85, 0.35],
+        [at("drop") + 0.65, 7.5, 0.8, AWAY],
+        [cut.door1, 7.5, 0.8],
+      ],
+      park("critic", cut.door1),
+      after(home("critic"), cut.end - 0.1),
+    ],
+    mason: [
+      lineUp("mason"),
+      park("mason", cut.scout),
+      [
+        [cut.yard, 8.4, -10.7, AWAY - 0.4],
+        [b.panels[0] - 0.85, 8.4, -10.7],
+        [b.panels[0] - 0.4, 10.1, -11.3],
+        [b.panels[0] - 0.1, 10.1, -11.3, AWAY],
+        [cut.checks, 10.1, -11.3],
+      ],
+      push(appCart, cut.checks - 0.1, cut.round),
+      park("mason", cut.round),
+      after(home("mason"), cut.end - 0.1),
+    ],
+    smith: [
+      lineUp("smith"),
+      park("smith", cut.scout),
+      [
+        [cut.send, -18.4, w.desk[1], RIGHT],
+        [at("send", 0.5), -18.4, w.desk[1]],
+        [at("send", 0.62), SENDER, w.desk[1]],
+        [cut.stop + 0.6, SENDER, w.desk[1]],
+      ],
+      park("smith", cut.stop),
+      [
+        [cut.yard, 13.6, -10.7, AWAY + 0.4],
+        [b.panels[0] - 0.4, 13.6, -10.7],
+        [b.panels[0] + 0.05, 11.9, -11.3],
+        [b.panels[0] + 0.35, 11.9, -11.3, AWAY],
+        [cut.checks, 11.9, -11.3],
+      ],
+      park("smith", cut.checks),
+      after(home("smith"), cut.end - 0.1),
+    ],
+    inspector: [
+      lineUp("inspector"),
+      park("inspector", cut.scout),
+      [
+        [cut.round - 0.1, 27.0, -10.1, RIGHT],
+        [b.lamps[0] - 0.3, FRONT[0] - 0.7, -10.1],
+        [b.lamps[0], ...FRONT, AWAY + 0.3],
+        [b.lamps[3] + 0.15, ...FRONT],
+        [b.lamps[3] + 0.4, FRONT[0] + 0.2, -10.2, 0],
+        [cut.day2 + 0.2, 38.5, -10.2],
+      ],
+      [...lookOver(cut.day2 - 0.4, cut.day2 + 0.95), [cut.bell, ...FRONT]],
+      park("inspector", cut.bell),
+      lookOver(cut.well - 0.5, cut.well + 0.75),
+      after(home("inspector"), cut.end - 0.1),
+    ],
+    zach: [
+      [
+        [0, 2.4, 1.5, HERE],
+        [cut.key, 2.4, 1.5],
+      ],
+      // Clear of the trades' post, so that the key in the air hides none of them.
+      [
+        [cut.key, 1.6, 1.6, HERE],
+        [cut.scout, 1.6, 1.6],
+      ],
+      [
+        [cut.scout, 2.5, 1.7, HERE + 0.35],
+        [cut.critic, 2.5, 1.7],
+      ],
+      [
+        [cut.critic, 6.5, 6.4, AWAY],
+        [at("drop", 0.4), 6.5, 6.4, AWAY],
+        [at("choose", 0.02), 5.75, 0.8],
+        [at("choose", 0.12), 5.75, 0.8, AWAY - 0.35],
+        [cut.door1, 5.75, 0.8],
+      ],
+      [
+        [cut.door1, -9.25, -0.75, AWAY],
+        [b.key1 + 0.75, -9.25, -0.75],
+        [b.key1 + 1.5, -8.8, 0.6, "back"],
+      ],
+      [
+        [cut.mark, -8.95, -10.5, 0.25],
+        [cut.send, -8.95, -10.5],
+      ],
+      [
+        [cut.send, LIMITS[0] + 0.4, -13.05, HERE],
+        [cut.stop, LIMITS[0] + 0.4, -13.05],
+      ],
+      [
+        [cut.stop, -4.7, -10.9, PI - 0.5],
+        [cut.door2, -4.7, -10.9],
+      ],
+      [
+        [cut.door2, 15.75, -0.75, AWAY],
+        [b.key2 + 0.75, 15.75, -0.75],
+        [b.key2 + 1.5, 16.2, 0.6, "back"],
+      ],
+      [
+        [cut.launch, 23.85, -11.1, 0],
+        [b.key3 + 0.7, 23.85, -11.1],
+        [b.key3 + 1.4, 22.9, -10.6, "back"],
+        [cut.round, 22.9, -10.6],
+      ],
+      [
+        [cut.round, -14, -8, HERE], // out of shot: the ops agent needs nobody
+        [cut.hand, -14, -8],
+      ],
+      [
+        [cut.hand, ...ZACH_SIDE, RIGHT],
+        [cut.end, ...ZACH_SIDE],
+      ],
+      [
+        [cut.end, 1.5, 1.9, HERE],
+        [b.end, 1.5, 1.9],
+      ],
+    ],
+    nell: [
+      [
+        [0, -35.2, 0.1, HERE],
+        [b.slam - 0.1, -35.2, 0.1],
+        [b.slam + 0.25, -35.75, 0.15, HERE + 0.6],
+      ],
+      [
+        [cut.notices, 30.95, -11.35, HERE + 0.35],
+        [b.end, 30.95, -11.35],
+      ],
+    ],
+  };
+  // A route may begin before its cut, so that whoever drives it is under way by then: it only counts from the cut on.
+  const cuts = Object.values(cut);
+  const fromCut = (marks) => ({ marks, from: cuts.find((when) => when >= marks[0][0] && when < marks[0][0] + 0.7) });
+  const pose = Object.fromEntries(Object.entries(routes).map(([who, list]) => [who, drive(...list.map(fromCut))]));
+
+  /* ---------- what gets carried ---------- */
+
+  const hook = (tool) => [slots[tool], 1.12, P.shed.hooks];
+  /** Over an agent's back, held up in both hands. */
+  const held =
+    (who, up = 1.15) =>
+    (t) => {
+      const p = pose[who](t);
+      return [p.x, up, p.z];
+    };
+  const now = { cut: true };
+  const reading = (t) => {
+    const p = pose.scout(t);
+    const up = track(t, [
+      [cut.outGlass + 1.3, 1.15],
+      [b.same[0] - 1.6, 0.95],
+      [b.same[0], 1.6],
+      [b.same[0] + 0.25, 1.6],
+      [b.same[1], 0.85],
+      [b.same[1] + 0.25, 0.85],
+      [b.same[2], 1.6],
+      [b.strips[0], 1.6],
+      [b.strips[0] + 0.6, 1.0],
+    ]);
+    return [p.x, up, p.z - 0.55 * io(part(t, cut.outGlass + 1.0, cut.outGlass + 1.6))];
+  };
+  const panel =
+    (dx, dy, dz, scale = 1) =>
+    (t) => [appCart(t).x + 0.1 + dx, 0.48 + dy, lane + dz, scale];
+  // The notes to go out lie in a pile at the sender's end of the desk.
+  const PILE = [-15.45, 0.88, w.desk[1] + 0.05];
+  const pileTop = (gone) => PILE[1] + (3 - gone) * 0.055;
+  // At the bench: a card in the agent's hands, a card in Zach's, and where the post comes from.
+  const HELD = [DESK_SIDE - 1.6, 1.3, 0.8];
+  const GIVEN = [ZACH_SIDE[0] + 1.1, 1.3, 0.8];
+  const POSTED = [12.6, 3.6, 2.2];
+  const inHand = (t) => [pose.builder(t).x - 1.6, HELD[1], HELD[2]];
+  const MENDING = [MEND + 0.25, 0.78, lane + 0.5];
+  const carried = {
+    hammer: carry([
+      [0, hook("hammer")],
+      [take.hammer, held("builder")],
+      [cut.scout, hook("hammer"), now],
+      [cut.test, held("builder"), now],
+      [cut.mark, hook("hammer"), now],
+      [cut.checks, held("builder"), now],
+      [b.taps[0] - 0.55, MENDING],
+      [b.taps[2] + 0.25, held("builder")],
+      [cut.launch, hook("hammer"), now],
+      [cut.end, held("mason"), now],
+    ]),
+    glass: carry([
+      [0, hook("glass")],
+      [take.glass, held("scout")],
+      [cut.outGlass + 0.9, reading, now],
+      [cut.critic, hook("glass"), now],
+      [cut.end, held("scout"), now],
+    ]),
+    stick: carry([
+      [0, hook("stick")],
+      [take.stick, held("critic")],
+      [cut.outStick + 1.45, [5.25, 0.81, -0.85]],
+      [at("drop") - 0.3, [7.5, 0.81, -0.85], { over: 0.85, lift: 0.2 }],
+      [cut.door1, hook("stick"), now],
+      [cut.end, held("critic"), now],
+    ]),
+    template: carry([
+      [0, hook("template")],
+      [take.template, held("builder")],
+      [b.placed - 0.45, [11.1, 0.48, lane], { over: 0.45 }],
+      [b.placed + 0.5, hook("template"), now],
+    ]),
+    lantern: carry([
+      [0, hook("lantern")],
+      [take.lantern, held("builder")],
+      [cut.inWrench, hook("lantern"), now],
+      [cut.end, held("builder"), now],
+    ]),
+    wrench: carry([
+      [0, hook("wrench")],
+      [take.wrench, held("builder")],
+      [b.fitted - 0.3, [32.95, 0.95, lane + 1.0]],
+      [cut.well, hook("wrench"), now],
+      [cut.end, held("smith"), now],
+    ]),
+    jobs: carry([
+      [0, held("mason", 1.5)],
+      [b.panels[0] - 0.4, panel(0, 1.1, 0.1)],
+    ]),
+    next: carry([
+      [0, held("smith", 1.35)],
+      [b.panels[1] - 0.4, panel(0, 0.67, 0.1)],
+    ]),
+    fix: carry([
+      [0, (t) => [fixCart(t).x + 0.1, 0.8, lane]],
+      [cut.fitted, [32.75, 1.35, lane + 1.1], now],
+      [b.fitted - 0.3, panel(0, 0.67, 0.2, 0.6), { over: 0.3 }],
+    ]),
+    slip: carry([
+      [0, panel(0, 1.1, 0.16)],
+      [b.slip, panel(-0.1, 2.15, 0.6, 1.7), { over: 0.6 }],
+    ]),
+    // The top one of the pile, up and off, four times.
+    note: (t) => [
+      PILE[0],
+      track(t, [
+        [b.sends[0] - 0.3, pileTop(0)],
+        ...b.sends.flatMap((when, i) => [
+          [when - 0.24, pileTop(i)],
+          [when, pileTop(i) + 0.4],
+          [when + 0.02, pileTop(i) + 0.4],
+        ]),
+      ]),
+      PILE[2],
+    ],
+    report: carry([
+      [0, inHand],
+      [b.report, GIVEN, { over: 0.45 }],
+      [at("mail") - 0.05, [8.75, 1.17, -1.2], { over: 0.6, lift: 0.5 }],
+    ]),
+    question: carry([
+      [0, POSTED],
+      [b.letters[0] - 0.7, HELD, { over: 0.7, lift: 0.15 }],
+      [b.answered + 0.35, POSTED, { over: 0.7, lift: 0.15 }],
+    ]),
+    refund: carry([
+      [0, POSTED],
+      [b.letters[1] - 0.7, HELD, { over: 0.7, lift: 0.15 }],
+      [b.refund, GIVEN, { over: 0.45 }],
+    ]),
+  };
+  /** Who has hold of what, and when: `sharp` where the camera cuts to them already holding it. */
+  const hands = {
+    builder: [
+      ["hammer", take.hammer, cut.scout, false, 0.06],
+      ["hammer", cut.test, cut.mark, true],
+      ["template", take.template, b.placed, false, 0.42],
+      ["hammer", cut.checks, cut.launch, true],
+      ["lantern", take.lantern, cut.inWrench],
+      ["wrench", take.wrench, cut.well],
+      ["report", cut.hand, b.report + 0.1, true, 0.12, 0.42],
+      ["question", b.letters[0], b.answered + 0.35, false, 0.12, 0.42],
+      ["refund", b.letters[1], b.refund + 0.1, false, 0.12, 0.42],
+      ["lantern", cut.end, b.end, true],
+    ],
+    scout: [
+      ["glass", take.glass, cut.critic],
+      ["glass", cut.end, b.end, true],
+    ],
+    critic: [
+      ["stick", take.stick, cut.outStick + 1.9],
+      ["stick", at("drop") - 0.3, at("drop") + 0.6],
+      ["stick", cut.end, b.end, true],
+    ],
+    mason: [
+      ["jobs", cut.yard, b.panels[0] - 0.3, true, 0.5],
+      ["hammer", cut.end, b.end, true],
+    ],
+    smith: [
+      ["note", b.sends[0] - 0.24, b.sends[3], false, 0.24],
+      ["next", cut.yard, b.panels[1] - 0.3, true, 0.5],
+      ["wrench", cut.end, b.end, true],
+    ],
+    inspector: [],
+  };
+
+  /* ---------- people ---------- */
+
+  const place = (o, [x, y, z, scale = 1]) => {
+    o.position.set(x, y, z);
+    o.scale.setScalar(max(0.001, scale));
+  };
+  const goodColour = new THREE.Color(C.good);
+  const badColour = new THREE.Color(C.bad);
+  const warm = new THREE.Color("#ffb43c");
+  const dark = new THREE.Color("#000000");
+  const paint = {
+    good: [C.good, goodColour],
+    bad: [C.bad, badColour],
+    warm: ["#ffd27a", warm],
+    off: ["#4a4640", dark],
+  };
+  const lamp = (ball, state, strength = 1.6) => {
+    ball.material.color.set(paint[state][0]);
+    ball.material.emissive.copy(paint[state][1]);
+    ball.material.emissiveIntensity = strength;
+  };
+  /** The state of a lamp from marks `[time, state]`. */
+  const since = (t, marks) => marks.findLast(([when]) => when <= t)?.[1] ?? "off";
+
+  const keyHand = w.zach.hands.find((hand) => hand.position.x > 0);
+  const freeHand = w.zach.hands.find((hand) => hand.position.x < 0);
+  const rest = freeHand.position.clone();
+  const [turnQ, layQ, yawQ, heldQ] = [0, 1, 2, 3].map(() => new THREE.Quaternion());
+  const [X, Y] = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)];
+  const spot = new THREE.Vector3();
+  const KEY = { held: 0.55, lock: 0.75 };
+
+  function person(who, t) {
+    const o = w[who];
+    const p = pose[who](t);
+    const moving = clamp(p.speed * 1.5);
+    o.position.set(p.x, 0.1 * abs(sin(t * 9)) * moving, p.z);
+    o.rotation.set(0, p.ry + PI / 2, 0.05 * sin(t * 9) * moving);
+    o.head.rotation.set(0.03 * sin(t * 1.3 + p.x), 0.12 * sin(t * 0.8 + p.z), 0.03 * sin(t * 1.7));
+    return p;
+  }
+  /** Puts a person's hand on a point of the world, `firm` of the way. */
+  const handTo = (o, hand, home, point, firm) => {
+    o.updateMatrixWorld(true);
+    hand.position.copy(home);
+    if (firm > 0) hand.position.lerp(o.worldToLocal(spot.set(...point)), firm);
+  };
 
   function people(t) {
-    const { nell, zach, key } = w;
-    /* Nell */
-    const roofTop = [-15.95, 3.98, -4.75];
-    nell.visible = t < s.scout || t > at("earn", 0.5);
-    nell.brush.visible = t < s.scout || t > at("earn", 0.5);
-    w.list.visible = t > at("earn", 0.5);
-    if (t < s.scout) {
-      const hop = part(t, b.hop, b.hop + 0.75);
-      const land = ring(t - b.hop - 0.75, 16, 7);
-      person(nell, t, leap(soft(hop), roofTop, [-18.9, 0, 1.9], 1.6), track(t, [[b.hop, 0.35], [b.hop + 0.7, 0.5]]));
-      nell.scale.set(1 + 0.12 * land, 1 - 0.16 * land, 1 + 0.12 * land);
-      const sweep = 0.38 * sin(t * 5.2);
-      const lift = io(part(t, b.hop - 0.5, b.hop));
-      nell.brush.position.set(...mix([0.95, 1.55 + sweep, 0.35], [0.72, 1.2, 0.3], lift));
-      nell.brush.position.x += 0.45 * sin(lift * PI);
-      nell.brush.rotation.set(0, 0, -PI * (1 - lift) - 0.12 * lift);
-      const spread = 0.5 + 0.5 * io(part(lift, 0.25, 0.7));
-      nell.brush.bristles.scale.set(spread, 1, spread);
-      // The hand stays on the pole while the brush swings from the chimney to her side.
-      const grip = mix(0.3, -0.25, lift);
-      const lean = nell.brush.rotation.z;
-      nell.hands[1].position.copy(nell.brush.position).add(new THREE.Vector3(-sin(lean) * grip, Math.cos(lean) * grip, 0.02));
-      const shrink = part(t, b.slam, b.slam + 0.3);
-      nell.head.rotation.x += mix(0, -0.42, io(shrink));
-      nell.head.rotation.y += mix(mix(0, 0.5, part(t, b.lid - 0.3, b.lid)), 0.9, shrink);
-      if (t > b.slam) nell.position.y += 0.35 * pulse(t - b.slam, 0.35);
-    } else if (t < at("round", 0.4)) {
-      const inside = io(part(t, b.hatch + 0.25, b.hatch + 1.25));
-      const away = io(part(t, at("round", -0.02), at("round", 0.2)));
-      const x = mix(mix(73, 68.0, inside), 73, away);
-      const walking = pulse(inside, 1) + pulse(away, 1);
-      person(nell, t, [x, 0.12 * abs(sin(t * 11)) * walking, -1.05], away > 0 ? PI / 2 : -PI / 2 + 0.7 * soft(part(t, b.hatch + 1.2, b.hatch + 1.6)), 0.05 * sin(t * 11) * walking);
-      nell.scale.setScalar(0.98);
-      if (inside === 1 && !away) nell.hands[1].position.y += 0.5 + 0.2 * sin(t * 9);
-    } else {
-      person(nell, t, roofTop, 0.3);
-      nell.scale.setScalar(1);
-      nell.brush.bristles.scale.setScalar(1);
-      nell.brush.position.set(-0.72, 1.25, 0.2);
-      nell.brush.rotation.set(0, 0, 0.14 + 0.05 * sin(t * 1.9));
-      const cheer = pulse(t - b.address, 0.55) + 0.7 * pulse(t - b.address - 0.6, 0.45);
-      nell.brush.position.y += 0.5 * cheer;
-      nell.hands[0].position.set(-0.7, 0.98 + 0.5 * cheer, 0.22);
-      nell.hands[1].position.set(0.72, 1.0, 0.52);
-      put(w.list, [roofTop[0] + 1.05, roofTop[1] + 1.38, roofTop[2] + 0.45], 0.05);
-      w.list.rotation.z = -0.06 + 0.02 * sin(t * 1.4);
-    }
+    person("nell", t);
+    // Reaching after the slip; jumping when the big box lands; pointing the trouble out later on.
+    w.nell.position.y += 0.35 * pulse(t - b.tear - 0.1, 0.45) + 0.3 * pulse(t - b.slam, 0.4);
+    w.nell.head.rotation.y += track(t, [
+      [b.tear, -0.5],
+      [b.tear + 0.4, 0.7],
+      [cut.big, 0.7],
+      [b.slam, 0.5],
+      [cut.round, 0.5],
+      [b.stuck, 0],
+      [b.stuck + 0.4, 1.1],
+      [cut.well, 1.1],
+      [b.greens[3], 0],
+    ]);
+    w.nell.head.rotation.x -=
+      0.3 *
+      track(t, [
+        [b.slam, 0],
+        [b.slam + 0.3, 1],
+        [cut.notices, 1],
+      ]);
+    w.nell.hands.forEach((hand, i) => {
+      const side = i ? 1 : -1;
+      hand.position.set(hand.position.x < 0 ? -0.6 : 0.6, 0.72, 0.16);
+      const wave =
+        pulse(t - b.tear, 0.7) +
+        clamp(part(t, b.greens[3], b.greens[3] + 0.25) - part(t, cut.end - 0.3, cut.end)) *
+          (0.8 + 0.2 * sin(t * 14 + side));
+      hand.position.y += 0.75 * wave;
+    });
 
-    /* Zach, and the one key */
-    zach.visible = true;
-    key.visible = true;
-    key.scale.setScalar(1);
-    key.hand.visible = false;
-    const hold = (local, scale = 0.85, turn = 0) => {
-      zach.hands[1].position.set(...local);
-      zach.updateMatrixWorld();
-      key.position.copy(zach.localToWorld(new THREE.Vector3(...local)));
-      key.position.y += 0.02;
-      key.rotation.set(0, turn, 0);
-      key.scale.setScalar(scale);
-    };
-    /** The hand away from the key pulls the lever that opens the floor. */
-    const pull = (lever, when) => {
-      const reach = io(part(t, when - 0.55, when - 0.25)) * (1 - io(part(t, when + 0.5, when + 0.9)));
-      lever.arm.rotation.z = 0.75 - 1.5 * soft(part(t, when - 0.22, when));
-      // It stands there only while it is needed.
-      lever.scale.setScalar(Math.max(0.001, back(part(t, when - 1.5, when - 1.15)) * (1 - io(part(t, when + 0.9, when + 1.2)))));
-      lever.visible = t > when - 1.5 && t < when + 1.2;
-      lever.updateMatrixWorld();
-      zach.updateMatrixWorld();
-      const knob = zach.worldToLocal(lever.knob.getWorldPosition(new THREE.Vector3()));
-      zach.hands[0].position.lerp(knob, reach);
-    };
-    const usesHand = (from, to) => t > from && t < to && ((key.hand.visible = true), (zach.hands[1].visible = false));
-    for (const lever of w.levers) lever.visible = false;
-    if (t < b.pick) {
-      const caught = part(t, b.caught - 0.5, b.caught);
-      person(zach, t, [4.9, 0.14 * pulse(t - b.caught + 0.2, 0.4), -1.5], 0.35 - 0.7 * (1 - caught));
-      zach.hands[0].position.set(...track(t, [[b.caught - 0.6, [-0.6, 0.72, 0.16]], [b.caught, [-0.72, 1.8, 0.4]], [at("who", 0.3), [-0.72, 1.8, 0.4]], [at("who", 0.5), [-0.5, 0.78, 0.5]], [at("wind", 0.02), [-0.5, 0.78, 0.5]], [b.pick, [-0.6, 0.72, 0.16]]]));
-      zach.hands[0].position.x += 0;
-      const up = io(part(t, at("key", 0.6), at("key", 0.78)));
-      hold(mix([0.62, 0.8, 0.3], [0.85, 1.62, 0.55], up), mix(0.55, 1, up), 0.35 * sin(t * 1.6) * up + 0.2);
-      const choose = io(part(t, at("wind", 0.02), b.pick - 0.2));
-      if (choose > 0) hold(mix([0.85, 1.62, 0.55], [0.75, 2.0, 0.2], choose), mix(1, 0.7, choose), 0.2);
-    } else if (t < at("read", 0.5)) {
-      person(zach, t, [6.0, 0, -1.7], 1.2);
-      const from = zach.localToWorld(new THREE.Vector3(0.75, 1.9, 0.3)).toArray();
-      const back2 = [7.58, 0, -1.7];
-      const down = io(part(t, b.wind - 0.65, b.wind - 0.2));
-      const outward = io(part(t, b.wind + 0.45, b.wind + 0.8));
-      const y = mix(2.5, 1.24, down);
-      const rest = zach.localToWorld(new THREE.Vector3(0.7, 0.95, 0.4)).toArray();
-      put(key, leap(outward, mix(from, [back2[0], y, back2[2]], io(part(t, b.pick + 0.05, b.wind - 0.35))), rest, 0.6));
-      key.rotation.set(0, 6.5 * (soft(part(t, b.wind - 0.2, b.wind + 0.12)) + soft(part(t, b.wind + 0.12, b.wind + 0.45))), 0);
-      usesHand(0, b.end);
-    } else if (t < b.key1 + 1.5) {
-      // He looks over at the weak card, nods and pulls the lever: the critic says drop it, he decides.
-      const look = io(part(t, at("drop", 0.02), at("drop", 0.2))) * (1 - io(part(t, s.door1 - 0.7, s.door1)));
-      person(zach, t, [25.5, 0, 2.75], mix(1.25, -1.2, look));
-      zach.head.rotation.x += 0.42 * pulse(t - b.drop + 1.05, 0.5);
-      pull(w.levers[0], b.drop);
-      if (t > b.key1 - 0.8) {
-        unlock(t, w.doors[0], b.key1);
-        usesHand(0, b.end);
-      } else hold([0.62, 0.9, 0.35], 0.8, 0.4);
-    } else if (t < b.stop - 0.75) {
-      const path = [[b.key1 + 1.5, [25.5, 0, 2.75]], [b.key1 + 1.95, [26.3, 0, 1.25]], [s.test + 1.5, [30, 0, 1.35]]];
-      const going = pulse(part(t, b.key1 + 1.5, s.test + 1.5), 1);
-      person(zach, t, track(t, path, soft), 1.25 * (1 - io(part(t, s.test + 0.9, s.test + 1.5))), 0.05 * sin(t * 11) * going);
-      zach.position.y = 0.1 * abs(sin(t * 11)) * going;
-      key.visible = t < s.test + 1.2;
-      hold([0.62, 0.9, 0.35], 0.8, 0.4);
-      if (t > s.test + 3) {
-        zach.head.rotation.x += 0.22;
-        zach.hands[1].position.set(0.6, 0.72, 0.16);
-      }
-    } else if (t < at("code", 0.3)) {
-      person(zach, t, [38.9, 0, 2.75], mix(-1.2, 1.25, io(part(t, b.stop + 0.9, b.stop + 1.6))));
-      pull(w.levers[1], b.stop);
-      if (t > b.key2 - 0.8) {
-        unlock(t, w.doors[1], b.key2);
-        usesHand(0, b.end);
-      } else hold([0.62, 0.9, 0.35], 0.8, 0.4);
-    } else if (t < at("round", -0.02)) {
-      person(zach, t, [69.7, 0, 2.7], 0.75);
-      const up = io(part(t, at("open", 0.45), at("open", 0.75))) * (1 - io(part(t, at("young", 0.1), at("young", 0.4))));
-      hold(mix([0.62, 0.85, 0.35], [0.85, 1.72, 0.5], up), mix(0.7, 1.05, up), 0.3 + 0.3 * sin(t * 1.5) * up);
-    } else if (t < at("round", 0.28)) {
-      // Round the front of the app, to doze under the bell.
-      const [from, to] = [at("round", -0.02), at("round", 0.28)];
-      const path = [[from, [69.7, 0, 2.7]], [mix(from, to, 0.62), [62.8, 0, 3.1], (k) => k], [to, [62.5, 0, -1.0], (k) => k]];
-      const going = min(part(t, from, from + 0.2), 1 - part(t, to - 0.2, to));
-      const yaw = track(t, [[from, 0.75], [from + 0.3, -PI / 2], [mix(from, to, 0.55), -PI / 2], [mix(from, to, 0.7), -PI], [to - 0.3, -PI], [to, 0.5]]);
-      person(zach, t, track(t, path), yaw, 0.05 * sin(t * 11) * going);
-      zach.position.y = 0.1 * abs(sin(t * 11)) * going;
-      hold([0.62, 0.9, 0.35], 0.7, 0.3);
-    } else {
-      const woke = part(t, b.bell, b.bell + 0.35);
-      person(zach, t, [62.5, 0.3 * pulse(t - b.bell - 0.05, 0.35), -1.0], mix(0.5, 0.9, io(woke)));
-      if (!woke) zach.head.rotation.x = 0.3;
-      if (t > at("earn", 0)) zach.rotation.y = 0.35;
-      // He hears the bell, then lifts the key to send a builder.
-      const send = io(part(t, b.sent - 0.4, b.sent)) * (1 - io(part(t, b.mended, b.mended + 0.4)));
-      hold(mix([0.62, 0.9, 0.35], [0.8, 1.7, 0.55], send), mix(0.7, 1.05, send), 0.3 + 0.5 * send);
+    person("zach", t);
+    // He reads what he is handed.
+    w.zach.head.rotation.x +=
+      0.22 *
+      track(t, [
+        [b.report + 0.2, 0],
+        [b.report + 0.5, 1],
+        [at("mail") - 0.6, 1],
+        [at("mail") - 0.3, 0],
+        [b.refund + 0.3, 0],
+        [b.refund + 0.6, 1],
+        [cut.end - 0.05, 1],
+        [cut.end, 0],
+      ]);
+    w.zach.head.rotation.y += track(t, [
+      [at("pick"), 0.5],
+      [at("pick", 0.55), 0.5],
+      [at("pick", 0.7), -0.7],
+      [cut.critic, -0.7],
+      [cut.critic + 0.1, 0],
+      [at("send", 0.6), 0],
+      [at("send", 0.68), -0.8], // round to the agent that sends the notes
+      [cut.stop, -0.8],
+      [cut.stop + 0.1, 0],
+    ]);
+    // The key: at his side, up in the air, or in one of the three locks.
+    const lift = track(t, [
+      [b.raise - 0.4, 0],
+      [b.raise, 1, out],
+      [cut.scout - 0.1, 1],
+      [cut.scout, 0],
+      [at("most", 0.62), 0],
+      [at("most", 0.75), 1, out],
+    ]);
+    w.zach.updateMatrixWorld(true);
+    const side = w.zach.localToWorld(
+      new THREE.Vector3(0.78, 0.42 + 1.15 * lift + 0.05 * ring(t - b.raise, 14, 3), 0.28),
+    );
+    heldQ.setFromAxisAngle(Y, w.zach.rotation.y);
+    const i = [b.key1, b.key2, b.key3].findIndex((when) => t > when - 0.95 && t < when + 1.6);
+    const lock =
+      i < 0
+        ? 0
+        : io(
+            part(
+              t,
+              [b.key1, b.key2, b.key3][i] - 0.85,
+              [b.key1, b.key2, b.key3][i] - 0.4,
+            ),
+          ) - io(part(t, [b.key1, b.key2, b.key3][i] + 0.6, [b.key1, b.key2, b.key3][i] + 1.0));
+    w.key.position.copy(side);
+    w.key.quaternion.copy(heldQ);
+    w.key.scale.setScalar(mix(KEY.held, KEY.lock, lock));
+    if (lock > 0) {
+      const when = [b.key1, b.key2, b.key3][i];
+      const gate = w.gates[i];
+      const outward = i === 2 ? [-1, 0] : [0, 1];
+      // Up in front of the lock, then in; after the turn, straight out again.
+      const away =
+        0.575 * KEY.lock +
+        0.01 +
+        0.4 * (1 - io(part(t, when - 0.4, when - 0.12)) + io(part(t, when + 0.36, when + 0.6)));
+      const inLock = gate.keyhole.clone().add(new THREE.Vector3(outward[0] * away, 0, outward[1] * away));
+      w.key.position.lerp(inLock, lock);
+      // Round him, not through him: at the third gate he stands between the two.
+      if (i === 2) w.key.position.add(new THREE.Vector3(0.2, 0.45, 0).multiplyScalar(sin(PI * lock)));
+      const turn = (PI / 2) * (io(part(t, when, when + 0.28)) - io(part(t, when + 0.6, when + 0.8)));
+      yawQ.setFromAxisAngle(Y, gate.turn);
+      layQ.setFromAxisAngle(X, PI / 2);
+      turnQ.setFromAxisAngle(Y, turn);
+      w.key.quaternion.slerp(yawQ.multiply(layQ).multiply(turnQ), lock);
     }
+    keyHand.visible = false;
+    // His free hand: on Nell's card, on the pass mark, on the stamp, on what the agent hands him.
+    const card = part(t, b.yes - 0.35, b.yes) - part(t, b.yes + 0.45, b.yes + 0.8);
+    const sign = (t > cut.mark - 0.001 ? 1 : 0) - part(t, b.mark + 0.25, b.mark + 0.55);
+    const stamping = part(t, b.limits - 0.95, b.limits - 0.65) - part(t, b.limits + 0.75, b.limits + 1.05);
+    const taking = (from, to) => part(t, from - 0.3, from) - part(t, to, to + 0.3);
+    const [report, refund] = [taking(b.report, at("mail") - 0.65), t < cut.end ? taking(b.refund, b.end) : 0];
+    const edge = ([x, y, z]) => [x - 0.5, y - 0.2, z + 0.02];
+    const [point, firm] =
+      card > 0
+        ? [[5.74, 1.0, -1.05], card]
+        : sign > 0
+          ? [[w.mark.position.x - 0.12, w.mark.position.y - 0.265, w.mark.position.z + 0.04], sign]
+          : stamping > 0
+            ? [w.stamp.localToWorld(new THREE.Vector3(0, 0.46, 0)).toArray(), stamping]
+            : report > 0
+              ? [edge(carried.report(max(t, b.report))), report]
+              : [edge(carried.refund(max(t, b.refund))), refund];
+    handTo(w.zach, freeHand, rest, point, io(clamp(firm)));
   }
 
   function agents(t) {
-    const line = [["scout", 7.7], ["critic", 9.7], ["checker", 11.7]];
-    const meeting = t < b.pick + 0.6;
-    // They roll up beside him one after another, then turn to face the bench.
-    const rollUp = (beetle, i, z, yaw) => {
-      const k = out(part(t, b.roll[i], b.roll[i] + 1.25));
-      const turned = soft(part(t, b.roll[i] + 0.8, b.roll[i] + 1.3));
-      drive(beetle, t, line[i][1] + 8 * (1 - k), z, mix(-PI, yaw, turned), 5 * (1 - k));
-      beetle.position.y = hello(i);
-    };
-    const hello = (i) => 0.55 * pulse(t - at("who", 0.66) - i * 0.16, 0.42);
-    /* the scout */
-    if (t < b.wind + 0.5) {
-      rollUp(w.scout, 0, -1.7, -0.75 * (1 - io(part(t, b.pick, b.wind - 0.3))));
-      w.scout.body.rotation.z += 0.05 * sin(t * 60) * pulse(t - b.wind + 0.25, 0.75);
-    } else {
-      const x = track(t, scoutRun);
-      drive(w.scout, t, x, -2.0, 0.42 * soft(part(t, b.wind + 0.6, b.sheets[0])), speed(scoutRun, t));
-    }
-    const reading = part(t, b.sheets[0] - 0.7, b.sheets[0]) * (1 - part(t, at("none", 0.5), at("none", 0.9)));
-    w.beam.intensity = 20 * reading;
-    w.beam.visible = reading > 0;
-    if (reading > 0) {
-      w.scout.head.rotation.set(0, 0.8 * reading, 0.45 * reading);
-      w.scout.updateMatrixWorld();
-      w.beam.position.copy(w.scout.head.localToWorld(new THREE.Vector3(0.3, 0.42, 0)));
-      const aim = track(t, [[b.sheets[0] - 0.4, [9.6, 3.2, -5.5]], [b.sheets[0], [11.4, 4.0, -5.5]], [b.sheets[1] - 0.55, [11.6, 4.0, -5.5]], [b.sheets[1], [14.55, 4.3, -5.5]], [b.sheets[2] - 0.55, [14.7, 4.3, -5.5]], [b.sheets[2], [17.7, 4.0, -5.5]], [b.end, [17.7, 4.0, -5.5]]]);
-      w.beam.target.position.set(...aim);
-    }
-    w.sheets.forEach(({ plain, marked }, i) => {
-      const seen = t > b.sheets[i] + 0.12;
-      plain.visible = !seen;
-      marked.visible = seen;
-      marked.scale.setScalar(1 + 0.07 * pulse(t - b.sheets[i] - 0.12, 0.35));
-    });
-    w.trades.forEach((sign, i) => {
-      const chosen = i === 1 ? back(part(t, b.pick - 0.25, b.pick + 0.15)) : 0;
-      sign.position.y = 11 - 4 * out(part(t, at("wind", -0.06) + i * 0.08, at("wind", 0.08) + i * 0.08)) - 0.6 * chosen + (i === 1 ? 0 : 5 * fall(part(t, b.pick + 0.15, b.pick + 0.75))) + 5 * fall(part(t, b.wind + 0.2, b.wind + 0.9));
-      sign.rotation.z = 0.05 * ring(t - at("wind", 0.1) - i * 0.1, 7, 1.6);
-      sign.plate.material[4].emissiveIntensity = 0.05 + 0.3 * chosen;
-      sign.visible = t > at("wind", -0.08) && t < b.wind + 0.9;
-    });
-
-    /* the critic */
-    if (meeting) {
-      rollUp(w.critic, 1, -1.5, -0.95);
-    } else if (t < b.fail + 1.6) {
-      const closer = io(part(t, at("doubt", 0.12), at("doubt", 0.4))) * (1 - io(part(t, at("ask", 0), at("ask", 0.16))));
-      drive(w.critic, t, 23.7 - 1.0 * closer, -1.75 + 1.0 * closer, PI + 0.42 - 0.2 * closer, 0.5 * pulse(closer, 1));
-      w.critic.head.rotation.y = 0.1 + 0.35 * sin(t * 2.1) * part(t, at("doubt", 0.3), at("doubt", 0.4)) * (1 - part(t, at("ask", 0), at("ask", 0.1)));
-      w.critic.head.rotation.z = -0.12 + 0.1 * sin(t * 3.4);
-      if (t > b.fail) w.critic.head.rotation.y = 0.32 * sin((t - b.fail) * 9) * exp(-(t - b.fail) * 1.5);
-    } else {
-      const [one, two] = b.bump;
-      const x = 25.95 + 0.42 * (pulse(t - one + 0.2, 0.3) + pulse(t - two + 0.2, 0.3)) - 0.75 * io(part(t, two + 0.25, two + 0.7));
-      drive(w.critic, t, x, 1.05, 0.0 + 0.7 * io(part(t, two + 0.5, two + 0.9)) * -1);
-      w.critic.head.rotation.z += 0.35 * io(part(t, two + 0.5, two + 0.9));
-    }
-    const failing = t > at("ask", 1) + 0.3;
-    const heights = failing ? [0.95, 1.5, 2.4, 1.6] : [2.65, 2.2, 2.5, 2.3];
-    w.rods.forEach((rod, i) => {
-      const when = failing ? b.fail - 0.75 + [0.75, 0.0, 0.16, 0.32][i] : b.score[i] - 0.12;
-      const reset = failing ? 1 : 0;
-      const k = back(part(t, when, when + 0.5));
-      const down = failing ? [2.65, 2.2, 2.5, 2.3][i] : 0.72;
-      const settle = io(part(t, at("ask", 1) + 0.3, at("ask", 1) + 0.6));
-      rod.bead.position.y = mix(reset ? mix(down, 0.72, settle) : 0.72, heights[i], k);
-      const shown = part(t, when + 0.2, when + 0.45);
-      const bad = failing && i === 0;
-      rod.bead.material.color.set(C.brass).lerp(bad ? badColour : goodColour, shown * 0.9);
-      rod.bead.material.emissive.copy(bad ? badColour : off);
-      rod.bead.material.emissiveIntensity = bad ? shown * 1.6 : 0;
-      rod.bead.scale.setScalar(1 + (bad ? 0.35 : 0.2) * pulse(t - when - 0.25, 0.4));
-    });
-
-    /* the builders */
-    const posts = [[42.9, 1.95, -0.25], [47.5, 1.75, PI - 0.5], [47.7, -1.7, PI + 0.1]];
-    w.builders.forEach((a, i) => {
-      a.visible = (t > at("yes", -1) && t < s.launch) || (i === 0 && t > b.sent && t < at("earn", 0.5));
-      if (t < b.fix - 1.4) drive(a, t, posts[i][0], posts[i][1], posts[i][2]);
-      else {
-        const x = track(t, [[b.red + 0.1, 53.4 - i * 1.7], [b.fix - 0.7, 55.7 - i * 1.7], [b.again, 55.7 - i * 1.7], [b.again + 0.6, 54.6 - i * 1.7]]);
-        drive(a, t, x, i ? 2.5 : 1.7, 0.35, 0.4);
-        // The first one hops up and knocks the loose part straight.
-        if (i === 0) a.position.y += 1.25 * max(...b.knocks.map((when) => pulse(t - when + 0.14, 0.28)));
-        // At night it comes when Zach sends it, to mend what the check found.
-        if (t > s.run) {
-          const come = track(t, [[b.sent, 59.4], [b.mended - 0.35, X.app - 2.0]]);
-          drive(a, t, come, 1.9, 0.35, t < b.mended - 0.4 ? 0.5 : 0);
-          a.position.y += 0.5 * pulse(t - b.mended + 0.2, 0.3);
-        }
+    for (const [who, o] of Object.entries(w.agents)) {
+      const p = pose[who](t);
+      const moving = clamp(p.speed);
+      o.position.set(p.x, 0, p.z);
+      o.rotation.y = p.ry;
+      o.body.position.y = 0.012 * sin(t * 7 + p.x) * (1 - moving) + moving * 0.03 * abs(sin(t * 17));
+      o.head.rotation.set(0, 0.1 * sin(t * 0.9 + p.z), 0.05 * sin(t * 1.3 + p.x));
+      for (const wheel of o.wheels) wheel.rotation.z = -p.run / 0.21;
+      const hold = hands[who].find(
+        ([, from, to, sharp]) => t >= from - (sharp ? 0 : 0.35) && t < to + (cuts.includes(to) ? 0 : 0.35),
+      );
+      if (!hold) {
+        reach(o, null, 0);
+        continue;
       }
-      a.body.arm.rotation.y = 0;
-      a.body.arm.rotation.z = 0;
-    });
-
-    /* the checker */
-    const walk = track(t, [[s.run - 0.4, 0.2], [at("round", 1), 1.72, (k) => k], [b.bell + 0.4, 1.93, out], [b.end, 1.93]]);
-    const angle = -walk * 2 * PI + 1.3;
-    if (meeting) {
-      rollUp(w.checker, 2, -1.5, -1.1);
-    } else if (t < at("earn", 0)) {
-      w.checker.visible = t > at("round", 0);
-      const [cx, cz] = [X.app + cos(angle) * 2.62, sin(angle) * 2.62];
-      const waiting = io(part(t, b.bell + 0.3, b.bell + 0.8));
-      drive(w.checker, t, cx, cz, -angle + PI / 2 + waiting * 0.2, t < b.bell ? 0.6 : 0);
-      if (t > at("round", 0.3)) w.checker.head.rotation.y = 0.7;
-    } else {
-      // Up the steps, one at a time.
-      const spots = [[55.1, 0], [56.6, 0.55], [58.1, 1.1]];
-      let i = 0;
-      while (i < 2 && t > b.steps + i * 0.62) i++;
-      const from = spots[max(0, i - 1)];
-      const k = i ? soft(part(t, b.steps + (i - 1) * 0.62, b.steps + (i - 1) * 0.62 + 0.42)) : 0;
-      const [x, y] = leap(k, [from[0], from[1], 0], [spots[i][0], spots[i][1], 0], 0.5);
-      drive(w.checker, t, x, 2.1, 0);
-      w.checker.position.y = y;
-      w.checker.head.rotation.z = 0.2;
+      const [thing, from, to, sharp, wide = 0.12, edge = 0] = hold;
+      const [x, y, z] = carried[thing](t);
+      const points = [-1, 1].map((side) => [
+        x + edge + side * wide * sin(p.ry),
+        y + 0.12,
+        z + side * (thing === "note" ? wide : min(wide, 0.12)) * cos(p.ry),
+      ]);
+      reach(o, points, grip(sharp ? max(t, from) : t, from, cuts.includes(to) ? b.end + 9 : to));
     }
-    w.lantern.intensity = 9 * part(t, at("round", -0.05), at("round", 0.15)) * (1 - part(t, at("earn", 0), at("earn", 0.5)));
-    w.lantern.position.copy(w.checker.position).add(new THREE.Vector3(0, 1.5, 0.3));
-    w.steps.forEach((step, i) => {
-      const k = back(part(t, at("earn", 0.08) + i * 0.14, at("earn", 0.2) + i * 0.14));
-      step.visible = k > 0;
-      step.scale.y = max(0.01, k);
-      step.position.y = (0.55 * (i + 1) * k) / 2;
+    lamp(
+      w.agents.inspector.body.children.at(-1),
+      t > cut.round && t < cut.end ? "warm" : "off",
+      1.2 + 0.8 * sin(t * 6),
+    );
+  }
+
+  /* ---------- tools and doors ---------- */
+
+  function tools(t) {
+    for (const name of Object.keys(slots)) {
+      const o = w.tools[name];
+      place(o, carried[name](t));
+      const swing = t > cut.critic || name !== "hammer" ? 0.05 * ring(t - take[name] - 0.05, 14, 4) : 0;
+      o.rotation.set(0, 0, swing);
+    }
+    // Three taps with the hammer, its head end on to the app.
+    const ready = io(part(t, b.taps[0] - 0.55, b.taps[0] - 0.15)) - io(part(t, b.taps[2] + 0.25, b.taps[2] + 0.6));
+    if (t > cut.checks && t < cut.launch) {
+      const back = b.taps.reduce((least, when) => min(least, abs(t - when) / 0.14), 1);
+      w.tools.hammer.rotation.set(0.5 * ready * io(clamp(back)), (PI / 2) * ready, 0);
+    }
+    if (t > b.fitted - 0.3 && t < cut.well)
+      w.tools.wrench.rotation.z = 0.35 * sin((t - b.fitted) * 13) * part(t, b.fitted, b.fitted + 0.1);
+    w.tools.stick.lamps.forEach((ball, i) => {
+      const first = t < at("drop") - 0.3 && t > b.score[i];
+      const second = t > b.fail && t < b.drop + 0.8 && i === 0;
+      lamp(ball, first ? "good" : second ? "bad" : "off");
+    });
+    const lit = t > take.lantern - 0.1 && t < cut.inWrench ? 1 : t > cut.end ? 0.8 : 0;
+    w.tools.lantern.light.intensity = 9 * lit * (1 + 0.06 * sin(t * 23));
+    w.tools.lantern.glow.emissiveIntensity = 0.15 + 2.2 * lit;
+
+    const open = b.shed.reduce(
+      (most, [from, to]) => max(most, io(part(t, from, from + 0.55)) - io(part(t, to - 0.6, to))),
+      0,
+    );
+    w.shedDoor[0].rotation.y = -2.85 * open;
+    w.shedDoor[1].rotation.y = 2.85 * open;
+    [b.key1, b.key2, b.key3].forEach((when, i) => {
+      const gate = w.gates[i];
+      gate.leaf.rotation.y = gate.turn + 1.75 * io(part(t, when + 0.42, when + 1.2)) * (t < cut.end ? 1 : 0);
     });
   }
 
-  function railway(t) {
-    for (const [name, run] of Object.entries(wagonRuns)) {
-      const wagon = w.wagons[name];
-      wagon.visible = t > run[0][0];
-      roll(wagon, track(t, run));
-    }
-    w.wagons.empty.visible = t > at("read", 0.9) && t < at("doubt", 0.6);
-    w.wagons.nell.visible = t > b.sheets[1] && t < b.arches[1];
-    w.cards.nell.strips.forEach((strip, i) => {
-      const k = part(t, b.strips[i], b.strips[i] + 0.22);
-      strip.visible = k > 0;
-      // The critic goes over the sources: each one jumps as it is checked.
-      const checked = pulse(t - at("doubt", 0.44) - i * 0.42, 0.4);
-      strip.scale.setScalar((k > 0 ? 2.2 - 1.2 * out(k) : 1) + 0.22 * checked);
-      strip.position.z = 0.045 + 0.7 * (1 - out(k));
-    });
-    // Weak ideas: the floor opens, the wagon tips, the card falls into the drawer.
-    const tip = (wagon, card, flaps, x, when) => {
-      const open = part(t, when - 0.12, when + 0.12);
-      const shut = io(part(t, when + 1.5, when + 1.9));
-      const down = -1.5 * out(open) * (1 - shut) - 0.12 * ring(t - when - 0.12, 20, 5) * (1 - shut) * (open === 1 ? 1 : 0);
-      flaps[0].rotation.z = down;
-      flaps[1].rotation.z = -down;
-      const lean = io(part(t, when, when + 0.3)) * (1 - io(part(t, when + 0.8, when + 1.2)));
-      const since = max(0, t - when - 0.22);
-      if (t > when - 0.2) {
-        wagon.rotation.z = -0.36 * lean;
-        wagon.position.y = 0.3 * lean;
-      }
-      const stamped = back(part(t, when + 1.02, when + 1.24));
-      card.stamp.visible = stamped > 0;
-      card.stamp.scale.setScalar(max(0.01, 1.9 - 0.9 * stamped));
-      card.stamp.rotation.z = 0.16;
-      if (t < when + 0.22) {
-        card.position.set(0, 0, 0);
-        card.rotation.set(0, 0, 0);
-        if (card.parent !== wagon.load) wagon.load.add(card);
+  /* ---------- Nell's slips, the notices, the ideas ---------- */
+
+  const PIN = [-7.1, 2.22, -1.215];
+  function paper(t) {
+    w.slips.forEach((slip, i) => {
+      const sway = 0.12 * sin(t * 2.1 + i * 1.7) + 0.1 * sin(t * 3.3 + i);
+      place(slip, slip.home);
+      slip.rotation.set(sway * (t < cut.notices ? 1 : 0), 0, 0.02 * sin(t * 2 + i));
+      if (i !== 3 || t < b.tear) return;
+      slip.peg.visible = false;
+      if (t < cut.notices) {
+        const k = part(t, b.tear, b.tear + 1.5);
+        const p = leap(k, slip.home, [-27, 5.5, 3.5], 0.6);
+        p[2] += 1.6 * sin(k * PI);
+        place(slip, p);
+        slip.rotation.set(1.2 * sin(k * 5) * min(1, k * 4), 0.7 * sin(k * 6), 1.4 * k);
+        slip.visible = k < 1;
         return;
       }
-      if (card.parent !== w.scene) w.scene.add(card);
-      const landed = 0.72;
-      const k = min(1, since / landed);
-      card.position.set(x - 2.2 + 2.0 * out(k), 0.75 + 1.1 * k - 4.85 * k * k, 0.15 + 0.6 * k);
-      card.rotation.set(-0.25 * k, 0.12 * k, -1.15 * sin(k * PI) - 0.1 * k + 0.12 * ring(since - landed, 22, 7));
-    };
-    tip(w.wagons.soot, w.cards.soot, w.traps[0], X.trap1, b.drop);
-    tip(w.wagons.ladder, w.cards.ladder, w.traps[1], X.trap2, b.stop);
-
-    w.doors.forEach((door, i) => {
-      const flash = pulse(t - b.doors[i] + 0.15, 0.5) + (i === 2 ? 0.8 * part(t, at("open", 0.3), at("open", 0.6)) * (1 - part(t, at("invite", 0.8), at("invite", 1))) : 0);
-      door.sign.material[4].emissiveIntensity = 0.2 + 0.7 * flash;
-      door.sign.scale.setScalar(1 + 0.18 * pulse(t - b.doors[i] + 0.15, 0.5));
+      slip.visible = true;
+      const k = part(t, cut.notices, b.pinned);
+      const p = track(
+        t,
+        [
+          [cut.notices, [-13.5, 5.4, 4.2]],
+          [mix(cut.notices, b.pinned, 0.45), [-9.6, 4.5, 2.4]],
+          [mix(cut.notices, b.pinned, 0.8), [-7.4, 2.9, 0.4]],
+          [b.pinned, PIN, fall],
+        ],
+        (x) => x,
+      );
+      const loose = 1 - io(part(k, 0.6, 0.95));
+      place(slip, p);
+      slip.rotation.set(
+        0.7 * sin(k * 12) * loose,
+        0.6 * sin(k * 9) * loose,
+        0.5 * sin(k * 10) * loose + 0.12 * ring(t - b.pinned, 20, 5),
+      );
+      const found = pulse(t - b.same[1], 0.6);
+      slip.scale.setScalar(1 + 0.08 * found);
+      slip.position.z += 0.06 * found;
     });
-    swing(t, w.doors[0], b.key1);
-    swing(t, w.doors[1], b.key2);
-    if (t < b.key1) w.doors[0].leaf.rotation.y = 0.02 * (ring(t - b.bump[0], 40, 12) + ring(t - b.bump[1], 40, 12));
-    w.hatch.rotation.y = 1.7 * (back(part(t, b.hatch, b.hatch + 0.5)) - io(part(t, at("round", 0.2), at("round", 0.3))));
-    const real = out(part(t, b.hatch + 0.3, b.hatch + 1)) * (1 - io(part(t, at("invite", 1) - 0.1, at("invite", 1) + 0.4)));
-    w.realApp.visible = real > 0;
-    w.realApp.position.set(mix(71, 69.55, real), 0.05, -0.95);
-    // Light through the opening doors.
-    const spill = [[b.key1, 29.4], [b.key2, 43]].map(([when, x]) => [part(t, when + 0.55, when + 1.1) * (1 - part(t, when + 2.2, when + 3.2)), x]).find(([k]) => k > 0) ?? [0, 0];
-    w.fill.intensity = 16 * spill[0];
-    w.fill.position.set(spill[1], 2.6, 0.3);
+    w.notes.forEach(({ same, pin, turn, note }, i) => {
+      if (!note) return void (pin.visible = t > b.pinned);
+      const found = same === 1 ? b.same[0] : same === 2 ? b.same[2] : Infinity;
+      note.children[0].visible = t < found;
+      note.children[1].visible = t >= found;
+      note.scale.setScalar(1 + 0.06 * pulse(t - found, 0.6));
+      note.rotation.z = turn + 0.012 * sin(t * 1.4 + i * 2);
+    });
+    const box = part(t, b.slam - 0.42, b.slam);
+    w.bigBox.visible = t > b.slam - 0.42 && t < cut.notices;
+    place(w.bigBox, [P.big[0], mix(11, 0, box * box) + 0.14 * abs(ring(t - b.slam, 16, 7)), P.big[1]]);
   }
 
-  function town(t) {
+  const STRIP = 0.6;
+  function ideas(t) {
+    const { nell, soot } = w.ideas;
+    nell.visible = t > cut.scout && t < cut.door1;
+    place(nell, t < cut.critic ? [-7.35, 0.37, -1.12, STRIP] : [6.3, 0.81, -1.2, STRIP]);
+    nell.rotation.set(-0.06, 0, 0);
+    w.findings.forEach((strip, i) => {
+      const k = part(t, b.strips[i], b.strips[i] + 0.55);
+      nell.strips[i].visible = k >= 1;
+      strip.visible = k > 0 && k < 1;
+      const lens = carried.glass(t);
+      place(
+        strip,
+        leap(
+          io(k),
+          [lens[0], lens[1] + 1.0, lens[2] - 0.2],
+          [-7.35 - 0.32 * STRIP, 0.37 + (0.53 - i * 0.185) * STRIP, -1.12 + 0.1],
+          0.35,
+        ).concat(mix(0.3, STRIP, k)),
+      );
+    });
+    nell.yes.visible = t > b.yes;
+    nell.yes.scale.setScalar(1 + 0.6 * (1 - out(part(t, b.yes, b.yes + 0.18))));
+    soot.visible = t > cut.critic && t < cut.door1;
+    soot.strips.forEach((strip, i) => (strip.visible = i === 0));
+    soot.stamp.visible = t > b.fail + 0.5;
+    soot.stamp.scale.setScalar(1 + 0.6 * (1 - out(part(t, b.fail + 0.5, b.fail + 0.68))));
+    // Up off the table, over the crate's edge, and in among the others.
+    const [hop, sink] = [part(t, b.drop, b.drop + 0.5), part(t, b.drop + 0.5, b.drop + 0.8)];
+    place(
+      soot,
+      sink > 0
+        ? [10.13, mix(2.3, 0.84, sink * sink), -1.05, STRIP]
+        : leap(io(hop), [8.7, 0.81, -1.2], [10.13, 2.3, -1.05], 0.5).concat(STRIP),
+    );
+    soot.rotation.set(-0.06 * (1 - hop), 0, (-PI / 2) * io(part(hop, 0.25, 1)));
+    w.trades.forEach((sign, i) => {
+      const lit = i === 1 && t > b.trade && t < cut.end;
+      sign.children[1].visible = lit;
+      sign.children[0].visible = !lit;
+      lamp(sign.lamp, lit ? "good" : "off");
+      sign.scale.setScalar(1 + (i === 1 ? 0.06 * pulse(t - b.trade, 0.5) : 0));
+    });
+  }
+
+  /* ---------- the small test ---------- */
+
+  const flat = -PI / 2;
+  const LEAN = 0.5; // how far the limits card leans back from upright towards lying flat, as its stamp does
+  function test(t) {
+    w.letters.forEach((letter, i) => {
+      const land = part(t, b.notes[i], b.notes[i] + 0.6);
+      const sent = b.sends[3 - i]; // the last to land is the first to go
+      const go = part(t, sent, sent + 0.85);
+      letter.visible = land > 0 && t < cut.door2;
+      const onDesk = [PILE[0], pileTop(3 - i), PILE[2]];
+      const lifted = t > sent - 0.24 ? carried.note(min(t, sent)) : onDesk;
+      const shop = [w.shops[i][0], 0.05, w.shops[i][2] + 1.35];
+      place(
+        letter,
+        go > 0
+          ? leap(io(go), lifted, shop, 2.6)
+          : land < 1
+            ? leap(io(land), [-17.6, 1.9, -13.7], onDesk, 0.9).concat(mix(0.15, 1, land))
+            : lifted,
+      );
+      letter.rotation.set(flat + (go > 0 ? 0.5 * sin(go * PI) : 0.4 * sin(land * PI)), 0, 0);
+    });
+    // One card says who gets a note, how many go and what they say. Zach stamps it once.
+    w.limits.visible = t > cut.send && t < cut.door2;
+    place(w.limits, LIMITS);
+    w.limits.seal.visible = t > b.limits;
+    const face = w.limits.sealAt;
+    const [toCard, home] = [io(part(t, b.limits - 0.6, b.limits - 0.22)), io(part(t, b.limits + 0.2, b.limits + 0.7))];
+    const down = io(clamp(abs(t - b.limits - 0.03) / 0.2));
+    const near = toCard * (1 - home);
+    const above = [
+      LIMITS[0] + face[0],
+      LIMITS[1] + face[1] + (0.02 + 0.3 * down) * cos(LEAN),
+      LIMITS[2] + face[2] + (0.02 + 0.3 * down) * sin(LEAN),
+    ];
+    const STAMP = [-14.93, 0.855, w.desk[1] - 0.2]; // where it stands, beside the card
+    place(w.stamp, leap(near, STAMP, above, 0.45));
+    w.stamp.rotation.x = LEAN * near;
+
+    const set = io(part(t, b.mark - 0.55, b.mark));
+    const post = [w.pile[0] - 0.4, 1.12, w.pile[1] + 0.27];
+    w.mark.visible = t > cut.mark;
+    place(w.mark, leap(set, [post[0] - 0.75, 1.05, post[2] + 0.75], post, 0.25));
+    w.mark.rotation.z = 0.05 * ring(t - b.mark, 22, 6);
+    const times = [...b.few, ...b.more];
+    w.replies.forEach((reply, i) => {
+      const k = i < times.length ? part(t, times[i] - 0.75, times[i]) : 0;
+      reply.visible = k > 0 && t < cut.end;
+      const from = w.shops[1 + ((i * 2) % 3)]; // not the far left one: its way in is behind the post
+      place(
+        reply,
+        leap(
+          k,
+          [from[0], 0.6, from[2] + 1.4],
+          [w.pile[0] + 0.45 + 0.05 * sin(i * 5), 0.165 + i * 0.126, w.pile[1] - 0.12],
+          2.6,
+        ),
+      );
+      reply.scale.z = 2.4;
+    });
+  }
+
+  /* ---------- the scout's clock, and the post at the bench ---------- */
+
+  function desk(t) {
+    // The hand creeps to its mark, and there the scout goes. It has moved on by the next time the yard is seen.
+    w.clock.hand.rotation.z = -track(
+      t,
+      [
+        [cut.scout, -1.0],
+        [b.clock - 0.25, -0.1],
+        [b.clock, 0],
+        [cut.inGlass, 0.15],
+      ],
+      (x) => x,
+    );
+    w.clock.scale.setScalar(1 + 0.08 * pulse(t - b.clock, 0.5));
+    lamp(w.clock.lamp, t > b.clock && t < cut.critic ? "good" : "off");
+    const shown = t > cut.hand - 0.02 && t < cut.end;
+    for (const name of ["report", "question", "refund"]) {
+      const card = w[name];
+      const spot = carried[name](t);
+      place(card, spot);
+      card.visible = shown && spot[0] < POSTED[0];
+      card.rotation.set(-0.08, 0, 0);
+    }
+    w.question.tick.visible = t > b.answered;
+    w.question.tick.scale.setScalar(1 + 0.6 * (1 - out(part(t, b.answered, b.answered + 0.2))));
+  }
+
+  /* ---------- the app, its wagon and the five checks ---------- */
+
+  function works(t) {
+    for (const [cart, wagon] of [
+      [appCart, w.appCart],
+      [fixCart, w.fixCart],
+    ]) {
+      const p = cart(t);
+      wagon.position.set(p.x, 0, p.z);
+      wagon.wheels.forEach((wheel) => (wheel.rotation.z = -p.run / 0.21));
+    }
+    w.appCart.visible = t > cut.yard && (t < cut.third || t > cut.fitted);
+    w.fixCart.visible = t > cut.third && t < cut.fitted;
+    w.fix.visible = t > cut.third && t < cut.end;
+    w.live.visible = t > b.live;
+    w.live.scale.setScalar(1 + 0.6 * (1 - out(part(t, b.live, b.live + 0.2))));
+    w.app.visible = t > b.placed + 0.5;
+    const bump = 0.02 * ring(t - b.red, 26, 5);
+    place(w.app, panel(0, bump, 0)(t));
+    place(w.jobs, carried.jobs(t));
+    place(w.next, carried.next(t));
+    place(w.fix, carried.fix(t));
+    // Once fitted, the slip becomes part of the app.
+    w.fix.scale.setScalar(max(0.001, 1 - io(part(t, b.fitted + 0.3, b.fitted + 0.65))));
+    w.jobs.visible = w.next.visible = t > cut.yard;
+    const jammed = t > b.stuck && t < b.fitted;
+    // The next job goes while the list is stuck, and comes back with the fix.
+    const lost = part(t, b.stuck, b.stuck + 0.3) - part(t, b.fitted + 0.65, b.fitted + 0.95);
+    w.next.visible &&= lost < 1;
+    w.next.scale.setScalar(max(0.001, 1 - io(lost)));
+    w.jobs.children[0].visible = !jammed;
+    w.jobs.children[1].visible = jammed;
+    w.jobs.rotation.z = jammed ? 0.012 * sin(t * 31) * (1 - part(t, b.stuck + 0.4, b.stuck + 1.2)) : 0;
+    place(w.badJob, carried.slip(t));
+    w.badJob.visible = t > b.slip && t < cut.inWrench;
+    w.badJob.rotation.z = 0.06 * sin((t - b.slip) * 3) * part(t, b.slip + 0.4, b.slip + 0.8);
+    w.arches.forEach(({ lamp: ball }, i) => {
+      const marks = [
+        [b.first[i] ?? Infinity, "good"],
+        [i === 2 ? b.red : Infinity, "bad"],
+        [b.again - 0.2, "off"],
+        [b.second[i], "good"],
+        [cut.third - 0.1, "off"],
+        [b.third[i], "good"],
+      ];
+      const state = since(t, marks);
+      const fresh = marks.reduce((m, [when]) => m + pulse(t - when, 0.4), 0);
+      lamp(ball, state, 1.5 + (state === "bad" ? 0.7 * sin((t - b.red) * 14) : fresh * 1.5));
+    });
+    w.status.forEach((ball, i) => {
+      const state = since(t, [
+        [b.lamps[i], "good"],
+        [cut.day2, "off"],
+        [i === 0 ? b.alarm : Infinity, "bad"],
+        [cut.fitted, "off"],
+        [b.greens[i], "good"],
+      ]);
+      lamp(ball, state, 1.6 + (state === "bad" ? 0.7 * sin((t - b.alarm) * 12) : 0));
+    });
+    // The news runs from the street along the bulbs to the bell on Zach's post.
+    const reached = part(t, b.alarm + 0.1, b.bell) * w.bulbs.length;
+    const over = t > cut.third;
+    w.bulbs.forEach((bulb, i) => {
+      const hot = !over && t > b.alarm && i < reached;
+      const calm = t > cut.end || (t > at("who") && t < at("key", 1));
+      lamp(bulb, hot ? "bad" : calm ? "warm" : "off", hot ? 1.3 + 0.8 * sin(t * 10 - i * 0.5) : 1.1);
+    });
+    w.bell.children[0].rotation.z = 0.7 * (t > b.bell ? sin((t - b.bell) * 15) * exp(-(t - b.bell) * 0.9) : 0);
     for (const puff of w.puffs) {
       const k = (t * 0.17 + puff.phase) % 1;
       puff.position.set(puff.base.x + 0.9 * k * k + 0.1 * sin(k * 9), puff.base.y + 2.6 * k, puff.base.z);
       puff.scale.setScalar(0.35 + 1.0 * k);
       puff.material.opacity = 0.7 * min(1, k * 8) * (1 - k) ** 1.2;
     }
-    const jolt = t > b.slam ? pulse(t - b.slam, 0.3) : 0;
-    put(w.shoebox, [-16.5, 0.18 * jolt + 0.05 * abs(sin(t * 38)) * pulse(t - b.lid + 0.45, 0.45), 1.8]);
-    const flown = part(t, b.lid, b.lid + 0.85);
-    put(w.lid, flown === 0 ? [-16.5, 1.12 + w.shoebox.position.y, 1.8] : leap(flown, [-16.5, 1.12, 1.8], [-14.6, 0.35, 2.9], 3.2));
-    w.lid.rotation.set(flown * 6.6, 0, -flown * 6.0);
-    w.slips.forEach((slip, i) => {
-      const { to, turn, sway } = hang[i];
-      const when = b.lid + 0.02 + (i % 11) * 0.035;
-      const k = out(part(t, when, when + 0.9));
-      slip.visible = k > 0 && t < s.scout;
-      const p = leap(k, [-16.5, 0.6, 1.8], to, 0.7);
-      p[0] += 0.12 * sin(t * 1.1 + sway) * k;
-      p[1] += 0.14 * sin(t * 1.5 + sway) * k + 0.5 * pulse(t - b.slam, 0.5) * (1 + (i % 3) * 0.4);
-      put(slip, p);
-      slip.rotation.set(turn[0] + 0.2 * sin(t * 1.3 + sway), turn[1] + 3 * (1 - k), turn[2] + 0.12 * sin(t * 1.7 + sway));
-    });
-    // The slip that blows down the line to the shed.
-    const slip = w.slips[0];
-    const leave = at("big", 0.97);
-    if (t > leave) {
-      const fly = track(t, [[leave, 0], [b.caught, 1]], (k) => mix(k, io(k), 0.6));
-      const from = hang[0].to;
-      const end = [4.16, 2.1, -0.95];
-      const p = mix(from, end, fly);
-      p[1] = mix(from[1], end[1], fly) + 0.9 * sin(fly * 9) * (1 - fly) + 0.5 * sin(fly * PI);
-      p[2] = mix(from[2], end[2], fly) + 5.2 * sin(fly * PI); // in front of the big box
-      put(slip, p);
-      slip.rotation.set(0.45 * sin(fly * 14) * (1 - fly), 0.35 + 0.8 * sin(fly * 12) * (1 - fly), 0.55 * sin(fly * 9) * (1 - fly));
-      if (t > at("who", 0.3)) {
-        const k = io(part(t, at("who", 0.3), at("who", 0.5)));
-        put(slip, mix(end, [4.38, 0.98, -0.86], k));
-      }
-      slip.visible = t < b.pick;
-    }
-    const drop = part(t, b.slam - 0.55, b.slam);
-    w.bigBox.visible = drop > 0 && t < s.scout;
-    put(w.bigBox, [-10.6, 13 * (1 - fall(drop)) + 0.12 * pulse(t - b.slam, 0.16), 1.9], -0.12);
-    const squash = ring(t - b.slam, 22, 7);
-    w.bigBox.scale.set(1 + 0.03 * squash, 1 - 0.04 * squash, 1);
   }
 
-  function test(t) {
-    const rise = (object, when, y = 0) => {
-      const k = back(part(t, when - 0.1, when + 0.45));
-      object.visible = k > 0;
-      object.scale.setScalar(max(0.001, k));
-      object.position.y = y * k;
-    };
-    rise(w.page, b.page);
-    rise(w.desk, b.notes - 0.4);
-    rise(w.early, b.early, 1.12);
-    w.early.rotation.x = -0.08;
-    w.notes.forEach((note, i) => {
-      const dealt = out(part(t, b.notes + i * 0.12, b.notes + 0.4 + i * 0.12));
-      note.visible = dealt > 0 && t < s.launch;
-      const lie = [28.35 + i * 1.12, 1.17, 2.6];
-      const go = b.stamps[i] + 0.22;
-      const k = part(t, go, go + 0.95);
-      const door = [35.2 + i * 1.5, 4.95, -3.95];
-      const p = k > 0 ? leap(io(k), lie, door, 1.7) : mix([lie[0], 3.4, 2.6], lie, dealt);
-      put(note, p);
-      note.rotation.set(mix(-1.15, 0, io(k)), 0, 0.06 * ((i % 3) - 1) + 6.28 * soft(k));
-      note.scale.setScalar(mix(0.92, 0.55, k));
-      if (k === 1) {
-        note.position.y += 0.05 * ring(t - go - 0.95, 16, 5);
-        note.rotation.z = 0.06 * ((i % 3) - 1);
-      }
-      note.ok.visible = t > b.stamps[i];
-    });
-    const between = [28.35, ...b.stamps.map((_, i) => 28.35 + i * 1.12)];
-    const marks = [[b.stamps[0] - 0.4, between[1]]];
-    b.stamps.forEach((when, i) => marks.push([when - 0.12, between[i + 1]], [when + 0.1, between[i + 1]]));
-    const x = track(t, marks) + 0.32;
-    const hit = max(...b.stamps.map((when) => 1 - min(1, abs(t - when) / 0.15)));
-    const down = soft(part(t, b.stamps[3] + 0.3, b.stamps[3] + 0.75)); // put back on the table
-    put(w.stamp, [x, mix(mix(2.1, 1.12, fall(max(0, hit))), 1.12, down), 2.62]);
-    w.stamp.rotation.x = 0.42 * (1 - down);
-    w.stamp.visible = t > b.notes;
-    if (t > b.stamps[0] - 0.4 && t < b.stamps[3] + 0.4 && w.zach.visible) w.zach.hands[1].position.set(x - 30, w.stamp.position.y + 0.72, 1.1);
-    w.jars.forEach((jar, i) => {
-      const k = part(t, b.mark[i] - 0.35, b.mark[i]);
-      jar.mark.visible = k > 0;
-      const told = i ? b.replies + 0.1 + 6 * 0.11 + 0.4 : b.stop - 0.35;
-      jar.told.visible = t > told;
-      jar.told.scale.setScalar(1 + 0.3 * pulse(t - told, 0.35));
-      jar.mark.position.y = 3.6 * (1 - fall(k)) + 0.07 * ring(t - b.mark[i], 20, 6) * (k === 1 ? 1 : 0);
-    });
-    w.replies.forEach((set, j) => set.forEach((reply, i) => {
-      const when = b.replies + (j ? 0.1 + i * 0.11 : 0.3 + i * 0.6);
-      const k = part(t, when, when + 0.42);
-      reply.visible = k > 0;
-      reply.position.set(reply.rest.x, reply.rest.y + 3.4 * (1 - fall(k)) + 0.1 * pulse(t - when - 0.42, 0.18), reply.rest.z);
-      reply.rotation.set(0.6 * (1 - k), reply.turn, 1.4 * (1 - k));
-    }));
-  }
+  /* ---------- camera and daylight ---------- */
 
-  function app(t) {
-    const x = track(t, appRun);
-    roll(w.appWagon, x);
-    w.appWagon.visible = t > at("yes", 0);
-    // The idea goes into the phone.
-    const card = w.cards.nell;
-    const into = part(t, at("code", -0.06), at("code", 0.03));
-    card.position.set(...leap(io(into), [0, 0, 0], [2.6, 1.6, 0.2], 1.2));
-    card.scale.setScalar(max(0.001, 1 - 0.9 * fall(into)));
-    card.visible = into < 1;
-    const slots = [3.6, 3.0, 2.47, 1.94];
-    const wrong = t > b.red && t < b.fix;
-    w.app.tiles.forEach((tile, i) => {
-      const when = b.tiles[i] + 0.25;
-      const k = part(t, when, when + 0.5);
-      const side = i % 2 ? 1 : -1;
-      const p = leap(io(k), [side * 2.5, 1.7, 1.6], [0, slots[i], 0.2], 0.9);
-      if (i === 2 && t > b.red && t < b.again) {
-        const straight = b.knocks.reduce((sum, when) => sum + out(part(t, when, when + 0.12)) / 3, 0);
-        const slip = out(part(t, b.red, b.red + 0.2)) * (1 - straight);
-        p[1] -= 0.2 * slip;
-        p[2] += 0.12 * slip;
-        tile.rotation.z = -0.3 * slip;
-      } else tile.rotation.z = side * 0.5 * (1 - k);
-      tile.position.set(...p);
-      tile.visible = k > 0;
-      tile.scale.setScalar(1 + 0.06 * pulse(t - when - 0.5, 0.3));
-      const tapped = b.taps[i - 1] ? pulse(t - b.taps[i - 1], 0.3) : 0;
-      tile.material[4].emissiveIntensity = 0.12 + 0.25 * tapped + (wrong && i === 2 ? 0.5 : 0);
-      tile.material[4].emissive.set(wrong && i === 2 ? "#ff6a5a" : "#ffffff");
-      tile.scale.multiplyScalar(1 - 0.05 * tapped);
-    });
-    w.app.parts.forEach((p, i) => {
-      const hit = pulse(t - b.parts[i], 0.55);
-      p.scale.setScalar(1 + 0.12 * hit);
-      p.position.z = 0.2 + 0.18 * hit;
-      p.material[4].emissiveIntensity = 0.12 + 0.6 * hit;
-    });
-    // Lamps on the arches: first run, the red one, and the run after the fix.
-    w.arches.forEach((arch, i) => {
-      const first = i < 4 ? b.arches[i] + 0.12 : Infinity;
-      const second = b.again + 0.12 + i * 0.13;
-      const green = (t > first && t < b.again) || t > second;
-      const red = i === 4 && t > b.red && t < b.again;
-      arch.lamp.emissive.copy(red ? badColour : green ? goodColour : off);
-      arch.lamp.color.set(red ? C.bad : green ? C.good : "#39404d");
-      arch.lamp.emissiveIntensity = red ? 2.6 + 1.2 * sin((t - b.red) * 12) : 1.7;
-      arch.light.color.copy(red ? badColour : goodColour);
-      arch.light.intensity = red ? 60 : t > second && t < s.launch + 2 ? 16 : 0;
-    });
-    const shut = back(part(t, b.red - 0.05, b.red + 0.3)) - io(part(t, b.again + 0.3, b.again + 0.62));
-    w.barrier.rotation.x = -1.45 * (1 - shut);
-    const show = part(t, b.arches[3] + 0.4, b.arches[3] + 0.7) * (1 - part(t, b.red - 0.1, b.red + 0.15));
-    w.pointer.visible = show > 0;
-    const spots = [[58.6, 1.4], [57.35, 3.45], [57.6, 2.95], [57.3, 2.45]];
-    const marks = [[b.arches[3] + 0.4, spots[0]]];
-    b.taps.forEach((when, i) => marks.push([when, spots[i + 1]], [when + 0.18, spots[i + 1]]));
-    const [px, py] = track(t, marks);
-    const press = max(...b.taps.map((when) => pulse(t - when + 0.08, 0.2)));
-    w.pointer.position.set(px, py, 1.0 - 0.35 * press);
-    w.pointer.scale.setScalar(0.9 * show + 0.001);
+  // Each shot is its own path: [time, from x, y, z, at x, y, z, lens, blur].
+  const shots = [
+    [
+      [0, -33.0, 2.6, 8.2, -37.2, 1.7, -0.3, 34, 20],
+      [b.tear, -33.6, 2.4, 7.2, -36.9, 1.7, -0.3, 34, 20],
+      [cut.big, -32.6, 2.5, 7.8, -35.8, 2.1, 0, 35, 18],
+    ],
+    [
+      [cut.big, -37.6, 1.9, 9.6, -33.6, 2.0, -0.6, 38, 18],
+      [b.slam, -37.6, 1.8, 9.4, -33.4, 2.1, -0.6, 38, 18],
+      [cut.notices, -38.2, 1.5, 9.4, -33.3, 2.3, -0.6, 38, 18],
+    ],
+    [
+      [cut.notices, -9.0, 3.4, 9.5, -8.6, 3.0, -1, 36, 16],
+      [b.pinned, -5.2, 3.0, 9.6, -5.6, 2.2, -1.5, 36, 14],
+      [cut.who, 0, 3.4, 13.0, -0.2, 2.6, -3, 36, 12],
+    ],
+    [
+      [cut.who, 3.6, 2.3, 9.0, 1.9, 1.5, 0.8, 35, 16],
+      [at("who", 0.35), 2.8, 2.6, 9.6, 0.6, 1.4, 0.4, 36, 14],
+      [at("shelf") - 0.3, 0.4, 3.6, 13.4, -2.2, 1.6, -0.6, 37, 12],
+      [cut.inHammer, 0.6, 3.0, 9.2, 0, 1.6, -2.4, 36, 12],
+    ],
+    [
+      [cut.inHammer, 3.3, 2.5, -3.7, -1.2, 1.4, -8.0, 44, 12],
+      [cut.outHammer, 2.8, 2.3, -3.8, -1.7, 1.4, -7.4, 42, 12],
+    ],
+    [
+      [cut.outHammer, -2.4, 1.9, 6.4, 0.2, 1.5, -2.2, 37, 14],
+      [cut.key, -1.8, 2.3, 7.8, 1.0, 1.5, 0, 37, 14],
+    ],
+    [
+      [cut.key, 8.6, 9.5, 31, 8.2, 2.3, -3, 38, 6],
+      [at("key", 0.35), 6.6, 9, 27, 5.6, 1.6, -2, 37, 7],
+      [b.raise + 0.2, 3.4, 2.5, 8.0, 2.4, 1.8, 0.6, 35, 16],
+      [cut.scout, 3.2, 2.4, 7.4, 2.4, 1.8, 0.6, 34, 16],
+    ],
+    [
+      [cut.scout, 0.6, 2.6, 8.8, 2.6, 1.7, 0.6, 36, 14],
+      [at("pick", 0.7), 1.0, 2.6, 9.4, 2.0, 1.6, 0.2, 36, 14],
+      [cut.inGlass, 1.4, 2.8, 9.8, 0.8, 1.5, -1.5, 36, 13],
+    ],
+    [
+      [cut.inGlass, 2.6, 2.3, -3.8, -1.5, 1.6, -8.2, 42, 12],
+      [cut.outGlass, 2.2, 2.2, -4.0, -1.4, 1.6, -7.4, 42, 12],
+    ],
+    [
+      [cut.outGlass, -2.0, 2.4, 8.6, -1.2, 1.5, -2.0, 38, 14],
+      [cut.outGlass + 1.5, -5.6, 2.6, 7.4, -5.0, 1.7, -1, 36, 15],
+      [b.same[0], -7.2, 2.7, 6.2, -7.0, 1.8, -1, 36, 16],
+      [b.same[2], -6.6, 2.7, 6.2, -6.3, 1.7, -1, 37, 16],
+      [b.strips[0] + 0.4, -7.2, 2.4, 5.2, -6.7, 1.4, -1, 36, 17],
+      [cut.critic, -7.3, 2.2, 4.6, -6.9, 1.2, -1, 35, 18],
+    ],
+    [
+      [cut.critic, -2.9, 2.2, -3.9, -0.4, 1.6, -8.2, 42, 12],
+      [cut.outStick, -2.6, 2.2, -4.0, -0.2, 1.6, -7.0, 42, 12],
+    ],
+    [
+      [cut.outStick, -2.6, 2.1, 6.6, 0.5, 1.5, -2.0, 38, 14],
+      [cut.table, -2.0, 2.1, 6.2, 1.9, 1.4, -0.4, 37, 14],
+    ],
+    [
+      [cut.table, 9.5, 2.5, 4.9, 6.8, 1.35, -0.9, 34, 16],
+      [b.score[3], 9.3, 2.4, 4.7, 6.8, 1.35, -0.9, 34, 17],
+      [at("drop"), 9.4, 2.5, 5.6, 7.9, 1.4, -1, 36, 16],
+      [b.drop + 0.9, 9.4, 2.5, 5.4, 8.6, 1.3, -1, 36, 16],
+      [at("choose", 0.12), 8.9, 2.3, 4.9, 6.7, 1.4, -0.7, 35, 17],
+      [cut.door1, 8.7, 2.2, 4.5, 6.6, 1.4, -0.7, 34, 17],
+    ],
+    [
+      [cut.door1, -13.0, 2.1, 1.2, -10.4, 1.3, -2.3, 38, 16],
+      [b.key1 + 0.3, -13.1, 2.0, 0.9, -10.4, 1.3, -2.4, 37, 16],
+      [cut.test, -11.8, 2.8, 6.0, -10.0, 1.5, -4.2, 38, 13],
+    ],
+    [
+      [cut.test, -12.6, 4.0, -4.4, -13.6, 1.2, -13.2, 42, 11],
+      [b.notes[0], -14.8, 3.0, -6.8, -16.2, 1.4, -12.8, 38, 13],
+      [cut.mark, -14.6, 2.7, -7.0, -15.8, 1.3, -12.6, 37, 14],
+    ],
+    [
+      [cut.mark, -6.6, 2.0, -5.9, -7.4, 1.2, -11.2, 36, 16],
+      [cut.send, -6.6, 1.9, -6.6, -7.2, 1.1, -11.2, 35, 16],
+    ],
+    [
+      [cut.send, -13.6, 2.9, -7.6, -14.0, 1.3, -12.0, 35, 16],
+      [b.limits + 0.3, -13.8, 2.8, -7.6, -14.1, 1.3, -12.0, 35, 16],
+      [b.sends[0], -14.6, 2.9, -6.6, -14.9, 1.3, -12.2, 37, 15],
+      [cut.stop, -11.8, 3.6, -4.8, -11.6, 1.2, -13.0, 40, 12],
+    ],
+    [
+      [cut.stop, -8.0, 2.7, -4.7, -7.2, 1.3, -12.0, 39, 14],
+      [cut.door2, -6.9, 2.2, -5.8, -6.6, 1.1, -11.6, 37, 15],
+    ],
+    [
+      [cut.door2, 12.0, 2.1, 1.2, 14.6, 1.3, -2.3, 38, 16],
+      [cut.inTemplate, 11.9, 2.6, 3.0, 14.2, 1.5, -3.0, 38, 15],
+    ],
+    [
+      [cut.inTemplate, -2.4, 2.3, -3.8, 2.4, 1.6, -8.2, 42, 12],
+      [cut.outTemplate, -2.2, 2.2, -3.9, 1.8, 1.6, -7.2, 42, 12],
+    ],
+    [
+      [cut.outTemplate, -3.0, 2.0, 6.2, 0, 1.6, -2.4, 37, 14],
+      [cut.yard, -3.0, 2.2, 7.4, 0.3, 1.6, -0.6, 37, 14],
+    ],
+    [
+      [cut.yard, 9.4, 3.0, -4.6, 11.0, 1.2, -12.4, 38, 14],
+      [b.placed, 9.8, 2.7, -5.6, 11.1, 1.3, -12.6, 37, 14],
+      [cut.checks, 11.0, 2.5, -6.6, 11.1, 1.3, -12.8, 36, 15],
+    ],
+    [
+      [cut.checks, 14.6, 3.4, -4.0, 14.2, 1.7, -13, 40, 12],
+      [b.first[1], 16.2, 3.3, -4.2, 16.4, 1.8, -13, 40, 12],
+      [b.red + 0.5, 16.6, 3.2, -4.6, 17.0, 1.9, -13, 39, 12],
+      [b.taps[0], 12.6, 2.6, -6.4, 12.6, 1.5, -13, 38, 14],
+      [b.taps[2] + 0.2, 12.8, 2.7, -6.2, 13.0, 1.6, -13, 38, 14],
+      [b.second[1], 16.4, 3.2, -4.4, 16.8, 1.9, -13, 40, 12],
+      [b.second[4], 21.0, 3.2, -4.4, 21.2, 1.9, -13, 40, 12],
+      [cut.launch, 22.6, 3.0, -4.8, 23.0, 1.8, -13, 39, 13],
+    ],
+    [
+      [cut.launch, 20.6, 2.6, -5.4, 23.6, 1.6, -12.0, 38, 14],
+      [at("open"), 21.4, 2.4, -7.0, 24.8, 1.4, -12.2, 38, 14],
+      [b.key3 + 0.8, 21.6, 2.8, -6.4, 25.6, 1.4, -12.4, 38, 14],
+      [b.key3 + 3.2, 31.4, 3.2, -4.6, 31.6, 1.4, -12.8, 38, 13],
+      [cut.round, 31.8, 3.2, -4.6, 32.2, 1.4, -12.8, 38, 13],
+    ],
+    [
+      [cut.round, 30.6, 4.2, -4.6, 32.0, 0.95, -13.0, 40, 12],
+      [b.lamps[0], 32.4, 3.6, -5.2, 33.6, 0.95, -13.0, 38, 14],
+      [b.lamps[3], 33.2, 3.3, -6.0, 34.0, 1.05, -13.0, 37, 15],
+      [cut.day2, 33.2, 3.4, -5.8, 34.0, 1.05, -13.0, 37, 15],
+    ],
+    [
+      [cut.day2, 31.4, 3.3, -5.7, 32.8, 0.95, -13.0, 38, 14],
+      [b.alarm, 32.6, 3.0, -6.3, 33.6, 1.05, -13.0, 37, 15],
+      [cut.bell, 33.0, 2.9, -6.6, 34.0, 1.1, -13.0, 37, 15],
+    ],
+    [
+      [cut.bell, 2.9, 2.1, 8.8, 3.1, 1.75, 1.2, 37, 15],
+      [at("wrong", 0.7), 2.7, 2.2, 8.9, 2.5, 1.75, 0.9, 37, 15],
+      [cut.inLantern, 2.6, 2.6, 9.0, 1.2, 1.6, -1.2, 37, 14],
+    ],
+    [
+      [cut.inLantern, -2.9, 2.2, -3.8, 0.4, 1.5, -8.2, 42, 12],
+      [cut.outLantern, -2.7, 2.2, -4.0, 0.4, 1.5, -7.2, 42, 12],
+    ],
+    [
+      [cut.outLantern, -2.7, 1.9, 6.2, 0, 1.4, -2.4, 37, 14],
+      [cut.cause, -2.4, 2.0, 7.0, 0.3, 1.4, -0.4, 37, 14],
+    ],
+    [
+      [cut.cause, 31.0, 3.0, -5.9, 32.6, 1.1, -13.0, 38, 14],
+      [b.slip, 31.9, 2.8, -6.6, 32.9, 1.45, -13.0, 37, 16],
+      [cut.inWrench, 32.0, 2.8, -6.9, 32.9, 1.55, -13.0, 36, 16],
+    ],
+    [
+      [cut.inWrench, -2.7, 2.2, -3.8, 1.2, 1.5, -8.2, 42, 12],
+      [cut.outWrench, -2.5, 2.2, -4.0, 1.0, 1.5, -7.2, 42, 12],
+    ],
+    [
+      [cut.outWrench, -2.7, 1.9, 5.6, 0, 1.4, -2.6, 37, 14],
+      [cut.third, -2.6, 2.0, 6.0, 0, 1.4, -1.4, 37, 14],
+    ],
+    [
+      [cut.third, 13.2, 2.7, -6.2, 13.8, 1.75, -13, 38, 12],
+      [b.third[1], 14.8, 2.7, -5.8, 15.8, 1.85, -13, 38, 12],
+      [cut.fitted, 19.2, 2.8, -5.0, 20.2, 1.9, -13, 38, 12],
+    ],
+    [
+      [cut.fitted, 31.2, 2.8, -6.6, 32.8, 1.05, -13.0, 37, 16],
+      [cut.well, 31.4, 2.7, -6.9, 32.8, 1.05, -13.0, 37, 16],
+    ],
+    [
+      [cut.well, 30.8, 3.3, -4.8, 32.6, 0.95, -13.0, 39, 13],
+      [b.greens[3], 32.2, 3.0, -5.8, 33.4, 1.05, -13.0, 37, 14],
+      [cut.hand, 32.4, 3.0, -6.0, 33.4, 1.05, -13.0, 37, 14],
+    ],
+    [
+      [cut.hand, 7.7, 2.3, 6.9, 7.5, 1.4, 0, 36, 16],
+      [cut.end, 7.4, 2.2, 6.1, 7.3, 1.35, 0, 35, 17],
+    ],
+    [
+      [cut.end, -1.0, 3.8, 11.0, -0.4, 1.6, -2.4, 38, 12],
+      [at("most", 0.6), 0.6, 3.4, 10.4, 0.6, 1.8, -2.4, 37, 12],
+      [at("name"), 0.9, 3.6, 16, 0.6, 5.2, -3, 36, 11],
+      [b.end, 0.5, 3.9, 20.6, 0.3, 7.0, -3, 36, 9],
+    ],
+  ].map((marks) => ({ from: marks[0][0], view: rail(marks) }));
 
-    // The night round.
-    const night = part(t, at("round", 0.05), at("round", 0.2));
-    w.ring.scale.setScalar(max(0.001, back(night)));
-    w.ring.visible = night > 0 && t < at("earn", 0.6);
-    const shown = back(part(t, at("round", 0.28), at("round", 0.38))) * (1 - fall(part(t, at("earn", 0), at("earn", 0.2))));
-    w.checkPost.visible = shown > 0;
-    w.checkPost.scale.y = max(0.001, shown);
-    w.checkPost.position.y = 2.5 * shown;
-    w.checks.forEach((sign, i) => {
-      sign.visible = shown > 0.3;
-      sign.scale.setScalar(max(0.001, shown) * (1 + 0.12 * pulse(t - b.lamps[i], 0.35)));
-      const wrong2 = i === 0 && t > b.alarm && t < b.mended;
-      const lit = t > b.lamps[i];
-      sign.glow.color.set(wrong2 ? "#7a0f08" : lit ? C.good : "#3a404c");
-      sign.glow.emissive.copy(wrong2 ? badColour : lit ? goodColour : off);
-      sign.glow.emissiveIntensity = wrong2 ? 0.75 + 0.3 * sin((t - b.alarm) * 12) : 0.8;
-    });
-    // The cord from the lamps to the bell.
-    const a = new THREE.Vector3(X.app + 2.0, 5.32, -1.6);
-    const c = new THREE.Vector3(61.9, 5.05, 0.2);
-    w.cord.visible = shown > 0.9;
-    w.cord.position.copy(a).add(c).multiplyScalar(0.5);
-    w.cord.position.y += 0.05 * ring(t - b.alarm, 30, 3);
-    w.cord.scale.y = a.distanceTo(c);
-    w.cord.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.clone().sub(a).normalize());
-    w.bell.rotation.z = 0.75 * (t > b.bell ? sin((t - b.bell) * 15) * exp(-(t - b.bell) * 0.9) : 0);
-  }
+  const daylight = [
+    [0, "gold"],
+    [cut.who - 0.001, "gold"],
+    [cut.who, "morning"],
+    [cut.scout - 0.001, "morning"],
+    [cut.scout, "noon"],
+    [cut.critic - 0.001, "noon"],
+    [cut.critic, "gold"],
+    [cut.door1 - 0.001, "gold"],
+    [cut.door1, "sunset"],
+    [cut.test - 0.001, "sunset"],
+    [cut.test, "morning"],
+    [cut.stop, "noon"],
+    [cut.door2, "gold"],
+    [cut.inTemplate, "morning"],
+    [cut.checks, "noon"],
+    [cut.launch, "morning"],
+    [cut.round, "noon"],
+    [b.lamps[1], "sunset"],
+    [b.lamps[3], "night"],
+    [cut.day2 - 0.001, "night"],
+    [cut.day2, "evening"],
+    [cut.cause - 0.001, "evening"],
+    [cut.cause, "dusk"],
+    [cut.third - 0.001, "dusk"],
+    [cut.third, "dawn"],
+    [cut.fitted, "dawn"],
+    [cut.well, "morning"],
+    [cut.hand - 0.001, "morning"],
+    [cut.hand, "gold"],
+    [cut.end - 0.001, "gold"],
+    [cut.end, "sunset"],
+    [at("name"), "evening"],
+    [b.end, "night"],
+  ];
 
   /* ---------- words ---------- */
 
@@ -764,17 +1339,12 @@ window.start = async ({ scenes, address, poster = false }) => {
       return span;
     });
   });
-  // Top right; `true` puts it down beside the on-screen line, where the top right corner holds a sign.
+  // Top right; `true` puts it just over the on-screen line, where the top right corner holds a sign.
+  const story = "Nell’s story is invented";
   const tags = [
-    [0.5, at("big", 1), "Nell's story is invented"],
-    [at("wind", 0.02), at("stop", 0) - 0.05, "Nell's story is invented"],
-    [at("stop", 0.02), at("code", 0) - 0.05, "Nell's story is invented", true],
-    [at("code", 0.02), at("checks", 0) - 0.05, "Nell's story is invented"],
-    [at("checks", 0.02), at("open", 1), "Nell's story is invented", true],
-    [at("young", 0.2), at("invite", 1) + 0.1, "In real life, today"],
-    [at("round", 0), at("bell", 1), "Nell's story is invented", true],
-    [at("earn", 0.02), at("earn", 1) + 0.1, "Planned"],
-    [at("most", 0.02), b.end + 1, "Nell's story is invented"],
+    [0.5, cut.notices, story],
+    // Up to the wide shot at dusk, which is about Autoshed itself.
+    [cut.notices + 0.1, cut.end, story, true],
   ];
   let shownLine = -1;
   function text(t) {
@@ -799,12 +1369,14 @@ window.start = async ({ scenes, address, poster = false }) => {
       strength = min(part(t, line.start - 0.12, line.start + 0.2), 1);
     }
     // The shade stays between lines of one scene and leaves for the end card.
-    $("shade").style.opacity = String(i >= 0 && i > 0 ? 1 - part(t, b.title - 0.5, b.title) : strength ? strength : t > 1 && t < b.title - 0.5 ? 1 : 0);
+    $("shade").style.opacity = String(
+      i >= 0 && i > 0 ? 1 - part(t, b.title - 0.5, b.title) : strength ? strength : t > 1 && t < b.title - 0.5 ? 1 : 0,
+    );
     const tag = tags.find(([from, to]) => t > from && t < to);
     $("tag").style.display = tag ? "block" : "none";
     if (tag) {
       $("tag").textContent = tag[2];
-      $("tag").style.top = tag[3] || t > b.title - 0.4 ? "940px" : ""; // and clear of the name on the end card
+      $("tag").className = tag[3] ? "low" : "";
       $("tag").style.opacity = String(min(part(t, tag[0], tag[0] + 0.3), 1 - part(t, tag[1] - 0.25, tag[1])));
     }
     const card = $("card");
@@ -819,24 +1391,39 @@ window.start = async ({ scenes, address, poster = false }) => {
     rise(card.querySelector("b"), b.address);
   }
 
-  window.seek = (t) => {
-    town(t);
+  /** Puts everything in its place for this moment, and says where the camera is. */
+  const arrange = (t) => {
+    test(t);
+    desk(t);
+    tools(t);
+    ideas(t);
+    paper(t);
+    works(t);
     people(t);
     agents(t);
-    railway(t);
-    test(t);
-    app(t);
-    const view = camera(t);
+    const view = shots.findLast((shot) => shot.from <= t || shot === shots[0]).view(t);
     // A thud shakes the bench a little.
-    for (const [when, size] of [[b.slam, 0.16], [b.drop + 0.9, 0.05], [b.bump[0], 0.03], [b.bump[1], 0.03]]) {
+    for (const [when, size] of [
+      [b.slam, 0.16],
+      [b.drop + 0.8, 0.04],
+      [b.red, 0.04],
+    ]) {
       const shake = size * ring(t - when, 42, 7);
       view[1] += shake;
       view[4] += shake * 0.8;
     }
+    return view;
+  };
+  if (overlap) {
+    const overlaps = (await import("./overlap.js")).makeOverlap(w);
+    window.overlaps = (t) => overlaps(arrange(t));
+    return;
+  }
+  window.seek = (when) => {
+    // The thumbnail: an agent comes out of the shed at night with the lantern it went in for.
+    const t = poster ? take.lantern + 1.5 : when;
+    const view = poster ? (arrange(t), [-3.9, 2.6, 14.6, -3.0, 2.9, -1, 35, 12]) : arrange(t);
     const far = hypot(view[0] - view[3], view[1] - view[4], view[2] - view[5]);
-    const deep = 1 - clamp((view[4] + 1.6) / 1.4);
-    w.drawerLight.intensity = 22 * soft(deep);
-    w.drawerLight.position.set(view[3], -0.9, 3.2);
     look.light(t, daylight, { x: view[3], z: view[5], span: far > 45 ? 56 : far > 22 ? 32 : 18 });
     text(t);
     if (poster) {

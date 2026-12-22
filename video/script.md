@@ -2,120 +2,125 @@
 
 Written by `render.mjs` from [script.mjs](script.mjs): edit that file, not this one. Times are minutes and seconds.
 
-## 1. Nell's shoebox (0:00.0 to 0:10.5)
+## 1. Nell's slips (0:00.0 to 0:11.6)
 
-A paper town on a workbench, late afternoon. Nell, a wooden peg figure, stands on a roof by a chimney, then beside her
-shoebox. Slips of paper burst out of it and hang in the air. A big grey software box lands beside her and dwarfs her.
-
-| Time | Voice and caption | On screen |
-| --- | --- | --- |
-| 0:00.9 | This is Nell, and she sweeps chimneys. | Nell sweeps chimneys. |
-| 0:03.3 | Who's due for a visit this year? That's in a shoebox. | Who's due this year? It's in a shoebox. |
-| 0:06.4 | The software she's found is built, and priced, for bigger firms. | The software she found is for bigger firms. |
-
-## 2. The shed with one key (0:10.5 to 0:27.9)
-
-One slip blows out of town and the camera follows it along a toy railway to a long shed with its front wall off, like a
-doll's house. Zach, a peg figure in a blue apron, holds up a brass key. Three locked doors stand along the track behind
-him.
+Late afternoon in a toy town. Nell, a wooden peg figure in a sweep's hat, stands by a washing line where her jobs hang
+as slips of paper. The wind takes one. A grey software box twice her height lands beside her.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 0:10.8 | Autoshed looks for small trades with problems like hers, and tests whether a small web app would help. | Autoshed looks for small trades like hers. |
-| 0:17.0 | It's one developer, Zach Gebhardt, in Columbus, Ohio, with software agents to help. | One developer, Zach Gebhardt, and software agents |
-| 0:22.5 | Agents do a lot of the work. But big decisions are locked doors, and there's one key. | Big decisions are locked doors. There is one key. |
+| 0:00.9 | Nell sweeps chimneys. Her jobs live on slips of paper, and slips go missing. | Nell's jobs live on slips of paper. |
+| 0:05.9 | The software she's found is built for bigger firms. She needs one small tool. | The software she found is for bigger firms. |
 
-## 3. The scout (0:27.9 to 0:41.7)
+## 2. The shed (0:11.6 to 0:29.7)
 
-The key winds up the scout, a teal clockwork beetle with a headlamp. It drives between tall stacks of paper, its lamp
-picking out sentences, and an idea card rolls out on a wagon as links and dates snap onto it. The next wagon comes back
-with a flag: zero ideas, and that's fine.
-
-| Time | Voice and caption | On screen |
-| --- | --- | --- |
-| 0:28.2 | First he picks a small trade. Then he winds up an agent: the scout. | He picks a trade and winds up the scout. |
-| 0:32.5 | It reads forums, reviews and trade articles, and writes up problems, with links and dates. | Problems come with links and dates. |
-| 0:38.2 | Coming back with nothing is fine. A weak idea isn't. | The scout finds nothing? That's fine. |
-
-## 4. The critic (0:41.7 to 0:54.9)
-
-Cards roll up to the critic, a plum beetle with round glasses. It goes over the sources, then beads climb four rods for
-each card. Where the evidence bead stays low, Zach looks over and pulls a lever, the floor opens and the card falls into
-a long drawer of dropped ideas under the shed.
+The slip blows to a noticeboard beside a red garden shed with its name over the doors. Zach, a peg figure in an apron,
+stands in the yard, and five clockwork beetles roll up beside him. The shed's doors swing open: inside, every tool hangs
+on its own hook. A yellow beetle drives in, takes the hammer and drives out with it, and the doors shut. Zach holds up a
+brass key; three locked doors stand around the yard.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 0:42.0 | Next, the critic spot-checks the sources and scores each idea. | The critic spot-checks and scores each idea. |
-| 0:46.0 | Is the problem real? Would anyone pay? Can we build it? What could go wrong? | Real? Worth paying for? Buildable? Risky? |
-| 0:50.3 | If the evidence is thin, it says drop it. Zach has the last word. | Thin evidence? It says drop it. Zach decides. |
+| 0:11.9 | Small tools start here. This is Autoshed. | This is Autoshed. |
+| 0:14.8 | It's one developer, Zach, in Columbus, Ohio, with software agents to help. | One developer, Zach, and software agents |
+| 0:19.8 | For every job, an agent goes into the shed, and comes out with the tool it needs. | In for a job, out with the right tool |
+| 0:25.9 | But three doors stay locked, and only Zach has the key. | Three locked doors. One key. |
 
-## 5. The first door (0:54.9 to 0:59.5)
+## 3. The scout (0:29.7 to 0:44.4)
 
-Nell's card stops at the first locked door. The critic bumps against it and it doesn't move. Zach's key goes in, turns,
-and the door swings open.
-
-| Time | Voice and caption | On screen |
-| --- | --- | --- |
-| 0:55.2 | But the critic only advises. Zach decides what gets tested. | Agents advise. Zach decides what gets tested. |
-
-## 6. The test (0:59.5 to 1:17.7)
-
-A plain web page stands on an easel. A string drops round each of two glass jars: the mark. Paper notes wait in front of
-Zach, who stamps each one before it flies off to a row of small shops. Two ideas are on test, each with its own jar for
-replies. Replies drop in. One jar stays below its string, Zach pulls the lever and its card falls through the floor.
-Nell's jar fills past its string.
+Zach picks a trade sign: chimney sweeps. The hand of a clock marked Scout comes round to its mark, and the scout, a teal
+beetle, sets off by itself. It goes into the shed and comes out with a magnifying glass. It rolls along the noticeboard,
+stops at three notices that say the same thing, and a slip for each, with its link and date, goes onto Nell's idea card.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 0:59.8 | A test is small: a web page, sometimes an early version, and a short note to businesses like hers. | The test: a page and short notes |
-| 1:06.4 | Before any note goes out, he signs off the pass mark. | The pass mark is set before any note goes. |
-| 1:09.8 | Zach approves the wording, and sends every note himself. | Zach sends every note himself. |
-| 1:13.2 | If the test falls short, he can drop it now, not after months of work. | Falls short? It can stop here. |
+| 0:29.9 | Zach picks the trades. The scout goes looking by itself, on a schedule. | Zach picks the trades. The scout runs on a schedule. |
+| 0:34.4 | It fetches the magnifying glass, and reads what that trade says in forums and reviews. | The scout reads forums and reviews. |
+| 0:39.7 | When a problem keeps coming up, it writes it down, with links and dates. | Problems, with links and dates |
 
-## 7. The build (1:17.7 to 1:35.5)
+## 4. The critic (0:44.4 to 1:01.0)
 
-The key opens the second door. Yellow beetles click parts into a phone-sized app on a wagon: sign-in, database and
-payments are already fitted, then Nell's list. The wagon runs through five arches. One turns red and a barrier drops; a
-beetle knocks the loose part straight, it runs again, and all five go green.
-
-| Time | Voice and caption | On screen |
-| --- | --- | --- |
-| 1:18.0 | If Zach says build, that's the second door. | Second door: Zach says build |
-| 1:20.6 | Agents write the code, from a template with sign-in, a database and payments already fitted. | Agents write the code, from a template. |
-| 1:26.2 | Every change runs the same checks, up to a real browser clicking through the app. | Every change runs the same checks. |
-| 1:31.3 | One red light, and it doesn't go in. | One red light? It doesn't go in. |
-
-## 8. The third door (1:35.5 to 1:47.3)
-
-Evening, in the glass porch at the end of the shed. The third door is the biggest, and it stays shut. A small hatch in
-it opens instead, under a sign: by invitation. Behind it stands a different app, the real one.
+The critic, a plum beetle with round glasses, comes out of the shed with a measuring stick marked with four questions.
+It measures two idea cards. One stops at the first mark and drops into a crate. Nell's passes all four. Zach puts his
+hand on Nell's card, walks to the first door and turns his key in it.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 1:35.8 | Opening an app to everyone is the third door. Same key. | Third door: opening to everyone |
-| 1:39.4 | In real life, no test has finished yet, and nothing has launched. | December 2026: no test finished, no launch yet |
-| 1:43.5 | One real app is ready to try, by invitation only. | One real app to try, by invitation only |
+| 0:44.6 | The critic fetches the measuring stick. Is the problem real? Would anyone pay? Can we build it? What could go wrong? | Real? Worth paying for? Buildable? Risky? |
+| 0:51.4 | If the evidence is thin, it says drop it. | Thin evidence? It says drop it. |
+| 0:54.0 | But the critic only advises. Zach decides what gets tested, and opens the first door. | The critic advises. Zach decides. |
 
-## 9. The night round (1:47.3 to 1:57.0)
+## 5. The test (1:01.0 to 1:18.6)
 
-Night. The app stands lit in the porch. A green beetle with a lantern circles it, and two small lamps come on: it
-answers, private pages are locked. One lamp goes red and a string rings a bell by Zach. The lantern beetle stays
-outside. Zach lifts the key, and a yellow beetle comes to mend it.
-
-| Time | Voice and caption | On screen |
-| --- | --- | --- |
-| 1:47.5 | Once an app is online, a check keeps coming back. Does it answer? Are its private pages locked? | Online, a check keeps coming back. |
-| 1:53.4 | If something's wrong, it tells Zach. It doesn't touch the app. | It tells Zach. He sends a builder. |
-
-## 10. The whole shed (1:57.0 to 2:13.9)
-
-First light. The camera pulls back over the whole shed: three doors, one of them still shut, the railway, and the long
-drawer full of dropped cards. It comes to rest on Nell's roof, where she holds a short list instead of a shoebox, and
-the name appears in the sky.
+Behind the first door: a web page on an easel, a bench with a pile of notes, a street of small shops, and a post for
+counting replies. Zach sets the pass mark on the post, then stamps one card that says who gets a note, how many go and
+what they say. From there a blue beetle sends the notes, and each flies to a shop. A few replies come back and stack up,
+short of the mark.
 
 | Time | Voice and caption | On screen |
 | --- | --- | --- |
-| 1:57.3 | The plan is for agents to earn more trust, one step at a time. | The plan: agents earn more trust, step by step |
-| 2:01.4 | An idea can stop at any door. That's the point: what's left should be worth Nell's time. | An idea can stop at any door. That's the point. |
-| 2:06.8 | Autoshed. Small web apps for small businesses. |  |
-| 2:10.0 | autoshed.app |  |
+| 1:01.2 | The test is small: a web page, and a short note to businesses like hers. | The test: a page and short notes |
+| 1:06.0 | Zach sets the pass mark before any note goes out. | Zach sets the pass mark first. |
+| 1:09.3 | He approves who gets one, how many, and what they say. Agents send them, inside those limits. | Zach sets the limits. Agents send the notes. |
+| 1:15.3 | Too few replies, and it can stop right here. | Too few replies? It can stop here. |
+
+## 6. The build (1:18.6 to 1:35.9)
+
+More replies land and the stack passes the mark. Zach's key opens the second door. The yellow beetle fetches the
+template from the shed, a page with sign-in, database and payments built in, and sets it on a cart. Two beetles add the
+rest. The cart rolls through five arches; the third turns red, it backs out, a beetle hammers the loose panel straight,
+and it goes through all five.
+
+| Time | Voice and caption | On screen |
+| --- | --- | --- |
+| 1:18.8 | Enough replies? If Zach says build, that's the second door. | Second door: Zach says build |
+| 1:22.5 | An agent fetches a template, with sign-in, a database and payments built in. Agents write the rest. | Agents write the code, from a template. |
+| 1:29.2 | Every change goes through five checks. One red light, and it goes back. | Five checks. One red light, and it goes back. |
+
+## 7. The third door (1:35.9 to 1:44.4)
+
+The app has come through all five arches, and a sign on it turns to LIVE. It waits at the third and biggest door. Zach
+turns his key in it, the door opens, and the app rolls out to the street, where Nell uses it.
+
+| Time | Voice and caption | On screen |
+| --- | --- | --- |
+| 1:36.2 | All five green, and the agents put it live. | Five green lights: agents put it live. |
+| 1:39.1 | The third door opens it to everyone. That takes Zach's key. | Open to everyone? Zach's key. |
+
+## 8. Looking after it (1:44.4 to 2:14.5)
+
+Morning in the street. A green clockwork inspector comes round and four lamps on a board turn green. Another day the
+first lamp turns red, and a string of lights carries the news along the fence to a bell by the shed. The yellow beetle
+looks up and sets off with nobody asking. It fetches the lantern from the shed and shines it on the app: a slip with no
+date sticks up out of it. It goes back for the wrench, the mended part rides through the same five arches, and it is
+fitted. The inspector comes round again: four green lamps.
+
+| Time | Voice and caption | On screen |
+| --- | --- | --- |
+| 1:44.7 | Then a check keeps coming round. Does it answer? Are private pages locked? Is it the newest version? Does email work? | A check keeps coming round. |
+| 1:51.8 | One day, the app doesn't answer. An agent picks it up. Nobody has to ask. | No answer. An agent picks it up. |
+| 1:56.7 | It fetches the lantern from the shed, and looks for the cause. | It fetches the lantern to find the cause. |
+| 2:01.0 | Here: a job with no date has jammed the list. | The cause: a job with no date |
+| 2:04.0 | Back for the wrench. The agent opens its own fix, and that takes the same five checks. | It opens its own fix. Same five checks. |
+| 2:09.9 | They pass, the fix goes live, and the next check is all green. | Next check: all green |
+
+## 9. What Zach gets (2:14.5 to 2:23.5)
+
+Evening, at the bench in the yard. The yellow beetle hands Zach a short report. Then letters from people who use the
+app: the beetle answers one, and the next, which asks for a refund, it passes to Zach.
+
+| Time | Voice and caption | On screen |
+| --- | --- | --- |
+| 2:14.7 | Zach gets a short report. | Zach gets a short report. |
+| 2:16.6 | The agent answers support mail too. But anything about money, accounts or the law, it hands to Zach. | The agent answers mail. Money and legal go to Zach. |
+
+## 10. The shed at dusk (2:23.5 to 2:34.9)
+
+Dusk. The beetles take the tools back in through the shed's doors, and the doors shut behind them. Zach holds up the
+key. The camera pulls back over the yard, and the name and address appear.
+
+| Time | Voice and caption | On screen |
+| --- | --- | --- |
+| 2:23.8 | Agents fetch, build and fix. One person holds the key. | Agents build and fix. One person holds the key. |
+| 2:27.6 | Autoshed. Small web apps for small businesses. |  |
+| 2:30.9 | autoshed.app |  |

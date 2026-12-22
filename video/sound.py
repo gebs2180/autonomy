@@ -1,7 +1,8 @@
 """The film's music and sound effects, generated from scratch: no samples, no stock music.
 
-A wind-up music box in F over a soft bass, a clockwork tick and light percussion, at about 96 bpm. The parts come and
-go with the scenes, and the effects sit on the same beats the picture moves by (out/timeline.json).
+A wind-up music box plays a tune in F over a soft synth, a bass, a clockwork tick and light percussion, at about 96
+bpm. The parts come and go with the story, the key turns minor while Nell's app is broken, and the effects sit on the
+same beats the picture moves by (out/timeline.json).
 
 Usage: python sound.py <timeline.json> <music.wav> <effects.wav>
 """
@@ -54,6 +55,13 @@ def pad(p, length):
     return v * np.clip(t / 0.7, 0, 1) * np.clip((length - t) / 0.8, 0, 1)
 
 
+def synth(p, length=0.42):
+    """A soft sawtooth chord note whose bright overtones close quickly."""
+    t = clock(length)
+    v = sum(np.sin(2 * np.pi * hz(p) * 2 ** (c / 1200) * h * t) * np.exp(-t * 2.2 * h) / h for c in (-7, 7) for h in range(1, 8))
+    return v * np.clip(t / 0.012, 0, 1) * np.clip((length - t) / 0.12, 0, 1)
+
+
 def bass(p, length=0.6):
     t = clock(length)
     f = hz(p)
@@ -98,31 +106,43 @@ TUNES = [
     [(0, 82), (1, 77), (1.5, 79), (2, 82), (3, 86), (4, 84), (5, 82), (6, 81)],
     [(0, 79), (1, 76), (1.5, 77), (2, 79), (3, 84), (4, 82), (5, 79), (6, 76)],
 ]
+MORE = [
+    [(0, 77), (0.5, 79), (1, 81), (2, 84), (3.5, 82), (4, 81), (5, 79), (6, 77)],
+    [(0, 74), (0.5, 77), (1, 81), (2, 86), (3.5, 84), (4, 81), (5, 77), (6, 81)],
+    [(0, 82), (0.5, 81), (1, 79), (2, 77), (3.5, 79), (4, 82), (5, 86), (6, 84)],
+    [(0, 84), (0.5, 82), (1, 79), (2, 76), (3.5, 77), (4, 79), (5, 82), (6, 79)],
+]
+SLOW = [
+    [(0, 81), (1.5, 77), (3, 74), (4, 77)],
+    [(0, 82), (1.5, 77), (3, 74), (4, 77)],
+    [(0, 79), (1.5, 82), (3, 86), (4, 82)],
+    [(0, 79), (1.5, 76), (3, 84), (4, 79)],
+]
 ARP = [0, 2, 1, 3, 2, 3, 1, 2]
-buses = {name: np.zeros((2, n)) for name in ("pad", "box", "tune", "bass", "drum", "tick")}
+buses = {name: np.zeros((2, n)) for name in ("pad", "box", "tune", "synth", "bass", "drum", "tick")}
 
-
-def scene_at(second):
-    return max((s for s in starts if starts[s] <= second + 0.02), key=lambda s: starts[s])
-
-
-# Which parts play in which scene. The tune rests where there is most to follow.
-PARTS = {
-    "nell": "box pad",
-    "shed": "box pad bass drum tune",
-    "scout": "box pad bass tick",
-    "critic": "box pad bass tick",
-    "door1": "pad tick",
-    "test": "box pad bass drum tune",
-    "build": "box pad bass drum tick",
-    "launch": "box pad bass",
-    "run": "box pad tick",
-    "end": "box pad bass drum tune",
-}
+# (from, chords, tune, parts): what plays from each moment on. The tune rests where there is most to follow.
+STORY = [
+    (0, DAY, TUNES, "box pad tune"),
+    (starts["shed"], DAY, TUNES, "box pad synth bass drum tune"),
+    (starts["scout"], DUSK, SLOW, "box pad bass tick tune"),
+    (starts["critic"], DUSK, SLOW, "box pad bass tick"),
+    (starts["test"], DAY, MORE, "box pad bass drum tune"),
+    (starts["build"], DAY, TUNES, "box pad synth bass drum tick"),
+    (beats["again"], DAY, MORE, "box pad synth bass drum tune"),
+    (starts["launch"], DAY, MORE, "box pad synth bass drum"),
+    (starts["ops"], DAY, TUNES, "box pad synth bass tick"),
+    (beats["stuck"], DUSK, SLOW, "pad tick"),
+    (beats["take"]["lantern"], DUSK, SLOW, "box pad bass tick tune"),
+    (beats["take"]["wrench"], DAY, MORE, "box pad synth bass drum tick"),
+    (beats["fitted"], DAY, TUNES, "box pad synth bass drum tune"),
+    (starts["hand"], DUSK, SLOW, "box pad bass tick tune"),
+    (starts["end"], DAY, TUNES, "box pad synth bass drum tune"),
+]
 for b in range(bars):
     s = b * BAR
-    parts = PARTS[scene_at(s + BAR / 2)].split()
-    chords = DUSK if scene_at(s + BAR / 2) in ("scout", "critic", "door1", "run") else DAY
+    _, chords, tunes, parts = [part for part in STORY if part[0] <= s + BAR / 2][-1]
+    parts = parts.split()
     root, tones = chords[(b // 2) % 4]
     for k, p in enumerate(tones):
         add(buses["pad"], s, pad(p - 12, BAR + 0.6), 1, 0.3 * (k % 2 * 2 - 1))
@@ -132,11 +152,16 @@ for b in range(bars):
                 continue
             level = (1 if e % 4 == 0 else 0.7) * rng.uniform(0.88, 1)
             add(buses["box"], s + e * BEAT / 2, music_box(tones[k], 1.2), level, 0.25 * (e % 2 * 2 - 1))
-    if "tune" in parts and b % 2 == 0:
-        for at, p in TUNES[(b // 2) % 4]:
-            if s + at * BEAT < bars * BAR:
-                add(buses["tune"], s + at * BEAT, music_box(p, 1.8, 1.3), 1, 0.12)
-                add(buses["tune"], s + at * BEAT + BEAT * 0.75, music_box(p, 1.4, 0.4), 0.22, -0.3)
+    if "tune" in parts:
+        for at, p in tunes[(b // 2) % 4]:
+            if b % 2 * 4 <= at < b % 2 * 4 + 4:
+                now = s + (at - b % 2 * 4) * BEAT
+                add(buses["tune"], now, music_box(p, 1.8, 1.3), 1, 0.12)
+                add(buses["tune"], now + BEAT * 0.75, music_box(p, 1.4, 0.4), 0.22, -0.3)
+    if "synth" in parts:
+        for at in (0.5, 1.5, 2.5, 3.25, 3.75):
+            for k, p in enumerate(tones[:3]):
+                add(buses["synth"], s + at * BEAT, synth(p), 0.7 if at > 3 else 1, 0.35 * (k - 1))
     if "bass" in parts:
         for at, p in ((0, root), (1.5, root), (2.5, root + 7), (3, root)):
             add(buses["bass"], s + at * BEAT, bass(p))
@@ -157,7 +182,7 @@ for k, p in enumerate([53, 65, 69, 72, 77, 81, 84]):
 for p in (41, 53, 57, 60):
     add(buses["pad"], end, pad(p, TAIL), 1.2)
 
-LEVEL = {"pad": 0.4, "box": 0.8, "tune": 0.75, "bass": 0.55, "drum": 0.32, "tick": 0.14}
+LEVEL = {"pad": 0.4, "box": 0.8, "tune": 0.75, "synth": 0.3, "bass": 0.55, "drum": 0.32, "tick": 0.14}
 
 
 def loud(x):
@@ -168,7 +193,7 @@ music = sum(buses[k] / loud(buses[k]) * g for k, g in LEVEL.items())
 # A little room on everything but the bass and the percussion.
 m = int(SR * 1.4)
 size = 1 << int(np.ceil(np.log2(n + m)))
-send = sum(buses[k] / loud(buses[k]) * LEVEL[k] for k in ("pad", "box", "tune"))
+send = sum(buses[k] / loud(buses[k]) * LEVEL[k] for k in ("pad", "box", "tune", "synth"))
 for ch in range(2):
     room = np.convolve(rng.standard_normal(m) * np.exp(-np.arange(m) / SR * 5), np.ones(10) / 10, "same")
     room /= np.sqrt((room**2).sum())
@@ -217,69 +242,88 @@ def unlock(at):
     add(fx, at + 0.4, swish(0.6, 200, 1400), 0.22)
 
 
-def fall(at):
-    """A card tips off its wagon, drops through the hatch and is stamped."""
-    add(fx, at, knock(140), 0.6)
-    add(fx, at + 0.2, swish(0.55, 400, 3000), 0.35)
-    add(fx, at + 0.94, knock(95), 0.6)
-    add(fx, at + 1.14, knock(150), 0.8)
+def buzz(length=0.42):
+    t = clock(length)
+    v = np.sign(np.sin(2 * np.pi * 146 * t)) + np.sign(np.sin(2 * np.pi * 155 * t))
+    return v * 0.18 * np.clip((length - t) / 0.05, 0, 1) * np.clip(t / 0.01, 0, 1)
 
 
-add(fx, beats["hop"] + 0.1, swish(0.4), 0.25)
-add(fx, beats["lid"], knock(210), 0.5)
-add(fx, beats["lid"] + 0.08, swish(0.7, 1200, 7000), 0.4)
+# Nell's street, and the slip that blows to the shed.
+add(fx, beats["tear"], swish(0.4, 1500, 8000), 0.4)
 add(fx, beats["slam"], thud(38, 90, 8, 0.7), 1.2)
 add(fx, beats["slam"], noise(0.4, 14, 120, 1800), 0.5)
-add(fx, beats["caught"], swish(0.2, 1500, 8000), 0.35)
-for at in beats["roll"]:
-    add(fx, at, swish(0.9, 250, 1500), 0.22)
-for i, at in enumerate(beats["doors"]):
-    add(fx, at, ding((65, 69, 72)[i], 1.1), 0.4)
-add(fx, beats["pick"], knock(260), 0.5)
-for i in range(9):
-    add(fx, beats["wind"] - 0.2 + i * 0.075, click(1200 + 90 * i), 0.55)
-for at in beats["sheets"]:
-    add(fx, at, swish(0.25, 1500, 8000), 0.25)
+add(fx, beats["pinned"], knock(260), 0.5)
+# The shed: its doors, and each tool coming off its hook.
+for opens, shuts in beats["shed"]:
+    add(fx, opens, click(1300), 0.6)
+    add(fx, opens + 0.05, swish(0.5, 250, 1600), 0.3)
+    add(fx, shuts - 0.03, knock(115), 0.6)
+for i, at in enumerate(beats["take"].values()):
+    add(fx, at, knock(320), 0.45)
+    add(fx, at + 0.02, ding(76 + 2 * (i % 3), 0.9), 0.35)
+add(fx, beats["raise"], ding(84, 1.2), 0.3)
+# The scout and the critic.
+add(fx, beats["trade"], knock(260), 0.5)
+for i in range(2):
+    add(fx, beats["clock"] + 0.16 * i, ding(88 - 4 * i, 0.9), 0.32)
+for at in beats["same"]:
+    add(fx, at, ding(81, 0.5), 0.25)
 for i, at in enumerate(beats["strips"]):
+    add(fx, at, swish(0.25, 1500, 8000), 0.25)
     add(fx, at, ding((77, 81, 84)[i], 0.7), 0.25)
 for i, at in enumerate(beats["score"]):
     add(fx, at, ding((72, 76, 79, 74)[i], 0.9), 0.35)
-fall(beats["drop"])
-for at in beats["bump"]:
-    add(fx, at, knock(110), 0.6)
+add(fx, beats["fail"], buzz(0.25), 0.35)
+add(fx, beats["drop"] + 0.2, swish(0.5, 400, 3000), 0.35)
+add(fx, beats["drop"] + 0.8, knock(95), 0.8)
+add(fx, beats["yes"], knock(230), 0.4)
 unlock(beats["key1"])
-for name, p in (("page", 77), ("early", 81)):
-    add(fx, beats[name], knock(230), 0.45)
-    add(fx, beats[name] + 0.03, ding(p, 0.8), 0.25)
-add(fx, beats["notes"], swish(0.4, 1500, 8000), 0.3)
-for at in beats["mark"]:
-    add(fx, at, knock(300), 0.5)
-    add(fx, at, ding(89, 0.7), 0.22)
-for at in beats["stamps"]:
-    add(fx, at, knock(130), 0.9)
-for i in range(5):
-    add(fx, beats["replies"] + 0.72 + i * 0.11, ding(82 + (i % 3) * 2, 0.4), 0.13)
-fall(beats["stop"])
+# The test.
+for at in beats["notes"]:
+    add(fx, at, swish(0.25, 1500, 8000), 0.2)
+add(fx, beats["mark"], knock(300), 0.5)
+add(fx, beats["mark"], ding(89, 0.7), 0.22)
+add(fx, beats["limits"], knock(130), 0.9)
+for at in beats["sends"]:
+    add(fx, at, swish(0.4, 700, 5000), 0.32)
+for i, at in enumerate(beats["few"] + beats["more"]):
+    add(fx, at, ding(77 + i, 0.4), 0.16)
 unlock(beats["key2"])
-for at in beats["parts"]:
+# The build, and the five checks: two green, one red, a repair, then all five.
+add(fx, beats["placed"], knock(150), 0.6)
+for at in beats["panels"]:
     add(fx, at, knock(190), 0.6)
-for i, at in enumerate(beats["arches"]):
-    add(fx, at, ding((72, 74, 76, 79)[i], 0.9), 0.38)
-for at in beats["taps"]:
-    add(fx, at, click(1600), 0.7)
-tt = clock(0.42)
-add(fx, beats["red"], (np.sign(np.sin(2 * np.pi * 146 * tt)) + np.sign(np.sin(2 * np.pi * 155 * tt))) * 0.18 * np.clip((0.42 - tt) / 0.05, 0, 1) * np.clip(tt / 0.01, 0, 1), 0.55)
+CHECKS = (72, 74, 76, 79, 81)
+for i, at in enumerate(beats["first"]):
+    add(fx, at, ding(CHECKS[i], 0.9), 0.38)
+add(fx, beats["red"], buzz(), 0.55)
 add(fx, beats["red"] + 0.1, knock(100), 0.7)
-for at in beats["knocks"]:
+for at in beats["taps"]:
     add(fx, at, knock(240), 0.5)
-add(fx, beats["mended"], ding(77, 0.9), 0.3)
-add(fx, beats["again"], ding(79, 0.9), 0.35)
-add(fx, beats["hatch"], knock(220), 0.55)
-add(fx, beats["hatch"] + 0.1, ding(81, 1), 0.28)
+for run in (beats["second"], beats["third"]):
+    for i, at in enumerate(run):
+        add(fx, at, ding(CHECKS[i], 0.9), 0.36)
+add(fx, beats["live"], ding(88, 1.2), 0.35)
+unlock(beats["key3"])
+# Looking after it.
 for i, at in enumerate(beats["lamps"]):
-    add(fx, at, ding((74, 77, 81)[i], 0.8), 0.32)
+    add(fx, at, ding((74, 77, 81, 84)[i], 0.8), 0.32)
+for i in range(3):
+    add(fx, beats["stuck"] + 0.09 * i, ding(70 - 4 * i, 0.5), 0.35)
+add(fx, beats["alarm"], buzz(0.35), 0.45)
 for i in range(3):
     add(fx, beats["bell"] + i * 0.42, bell(), 0.42 - 0.1 * i, -0.2)
-add(fx, beats["steps"], knock(200), 0.35)
+add(fx, beats["slip"], swish(0.3, 1500, 8000), 0.35)
+add(fx, beats["fitted"], knock(220), 0.55)
+add(fx, beats["fitted"] + 0.1, ding(81, 1), 0.3)
+for i, at in enumerate(beats["greens"]):
+    add(fx, at, ding((74, 77, 81, 86)[i], 0.9), 0.36)
+# The report, and the post.
+add(fx, beats["report"], swish(0.25, 1500, 8000), 0.3)
+for at in beats["letters"]:
+    add(fx, at - 0.5, swish(0.4, 900, 6000), 0.3)
+add(fx, beats["answered"], knock(230), 0.4)
+add(fx, beats["answered"], ding(81, 0.8), 0.28)
+add(fx, beats["refund"], swish(0.25, 1500, 8000), 0.3)
 add(fx, beats["title"], ding(84, 1.6), 0.3)
 save(sys.argv[3], fx / np.abs(fx).max() * 0.7)

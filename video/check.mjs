@@ -1,7 +1,7 @@
 /**
  * Checks the rendered film: length, size and codecs, blank or frozen pictures, loudness of the whole and of the music
- * against the voice, and what a speech-to-text model hears against the script. Saves a still for every second to
- * out/stills/ to look at.
+ * against the voice, things passing through each other in any frame, and what a speech-to-text model hears against the
+ * script. Saves a still for every second to out/stills/ to look at.
  *
  *   npm run check
  */
@@ -12,8 +12,10 @@ import { fileURLToPath } from "node:url";
 import { env, pipeline } from "@huggingface/transformers";
 import ffmpeg from "ffmpeg-static";
 
+import { checkOverlaps, report } from "./overlap.mjs";
+
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
-const { scenes } = JSON.parse(readFileSync(path("out/timeline.json"), "utf8"));
+const { scenes, length: planned } = JSON.parse(readFileSync(path("out/timeline.json"), "utf8"));
 const problems = [];
 
 /** Runs ffmpeg and returns [what it printed, its standard output]. */
@@ -25,12 +27,20 @@ function run(...args) {
 }
 
 for (const name of ["autoshed-music.mp4", "autoshed.mp4", "autoshed-silent.mp4"]) {
-  const [text] = run("-i", path(`out/${name}`), "-vf", "blackdetect=d=0.2,freezedetect=n=0.0003:d=1.5", "-f", "null", "-");
+  const [text] = run(
+    "-i",
+    path(`out/${name}`),
+    "-vf",
+    "blackdetect=d=0.2,freezedetect=n=0.0003:d=1.5",
+    "-f",
+    "null",
+    "-",
+  );
   const [, hours, minutes, seconds] = text.match(/Duration: (\d+):(\d+):([\d.]+)/);
   const length = hours * 3600 + minutes * 60 + Number(seconds);
   const streams = text.slice(0, text.indexOf("Stream mapping")).match(/(Video|Audio): .*/g);
   console.info(`${name}: ${length} s\n  ${streams.join("\n  ")}`);
-  if (length < 90 || length > 135) problems.push(`${name} is ${length} seconds long`);
+  if (length < 135 || length > 165) problems.push(`${name} is ${length} seconds long`);
   if (!/Video: h264.* 1920x1080/.test(text)) problems.push(`${name} is not H.264 at 1920x1080`);
   if (!name.includes("silent") && !/Audio: aac/.test(text)) problems.push(`${name} has no AAC sound`);
   for (const found of text.match(/black_start\S*|freeze_start: \S+/g) ?? []) problems.push(`${name}: ${found}`);
@@ -55,6 +65,10 @@ rmSync(path("out/stills"), { recursive: true, force: true });
 mkdirSync(path("out/stills"), { recursive: true });
 run("-i", path("out/autoshed-music.mp4"), "-vf", "fps=1", "-q:v", "2", `${path("out/stills/")}%03d.jpg`);
 
+const overlaps = await checkOverlaps(scenes, planned);
+console.info(report(overlaps));
+if (overlaps.failed) problems.push("the overlap check failed: see above");
+
 env.cacheDir = path(".cache");
 const hear = await pipeline("automatic-speech-recognition", "onnx-community/whisper-base.en_timestamped", {
   dtype: "fp32",
@@ -65,7 +79,6 @@ const words = (text) =>
     .replace(/auto[ -]?shed/g, "autoshed")
     .replace(/(autoshed) dot |(autoshed)\./g, "$1$2 ")
     .replace(/\bzack?\b|\bzach\b/g, "zach")
-    .replace(/geb-?hart|gebhardt|gebhart/g, "gebhardt")
     .replace(/web app/g, "webapp")
     .replace(/-/g, " ")
     .replace(/[^a-z0-9 ]/g, "")
@@ -85,5 +98,7 @@ for (const name of ["autoshed.mp4", "autoshed-music.mp4"]) {
   }
   console.info(`${name}: ${same} of ${lines.length} lines heard word for word.`);
 }
-console.info(problems.length ? `Problems:\n${problems.join("\n")}` : "No problems with length, size, codecs, picture or levels.");
+console.info(
+  problems.length ? `Problems:\n${problems.join("\n")}` : "No problems with length, size, codecs, picture or levels.",
+);
 if (problems.length) process.exitCode = 1;

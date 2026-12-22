@@ -7,18 +7,20 @@
  *   npm run render -- --reuse      keep the frames already drawn; redo the sound and the encoding
  */
 import { spawn } from "node:child_process";
-import { cpus } from "node:os";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import ffmpeg from "ffmpeg-static";
 
 import { narrate } from "./narration.mjs";
+import { checkOverlaps, report } from "./overlap.mjs";
 import { openStage } from "./stage.mjs";
 import { beats } from "./stage/beats.js";
 import { RATE } from "./voice.mjs";
 
 const FPS = 30;
+/** Pages drawing at once. More is faster, but leaves nothing of the computer for anyone else. */
+const PAGES = 4;
 /** Loudness of the narration, near what video sites play at. */
 const LOUDNESS = "I=-16:TP=-1.5:LRA=11";
 /** Levels of the other tracks against the narration. The music also dips a little while the voice speaks. */
@@ -45,7 +47,9 @@ const python = process.env.PYTHON ?? (process.platform === "win32" ? "python" : 
 /** One mono 16-bit WAV with every line at its time. */
 function narrationWav(voice, scenes, length) {
   const samples = new Float32Array(Math.ceil(length * RATE));
-  scenes.forEach((scene, s) => scene.lines.forEach((line, i) => samples.set(voice[s][i], Math.round(line.start * RATE))));
+  scenes.forEach((scene, s) =>
+    scene.lines.forEach((line, i) => samples.set(voice[s][i], Math.round(line.start * RATE))),
+  );
   const bytes = Buffer.alloc(44 + samples.length * 2);
   bytes.write("RIFF", 0);
   bytes.writeUInt32LE(36 + samples.length * 2, 4);
@@ -67,13 +71,13 @@ async function drawFrames(scenes, count) {
   rmSync(path("out/frames"), { recursive: true, force: true });
   mkdirSync(path("out/frames"), { recursive: true });
   const stage = await openStage();
-  const poster = await stage.open(scenes, { thumbnail: true });
+  const poster = await stage.open(scenes, { poster: true });
   await poster.evaluate(() => window.seek(0));
   await poster.screenshot({ path: path("out/autoshed-thumbnail.png") });
   await poster.close();
   let next = 0;
   await Promise.all(
-    Array.from({ length: Math.min(8, Math.ceil(cpus().length / 2)) }, async () => {
+    Array.from({ length: PAGES }, async () => {
       const page = await stage.open(scenes);
       while (next < count) {
         const frame = next++;
@@ -107,9 +111,36 @@ async function encodeSound() {
     `loudnorm=${LOUDNESS}:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}` +
     `:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`;
   const voice = `${out}voice.wav`;
-  await run(ffmpeg, ["-y", "-v", "error", "-i", `${out}narration.wav`, "-af", level, "-ar", "48000", "-ac", "2", voice]);
+  await run(ffmpeg, [
+    "-y",
+    "-v",
+    "error",
+    "-i",
+    `${out}narration.wav`,
+    "-af",
+    level,
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    voice,
+  ]);
   const silent = `${out}autoshed-silent.mp4`;
-  await run(ffmpeg, ["-y", "-v", "error", "-i", silent, "-i", voice, "-map", "0:v", "-map", "1:a", ...AAC, `${out}autoshed.mp4`]);
+  await run(ffmpeg, [
+    "-y",
+    "-v",
+    "error",
+    "-i",
+    silent,
+    "-i",
+    voice,
+    "-map",
+    "0:v",
+    "-map",
+    "1:a",
+    ...AAC,
+    `${out}autoshed.mp4`,
+  ]);
   // The music as it is heard, dipped under the voice, is kept as a file so that check.mjs can measure it.
   const duck = `[1:a]volume=${MUSIC}[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=1.45:attack=300:release=1500:knee=6[d]`;
   await run(ffmpeg, [
@@ -182,6 +213,9 @@ writeFileSync(path("out/timeline.json"), timeline);
 writeScript(scenes);
 await run(python, [path("sound.py"), `${out}timeline.json`, `${out}music.wav`, `${out}effects.wav`]);
 if (!reuse) {
+  const overlaps = await checkOverlaps(scenes, length);
+  console.info(report(overlaps));
+  if (overlaps.failed) throw new Error("Something passes through something else, so nothing was drawn.");
   rmSync(drawn, { force: true }); // a stopped render leaves no picture to reuse
   await drawFrames(scenes, Math.ceil(length * FPS));
   await encodePicture();

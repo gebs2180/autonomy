@@ -1,6 +1,6 @@
 # Autoshed's explainer video
 
-The source of the 2:14 film that explains how Autoshed works: script, 3D stage, voice, music, captions and checks.
+The source of the 2:35 film that explains how Autoshed works: script, 3D stage, voice, music, captions and checks.
 Everything is drawn and played by code; nothing is filmed, drawn by an image model or bought. The rendered files stay
 out of git, and nothing here is published or linked from the site.
 
@@ -10,10 +10,10 @@ out of git, and nothing here is published or linked from the site.
 | `script.md`, `autoshed.vtt` | The script to read and the captions, both written by the render |
 | `claims.md` | Every claim, its source, and whether it is true now or planned |
 | `youtube.md` | Titles and description, for when Zach wants them |
-| `stage/` | The toy shed. `look.js` materials and light, `world.js` the models, `beats.js` when things happen, `film.js` the movement and the camera |
+| `stage/` | The toy shed. `look.js` materials and light, `parts.js` the small models, `world.js` the set, `beats.js` when things happen, `motion.js` how things drive and carry, `film.js` the movement and the camera, `overlap.js` what touches what |
 | `voice.mjs`, `narration.mjs` | The voice, and the timeline worked out from how long each line takes to say |
 | `sound.py` | The music and the sound effects |
-| `render.mjs`, `check.mjs`, `sheet.mjs`, `shots.mjs` | The commands below |
+| `render.mjs`, `overlap.mjs`, `check.mjs`, `sheet.mjs`, `shots.mjs` | The commands below |
 
 ## Render it
 
@@ -36,9 +36,9 @@ python -m pip install numpy
 npm.cmd run render
 ```
 
-The first render downloads the voice model (326 MB) into `.cache/`. After that a full render takes about three minutes
-on a 16-core computer with a graphics card. If Python isn't on the path as `python` or `python3`, set `PYTHON` to its
-full path. The films land in `out/`:
+The first render downloads the voice model (326 MB) into `.cache/`. After that a full render takes about
+three and a half minutes on a 16-core computer with a graphics card. If Python isn't on the path as `python` or
+`python3`, set `PYTHON` to its full path. The films land in `out/`:
 
 - `autoshed-music.mp4`: voice, music and effects. The main version.
 - `autoshed.mp4`: voice only.
@@ -52,9 +52,17 @@ since the picture was drawn:
 npm.cmd run render -- --reuse
 ```
 
-Then check it. This measures length, format, loudness, how far the music sits under the voice, black or frozen
-stretches, and what a speech recogniser hears against the script (the first run downloads the recogniser). It also
-saves a still for every second in `out/stills/`:
+Nothing in the film may pass through anything else. This reads all 4,649 frames for overlaps in about 20 seconds and
+names each one; the few that are meant, such as an arm holding a tool, are listed at the top of `overlap.mjs`. A render
+runs it first and stops if it fails:
+
+```powershell
+npm.cmd run overlap
+```
+
+Then check the film. This measures length, format, loudness, how far the music sits under the voice, black or frozen
+stretches, the overlaps again, and what a speech recogniser hears against the script (the first run downloads the
+recogniser). It also saves a still for every second in `out/stills/`:
 
 ```powershell
 npm.cmd run check
@@ -77,16 +85,18 @@ render opens it in several headless Chromium pages, asks for each frame and hand
 depends on the clock, so every render has the same movement. The times come from the spoken lines: when a line gets
 longer, everything after it moves.
 
-## The idea, and the two it beat
+## The idea
 
-- **The shed with one key** (chosen): a toy town on a workbench, a long shed with its front off, a railway through it,
-  clockwork agents, three locked doors and one brass key. The camera never cuts. It won because the thing people most
-  need to understand, that agents work but a person decides, is an object that can be seen in every scene with the
-  sound off.
-- **One card's journey**: follow a single idea card from desk to desk. Clear, but it shows the steps and not who
-  decides. The card survived: it is Nell's, and it rides through the shed.
-- **The sieve**: hundreds of ideas falling through finer and finer mesh. Strong on "most are dropped", weak on
-  everything after, and it needs numbers that go stale.
+A toy yard with a red garden shed in the middle, clockwork agents, three locked doors and one brass key. Two things
+have to be seen with the sound off: the shed is where the tools are kept, so agents go in through its doors and come
+out with the one the job needs; and a person decides, so nothing gets past a door until Zach turns the key.
+
+The first version (gebs2180/autonomy#272) had a long shed with its front off and a railway through it. Zach liked the
+style but not things going through walls, a shed that nobody fetched anything from, or how little it said about looking
+after a live app (Zach, 2026-12-22). This version has a new set, the overlap check and a section on that.
+
+It shows the lab's final state, with agents opening their own fixes (Zach, 2026-12-22), not how it runs in December
+2026. `claims.md` marks what is still planned and what unlocks it.
 
 ## Licenses
 

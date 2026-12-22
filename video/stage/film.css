@@ -51,17 +51,26 @@ body {
   top: 56px;
 }
 
+#tag.low {
+  font-size: 34px;
+  left: 88px;
+  padding: 7px 24px 11px;
+  right: auto;
+  top: 862px;
+}
+
 #card {
-  color: #1d2433;
+  color: #fff6e3;
   left: 0;
   position: absolute;
   right: 0;
   text-align: center;
-  top: 92px;
+  text-shadow: 0 4px 30px rgb(10 16 60 / 50%);
+  top: 58px;
 }
 
 #card h1 {
-  font-size: 214px;
+  font-size: 190px;
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -69,11 +78,10 @@ body {
 }
 
 #card p {
-  font-size: 50px;
+  font-size: 46px;
   font-weight: 600;
   line-height: 1.2;
-  margin: 18px auto 34px;
-  width: 1130px;
+  margin: 14px 0 26px;
 }
 
 #card b {
@@ -81,22 +89,23 @@ body {
   border-radius: 99px;
   color: #ffc94d;
   display: inline-block;
-  font-size: 66px;
+  font-size: 62px;
   font-weight: 700;
-  padding: 14px 52px 22px;
+  padding: 10px 48px 18px;
 }
 
 #poster {
+  background: linear-gradient(90deg, rgb(14 20 62) 34%, rgb(14 20 62 / 0%) 56%);
+  box-sizing: border-box;
   display: none;
-  font-size: 150px;
+  font-size: 128px;
   font-weight: 800;
-  left: 90px;
+  inset: 0;
   letter-spacing: -0.035em;
   line-height: 0.98;
   position: absolute;
+  padding: 190px 940px 0 90px;
   text-shadow: 0 6px 40px rgb(0 0 0 / 60%);
-  top: 110px;
-  width: 1000px;
 }
 
 #poster em {

@@ -1,1012 +1,1416 @@
-/* The set: a toy town, a long shed with its front off, and everything that moves in it. Built once from shapes and
-   drawn textures; film.js does the moving. Nothing here depends on the time. */
+/* The set: Nell's town, the yard with the shed, the test plot, the build plot and the street. x runs right, z towards
+   the camera. Everything that stands on the ground is one named thing, so overlap.js can check each against the rest. */
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
-export const C = {
-  ink: "#1d2433",
-  paper: "#f6e9cd",
-  brass: "#e0a63a",
-  walnut: "#5b3a26",
-  oak: "#c98f55",
-  pine: "#e2b57c",
-  teal: "#138a8c",
-  plum: "#8b3f74",
-  yellow: "#f4b22f",
-  green: "#4ea35c",
-  denim: "#2f64a0",
-  red: "#d4452f",
-  good: "#58d68a",
-  bad: "#ff4d3d",
-  skin: "#f0c197",
+import {
+  at,
+  ball,
+  beetle,
+  board,
+  box,
+  brass,
+  C,
+  cyl,
+  enamel,
+  felt,
+  glassesOn,
+  group,
+  house,
+  icon,
+  ideaCard,
+  makeKey,
+  mat,
+  mesh,
+  own,
+  peg,
+  random,
+  SANS,
+  tree,
+  wagon,
+  wood,
+  words,
+} from "./parts.js";
+
+export { C, random };
+
+/** Where things stand. The film moves people and agents between these. */
+export const P = {
+  shed: { front: -3, back: -9, half: 4.5, door: 1.4, hooks: -8.38 },
+  slots: { hammer: -3.2, glass: -1.95, stick: -0.7, lantern: 0.6, wrench: 1.75, template: 3.15 },
+  notices: [-6.6, -1.3],
+  table: 7.15,
+  crate: 10.6,
+  post: [4.2, 1.4],
+  door1: -11,
+  door2: 14,
+  door3: 26,
+  track: -13,
+  arches: [14.6, 16.5, 18.4, 20.3, 22.2],
+  app: 32.5,
+  line: [-41.6, -36.2, -0.5],
+  nell: [-35.2, 0.1],
+  big: [-31.2, -1.4],
 };
 
-/** The same random numbers on every page: the frames are drawn by several browsers at once. */
-export function random(seed) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const HAND = "'Patrick Hand'";
-const SANS = "'Bricolage Grotesque Variable'";
-
-/* ---------- drawn textures ---------- */
-
-function canvas(w, h, draw) {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  draw(c.getContext("2d"), w, h);
-  const texture = new THREE.CanvasTexture(c);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 16;
-  return texture;
-}
-
-function wood(base, seed, planks = 1, repeat = [1, 1]) {
-  const rnd = random(seed);
-  const texture = canvas(1024, 1024, (g, w, h) => {
-    const colour = new THREE.Color(base);
-    const step = h / planks;
-    for (let p = 0; p < planks; p++) {
-      const tone = colour.clone().offsetHSL((rnd() - 0.5) * 0.012, 0, (rnd() - 0.5) * 0.07);
-      g.fillStyle = `#${tone.getHexString()}`;
-      g.fillRect(0, p * step, w, step);
-      for (let i = 0; i < 70; i++) {
-        const y = p * step + rnd() * step;
-        g.strokeStyle = `rgba(${rnd() > 0.45 ? "50,22,6" : "255,226,180"},${0.03 + rnd() * 0.09})`;
-        g.lineWidth = 1 + rnd() * 3;
-        g.beginPath();
-        g.moveTo(0, y);
-        const a = rnd() * 9;
-        const f = 0.004 + rnd() * 0.008;
-        for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * f + i) * a);
-        g.stroke();
-      }
-      g.fillStyle = "rgba(25,10,3,.55)";
-      if (planks > 1) g.fillRect(0, p * step, w, 5);
-    }
-  });
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(...repeat);
-  return texture;
-}
-
-function felt(base, seed, repeat) {
-  const rnd = random(seed);
-  const texture = canvas(512, 512, (g, w, h) => {
-    g.fillStyle = base;
-    g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 9000; i++) {
-      g.fillStyle = `rgba(${rnd() > 0.5 ? "255,255,220" : "0,30,10"},${rnd() * 0.09})`;
-      g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 5, 1 + rnd() * 2);
-    }
-  });
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(repeat, repeat);
-  return texture;
-}
-
-/* ---------- materials and shapes ---------- */
-
-const cache = new Map();
-export function mat(color, options = {}) {
-  const key = JSON.stringify([color, options]);
-  if (!cache.has(key)) cache.set(key, new THREE.MeshStandardMaterial({ color, roughness: 0.72, ...options }));
-  return cache.get(key);
-}
-export const own = (material) => material.clone();
-const enamel = (color) =>
-  new THREE.MeshPhysicalMaterial({ color, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.12 });
-const brass = () => mat(C.brass, { metalness: 0.9, roughness: 0.28 });
-
-export function mesh(geometry, material, x = 0, y = 0, z = 0) {
-  const m = new THREE.Mesh(geometry, material);
-  m.position.set(x, y, z);
-  m.castShadow = m.receiveShadow = true;
-  return m;
-}
-const box = (w, h, d, material, x, y, z, r = 0.05) =>
-  mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), material, x, y, z);
-const cyl = (a, b, h, material, x, y, z, n = 32) => mesh(new THREE.CylinderGeometry(a, b, h, n), material, x, y, z);
-const ball = (r, material, x, y, z) => mesh(new THREE.SphereGeometry(r, 32, 24), material, x, y, z);
-export function group(...children) {
-  const g = new THREE.Group();
-  g.add(...children);
-  return g;
-}
-const at = (object, x, y, z) => (object.position.set(x, y, z), object);
-
-/** A flat sign with words: a texture on a thin board. */
-export function board(w, h, draw, { depth = 0.06, glow = 0, px = 256 } = {}) {
-  const texture = canvas(Math.round(w * px), Math.round(h * px), (g, cw, ch) => {
-    g.scale(px, px);
-    draw(g, cw / px, ch / px);
-  });
-  // A little darker than drawn: white paper in full sun would lose its words.
-  const face = new THREE.MeshStandardMaterial({ map: texture, color: "#dbd5c9", roughness: 0.9 });
-  if (glow) Object.assign(face, { emissiveMap: texture, emissive: new THREE.Color("#fff"), emissiveIntensity: glow });
-  const edge = mat("#cbbfa6");
-  return mesh(new THREE.BoxGeometry(w, h, depth), [edge, edge, edge, edge, face, edge]);
-}
-
-/** Writes lines of text; with `fit` it shrinks them to that width. */
-function words(g, plain, x, y, wanted, { font = HAND, weight = 400, fill = C.ink, align = "left", fit = Infinity } = {}) {
-  const text = plain.replaceAll("'", "’");
-  g.font = `${weight} ${wanted}px ${font}`;
-  const widest = Math.max(...text.split("\n").map((line) => g.measureText(line).width));
-  const size = wanted * Math.min(1, fit / widest);
-  g.font = `${weight} ${size}px ${font}`;
+const paper = (g, w, h, fill = C.paper) => {
   g.fillStyle = fill;
-  g.textAlign = align;
-  g.textBaseline = "alphabetic";
-  text.split("\n").forEach((line, i) => g.fillText(line, x, y + i * size * 1.05));
-}
+  g.fillRect(0, 0, w, h);
+};
+const sans = (weight, fill, more) => ({ font: SANS, weight, fill, ...more });
+const lampGlow = () =>
+  new THREE.MeshStandardMaterial({ color: "#4a4640", emissive: "#000000", emissiveIntensity: 1.6, roughness: 0.35 });
+const ghost = (o) => {
+  o.traverse((m) => (m.userData.ghost = true));
+  return o;
+};
 
-/* ---------- people ---------- */
+/* ---------- tools: each stands on its handle's end, which is where hands hold it ---------- */
 
-function peg({ body, hat, hair, apron, scarf }) {
-  const shape = [
-    [0, 0], [0.5, 0], [0.53, 0.08], [0.5, 0.3], [0.4, 0.95], [0.27, 1.22], [0, 1.3],
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-  const head = group(ball(0.36, mat(C.skin), 0, 0, 0));
-  for (const x of [-0.13, 0.13]) head.add(ball(0.045, mat(C.ink, { roughness: 0.2 }), x, 0.02, 0.335));
-  if (hair) {
-    const cap = mesh(new THREE.SphereGeometry(0.385, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.47), mat(hair), 0, 0.03, -0.03);
-    cap.rotation.x = -0.32;
-    head.add(cap);
-  }
-  if (hat) head.add(cyl(0.3, 0.34, 0.3, mat(hat), 0, 0.36, 0), cyl(0.46, 0.46, 0.05, mat(hat), 0, 0.22, 0));
-  head.position.y = 1.52;
-  const torso = mesh(new THREE.LatheGeometry(shape, 40), mat(body));
-  const figure = group(torso, head);
-  if (apron) {
-    const front = mesh(new THREE.CylinderGeometry(0.43, 0.545, 0.82, 32, 1, true, -0.85, 1.7), mat(apron, { side: 2 }), 0, 0.5, 0.01);
-    figure.add(front, box(0.3, 0.2, 0.05, mat(C.brass), 0, 0.42, 0.54));
-  }
-  if (scarf) figure.add(at(mesh(new THREE.TorusGeometry(0.27, 0.1, 14, 32).rotateX(Math.PI / 2), mat(scarf)), 0, 1.18, 0), box(0.16, 0.5, 0.08, mat(scarf), 0.2, 0.92, 0.36));
-  const hands = [-1, 1].map((side) => ball(0.13, mat(C.skin), side * 0.6, 0.72, 0.16));
-  figure.add(...hands);
-  return Object.assign(figure, { head, hands });
-}
-
-/* ---------- clockwork beetles: the agents ---------- */
-
-function beetle(colour, extra) {
-  const shell = mesh(new THREE.SphereGeometry(0.62, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2), enamel(colour), 0, 0.26, 0);
-  shell.scale.set(1.18, 0.95, 0.95);
-  const dark = mat("#232833", { roughness: 0.4 });
-  const seam = box(1.42, 0.03, 0.03, dark, 0, 0, 0, 0.01);
-  const base = cyl(0.66, 0.6, 0.14, dark, 0, 0.23, 0);
-  base.scale.x = 1.14;
-  const spine = mesh(new THREE.TorusGeometry(0.6, 0.018, 8, 40, Math.PI), dark, 0, 0.26, 0);
-  spine.scale.set(1.2, 0.98, 1);
-  const head = group(ball(0.3, enamel(colour), 0, 0, 0));
-  head.position.set(0.78, 0.42, 0);
-  const eyes = [-0.13, 0.13].map((z) => {
-    const eye = group(ball(0.105, mat("#ffffff", { roughness: 0.15 }), 0, 0, 0), ball(0.055, mat(C.ink, { roughness: 0.1 }), 0.07, 0.01, 0));
-    return at(eye, 0.22, 0.1, z);
-  });
-  head.add(...eyes);
-  const wheels = [[-0.42, -0.52], [-0.42, 0.52], [0.42, -0.52], [0.42, 0.52]].map(([x, z]) => {
-    const wheel = group(
-      mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.12, 28).rotateX(Math.PI / 2), mat("#f3e6cb")),
-      mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 16).rotateX(Math.PI / 2), brass()),
-      box(0.36, 0.05, 0.135, mat(colour), 0, 0, 0, 0.01),
-    );
-    return at(wheel, x, 0.21, z);
-  });
-  const socket = mesh(new THREE.TorusGeometry(0.1, 0.035, 12, 28).rotateX(Math.PI / 2), brass(), -0.12, 0.86, 0);
-  const bodyGroup = group(shell, base, spine, seam, head, socket);
-  const figure = group(bodyGroup, ...wheels);
-  extra?.(head, bodyGroup);
-  return Object.assign(figure, { body: bodyGroup, head, wheels });
-}
-
-function lampOn(head) {
-  const lens = mesh(new THREE.CylinderGeometry(0.13, 0.09, 0.14, 24).rotateZ(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#fff1c4", emissive: "#ffd982", emissiveIntensity: 3 }), 0.12, 0.36, 0);
-  head.add(lens, cyl(0.03, 0.03, 0.16, brass(), 0.05, 0.27, 0));
-  return lens;
-}
-
-function glassesOn(head) {
-  for (const z of [-0.15, 0.15]) head.add(at(mesh(new THREE.TorusGeometry(0.135, 0.028, 12, 32).rotateY(Math.PI / 2), brass()), 0.32, 0.1, z));
-  head.add(box(0.03, 0.03, 0.06, brass(), 0.33, 0.12, 0, 0.01));
-}
-
-function craneOn(_, body) {
-  const arm = group(box(0.09, 0.8, 0.09, mat("#3b3f4a"), 0, 0.4, 0), box(0.55, 0.09, 0.09, mat("#3b3f4a"), 0.24, 0.8, 0), box(0.24, 0.2, 0.24, brass(), 0.5, 0.7, 0));
-  arm.position.set(0.1, 0.72, 0);
-  body.add(arm);
-  body.arm = arm;
-}
-
-/* ---------- the key ---------- */
-
-function makeKey() {
-  const b = new THREE.MeshStandardMaterial({ color: "#f0b23c", metalness: 1, roughness: 0.2, emissive: "#7a4a00", emissiveIntensity: 0.35 });
-  const ring = (x, y) => mesh(new THREE.TorusGeometry(0.2, 0.065, 16, 40), b, x, y, 0);
-  // It points down its own -y, so it can go into a beetle's back or, turned, into a door.
-  const key = group(ring(-0.17, 0.72), ring(0.17, 0.72), ring(0, 1.0), cyl(0.07, 0.07, 1.15, b, 0, 0, 0), cyl(0.12, 0.12, 0.08, b, 0, 0.5, 0), cyl(0.1, 0.1, 0.06, b, 0, 0.36, 0), box(0.26, 0.11, 0.07, b, 0.15, -0.5, 0, 0.02), box(0.19, 0.11, 0.07, b, 0.12, -0.3, 0, 0.02));
-  const hand = ball(0.17, mat(C.skin), 0, 0.72, 0.18);
-  key.add(hand);
-  key.traverse((o) => (o.frustumCulled = false));
-  return Object.assign(key, { hand });
-}
-
-/* ---------- the railway ---------- */
-
-function wagon() {
-  const wheels = [-0.6, 0.6].flatMap((x) => [-0.42, 0.42].map((z) => {
-    const w = group(mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.09, 24).rotateX(Math.PI / 2), mat("#2b2f3a", { metalness: 0.5, roughness: 0.4 })), box(0.28, 0.05, 0.1, brass(), 0, 0, 0, 0.01));
-    return at(w, x, 0.24, z);
-  }));
-  const load = new THREE.Group();
-  load.position.y = 0.52;
-  const car = group(box(2.1, 0.16, 0.95, mat(C.red), 0, 0.4, 0, 0.06), box(1.9, 0.08, 0.2, mat(C.walnut), 0, 0.5, 0), load, ...wheels);
-  return Object.assign(car, { wheels, load });
-}
-
-function rails(from, to, y = 0) {
-  const steel = mat("#b9bcc4", { metalness: 0.85, roughness: 0.3 });
-  const length = to - from;
-  const g = group(...[-0.42, 0.42].map((z) => box(length, 0.08, 0.08, steel, from + length / 2, y + 0.06, z, 0.02)));
-  const count = Math.floor(length / 0.62);
-  const sleepers = new THREE.InstancedMesh(new RoundedBoxGeometry(0.26, 0.05, 1.35, 2, 0.02), mat(C.walnut), count);
-  const m = new THREE.Matrix4();
-  for (let i = 0; i < count; i++) sleepers.setMatrixAt(i, m.makeTranslation(from + 0.3 + i * 0.62, y + 0.025, 0));
-  sleepers.receiveShadow = sleepers.castShadow = true;
-  sleepers.frustumCulled = false;
-  g.add(sleepers);
-  return g;
-}
-
-/* ---------- ideas on cards ---------- */
-
-function icon(g, kind, x, y, s) {
-  g.save();
-  g.translate(x, y);
-  g.scale(s, s);
-  g.lineWidth = 0.09;
-  g.lineCap = g.lineJoin = "round";
-  g.strokeStyle = C.ink;
-  g.beginPath();
-  if (kind === "due") {
-    g.fillStyle = C.red;
-    g.fillRect(-0.28, -0.35, 0.56, 0.85);
-    g.strokeRect(-0.28, -0.35, 0.56, 0.85);
-    g.strokeRect(-0.38, -0.48, 0.76, 0.16);
-    g.moveTo(0, -0.62);
-    g.bezierCurveTo(0.3, -0.8, -0.2, -0.95, 0.12, -1.15);
-  } else if (kind === "soot") {
-    ["#222", "#555", "#888", "#bbb"].forEach((c, i) => {
-      g.fillStyle = c;
-      g.fillRect(-0.5 + i * 0.26, -0.5, 0.24, 1);
-    });
-  } else {
-    for (const px of [-0.22, 0.22]) {
-      g.moveTo(px, 0.5);
-      g.lineTo(px, -0.9);
-    }
-    for (let i = 0; i < 5; i++) {
-      g.moveTo(-0.22, 0.3 - i * 0.27);
-      g.lineTo(0.22, 0.3 - i * 0.27);
-    }
-  }
-  g.stroke();
-  g.restore();
-}
-
-/** An idea: a card with a title, and three source strips that can be put on one by one. */
-function ideaCard(title, kind, tint, dates) {
-  const face = board(2.3, 1.62, (g, w, h) => {
-    g.fillStyle = C.paper;
-    g.fillRect(0, 0, w, h);
-    g.fillStyle = tint;
-    g.fillRect(0, 0, w, 0.13);
-    words(g, title, 0.16, 0.5, 0.39, { fit: 1.95 });
-    icon(g, kind, 1.93, 1.06, 0.42);
-  }, { glow: 0.24 });
-  face.position.y = 0.81;
-  const stamp = at(board(1.35, 0.42, (g, w, h) => {
-    g.fillStyle = "#fff3ee";
-    g.fillRect(0, 0, w, h);
-    g.strokeStyle = C.red;
-    g.lineWidth = 0.05;
-    g.strokeRect(0.05, 0.05, w - 0.1, h - 0.1);
-    words(g, "DROPPED", w / 2, 0.29, 0.25, { font: SANS, weight: 800, fill: C.red, align: "center", fit: w - 0.24 });
-  }, { depth: 0.02, glow: 0.12 }), 0.3, 0.5, 0.07);
-  stamp.visible = false;
-  const strips = dates.map(([name, date], i) => {
-    const strip = board(1.5, 0.17, (g, w, h) => {
-      g.fillStyle = "#cfe6ea";
-      g.fillRect(0, 0, w, h);
-      words(g, `${name}, ${date}`, 0.18, 0.132, 0.16, { font: SANS, weight: 700, fit: 1.28 });
-      g.fillStyle = C.teal;
-      g.beginPath();
-      g.arc(0.09, 0.078, 0.036, 0, 7);
-      g.fill();
-    }, { depth: 0.02 });
-    return at(strip, -0.32, 0.53 - i * 0.185, 0.045);
-  });
-  return Object.assign(group(face, stamp, ...strips), { strips, face, stamp });
-}
-
-/* ---------- town ---------- */
-
-function house(w, h, d, wall, roof, { chimney = true, seed = 1, lit = [] } = {}) {
-  const g = new THREE.Group();
-  const rnd = random(seed);
-  g.add(box(w, h, d, mat(wall), 0, h / 2, 0, 0.04));
-  const rise = w * 0.42;
-  const profile = new THREE.Shape([new THREE.Vector2(-w / 2 - 0.22, 0), new THREE.Vector2(0, rise), new THREE.Vector2(w / 2 + 0.22, 0)]);
-  const top = mesh(new THREE.ExtrudeGeometry(profile, { depth: d + 0.4, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 }), mat(roof), 0, h - 0.02, -d / 2 - 0.2);
-  g.add(top);
-  const glow = new THREE.MeshStandardMaterial({ color: "#3e4a5c", emissive: "#ffc163", emissiveIntensity: 0, roughness: 0.3 });
-  const floors = Math.max(1, Math.round(h / 1.6));
-  for (let f = 0; f < floors; f++) {
-    for (const x of [-w * 0.24, w * 0.24]) {
-      if (f === 0 && x > 0) continue;
-      const y = 0.95 + f * 1.45;
-      g.add(box(0.62, 0.74, 0.05, mat("#fdf3dc"), x, y, d / 2 + 0.01), box(0.48, 0.6, 0.06, rnd() > 0.25 ? glow : mat("#3e4a5c"), x, y, d / 2 + 0.02, 0.01));
-    }
-  }
-  g.add(box(0.62, 1.15, 0.08, mat([C.denim, C.red, C.green, C.plum][Math.floor(rnd() * 4)]), w * 0.24, 0.58, d / 2 + 0.02));
-  if (chimney) {
-    const cx = w * 0.27;
-    g.add(box(0.52, 1.35, 0.52, mat("#a8523a"), cx, h + rise * 0.75, 0), box(0.64, 0.14, 0.64, mat("#7f3d2c"), cx, h + rise * 0.75 + 0.7, 0));
-    g.top = new THREE.Vector3(cx, h + rise * 0.75 + 0.8, 0);
-  }
-  lit.push(glow);
-  return Object.assign(g, { glow });
-}
-
-function tree(s, seed) {
-  const rnd = random(seed);
-  const leaf = mat(["#5c8a4c", "#74994a", "#c98a34", "#b9622e"][Math.floor(rnd() * 4)], { roughness: 0.95 });
-  const g = group(cyl(0.09, 0.13, 0.9, mat(C.walnut), 0, 0.45, 0, 12));
-  for (let i = 0; i < 5; i++) g.add(ball(0.42 + rnd() * 0.22, leaf, (rnd() - 0.5) * 0.7, 1.15 + rnd() * 0.75, (rnd() - 0.5) * 0.7));
-  g.scale.setScalar(s);
-  return g;
-}
-
-/* ---------- locked doors ---------- */
-
-function lockedDoor({ number, label, height = 4.4, width = 3.6, wallHeight = 6.6, colour }) {
-  // Stands across the track, facing back down it (towards -x). The hinge is on the far side.
-  const wall = mat("#d8a873", { map: wood("#c99a68", 40 + number, 6), color: "#ffffff" });
-  const depthBack = 6 - width / 2;
-  const g = new THREE.Group();
-  g.add(box(0.34, wallHeight, depthBack, wall, 0, wallHeight / 2, -width / 2 - depthBack / 2, 0.02));
-  g.add(box(0.34, wallHeight - height, width, wall, 0, height + (wallHeight - height) / 2, 0, 0.02));
-  g.add(box(0.44, height + 0.2, 0.26, mat(C.walnut), 0, height / 2 + 0.1, width / 2 + 0.1));
-  g.add(box(0.44, height + 0.2, 0.26, mat(C.walnut), 0, height / 2 + 0.1, -width / 2 - 0.02));
-  g.add(box(0.44, 0.3, width + 0.4, mat(C.walnut), 0, height + 0.12, 0));
-  const leaf = new THREE.Group();
-  leaf.position.set(0, 0.12, -width / 2 + 0.12);
-  const wide = width - 0.26;
-  leaf.add(box(0.2, height - 0.2, wide, mat("#fff", { map: wood(colour, 70 + number, 1, [0.5, 0.5]) }), 0, height / 2 - 0.05, wide / 2, 0.04));
-  for (const y of [0.75, height - 0.95]) leaf.add(box(0.28, 0.3, wide - 0.3, mat(new THREE.Color(colour).multiplyScalar(0.72).getStyle()), 0, y, wide / 2));
-  const plate = group(
-    mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 40).rotateZ(Math.PI / 2), brass(), 0, 0, 0),
-    mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.1, 24).rotateZ(Math.PI / 2), mat("#15100a"), -0.01, 0.07, 0),
-    box(0.1, 0.24, 0.09, mat("#15100a"), -0.01, -0.09, 0, 0.01),
+function hammer() {
+  return group(
+    cyl(0.06, 0.075, 1.15, mat(C.oak), 0, 0.575, 0),
+    box(0.72, 0.3, 0.26, mat("#8b93a3", { metalness: 0.8, roughness: 0.3 }), 0, 1.24, 0, 0.05),
+    box(0.14, 0.34, 0.3, mat(C.red), 0.3, 1.24, 0, 0.03),
   );
-  leaf.add(at(plate, -0.16, 1.95, wide - 0.6));
-  g.add(leaf);
-  const sign = board(3.3, 1.1, (c, w, h) => {
-    c.fillStyle = C.ink;
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = C.brass;
-    c.beginPath();
-    c.arc(0.58, h / 2, 0.38, 0, 7);
-    c.fill();
-    words(c, `${number}`, 0.58, h / 2 + 0.2, 0.58, { font: SANS, weight: 800, align: "center" });
-    words(c, label, 1.14, h / 2 + 0.2, 0.6, { font: SANS, weight: 700, fill: C.paper, fit: w - 1.34 });
-  }, { glow: 0.2 });
-  sign.rotation.y = -Math.PI / 2;
-  sign.position.set(-0.26, height + 1.15, 0);
-  g.add(sign);
-  return Object.assign(g, { leaf, sign, keyhole: new THREE.Vector3(-0.2, 2.1, width / 2 - 0.74) });
+}
+function magnifier() {
+  const lens = mesh(
+    new THREE.CylinderGeometry(0.36, 0.36, 0.03, 40).rotateX(Math.PI / 2),
+    new THREE.MeshPhysicalMaterial({
+      color: "#d8f0f4",
+      transparent: true,
+      opacity: 0.35,
+      roughness: 0.05,
+      clearcoat: 1,
+    }),
+    0,
+    1.02,
+    0,
+  );
+  return group(
+    cyl(0.07, 0.085, 0.6, mat(C.teal), 0, 0.3, 0),
+    mesh(new THREE.TorusGeometry(0.39, 0.06, 14, 44), brass(), 0, 1.02, 0),
+    lens,
+  );
+}
+const QUESTIONS = ["Real?", "Would pay?", "Can build?", "Risks?"];
+function stick() {
+  const plate = board(
+    0.8,
+    1.32,
+    (g, w, h) => {
+      paper(g, w, h, "#f0cf8a");
+      for (let i = 0; i < 27; i++) {
+        g.fillStyle = C.ink;
+        g.fillRect(0, h - 0.02 - i * 0.05, i % 5 ? 0.05 : 0.1, 0.012);
+      }
+      QUESTIONS.forEach((q, i) => words(g, q, 0.14, h - 0.12 - i * 0.32, 0.135, sans(800, C.ink, { fit: 0.44 })));
+    },
+    { depth: 0.08, px: 400, glow: 0.12 },
+  );
+  const lamps = QUESTIONS.map((_, i) => ball(0.075, lampGlow(), 0.29, 0.33 + i * 0.32, 0.07));
+  return Object.assign(group(cyl(0.05, 0.05, 0.2, mat(C.walnut), 0, 0.1, 0), at(plate, 0, 0.84, 0), ...lamps), {
+    lamps,
+  });
+}
+function lantern() {
+  const glow = new THREE.MeshStandardMaterial({
+    color: "#ffe9b8",
+    emissive: "#ffc558",
+    emissiveIntensity: 0.4,
+    transparent: true,
+    opacity: 0.92,
+  });
+  const dark = mat("#2d3a44", { metalness: 0.5, roughness: 0.4 });
+  const cage = group(
+    cyl(0.24, 0.27, 0.09, dark, 0, 0.55, 0),
+    cyl(0.18, 0.18, 0.44, glow, 0, 0.82, 0),
+    cyl(0.06, 0.28, 0.16, dark, 0, 1.12, 0),
+  );
+  for (const [x, z] of [
+    [-0.2, 0],
+    [0.2, 0],
+    [0, 0.2],
+    [0, -0.2],
+  ])
+    cage.add(cyl(0.015, 0.015, 0.46, brass(), x, 0.82, z, 8));
+  const light = new THREE.PointLight("#ffcf7a", 0, 9, 1.6);
+  light.position.set(0, 0.85, 0.5);
+  return Object.assign(group(cyl(0.05, 0.05, 0.52, mat(C.walnut), 0, 0.26, 0), cage, light), { glow, light });
+}
+function wrench() {
+  const steel = mat("#c3c8d2", { metalness: 0.85, roughness: 0.28 });
+  const g = group(box(0.16, 0.95, 0.1, steel, 0, 0.475, 0, 0.04), box(0.46, 0.2, 0.13, steel, 0, 1.0, 0, 0.05));
+  for (const side of [-1, 1]) g.add(box(0.13, 0.3, 0.13, steel, side * 0.165, 1.2, 0, 0.04));
+  return g;
 }
 
-/* ---------- everything, in its place ---------- */
+/** A phone-shaped frame with the common parts fitted: the template, and with two panels added, Nell's app. */
+export const APP = { w: 1.3, h: 1.62 };
+function frame() {
+  const face = board(
+    APP.w,
+    APP.h,
+    (g, w, h) => {
+      paper(g, w, h, "#ffffff");
+      g.fillStyle = C.teal;
+      g.fillRect(0, 0, w, 0.16);
+      g.strokeStyle = "#9fb4bb";
+      g.setLineDash([0.05, 0.04]);
+      g.lineWidth = 0.014;
+      g.strokeRect(0.1, 0.25, w - 0.2, 0.83);
+      words(g, "your app\ngoes here", w / 2, 0.62, 0.17, { align: "center", fill: "#8aa0a8" });
+      ["Sign-in", "Database", "Payments"].forEach((name, i) => {
+        const x = 0.08 + i * 0.385;
+        g.fillStyle = [C.denim, C.plum, C.green][i];
+        g.beginPath();
+        g.roundRect(x, 1.16, 0.37, 0.38, 0.05);
+        g.fill();
+        words(g, name, x + 0.185, 1.32, 0.085, sans(800, "#fff", { align: "center", fit: 0.33 }));
+        words(g, "✓", x + 0.185, 1.47, 0.13, sans(800, "#fff", { align: "center" }));
+      });
+    },
+    { depth: 0.1, px: 420, glow: 0.2 },
+  );
+  return group(at(face, 0, APP.h / 2 + 0.02, 0), box(APP.w + 0.1, 0.07, 0.16, mat(C.teal), 0, 0.02, 0));
+}
+const JOBS = [
+  ["Mill St 4", "Jan 3"],
+  ["Ortiz", "Jan 9"],
+  ["Vale Rd", "Feb 2"],
+];
+function panels() {
+  const draw = (state) => (g, w, h) => {
+    paper(g, w, h, state === "stuck" ? "#f7ded8" : "#fff8e6");
+    g.fillStyle = state === "stuck" ? C.red : C.yellow;
+    g.fillRect(0, 0, w, 0.13);
+    words(
+      g,
+      state === "stuck" ? "Not answering" : "Who's due?",
+      0.06,
+      0.1,
+      0.105,
+      sans(800, state === "stuck" ? "#fff" : C.ink),
+    );
+    if (state === "stuck") return;
+    JOBS.forEach(([who, when], i) => {
+      words(g, who, 0.06, 0.25 + i * 0.12, 0.11, sans(600, C.ink));
+      words(g, when, w - 0.06, 0.25 + i * 0.12, 0.11, sans(700, C.teal, { align: "right" }));
+    });
+  };
+  const list = (state) => board(1.12, 0.55, draw(state), { depth: 0.05, px: 420, glow: 0.22 });
+  const jobs = group(list("ok"), list("stuck"));
+  jobs.children[1].visible = false;
+  const next = group(
+    board(
+      1.12,
+      0.26,
+      (g, w, h) => {
+        paper(g, w, h, C.green);
+        words(g, "Next: Mill St 4", w / 2, 0.175, 0.13, sans(800, "#fff", { align: "center" }));
+      },
+      { depth: 0.05, px: 420, glow: 0.22 },
+    ),
+  );
+  return { jobs, next };
+}
 
-export const X = { door1: 27.5, trap1: 23, trap2: 34.4, door2: 41, bench: 45, arches: [49.4, 51.6, 53.8, 56, 58.2], porch: 60.4, app: 65.2, door3: 71 };
+/* ---------- the shed ---------- */
+
+function shed(w) {
+  const { front, back, half, door, hooks } = P.shed;
+  const planks = (repeat) => new THREE.MeshStandardMaterial({ map: wood("#b23c30", 51, 7, repeat), roughness: 0.8 });
+  const inside = new THREE.MeshStandardMaterial({ map: wood("#d6a56c", 52, 6, [2, 1]), roughness: 0.85 });
+  const white = mat("#fbeed3");
+  const eaves = 3.4;
+  const deep = front - back;
+  const g = new THREE.Group();
+  g.add(box(half * 2, eaves, 0.2, planks([2, 1]), 0, eaves / 2, back + 0.1, 0.01));
+  for (const side of [-1, 1]) {
+    g.add(box(0.2, eaves, deep - 0.4, planks([1.4, 1]), side * (half - 0.1), eaves / 2, (front + back) / 2, 0.01));
+    // The front wall leaves a hole for the window.
+    const mid = (side * (door + half)) / 2;
+    const wide = half - door;
+    const edge = (x) => side * x;
+    g.add(
+      box(wide, 1.25, 0.2, planks([0.7, 0.37]), mid, 0.625, front - 0.1, 0.01),
+      box(wide, eaves - 2.5, 0.2, planks([0.7, 0.27]), mid, (eaves + 2.5) / 2, front - 0.1, 0.01),
+      box(1, 1.25, 0.2, planks([0.22, 0.37]), edge(door + 0.5), 1.875, front - 0.1, 0.01),
+      box(0.8, 1.25, 0.2, planks([0.18, 0.37]), edge(half - 0.4), 1.875, front - 0.1, 0.01),
+    );
+    const glow = new THREE.MeshStandardMaterial({
+      color: "#46525f",
+      emissive: "#ffc163",
+      emissiveIntensity: 0,
+      roughness: 0.3,
+      transparent: true,
+      opacity: 0.85,
+    });
+    w.lit.push(glow);
+    const wx = edge((door + 1 + half - 0.8) / 2);
+    const ww = half - 0.8 - door - 1;
+    g.add(
+      box(ww, 1.25, 0.04, glow, wx, 1.875, front - 0.1, 0.01),
+      box(ww + 0.2, 0.1, 0.1, white, wx, 1.2, front + 0.05),
+      box(ww + 0.2, 0.1, 0.1, white, wx, 2.55, front + 0.05),
+      box(0.06, 1.25, 0.06, white, wx, 1.875, front + 0.02),
+      box(ww, 0.06, 0.06, white, wx, 1.875, front + 0.02),
+    );
+    for (const e of [-1, 1]) g.add(box(0.1, 1.4, 0.1, white, wx + e * (ww / 2 + 0.05), 1.875, front + 0.05));
+    g.add(box(0.14, 3.05, 0.1, white, side * (door + 0.08), 1.52, front + 0.05));
+  }
+  g.add(box(door * 2, eaves - 2.95, 0.2, planks([0.6, 0.15]), 0, (eaves + 2.95) / 2, front - 0.1, 0.01));
+  g.add(box(door * 2 + 0.3, 0.14, 0.1, white, 0, 3.02, front + 0.05));
+  const rise = 2.3;
+  const gable = new THREE.Shape([new THREE.Vector2(-half, 0), new THREE.Vector2(0, rise), new THREE.Vector2(half, 0)]);
+  for (const z of [front - 0.2, back]) {
+    const geometry = new THREE.ExtrudeGeometry(gable, { depth: 0.2, bevelEnabled: false });
+    const uv = geometry.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 4, uv.getY(i) / 3.4);
+    g.add(mesh(geometry, planks([1, 1]), 0, eaves, z));
+  }
+  const slope = Math.atan2(rise, half);
+  const run = Math.hypot(rise, half) + 0.6;
+  const tiles = new THREE.MeshStandardMaterial({ map: wood("#3f5560", 61, 9, [1, 2]), roughness: 0.8 });
+  for (const side of [-1, 1]) {
+    const slab = box(
+      run,
+      0.16,
+      deep + 0.9,
+      tiles,
+      side * (half / 2 + 0.26),
+      eaves + rise / 2 - 0.03,
+      (front + back) / 2 + 0.05,
+      0.02,
+    );
+    slab.rotation.z = -side * slope;
+    g.add(slab);
+  }
+  g.add(box(0.3, 0.16, deep + 1, mat("#2f4049"), 0, eaves + rise + 0.22, (front + back) / 2 + 0.05));
+  // Its name, over the door.
+  const name = board(
+    4.3,
+    0.98,
+    (c, cw, ch) => {
+      paper(c, cw, ch, "#fff6df");
+      c.strokeStyle = C.ink;
+      c.lineWidth = 0.05;
+      c.strokeRect(0.07, 0.07, cw - 0.14, ch - 0.14);
+      words(c, "AUTOSHED", cw / 2, 0.76, 0.74, sans(800, C.ink, { align: "center", fit: 3.85 }));
+    },
+    { depth: 0.1, glow: 0.16, px: 300 },
+  );
+  g.add(at(name, 0, 4.12, front + 0.06));
+  const floor = box(
+    half * 2 - 0.4,
+    0.1,
+    deep - 0.4,
+    new THREE.MeshStandardMaterial({ map: wood("#c08a55", 21, 5, [2, 1]), roughness: 0.75 }),
+    0,
+    -0.055,
+    (front + back) / 2,
+    0.01,
+  );
+  g.add(floor, box(half * 2 - 0.44, eaves - 0.1, 0.04, inside, 0, eaves / 2, back + 0.23, 0.01));
+
+  // The tool wall: every tool has its own painted outline, so a missing one shows.
+  const wall = board(
+    8.3,
+    2.5,
+    (c, cw, ch) => {
+      paper(c, cw, ch, "#e9d3a4");
+      c.fillStyle = "rgba(90,60,30,.28)";
+      for (let x = 0.1; x < cw; x += 0.16) for (let y = 0.1; y < ch; y += 0.16) c.fillRect(x, y, 0.022, 0.022);
+      // The drawing's y runs down; a tool's foot is at floor + 1.12.
+      const slot = (x, label, draw) => {
+        c.save();
+        c.translate(cw / 2 + x, 2.95 - 1.12);
+        c.scale(1, -1);
+        c.fillStyle = c.strokeStyle = "#35505a";
+        draw();
+        c.restore();
+        words(c, label, cw / 2 + x, 2.95 - 0.8, 0.2, { align: "center", fill: "#4b3420" });
+      };
+      const { slots } = P;
+      slot(slots.hammer, "hammer", () => (c.fillRect(-0.09, -0.02, 0.18, 1.2), c.fillRect(-0.39, 1.06, 0.78, 0.36)));
+      slot(
+        slots.glass,
+        "magnifying\nglass",
+        () => (c.fillRect(-0.1, -0.02, 0.2, 0.7), c.beginPath(), c.arc(0, 1.02, 0.49, 0, 7), c.fill()),
+      );
+      slot(slots.stick, "measuring\nstick", () => c.fillRect(-0.44, 0.02, 0.88, 1.52));
+      slot(slots.lantern, "lantern", () => (c.fillRect(-0.08, -0.02, 0.16, 0.6), c.fillRect(-0.31, 0.48, 0.62, 0.76)));
+      slot(slots.wrench, "wrench", () => (c.fillRect(-0.11, -0.02, 0.22, 0.95), c.fillRect(-0.27, 0.88, 0.54, 0.5)));
+      slot(slots.template, "template", () => c.fillRect(-0.72, -0.05, 1.44, 1.72));
+    },
+    { depth: 0.05, px: 200 },
+  );
+  g.add(at(wall, 0, 1.7, back + 0.28));
+  for (const [tool, x] of Object.entries(P.slots)) {
+    // A bracket out of the board, just under the tool's foot.
+    const y = tool === "template" ? 1.03 : 1.06;
+    g.add(box(0.3, 0.05, hooks + 8.72, brass(), x, y, (hooks - 8.68) / 2, 0.01));
+  }
+  // Shelves of small parts along the sides, clear of the way in.
+  const partColours = [C.red, C.yellow, C.teal, C.plum, C.denim, C.green];
+  for (const side of [-1, 1]) {
+    for (const y of [0.9, 1.7, 2.5]) {
+      g.add(box(0.34, 0.06, 3, mat(C.walnut), side * 4.1, y, -5.6));
+      for (let i = 0; i < 7; i++)
+        g.add(
+          box(
+            0.24,
+            0.24,
+            0.28,
+            mat(partColours[((i * 5 + y * 10 + (side > 0 ? 2 : 0)) % 6) | 0]),
+            side * 4.1,
+            y + 0.155,
+            -6.85 + i * 0.42,
+          ),
+        );
+    }
+  }
+  const glow = new THREE.MeshStandardMaterial({ color: "#fff0c8", emissive: "#ffcf7a", emissiveIntensity: 2 });
+  g.add(
+    cyl(0.02, 0.02, 1.6, mat(C.ink), 0, 4.4, -5.6, 8),
+    mesh(
+      new THREE.CylinderGeometry(0.12, 0.5, 0.32, 36, 1, true),
+      mat("#1f4a4f", { side: 2, roughness: 0.4 }),
+      0,
+      3.6,
+      -5.6,
+    ),
+    ball(0.16, glow, 0, 3.5, -5.6),
+  );
+  const light = new THREE.PointLight("#ffc987", 0, 13, 1.5);
+  light.position.set(0, 3.25, -5.6);
+  const fill = new THREE.PointLight("#ffd9a8", 9, 9, 1.4);
+  fill.position.set(0, 2.7, -5.2);
+  g.add(light, fill);
+  w.lamps.push({ light, glow });
+
+  const leaves = [-1, 1].map((side) => {
+    const leaf = new THREE.Group();
+    const wide = door - 0.03;
+    leaf.add(box(wide, 2.88, 0.1, planks([0.3, 1]), (-side * wide) / 2, 1.46, -0.09, 0.02));
+    for (const y of [0.35, 1.45, 2.6]) leaf.add(box(wide - 0.1, 0.14, 0.04, white, (-side * wide) / 2, y, -0.02, 0.01));
+    leaf.add(ball(0.07, brass(), -side * (wide - 0.16), 1.25, 0.06));
+    leaf.position.set(side * door, 0, front + 0.27); // hinged on its outer face, so it swings right round clear of the trim
+    return leaf;
+  });
+  return { building: g, leaves };
+}
+
+/* ---------- the three doors, and fences ---------- */
+
+/** Faces +z, hinged on the left, and swings away from whoever comes. */
+function gate({ number, label, colour, width = 2.6, height = 2.75 }) {
+  const stone = mat("#efe2c4");
+  const post = 0.34;
+  const g = new THREE.Group();
+  for (const side of [-1, 1])
+    g.add(box(post, height + 0.3, 0.42, stone, side * (width / 2 + post / 2), (height + 0.3) / 2, 0, 0.04));
+  g.add(box(width + post * 2 + 0.3, 0.34, 0.56, stone, 0, height + 0.46, 0, 0.05));
+  const sign = board(
+    width * 0.94,
+    0.78,
+    (c, cw, ch) => {
+      paper(c, cw, ch, colour);
+      c.fillStyle = C.paper;
+      c.beginPath();
+      c.arc(0.45, ch / 2, 0.29, 0, 7);
+      c.fill();
+      words(c, String(number), 0.45, ch / 2 + 0.17, 0.46, sans(800, colour, { align: "center" }));
+      words(c, label, 0.88, ch / 2 + 0.17, 0.5, sans(800, C.paper, { fit: cw - 1.05 }));
+    },
+    { glow: 0.2 },
+  );
+  g.add(at(sign, 0, height + 1.04, 0));
+  const leaf = new THREE.Group();
+  const wide = width - 0.05;
+  const hinge = 0.21; // it hangs from the back of its post, so it opens past square without going into it
+  const face = own(mat(colour, { roughness: 0.55 }));
+  leaf.add(box(wide, height - 0.05, 0.14, face, wide / 2, height / 2, hinge, 0.03));
+  for (const y of [height * 0.28, height * 0.72])
+    leaf.add(box(wide - 0.4, height * 0.34, 0.04, mat(colour, { roughness: 0.4 }), wide / 2, y, hinge + 0.08, 0.02));
+  const plate = mesh(
+    new THREE.CylinderGeometry(0.2, 0.2, 0.03, 32).rotateX(Math.PI / 2),
+    brass(),
+    wide - 0.3,
+    1.2,
+    hinge + 0.115,
+  );
+  const hole = mesh(
+    new THREE.CylinderGeometry(0.075, 0.075, 0.01, 24).rotateX(Math.PI / 2),
+    mat("#17120c"),
+    wide - 0.3,
+    1.2,
+    hinge + 0.135,
+  );
+  leaf.add(plate, hole);
+  leaf.position.set(-width / 2 + 0.025, 0, -hinge);
+  return { posts: g, leaf, sign, keyhole: new THREE.Vector3(width / 2 - 0.325, 1.2, 0.14) };
+}
+
+function fence(x0, z0, x1, z1) {
+  const length = Math.hypot(x1 - x0, z1 - z0);
+  const white = mat("#fdf4df");
+  const g = new THREE.Group();
+  const count = Math.max(2, Math.round(length / 0.36));
+  for (let i = 0; i < count; i++) g.add(box(0.2, 1.05, 0.06, white, ((i + 0.5) / count) * length, 0.55, 0.05, 0.03));
+  for (const y of [0.3, 0.82]) g.add(box(length, 0.09, 0.06, white, length / 2, y, -0.02, 0.02));
+  g.position.set(x0, 0, z0);
+  g.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
+  return g;
+}
+
+/* ---------- the whole set ---------- */
 
 export function build() {
   const scene = new THREE.Scene();
-  const w = { scene, lit: [] };
+  const w = { scene, lit: [], lamps: [], solids: [], ground: [] };
   const rnd = random(5);
   const add = (object) => (scene.add(object), object);
+  /** A named thing the overlap check looks at; `moves` for whatever the film moves. */
+  const set = (name, object, moves = false) => {
+    object.userData.name = name;
+    w.solids.push({ name, object, moves });
+    return add(object);
+  };
+  const mover = (name, object) => set(name, object, true);
 
-  // The bench the town stands on: one long chest, with a drawer under the shed.
-  const top = -0.02;
+  /* Ground: grass, paving in the yard, a road to the street. */
   const grass = new THREE.MeshStandardMaterial({ map: felt("#86a35c", 3, 1), roughness: 1 });
   grass.map.repeat.set(0.16, 0.16);
-  const slab = (x0, x1, z0, z1, material) => {
+  const slab = (x0, x1, z0, z1, material, top, scale = 1) => {
     const geometry = new THREE.BoxGeometry(x1 - x0, 0.4, z1 - z0);
     const uv = geometry.attributes.uv;
-    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0), uv.getY(i) * (z1 - z0));
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) * scale, uv.getY(i) * (z1 - z0) * scale);
     return add(mesh(geometry, material, (x0 + x1) / 2, top - 0.2, (z0 + z1) / 2));
   };
-  slab(-34, 0, -26, 4, grass);
-  slab(71, 104, -26, 4, grass);
-  slab(0, 71, -26, -6, grass);
-  const chest = mat("#ffffff", { map: wood("#6d452b", 9, 1, [3, 1]) });
-  add(box(34, 3.4, 30, chest, -17, -2.12, -11.05, 0.05));
-  add(box(33, 3.4, 30, chest, 87.5, -2.12, -11.05, 0.05));
-  add(box(71, 0.5, 30, chest, 35.5, -3.57, -11.05, 0.05));
-  const bench = add(mesh(new THREE.PlaneGeometry(500, 300).rotateX(-Math.PI / 2), mat("#ffffff", { map: wood("#3d2a20", 12, 5, [14, 9]), roughness: 0.6 }), 30, -3.83, 0));
+  slab(-56, 54, -34, 34, grass, -0.03);
+  add(box(110, 3.4, 46, mat("#ffffff", { map: wood("#6d452b", 9, 1, [5, 1]) }), -1, -2.14, -11, 0.05));
+  const bench = add(
+    mesh(
+      new THREE.PlaneGeometry(600, 300).rotateX(-Math.PI / 2),
+      mat("#ffffff", { map: wood("#3d2a20", 12, 5, [14, 9]), roughness: 0.6 }),
+      0,
+      -3.85,
+      0,
+    ),
+  );
   bench.castShadow = false;
+  const paving = new THREE.MeshStandardMaterial({ map: felt("#d9c19a", 8, 1), roughness: 0.95 });
+  paving.map.repeat.set(0.2, 0.2);
+  slab(-12.5, 15.5, -2.9, 4.5, paving, -0.012);
+  slab(-12.2, -9.8, -10, -2.9, paving, -0.012);
+  slab(12.8, 15.2, -12.2, -2.9, paving, -0.012);
+  slab(6.5, 44, -14.1, -11.9, paving, -0.011);
+  const town = new THREE.MeshStandardMaterial({ map: felt("#cdb58e", 9, 1), roughness: 0.95 });
+  town.map.repeat.set(0.2, 0.2);
+  slab(-46, -27, 1.4, 4.4, town, -0.012);
 
-  // Shed floor with two trapdoors in it.
-  const floorWood = wood("#c08a55", 21, 5);
-  const floor = (x0, x1, z0 = -6, z1 = 3.6) => {
-    const material = new THREE.MeshStandardMaterial({ map: floorWood.clone(), roughness: 0.7 });
-    material.map.repeat.set((x1 - x0) / 10, (z1 - z0) / 5);
-    material.map.offset.set(x0 / 10, 0);
-    add(mesh(new THREE.BoxGeometry(x1 - x0, 0.3, z1 - z0), material, (x0 + x1) / 2, -0.17, (z0 + z1) / 2));
+  w.ground.push(...scene.children);
+
+  /* The shed and its tools. */
+  const { building, leaves } = shed(w);
+  set("shed", building);
+  w.shedDoor = leaves.map((leaf, i) => mover(`shed door ${i ? "right" : "left"}`, leaf));
+  w.tools = {
+    hammer: hammer(),
+    glass: magnifier(),
+    stick: stick(),
+    lantern: lantern(),
+    wrench: wrench(),
+    template: frame(),
   };
-  const half = 1.45;
-  floor(0, X.trap1 - half);
-  floor(X.trap1 + half, X.trap2 - half);
-  floor(X.trap2 + half, 71);
-  w.traps = [X.trap1, X.trap2].map((x) => {
-    floor(x - half, x + half, -6, -0.75);
-    floor(x - half, x + half, 0.75, 3.6);
-    return [-1, 1].map((side) => {
-      const flap = group(box(half, 0.12, 1.48, mat(C.walnut), (-side * half) / 2, -0.08, 0, 0.02));
-      flap.position.set(x + side * half, 0, 0);
-      return add(flap);
+  for (const [name, tool] of Object.entries(w.tools))
+    mover(name === "glass" ? "magnifying glass" : name === "stick" ? "measuring stick" : name, tool);
+
+  /* Fences and doors. */
+  const { door1, door2, door3, track } = P;
+  const gap = 1.3 + 0.34;
+  for (const [i, line] of [
+    [-20, -3, door1 - gap, -3],
+    [door1 + gap, -3, -4.6, -3],
+    [4.6, -3, door2 - gap, -3],
+    [door2 + gap, -3, door3 - 0.1, -3],
+    [door3, -3.1, door3, track + 1.6 + 0.34],
+    [door3, track - 1.6 - 0.34, door3, -18],
+    [-20, -18, -20, -3],
+    [-20, -18, 46, -18],
+  ].entries())
+    set(`fence ${i + 1}`, fence(...line));
+  w.gates = [
+    { number: 1, label: "Test?", colour: "#3a7d8c" },
+    { number: 2, label: "Build?", colour: "#c4703a" },
+    { number: 3, label: "Launch?", colour: "#a83a35", width: 3.2, height: 3.3 },
+  ].map((spec, i) => {
+    const { posts, leaf, sign, keyhole } = gate(spec);
+    const place = [
+      [door1, 0, -3],
+      [door2, 0, -3],
+      [door3, 0, track],
+    ][i];
+    const turn = i === 2 ? -Math.PI / 2 : 0;
+    for (const part of [posts, leaf]) part.rotation.y = turn;
+    leaf.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), turn).add(new THREE.Vector3(...place));
+    posts.position.set(...place);
+    keyhole.applyAxisAngle(new THREE.Vector3(0, 1, 0), turn).add(new THREE.Vector3(...place));
+    set(`door ${spec.number} frame`, posts);
+    mover(`door ${spec.number}`, leaf);
+    return { leaf, sign, keyhole, turn };
+  });
+
+  /* The yard: a noticeboard, the critic's table, the crate of dropped ideas, Zach's post. */
+  const [nx, nz] = P.notices;
+  const cork = board(
+    4.1,
+    1.95,
+    (g, cw, ch) => {
+      paper(g, cw, ch, "#c99a62");
+      g.fillStyle = "rgba(80,45,15,.18)";
+      for (let i = 0; i < 900; i++) g.fillRect(rnd() * cw, rnd() * ch, 0.02, 0.02);
+    },
+    { depth: 0.1, px: 200 },
+  );
+  const heading = board(
+    4.1,
+    0.4,
+    (g, cw, ch) => {
+      paper(g, cw, ch, C.teal);
+      words(
+        g,
+        "What sweeps say: forums and reviews",
+        cw / 2,
+        0.285,
+        0.25,
+        sans(700, C.paper, { align: "center", fit: 3.8 }),
+      );
+    },
+    { glow: 0.15 },
+  );
+  set(
+    "noticeboard",
+    group(
+      at(cork, 0, 2.32, 0),
+      at(heading, 0, 3.53, 0),
+      ...[-1.95, 1.95].map((x) => box(0.16, 3.75, 0.16, mat(C.walnut), x, 1.87, -0.14)),
+      box(4.1, 0.08, 0.5, mat(C.walnut), 0, 0.32, 0.12),
+      ...[-1.7, 1.7].map((x) => box(0.1, 0.28, 0.4, mat(C.walnut), x, 0.14, 0.1)),
+    ),
+  ).position.set(nx, 0, nz);
+  // Pinned slips; three of them say the same thing in other words.
+  const NOTES = [
+    ["FORUM", "How do you keep\ntrack of who's due?", 1],
+    ["REVIEW", "Good vans.\nNo parking.", 0],
+    ["FORUM", "Best brush for\na bent flue?", 0],
+    ["REVIEW", "Nobody rang to say\nmine was due", 2],
+    ["FORUM", "Anyone sell\nused ladders?", 0],
+    ["", "", 3],
+    ["REVIEW", "Lovely clean\nhearth after!", 0],
+    ["FORUM", "Gulls again.\nIdeas?", 0],
+  ];
+  const slip = (kind, text, lit) =>
+    board(
+      0.9,
+      0.8,
+      (g, cw, ch) => {
+        paper(g, cw, ch, lit ? "#ffe169" : ["#fff3c9", "#ffe0cf", "#dcecef"][text.length % 3]);
+        if (kind) words(g, kind, 0.07, 0.17, 0.1, sans(800, C.teal));
+        words(g, text, 0.07, kind ? 0.38 : 0.36, 0.17, { fit: cw - 0.14 });
+      },
+      { depth: 0.012, px: 360, glow: lit ? 0.35 : 0.08 },
+    );
+  const NELL_SLIP = "Mill St 4\ndue... when?";
+  w.notes = NOTES.map(([kind, text, same], i) => {
+    const x = nx - 1.5 + (i % 4);
+    const y = 2.76 - Math.floor(i / 4) * 0.9;
+    const pin = [x, y, nz + 0.062];
+    const turn = (rnd() - 0.5) * 0.08;
+    if (same === 3) return { same, pin, turn };
+    const note = group(slip(kind, text, false), slip(kind, text, true), ball(0.035, mat(C.red), 0, 0.33, 0.03));
+    note.children[1].visible = false;
+    note.position.set(...pin);
+    note.rotation.z = turn;
+    mover(`note ${i + 1}`, note);
+    return { same, pin, turn, note };
+  });
+
+  const { table, crate, post } = P;
+  const top = mat("#ffffff", { map: wood("#a06a3e", 44, 2, [1, 0.3]) });
+  set(
+    "critic's table",
+    group(
+      box(4.9, 0.1, 0.95, top, table, 0.75, -1.15),
+      ...[-2.3, 2.3].flatMap((x) => [-1.5, -0.8].map((z) => box(0.12, 0.7, 0.12, top, table + x, 0.35, z))),
+    ),
+  );
+  const slats = mat("#ffffff", { map: wood("#8a5a38", 31, 3, [1, 1]) });
+  const crateSign = at(
+    board(
+      1.2,
+      0.34,
+      (g, cw, ch) => {
+        paper(g, cw, ch);
+        words(g, "DROPPED", cw / 2, 0.25, 0.23, sans(800, C.red, { align: "center" }));
+      },
+      { depth: 0.02, glow: 0.1 },
+    ),
+    0,
+    0.42,
+    0.63,
+  );
+  set(
+    "crate of dropped ideas",
+    at(
+      group(
+        box(1.5, 0.08, 1.2, slats, 0, 0.04, 0),
+        box(1.5, 0.74, 0.06, slats, 0, 0.45, 0.58),
+        box(1.5, 0.74, 0.06, slats, 0, 0.45, -0.58),
+        box(0.06, 0.74, 1.1, slats, -0.72, 0.45, 0),
+        box(0.06, 0.74, 1.1, slats, 0.72, 0.45, 0),
+        crateSign,
+      ),
+      crate,
+      0,
+      -1.15,
+    ),
+  );
+  const idea = (...args) => {
+    const card = ideaCard(...args);
+    card.scale.setScalar(0.6);
+    return card;
+  };
+  w.ideas = {
+    nell: mover(
+      "Nell's idea card",
+      idea("Who's due\nthis year?", "due", C.red, [
+        ["forum", "Mar 12"],
+        ["review", "May 3"],
+        ["Nell", "Jun 20"],
+      ]),
+    ),
+    soot: mover("weak idea card", idea("Soot color\nchart", "soot", C.plum, [["forum", "Jan 9"]])),
+  };
+  for (const [i, [title, kind, date]] of [
+    ["Ladder\nswap club", "ladder", "Feb 2"],
+    ["Chimney\nquiz", "soot", "Apr 8"],
+  ].entries()) {
+    const old = idea(title, kind, "#8a8f99", [["forum", date]]);
+    old.rotation.z = -Math.PI / 2 + (i ? 0.03 : -0.03);
+    old.position.set(crate - 0.48 + i * 0.02, 0.84, -1.52 + i * 0.2);
+    set(`dropped card ${i + 1}`, old);
+  }
+  // Zach's own mark on it, when he says yes to a test.
+  const yes = at(
+    board(
+      1.35,
+      0.42,
+      (g, cw, ch) => {
+        paper(g, cw, ch, "#eef9ef");
+        g.strokeStyle = C.green;
+        g.lineWidth = 0.05;
+        g.strokeRect(0.05, 0.05, cw - 0.1, ch - 0.1);
+        words(g, "TEST IT", cw / 2, 0.3, 0.27, sans(800, C.green, { align: "center" }));
+      },
+      { depth: 0.02, glow: 0.12 },
+    ),
+    0.4,
+    1.36,
+    0.075,
+  );
+  yes.visible = false;
+  w.ideas.nell.add(yes);
+  w.ideas.nell.yes = yes;
+  // The scout's findings fly from the slips to the card: a source with its date.
+  w.findings = [
+    ["forum", "Mar 12"],
+    ["review", "May 3"],
+    ["Nell", "Jun 20"],
+  ].map(([name, date], i) => {
+    const strip = board(
+      0.9,
+      0.1,
+      (g, cw, ch) => {
+        paper(g, cw, ch, "#cfe6ea");
+        words(g, `${name}, ${date}`, 0.1, 0.078, 0.095, sans(700, C.ink));
+      },
+      { depth: 0.012, px: 500, glow: 0.2 },
+    );
+    return mover(`source strip ${i + 1}`, strip);
+  });
+
+  const TRADES = [
+    ["Clock menders", C.denim],
+    ["Chimney sweeps", C.red],
+    ["Piano tuners", C.green],
+  ];
+  w.trades = TRADES.map(([text, colour], i) => {
+    const draw = (lit) => (g, cw, ch) => {
+      paper(g, cw, ch, lit ? "#ffe9a3" : C.paper);
+      g.fillStyle = colour;
+      g.fillRect(0, 0, 0.12, ch);
+      words(g, text, 0.2, 0.33, 0.3, sans(700, C.ink, { fit: cw - 0.5 }));
+    };
+    const sign = group(
+      board(1.9, 0.48, draw(false), { px: 300 }),
+      board(1.9, 0.48, draw(true), { px: 300, glow: 0.3 }),
+      ball(0.07, lampGlow(), 0.82, 0, 0.06),
+    );
+    sign.children[1].visible = false;
+    return Object.assign(mover(`trade sign ${i + 1}`, at(sign, post[0], 2.55 - i * 0.56, post[1] + 0.12)), {
+      lamp: sign.children[2],
     });
   });
-  // The rail stops at each trap; the wagon rolls over on the flaps.
-  for (const [a, b] of [[-33, X.trap1 - half], [X.trap1 + half, X.trap2 - half], [X.trap2 + half, X.app + 1.5]]) add(rails(a, b));
-
-  // The drawer of dropped ideas.
-  const drawerWood = mat("#ffffff", { map: wood("#8a5a38", 31, 1, [4, 1]) });
-  add(box(71, 0.12, 9.4, drawerWood, 35.5, -3.3, -1.1));
-  add(box(71, 3, 0.2, drawerWood, 35.5, -1.8, -4.5));
-  add(box(71, 0.55, 0.22, drawerWood, 35.5, -3.0, 3.6));
-  add(box(71, 0.36, 0.22, drawerWood, 35.5, -0.3, 3.72));
-  for (let i = 0; i <= 5; i++) add(box(0.3, 3.1, 0.3, drawerWood, i * 14.2, -1.8, 3.6));
-  const dropped = [
-    ["Soot perfume", "#c9cfd6"], ["Roof selfie club", "#d8cdbf"], ["Smoke forecast", "#c5d0c9"], ["Brush rental", "#d6c6cc"],
-    ["Ladder swap", "#cfcabb"], ["Chimney quiz", "#c4cbd8"], ["Ash postcards", "#d9d3c4"], ["Hat finder", "#c9c4d1"],
-  ].map(([title, tint]) => board(2.0, 1.4, (g, cw, ch) => {
-    g.fillStyle = tint;
-    g.fillRect(0, 0, cw, ch);
-    words(g, title, 0.14, 0.42, 0.31, { fill: "#4b5160" });
-    g.strokeStyle = "rgba(60,65,80,.35)";
-    g.lineWidth = 0.025;
-    for (let i = 0; i < 3; i++) g.strokeRect(0.15, 0.62 + i * 0.2, 1.2 - i * 0.2, 0.001);
-    g.save();
-    g.translate(1.35, 1.03);
-    g.rotate(-0.16);
-    g.strokeStyle = "#b14434";
-    g.lineWidth = 0.035;
-    g.strokeRect(-0.52, -0.19, 1.04, 0.36);
-    words(g, "DROPPED", 0, 0.075, 0.2, { font: SANS, weight: 800, fill: "#b14434", align: "center" });
-    g.restore();
-  }, { px: 200 }));
-  w.dropped = [];
-  for (let i = 0; i < 118; i++) {
-    const x = 1.6 + (i % 59) * 1.17 + rnd() * 0.4;
-    if (i >= 59 && Math.min(Math.abs(x - X.trap1), Math.abs(x - X.trap2)) < 2.1) continue;
-    const card = dropped[Math.floor(rnd() * dropped.length)].clone();
-    card.position.set(x, -2.48 + rnd() * 0.1, i < 59 ? 0.2 - rnd() * 1.6 : 2.2 + rnd() * 0.7);
-    card.rotation.set(-0.16 - rnd() * 0.16, (rnd() - 0.5) * 0.35, (rnd() - 0.5) * 0.2);
-    w.dropped.push(add(card));
-  }
-
-  // Shed: back wall with windows, end wall, half a roof.
-  const plank = (repeat) => new THREE.MeshStandardMaterial({ map: wood("#b98352", 51, 8, repeat), roughness: 0.8 });
-  const wallTop = 6.6;
-  const windows = [4.2, 14, 23.6, 31.4, 37.2, 45, 53.6];
-  let from = 0;
-  for (const x of [...windows, null]) {
-    const to = x === null ? X.porch : x - 1.3;
-    add(box(to - from, wallTop, 0.3, plank([(to - from) / 9, 1]), (from + to) / 2, wallTop / 2, -6, 0.02));
-    if (x === null) break;
-    add(box(2.6, 2.4, 0.3, plank([0.3, 0.36]), x, 1.2, -6, 0.02));
-    add(box(2.6, wallTop - 4.9, 0.3, plank([0.3, 0.26]), x, (4.9 + wallTop) / 2, -6, 0.02));
-    for (const [a, b, c, d] of [[2.8, 0.14, 0, 1.25], [2.8, 0.14, 0, -1.25], [0.14, 2.6, 1.35, 0], [0.14, 2.6, -1.35, 0], [0.1, 2.5, 0, 0], [2.6, 0.1, 0, 0]]) add(box(a, b, 0.4, mat("#fbeed3"), x + c, 3.65 + d, -5.95));
-    from = x + 1.3;
-  }
-  add(box(0.34, wallTop, 4.2, plank([0.5, 1]), 0, wallTop / 2, -3.9, 0.02));
-  add(box(0.34, 1.6, 4, plank([0.5, 0.25]), 0, wallTop - 0.8, 0.2, 0.02));
-  const roof = add(box(X.porch + 1.2, 0.26, 6.2, new THREE.MeshStandardMaterial({ map: wood("#8d3b2c", 61, 7, [9, 1]), roughness: 0.8 }), X.porch / 2 - 0.3, 7.75, -4, 0.03));
-  roof.rotation.x = -0.42;
-  w.roof = roof;
-  for (const x of [0, 9.2, 19, X.door1, X.door2, 48, X.porch]) {
-    const beam = add(box(0.26, 0.26, 6, mat(C.walnut), x, 7.45, -3.9));
-    beam.rotation.x = -0.42;
-    add(box(0.3, wallTop, 0.3, mat(C.walnut), x, wallTop / 2, -5.7));
-  }
-  // Hanging lamps.
-  w.lamps = [3.6, 14, 23.4, 33.8, 45.2, 54].map((x) => {
-    const glow = new THREE.MeshStandardMaterial({ color: "#fff0c8", emissive: "#ffcf7a", emissiveIntensity: 2 });
-    const shade = mesh(new THREE.CylinderGeometry(0.16, 0.62, 0.42, 36, 1, true), mat("#1f4a4f", { side: 2, roughness: 0.4 }));
-    const lamp = add(at(group(shade, ball(0.2, glow, 0, -0.12, 0), cyl(0.02, 0.02, 2.4, mat(C.ink), 0, 1.4, 0, 8)), x, 5.7, -2.3));
-    const light = new THREE.PointLight("#ffbe6b", 0, 17, 1.7);
-    light.position.set(x, 4.9, -1.4);
-    add(light);
-    return Object.assign(lamp, { light, glow });
+  const bellBrass = brass();
+  const bell = group(
+    mesh(
+      new THREE.LatheGeometry(
+        [
+          [0, 0.34],
+          [0.1, 0.33],
+          [0.17, 0.2],
+          [0.2, 0.06],
+          [0.27, 0],
+        ].map(([x, y]) => new THREE.Vector2(x, y)),
+        32,
+      ),
+      bellBrass,
+    ),
+    ball(0.06, bellBrass, 0, 0, 0),
+  );
+  bell.position.y = -0.4;
+  w.bell = mover("bell", at(group(bell), post[0] + 0.5, 3.34, post[1]));
+  set(
+    "Zach's post",
+    at(
+      group(
+        box(0.14, 3.5, 0.14, mat(C.walnut), 0, 1.75, 0),
+        box(0.75, 0.09, 0.1, mat(C.walnut), 0.34, 3.42, 0),
+        box(0.6, 0.1, 0.6, mat(C.walnut), 0, 0.05, 0),
+      ),
+      post[0],
+      0,
+      post[1],
+    ),
+  );
+  // The scout goes by its own clock, on the shed's wall: no one sends it.
+  const dial = board(
+    1.15,
+    1.5,
+    (g, cw, ch) => {
+      paper(g, cw, ch);
+      g.fillStyle = C.teal;
+      g.fillRect(0, 0, cw, 0.34);
+      words(g, "Scout: 9:00", cw / 2, 0.25, 0.22, sans(800, "#fff", { align: "center", fit: 1.03 }));
+      g.fillStyle = "#fffdf5";
+      g.beginPath();
+      g.arc(cw / 2, 0.92, 0.5, 0, 7);
+      g.fill();
+      g.strokeStyle = C.ink;
+      g.lineWidth = 0.035;
+      g.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = (i * Math.PI) / 6;
+        const nine = i === 9;
+        g.strokeStyle = nine ? C.teal : C.ink;
+        g.lineWidth = nine ? 0.09 : 0.03;
+        g.beginPath();
+        g.moveTo(cw / 2 + Math.sin(a) * (nine ? 0.33 : 0.39), 0.92 - Math.cos(a) * (nine ? 0.33 : 0.39));
+        g.lineTo(cw / 2 + Math.sin(a) * 0.45, 0.92 - Math.cos(a) * 0.45);
+        g.stroke();
+      }
+    },
+    { depth: 0.06, px: 320, glow: 0.12 },
+  );
+  // It points left, at the nine, when its own turn is nought.
+  const clockHand = at(group(box(0.34, 0.05, 0.02, mat(C.red), -0.15, 0, 0)), 0, -0.17, 0.05);
+  const clockLamp = ball(0.07, lampGlow(), 0.47, 0.32, 0.05);
+  w.clock = Object.assign(mover("scout's clock", at(group(dial, clockHand, clockLamp), 2.55, 2.55, P.shed.front + 0.11)), {
+    hand: clockHand,
+    lamp: clockLamp,
   });
 
-  // Porch: glass at the back, so the town shows behind it.
-  const frame = mat("#f6ead0");
-  for (let i = 0; i <= 5; i++) add(box(0.16, wallTop, 0.16, frame, X.porch + i * 2.1, wallTop / 2, -6));
-  for (const y of [0.3, 2.3, 4.4, wallTop]) add(box(10.6, 0.14, 0.16, frame, X.porch + 5.3, y, -6));
-  for (let i = 0; i <= 5; i++) {
-    const rafter = add(box(0.13, 0.13, 6, frame, X.porch + i * 2.1, 7.6, -3.6));
-    rafter.rotation.x = -0.42;
-  }
+  // What passes over the bench in the evening: a report, a letter the agent answers, one it hands on.
+  const deskCard = (name, colour, title, text, extra) => {
+    const face = board(
+      0.94,
+      0.7,
+      (g, cw, ch) => {
+        paper(g, cw, ch);
+        g.fillStyle = colour;
+        g.fillRect(0, 0, cw, 0.17);
+        words(g, title, 0.06, 0.125, 0.115, sans(800, "#fff"));
+        words(g, text, 0.06, 0.34, 0.15, sans(700, C.ink, { fit: cw - 0.12 }));
+        extra?.(g, cw, ch);
+      },
+      { depth: 0.025, px: 500, glow: 0.18 },
+    );
+    return mover(name, group(face));
+  };
+  w.report = deskCard("report card", C.green, "Report", "Nell's list jammed.\nCause found, fixed.", (g) => {
+    for (let i = 0; i < 5; i++) {
+      g.fillStyle = C.good;
+      g.beginPath();
+      g.arc(0.32 + i * 0.13, 0.605, 0.045, 0, 7);
+      g.fill();
+    }
+  });
+  w.question = deskCard("support letter", C.denim, "Support mail", "How do I\nadd a job?");
+  w.refund = deskCard("refund letter", C.red, "Support mail", "Can I have\nmy money back?");
+  const answered = at(
+    board(
+      0.46,
+      0.13,
+      (g, cw, ch) => {
+        paper(g, cw, ch, C.green);
+        words(g, "Answered", cw / 2, 0.095, 0.085, sans(800, "#fff", { align: "center" }));
+      },
+      { depth: 0.012, px: 500, glow: 0.2 },
+    ),
+    0.2,
+    -0.265,
+    0.02,
+  );
+  w.question.add(answered);
+  w.question.tick = answered;
 
-  // The three doors.
-  w.doors = [
-    add(at(lockedDoor({ number: 1, label: "Test?", colour: "#3a7d8c" }), X.door1, 0, 0)),
-    add(at(lockedDoor({ number: 2, label: "Build?", colour: "#c4703a" }), X.door2, 0, 0)),
-    add(at(lockedDoor({ number: 3, label: "Launch?", colour: "#a83a35", height: 5.2, width: 4.6, wallHeight: 7.4 }), X.door3, 0, 0)),
+  // Bulbs run from the street along the fences to the bell.
+  w.bulbs = [];
+  const string = [
+    [P.app + 1.86, 2.8, track - 0.56],
+    [door3, 4.08, track - 1.9],
+    [door3, 4.08, track + 1.9],
+    [door3 + 0.02, 1.5, track + 2.2],
+    [door3 + 0.02, 1.5, -3.1],
+    [door2 + 2.1, 1.5, -2.95],
+    [door2 + 1.9, 4.05, -2.95],
+    [door2 - 1.9, 4.05, -2.95],
+    [door2 - 2.1, 1.5, -2.95],
+    [5, 1.5, -2.95],
+    [post[0] + 0.6, 3.6, post[1]],
   ];
-  // A hatch in the third door: early access, by invitation.
-  const hatch = group(box(0.26, 2.35, 1.4, mat("#f3c65f"), 0, 1.175, 0.7, 0.04), ball(0.08, brass(), -0.18, 1.15, 1.2));
-  hatch.position.set(-0.06, 0.06, -1.75);
-  w.doors[2].add(hatch, box(0.4, 2.55, 1.6, mat("#f0a878", { emissive: "#e08a5c", emissiveIntensity: 0.35 }), -0.02, 1.27, -1.05, 0.02));
-  w.hatch = hatch;
-  const invite = board(2.3, 0.62, (g, cw, ch) => {
-    g.fillStyle = C.paper;
-    g.fillRect(0, 0, cw, ch);
-    words(g, "by invitation", cw / 2, 0.44, 0.42, { align: "center" });
-  });
-  invite.rotation.y = -Math.PI / 2;
-  w.doors[2].add(at(invite, -0.24, 2.98, -1.0));
+  const wire = mat("#2b2f3a");
+  const cable = new THREE.Group();
+  for (let i = 1; i < string.length; i++) {
+    const [a, b] = [string[i - 1], string[i]].map((p) => new THREE.Vector3(...p));
+    const length = a.distanceTo(b);
+    const piece = cyl(0.012, 0.012, length, wire, 0, 0, 0, 6);
+    piece.position.copy(a).lerp(b, 0.5);
+    piece.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+    cable.add(piece);
+    const count = Math.max(1, Math.round(length / 1.05));
+    for (let n = 0; n < count; n++) {
+      const p = a.clone().lerp(b, n / count);
+      const bulb = ball(0.09, lampGlow(), p.x, p.y - 0.08, p.z);
+      cable.add(bulb);
+      w.bulbs.push(bulb);
+    }
+  }
+  set("string of bulbs", cable);
 
-  // Towns at both ends, and a lane of houses behind.
+  /* People and agents. */
+  w.nell = mover("Nell", peg({ body: "#343a48", hat: "#1c2029", scarf: C.red }));
+  w.zach = mover("Zach", peg({ body: "#e9e2d4", hair: "#5a3b26", apron: C.denim }));
+  w.key = mover("key", makeKey());
+  const agent = (name, colour, extra) => {
+    const a = mover(name, beetle(colour, extra));
+    // Two arms that stretch to whatever the agent holds.
+    a.arms = [-1, 1].map((side) => {
+      const rod = mesh(
+        new THREE.CylinderGeometry(0.045, 0.045, 1, 12),
+        mat("#2d3340", { metalness: 0.5, roughness: 0.4 }),
+      );
+      const hand = ball(0.085, enamel(colour), 0, 0, 0);
+      const shoulder = ball(0.09, brass(), 0.12, 0.66, side * 0.47);
+      a.add(rod, hand, shoulder);
+      rod.userData.part = hand.userData.part = "arm";
+      return { rod, hand, from: shoulder.position.clone(), rest: new THREE.Vector3(0.5, 0.62, side * 0.62) };
+    });
+    return a;
+  };
+  w.agents = {
+    scout: agent("scout", C.teal),
+    critic: agent("critic", C.plum, glassesOn),
+    builder: agent("yellow builder", C.yellow),
+    mason: agent("orange builder", "#d9772f"),
+    smith: agent("blue builder", C.denim),
+    inspector: agent("inspector", C.green, (head, body) =>
+      body.add(cyl(0.02, 0.02, 0.45, brass(), -0.4, 0.98, 0, 8), ball(0.1, lampGlow(), -0.4, 1.24, 0)),
+    ),
+  };
+
+  /* Behind door 1: the test. */
+  const page = board(
+    2.7,
+    1.9,
+    (g, cw, ch) => {
+      paper(g, cw, ch, "#ffffff");
+      g.fillStyle = "#e6e9ee";
+      g.fillRect(0, 0, cw, 0.18);
+      for (let i = 0; i < 3; i++) {
+        g.fillStyle = [C.red, C.yellow, C.green][i];
+        g.beginPath();
+        g.arc(0.12 + i * 0.13, 0.09, 0.04, 0, 7);
+        g.fill();
+      }
+      words(g, "Never forget who's due", 0.16, 0.56, 0.29, sans(800, C.ink, { fit: 2.35 }));
+      words(g, "For chimney sweeps who work alone", 0.16, 0.8, 0.15, sans(500, "#56606f", { fit: 2.3 }));
+      g.fillStyle = C.teal;
+      g.beginPath();
+      g.roundRect(0.16, 1.02, 1.35, 0.36, 0.08);
+      g.fill();
+      words(g, "I'd use this", 0.835, 1.26, 0.19, sans(700, "#fff", { align: "center" }));
+      icon(g, "due", 2.2, 1.35, 0.42);
+    },
+    { glow: 0.25 },
+  );
+  const leg = (x, lean) => {
+    const l = box(0.09, 2.7, 0.09, mat(C.walnut), x, 1.35, -0.14);
+    l.rotation.z = lean;
+    return l;
+  };
+  set(
+    "web page on its easel",
+    at(
+      group(
+        at(page, 0, 1.75, 0),
+        leg(-0.85, -0.12),
+        leg(0.85, 0.12),
+        box(2.2, 0.08, 0.3, mat(C.walnut), 0, 0.74, 0.02),
+      ),
+      -18.1,
+      0,
+      -14.2,
+    ),
+  );
+  const desk = [-14.6, -11.6];
+  w.desk = desk;
+  set(
+    "desk",
+    at(
+      group(
+        box(2.7, 0.1, 1, top, 0, 0.8, 0),
+        ...[-1.2, 1.2].flatMap((x) => [-0.38, 0.38].map((z) => box(0.12, 0.75, 0.12, top, x, 0.375, z))),
+      ),
+      desk[0],
+      0,
+      desk[1],
+    ),
+  );
+  const envelope = (seed) => {
+    const g = group(
+      board(
+        0.62,
+        0.42,
+        (c, cw, ch) => {
+          paper(c, cw, ch, ["#fff8e6", "#fdeed6", "#eef4f2"][seed % 3]);
+          c.strokeStyle = "#b99f74";
+          c.lineWidth = 0.014;
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.lineTo(cw / 2, ch * 0.55);
+          c.lineTo(cw, 0);
+          c.stroke();
+        },
+        { depth: 0.05, px: 200, glow: 0.12 },
+      ),
+    );
+    return g;
+  };
+  w.letters = Array.from({ length: 4 }, (_, i) => {
+    const letter = envelope(i);
+    return mover(`note out ${i + 1}`, letter);
+  });
+  // What Zach approves before any note goes: one card, leaning back on a wedge.
+  const LEAN = 0.5;
+  const [limitsWide, limitsHigh] = [1.1, 0.86];
+  const limitsFace = board(
+    limitsWide,
+    limitsHigh,
+    (g, cw, ch) => {
+      paper(g, cw, ch);
+      g.fillStyle = C.denim;
+      g.fillRect(0, 0, cw, 0.2);
+      words(g, "Outreach limits", 0.07, 0.145, 0.13, sans(800, "#fff"));
+      [
+        ["Who", "sweeps only"],
+        ["How many", "40 notes"],
+        ["Says", "this letter"],
+      ].forEach(([what, is], i) => {
+        words(g, what, 0.07, 0.34 + i * 0.135, 0.095, sans(800, C.denim));
+        words(g, is, 0.58, 0.34 + i * 0.135, 0.095, sans(700, C.ink, { fit: 0.48 }));
+      });
+    },
+    { depth: 0.03, px: 500, glow: 0.15 },
+  );
+  const limitsSeal = board(
+    0.52,
+    0.17,
+    (g, cw, ch) => {
+      paper(g, cw, ch, "#eef9ef");
+      g.strokeStyle = C.green;
+      g.lineWidth = 0.025;
+      g.strokeRect(0.02, 0.02, cw - 0.04, ch - 0.04);
+      words(g, "APPROVED", cw / 2, 0.118, 0.09, sans(800, C.green, { align: "center" }));
+    },
+    { depth: 0.008, px: 600, glow: 0.15 },
+  );
+  at(limitsSeal, 0.24, -limitsHigh / 2 + 0.11, 0.02);
+  // Turned from upright to nearly flat, its lower edge on the desk.
+  const limitsCard = group(limitsFace, limitsSeal);
+  limitsCard.rotation.x = -(Math.PI / 2 - LEAN);
+  limitsCard.position.set(0, (limitsHigh / 2) * Math.sin(LEAN) + 0.025, 0);
+  w.limits = Object.assign(mover("limits card", group(limitsCard)), {
+    seal: limitsSeal,
+    sealAt: [
+      0.24,
+      limitsCard.position.y + (-limitsHigh / 2 + 0.11) * Math.sin(LEAN) + 0.02 * Math.cos(LEAN),
+      (limitsHigh / 2 - 0.11) * Math.cos(LEAN) + 0.02 * Math.sin(LEAN),
+    ],
+  });
+  w.stamp = mover(
+    "stamp",
+    group(
+      cyl(0.14, 0.16, 0.12, mat(C.red), 0, 0.06, 0),
+      cyl(0.05, 0.07, 0.26, mat(C.walnut), 0, 0.25, 0),
+      ball(0.09, mat(C.walnut), 0, 0.42, 0),
+    ),
+  );
+  w.shops = [-12.7, -10.6, -8.5, -6.5].map((x, i) => {
+    const shop = house(
+      1.55,
+      1.35,
+      1.5,
+      ["#f1dcb4", "#c9d6c4", "#e8b48c", "#b9cbd6"][i],
+      ["#a8432f", "#35616b", "#5c4a6b", "#8b5a35"][i],
+      { seed: 30 + i, lit: w.lit },
+    );
+    set(`test shop ${i + 1}`, at(shop, x, 0, -15.6));
+    return [x, 0, -15.6];
+  });
+  const pile = [-6.9, -11.3];
+  w.pile = pile;
+  set(
+    "reply post",
+    at(
+      group(box(1.1, 0.1, 0.8, mat(C.walnut), 0.35, 0.05, 0), box(0.12, 2.2, 0.12, mat(C.walnut), -0.4, 1.1, -0.2)),
+      pile[0],
+      0,
+      pile[1],
+    ),
+  );
+  const mark = group(
+    board(
+      1.0,
+      0.3,
+      (g, cw, ch) => {
+        paper(g, cw, ch, C.green);
+        words(g, "Pass mark", cw / 2, 0.215, 0.19, sans(800, "#fff", { align: "center" }));
+      },
+      { depth: 0.05, glow: 0.2 },
+    ),
+    box(0.95, 0.035, 0.05, mat(C.red), 0.98, 0, 0),
+    box(0.16, 0.16, 0.38, mat(C.walnut), 0, 0, -0.22),
+  );
+  w.mark = mover("pass mark", mark);
+  w.replies = Array.from({ length: 13 }, (_, i) => {
+    const reply = envelope(i + 1).rotateX(-Math.PI / 2);
+    reply.scale.z = 2.4; // fat enough to count from across the plot
+    return mover(`reply ${i + 1}`, reply);
+  });
+
+  /* Behind door 2: the bench, the wagon, the five checks. */
+  set(
+    "build bench",
+    at(
+      group(
+        box(4.4, 0.1, 1, top, 0, 0.8, 0),
+        ...[-2, 2].flatMap((x) => [-0.38, 0.38].map((z) => box(0.12, 0.75, 0.12, top, x, 0.375, z))),
+        box(0.5, 0.3, 0.4, mat(C.plum), -1.6, 1.0, 0),
+        box(0.4, 0.22, 0.4, mat(C.teal), -0.9, 0.96, 0.1),
+        box(0.6, 0.16, 0.5, mat(C.red), 1.5, 0.93, 0),
+      ),
+      9.4,
+      0,
+      -16.3,
+    ),
+  );
+  const cart = (name) => {
+    const c = wagon();
+    c.traverse((o) => o !== c && o.parent === c && (o.position.y -= 0.07));
+    c.add(box(0.08, 0.75, 0.6, mat(C.walnut), -1.0, 0.72, 0));
+    return mover(name, c);
+  };
+  w.appCart = cart("app wagon");
+  w.app = mover("Nell's app", frame());
+  const { jobs, next } = panels();
+  w.jobs = mover("jobs panel", jobs);
+  w.next = mover("next-job panel", next);
+  w.fixCart = cart("fix wagon");
+  w.fix = mover(
+    "fix",
+    group(
+      board(
+        1.12,
+        0.62,
+        (g, cw, ch) => {
+          paper(g, cw, ch, "#dff3e2");
+          g.fillStyle = C.green;
+          g.fillRect(0, 0, 0.1, ch);
+          words(g, "The fix:", 0.18, 0.22, 0.17, sans(800, C.green));
+          words(g, "every job\nneeds a date", 0.18, 0.4, 0.17, sans(700, C.ink, { fit: 0.86 }));
+        },
+        { depth: 0.08, px: 400, glow: 0.25 },
+      ),
+    ),
+  );
+  w.arches = P.arches.map((x, i) => {
+    const paint = mat("#f4ead2");
+    const lamp = ball(0.17, lampGlow(), 0, 3.28, 1.12);
+    const sign = board(
+      1.24,
+      0.42,
+      (g, cw, ch) => {
+        paper(g, cw, ch, C.ink);
+        words(
+          g,
+          ["Types", "Style", "Tests", "Build", "Browser"][i],
+          cw / 2,
+          0.3,
+          0.3,
+          sans(700, C.paper, { align: "center", fit: 1.1 }),
+        );
+      },
+      { glow: 0.25 },
+    );
+    set(
+      `check ${i + 1}`,
+      at(
+        group(
+          box(0.2, 2.95, 0.2, paint, 0, 1.475, 1.12),
+          box(0.2, 2.95, 0.2, paint, 0, 1.475, -1.12),
+          box(0.24, 0.2, 2.5, paint, 0, 3.03, 0),
+          at(sign, 0, 2.66, 1.27),
+          lamp,
+        ),
+        x,
+        0,
+        track,
+      ),
+    );
+    return { x, lamp };
+  });
+
+  /* On the app once the agents have put it live. */
+  w.live = group(
+    at(
+      board(
+        0.62,
+        0.26,
+        (g, cw, ch) => {
+          paper(g, cw, ch, C.green);
+          words(g, "LIVE", cw / 2, 0.195, 0.19, sans(800, "#fff", { align: "center" }));
+        },
+        { depth: 0.05, px: 400, glow: 0.35 },
+      ),
+      0,
+      0.2,
+      0,
+    ),
+    box(0.05, 0.12, 0.04, mat(C.walnut), 0, 0.03, 0),
+  );
+  w.live.position.y = APP.h + 0.03;
+  w.app.add(w.live);
+
+  /* The street: a board with the four things the check looks at. */
+  const status = board(
+    1.75,
+    1.95,
+    (g, cw, ch) => {
+      paper(g, cw, ch, C.ink);
+      ["Answers", "Private pages", "Newest version", "Email works"].forEach((name, i) =>
+        words(g, name, 0.5, 0.36 + i * 0.46, 0.2, sans(700, C.paper, { fit: 1.17 })),
+      );
+    },
+    { depth: 0.08, px: 300, glow: 0.25 },
+  );
+  w.status = Array.from({ length: 4 }, (_, i) => ball(0.13, lampGlow(), -0.62, 2.37 - i * 0.46 + 0.05, 0.1));
+  set(
+    "status board",
+    at(
+      group(
+        at(status, 0, 1.75, 0),
+        box(0.12, 0.8, 0.12, mat(C.walnut), 0, 0.4, 0),
+        box(0.8, 0.08, 0.5, mat(C.walnut), 0, 0.04, 0),
+        ...w.status,
+      ),
+      P.app + 2.7,
+      0,
+      track - 0.5,
+    ),
+  );
+  w.badJob = mover(
+    "job with no date",
+    group(
+      board(
+        0.98,
+        0.3,
+        (g, cw, ch) => {
+          paper(g, cw, ch, "#fff3b8");
+          words(g, "Mrs Plum", 0.06, 0.2, 0.17, { fill: C.ink, fit: 0.46 });
+          words(g, "date?", cw - 0.05, 0.2, 0.16, sans(800, C.red, { align: "right", fit: 0.36 }));
+        },
+        { depth: 0.012, px: 420, glow: 0.3 },
+      ),
+    ),
+  );
+
+  /* Nell's corner: a line of paper slips, the big software. */
+  const [lx0, lx1, lz] = P.line;
+  set(
+    "washing line",
+    group(
+      box(0.12, 2.5, 0.12, mat(C.walnut), lx0, 1.25, lz),
+      box(0.12, 2.5, 0.12, mat(C.walnut), lx1, 1.25, lz),
+      box(lx1 - lx0, 0.02, 0.02, mat(C.ink), (lx0 + lx1) / 2, 2.4, lz, 0.005),
+    ),
+  );
+  w.slips = [
+    ["Hale\nOct?", "#fff3b8"],
+    ["Ortiz\ncall back", "#ffd9c7"],
+    ["Mrs Plum\nasap", "#d5ecf0"],
+    [NELL_SLIP, "#ffe9a8"],
+    ["No. 9\nstove", "#fffaf0"],
+  ].map(([text, tint], i) => {
+    const sheet = board(
+      0.86,
+      0.72,
+      (g, cw, ch) => {
+        paper(g, cw, ch, tint);
+        words(g, text, 0.08, 0.3, 0.25, { fit: cw - 0.16 });
+      },
+      { depth: 0.012, px: 300, glow: 0.05 },
+    );
+    sheet.position.y = -0.36;
+    const hung = group(sheet, box(0.05, 0.12, 0.035, mat(C.oak), 0, -0.04, 0.03, 0.01));
+    return Object.assign(mover(i === 3 ? "Nell's lost slip" : `job slip ${i + 1}`, hung), {
+      home: [lx0 + 0.72 + i * 1.0, 2.385, lz],
+      sheet,
+      peg: hung.children[1],
+    });
+  });
+  w.bigBox = mover(
+    "big software box",
+    group(
+      box(4.4, 4.6, 2.2, mat("#7d8694", { roughness: 0.45 }), 0, 2.3, 0, 0.1),
+      at(
+        board(3.8, 2.1, (g, cw, ch) => {
+          paper(g, cw, ch, "#2c3442");
+          words(g, "BIG SOFTWARE", cw / 2, 0.5, 0.42, sans(800, "#fff", { align: "center" }));
+          for (let i = 0; i < 24; i++) {
+            g.fillStyle = ["#7f8ca3", "#5c6880", "#97a3b8"][i % 3];
+            g.fillRect(0.22 + (i % 8) * 0.43, 0.76 + Math.floor(i / 8) * 0.42, 0.35, 0.32);
+          }
+        }),
+        0,
+        3.05,
+        1.14,
+      ),
+      at(
+        board(2.4, 0.72, (g, cw, ch) => {
+          paper(g, cw, ch, C.yellow);
+          words(g, "for bigger firms", cw / 2, 0.47, 0.31, sans(800, C.ink, { align: "center" }));
+        }),
+        0,
+        1.2,
+        1.14,
+      ),
+    ),
+  );
+
+  /* Houses, trees and smoke. */
   const walls = ["#f1dcb4", "#e8b48c", "#c9d6c4", "#e9c46a", "#d9cfc1", "#b9cbd6"];
   const roofs = ["#a8432f", "#5c4a6b", "#35616b", "#8b5a35"];
-  const smoke = [];
+  const homes = [];
   const place = (x, z, seed) => {
     const r = random(seed);
-    const width = 2.5 + r() * 1.1;
-    const h = 2 + r() * 1.9;
-    const home = add(at(house(width, h, 2.6 + r() * 0.6, walls[Math.floor(r() * 6)], roofs[Math.floor(r() * 4)], { seed, lit: w.lit }), x, 0, z));
+    const home = at(
+      house(2.5 + r() * 1.1, 2 + r() * 1.9, 2.6 + r() * 0.6, walls[Math.floor(r() * 6)], roofs[Math.floor(r() * 4)], {
+        seed,
+        lit: w.lit,
+      }),
+      x,
+      0,
+      z,
+    );
     home.rotation.y = (r() - 0.5) * 0.2;
-    smoke.push([home, seed]);
+    set(`house ${homes.length + 1}`, home);
+    homes.push(home);
   };
-  [[-29, -4.6], [-25, -5.4], [-9.6, -5.2], [-5.6, -4.4], [-27, -11], [-22, -11.5], [-17.6, -11], [-13, -12], [-8, -11], [-31, -17], [-24, -18], [-19, -17], [-12, -18], [-6, -17]].forEach(([x, z], i) => place(x, z, 100 + i * 7));
-  [[76, -5], [80, -5.8], [84.4, -4.8], [89, -5.6], [94, -5], [78, -12], [83, -12.6], [88, -12], [93, -13], [74, -18], [81, -19], [90, -18.6], [62, -12.5], [66.4, -11.6], [70, -13], [58, -13], [64, -18]].forEach(([x, z], i) => place(x, z, 300 + i * 7));
-  [[4, -13], [10, -15], [17, -12.5], [24, -15], [31, -13], [38, -15], [45, -12.5], [52, -15]].forEach(([x, z], i) => place(x, z, 500 + i * 11));
-  for (let i = 0; i < 46; i++) {
-    const x = -32 + rnd() * 134;
-    const z = -22 + rnd() * 14.5;
-    if (x > -20 && x < -11 && z > -9) continue;
-    add(at(tree(0.75 + rnd() * 0.6, 900 + i), x, 0, x < 0 || x > 72 ? (i % 4 ? z : -1.9 - rnd()) : Math.min(z, -8)));
+  set("Nell's house", at(house(3.9, 2.5, 3.2, "#f4e2bd", "#35616b", { seed: 42, lit: w.lit }), -38.4, 0, -5.2));
+  homes.push(w.solids.at(-1).object);
+  [
+    [-47.5, -5.4],
+    [-43.4, -5.8],
+    [-33.4, -6.6],
+    [-29.4, -5.6],
+    [-46, -12],
+    [-41, -12.4],
+    [-36, -12],
+    [-31, -12.6],
+    [-26, -11],
+    [-48, -19],
+    [-42, -19.6],
+    [-35, -19],
+    [-28, -18.6],
+    [-23.4, -20],
+  ].forEach(([x, z], i) => place(x, z, 100 + i * 7));
+  [
+    [29.6, -20.6],
+    [33.6, -21],
+    [37.8, -20.4],
+    [42, -21],
+    [42.6, -14.6],
+    [46.6, -17],
+    [32, -27],
+    [38, -27.4],
+    [44, -27],
+  ].forEach(([x, z], i) => place(x, z, 300 + i * 7));
+  [
+    [-17, -23],
+    [-11, -24.6],
+    [-4, -22.4],
+    [3, -24],
+    [10, -22.6],
+    [17, -24.4],
+    [23.4, -22.6],
+  ].forEach(([x, z], i) => place(x, z, 500 + i * 11));
+  const near = (x, z) => homes.some((h) => Math.hypot(h.position.x - x, h.position.z - z) < 3.4);
+  let trees = 0;
+  for (let i = 0; i < 110; i++) {
+    const x = -50 + rnd() * 98;
+    const z = -30 + rnd() * 25;
+    if (near(x, z) || (x > -21.5 && z > -19.6) || (x < -29 && z > -8)) continue;
+    set(`tree ${++trees}`, at(tree(0.75 + rnd() * 0.6, 900 + i), x, 0, z));
   }
-  const nellHouse = add(at(house(3.9, 2.5, 3.2, "#f4e2bd", "#35616b", { seed: 42, lit: w.lit }), -16, 0, -4.8));
-  w.nellHouse = nellHouse;
-  smoke.unshift([nellHouse, 1]);
-
-  // Chimney smoke: soft balls that film.js floats up.
-  w.puffs = smoke.filter((_, i) => i < 14 || i % 2).flatMap(([home, seed]) => {
-    if (!home.top) return [];
-    const base = home.localToWorld(home.top.clone());
-    return Array.from({ length: 4 }, (_, i) => {
-      const puff = mesh(new THREE.SphereGeometry(0.34, 20, 16), new THREE.MeshStandardMaterial({ color: "#fff7ea", roughness: 1, transparent: true, opacity: 0.8 }));
-      puff.castShadow = false;
-      puff.userData.flat = true;
-      return Object.assign(add(puff), { base, phase: i / 4 + (seed % 10) / 37 });
+  w.puffs = homes
+    .filter((h, i) => h.top && i % 2 === 0)
+    .flatMap((home, h) => {
+      home.updateMatrixWorld(true);
+      const base = home.localToWorld(home.top.clone());
+      return Array.from({ length: 4 }, (_, i) => {
+        const puff = mesh(
+          new THREE.SphereGeometry(0.3, 20, 16),
+          new THREE.MeshStandardMaterial({ color: "#fff7ea", roughness: 1, transparent: true, opacity: 0.8 }),
+        );
+        puff.castShadow = false;
+        puff.userData.flat = true;
+        return Object.assign(add(ghost(puff)), { base, phase: i / 4 + (h % 7) / 23 });
+      });
     });
-  });
 
-  // People.
-  w.nell = add(peg({ body: "#343a48", hat: "#1c2029", scarf: C.red }));
-  const brush = group(cyl(0.035, 0.035, 2.3, mat(C.pine), 0, 0, 0, 10));
-  const bristles = new THREE.Group();
-  for (let i = 0; i < 22; i++) {
-    const a = (i / 22) * Math.PI * 2;
-    const bristle = cyl(0.016, 0.016, 0.62, mat("#20242d"), Math.cos(a) * 0.25, 1.17, Math.sin(a) * 0.25, 5);
-    bristle.rotation.set(Math.sin(a) * 1.35, 0, -Math.cos(a) * 1.35);
-    bristles.add(bristle);
-  }
-  brush.add(bristles);
-  brush.bristles = bristles;
-  w.nell.add(brush);
-  w.nell.brush = brush;
-  w.zach = add(peg({ body: "#e9e2d4", hair: "#5a3b26", apron: C.denim }));
-  w.key = add(makeKey());
-
-  // Nell's shoebox and its slips.
-  const cardboard = mat("#c79a63");
-  w.shoebox = add(group(box(2.6, 0.08, 1.5, cardboard, 0, 0.04, 0), box(2.6, 1.05, 0.08, cardboard, 0, 0.55, 0.74), box(2.6, 1.05, 0.08, cardboard, 0, 0.55, -0.74), box(0.08, 1.05, 1.5, cardboard, 1.28, 0.55, 0), box(0.08, 1.05, 1.5, cardboard, -1.28, 0.55, 0)));
-  const label = board(1.7, 0.52, (g, cw, ch) => {
-    g.fillStyle = C.paper;
-    g.fillRect(0, 0, cw, ch);
-    words(g, "who's due?", cw / 2, 0.38, 0.42, { align: "center" });
-  }, { depth: 0.02 });
-  w.shoebox.add(at(label, 0, 0.55, 0.79));
-  w.lid = add(group(box(2.72, 0.09, 1.62, mat("#b3854f"), 0, 0, 0), box(2.72, 0.3, 0.07, mat("#b3854f"), 0, -0.15, 0.8), box(2.72, 0.3, 0.07, mat("#b3854f"), 0, -0.15, -0.8)));
-  const slipWords = ["Hale\nOct?", "Mill St 4\nlast yr?", "Ortiz\ncall back", "No. 9\nstove", "Finch\nMay??", "Bell\n2 flues", "Mrs Dunn\nasap", "Vale Rd\nwhen?"];
-  const slipColours = ["#fff3b8", "#ffd9c7", "#d5ecf0", "#fffaf0"];
-  w.slips = Array.from({ length: 34 }, (_, i) => add(board(0.92, 0.74, (g, cw, ch) => {
-    g.fillStyle = slipColours[i % 4];
-    g.fillRect(0, 0, cw, ch);
-    words(g, slipWords[i % 8], 0.09, 0.32, 0.27, { fit: cw - 0.18 });
-  }, { depth: 0.012, px: 180 })));
-
-  // The big software.
-  w.bigBox = add(group(
-    box(6, 7.4, 3.2, mat("#7d8694", { roughness: 0.45 }), 0, 3.7, 0, 0.12),
-    at(board(5.2, 3.1, (g, cw, ch) => {
-      g.fillStyle = "#2c3442";
-      g.fillRect(0, 0, cw, ch);
-      words(g, "BIG SOFTWARE", cw / 2, 0.78, 0.6, { font: SANS, weight: 800, fill: "#fff", align: "center" });
-      for (let i = 0; i < 24; i++) {
-        g.fillStyle = ["#7f8ca3", "#5c6880", "#97a3b8"][i % 3];
-        g.fillRect(0.32 + (i % 8) * 0.58, 1.15 + Math.floor(i / 8) * 0.58, 0.46, 0.42);
-      }
-    }), 0, 4.7, 1.62),
-    at(board(2.2, 1, (g, cw, ch) => {
-      g.fillStyle = C.yellow;
-      g.fillRect(0, 0, cw, ch);
-      words(g, "$$$", cw / 2, 0.76, 0.78, { font: SANS, weight: 800, align: "center" });
-    }), 1.5, 1.7, 1.66),
-  ));
-
-  // The agents.
-  w.scout = add(beetle(C.teal, (head) => lampOn(head)));
-  w.beam = new THREE.SpotLight("#ffe2a0", 0, 16, 0.42, 0.45, 1.1);
-  w.beam.castShadow = true;
-  w.beam.shadow.mapSize.set(1024, 1024);
-  w.beam.shadow.bias = -0.0006;
-  add(w.beam);
-  add(w.beam.target);
-  w.critic = add(beetle(C.plum, (head) => glassesOn(head)));
-  w.builders = [0, 1, 2].map(() => add(beetle(C.yellow, craneOn)));
-  w.checker = add(beetle(C.green, (head) => lampOn(head)));
-  w.lantern = new THREE.PointLight("#ffd58a", 0, 7, 1.6);
-  add(w.lantern);
-
-  // What the scout reads: stacks of paper and pinned sheets.
-  const stackRnd = random(77);
-  for (const [x, z, n] of [[10.2, -4.6, 16], [11.7, -4.9, 9], [13.4, -4.8, 21], [15.2, -4.9, 12], [16.8, -4.7, 18], [18.1, -4.5, 8], [10.5, -2.7, 5], [17.6, -2.7, 6]]) {
-    for (let i = 0; i < n; i++) {
-      const sheet = box(1.15, 0.13, 0.85, mat(["#fff4dc", "#f0e0c0", "#dfe8e6", "#f4d6bf", "#c9d9dc"][Math.floor(stackRnd() * 5)]), x + (stackRnd() - 0.5) * 0.16, 0.07 + i * 0.135, z + (stackRnd() - 0.5) * 0.12, 0.02);
-      sheet.rotation.y = (stackRnd() - 0.5) * 0.35;
-      add(sheet);
-    }
-  }
-  w.sheets = [
-    ["FORUM", "How do you all keep\ntrack of who's due?", 11.4, 4.05, -0.05],
-    ["REVIEW", "Great app, if you have\nan office to run it.", 14.55, 4.35, 0.04],
-    ["TRADE ARTICLE", "Half my autumn is\nphoning last year's list.", 17.7, 4.0, -0.03],
-  ].map(([kind, text, x, y, turn]) => {
-    const draw = (lit) => (g, cw, ch) => {
-      g.fillStyle = "#fffaf0";
-      g.fillRect(0, 0, cw, ch);
-      words(g, kind, 0.18, 0.36, 0.22, { font: SANS, weight: 800, fill: C.teal });
-      if (lit) {
-        g.fillStyle = "#ffe169";
-        g.fillRect(0.12, 0.6, cw - 0.24, 0.42);
-        g.fillRect(0.12, 1.04, cw * 0.84, 0.42);
-      }
-      words(g, text, 0.18, 0.93, 0.37, { fit: cw - 0.36 });
-      g.strokeStyle = "#cfc6b2";
-      g.lineWidth = 0.04;
-      for (let i = 0; i < 2; i++) {
-        g.beginPath();
-        g.moveTo(0.18, 1.72 + i * 0.2);
-        g.lineTo(cw - 0.4 - i * 0.7, 1.72 + i * 0.2);
-        g.stroke();
-      }
-    };
-    const plain = at(board(3.05, 2.1, draw(false), { depth: 0.03 }), x, y, -5.55);
-    const marked = at(board(3.05, 2.1, draw(true), { depth: 0.03, glow: 0.05 }), x, y, -5.53);
-    for (const s of [plain, marked]) {
-      s.rotation.z = turn;
-      s.add(ball(0.08, mat(C.red), 0, 0.92, 0.05));
-      add(s);
-    }
-    return { plain, marked };
-  });
-
-  // The trades to choose from, on strings.
-  w.trades = [["Florists", C.green, 3.2], ["Chimney sweeps", C.red, 5.8], ["Pet sitters", C.denim, 8.4]].map(([text, colour, x]) => {
-    const plate = board(2.35, 0.72, (g, cw, ch) => {
-      g.fillStyle = C.paper;
-      g.fillRect(0, 0, cw, ch);
-      g.fillStyle = colour;
-      g.fillRect(0, 0, cw, 0.1);
-      words(g, text, cw / 2, 0.52, 0.42, { align: "center", fit: cw - 0.2 });
-    }, { glow: 0.05 });
-    const sign = group(at(plate, 0, -2.9, 0), ...[-0.9, 0.9].map((dx) => cyl(0.015, 0.015, 2.6, mat(C.ink), dx, -1.3, 0, 6)));
-    return Object.assign(add(at(sign, x, 7, -3.4)), { plate });
-  });
-
-  // Ideas, and the wagons that carry them.
-  w.cards = { nell: ideaCard("Who's due\nthis year?", "due", C.red, [["forum", "12 Mar"], ["review", "3 May"], ["article", "20 Jun"]]), soot: ideaCard("Soot colour\nchart", "soot", C.plum, [["forum", "9 Jan"]]), ladder: ideaCard("Ladder\nsharing", "ladder", C.denim, [["review", "28 Feb"], ["forum", "17 Apr"], ["forum", "2 Jul"]]) };
-  w.wagons = {};
-  for (const name of ["empty", "nell", "soot", "ladder"]) w.wagons[name] = add(wagon());
-  for (const name of ["nell", "soot", "ladder"]) w.wagons[name].load.add(w.cards[name]);
-  w.flag = group(cyl(0.03, 0.03, 1.5, mat(C.pine), -0.95, 0.75, 0, 8), at(board(1.9, 0.72, (g, cw, ch) => {
-    g.fillStyle = C.paper;
-    g.fillRect(0, 0, cw, ch);
-    words(g, "0 ideas  ✓", cw / 2, 0.5, 0.44, { align: "center" });
-  }, { glow: 0.24 }), 0.02, 1.15, 0));
-  w.wagons.empty.load.add(w.flag);
-
-  // The critic's rods.
-  w.rods = ["Real?", "Would pay?", "Buildable?", "Low risk?"].map((text, i) => {
-    const bead = mesh(new THREE.SphereGeometry(0.27, 32, 20), new THREE.MeshPhysicalMaterial({ color: C.brass, roughness: 0.3, clearcoat: 1 }));
-    const plate = board(1.42, 0.42, (g, cw, ch) => {
-      g.fillStyle = C.ink;
-      g.fillRect(0, 0, cw, ch);
-      words(g, text, cw / 2, 0.295, 0.25, { font: SANS, weight: 700, fill: C.paper, align: "center" });
-    }, { glow: 0.2 });
-    const rod = group(box(1.46, 0.5, 0.5, mat(C.walnut), 0, 0.25, 0), cyl(0.05, 0.05, 2.7, brass(), 0, 1.75, 0, 16), at(plate, 0, 0.26, 0.27), bead, ball(0.09, brass(), 0, 3.12, 0));
-    add(at(rod, 20.7 + i * 1.62, 1.72, -3.1));
-    return Object.assign(rod, { bead });
-  });
-  add(box(6.9, 1.7, 1.1, mat("#ffffff", { map: wood("#7a4d30", 88, 3, [1, 0.4]) }), 23.13, 0.85, -3.1));
-
-  // The test: a page on an easel, notes, shops, two jars.
-  const page = board(3.3, 2.5, (g, cw, ch) => {
-    g.fillStyle = "#ffffff";
-    g.fillRect(0, 0, cw, ch);
-    g.fillStyle = "#e6e9ee";
-    g.fillRect(0, 0, cw, 0.34);
-    g.fillStyle = "#fff";
-    g.fillRect(0.3, 0.07, 2.4, 0.2);
-    words(g, "name.autoshed.app", 0.38, 0.225, 0.155, { font: SANS, weight: 600 });
-    words(g, "Know which chimney\nis due next", 0.25, 0.8, 0.33, { font: SANS, weight: 800, fit: cw - 0.5 });
-    words(g, "An idea for one-person sweeps.", 0.25, 1.45, 0.17, { font: SANS, weight: 500, fill: "#4b5468" });
-    g.fillStyle = C.teal;
-    g.beginPath();
-    g.roundRect(0.25, 1.72, 1.65, 0.42, 0.1);
-    g.fill();
-    words(g, "I'd try it", 1.075, 2.005, 0.22, { font: SANS, weight: 700, fill: "#fff", align: "center" });
-    icon(g, "due", 2.8, 1.95, 0.5);
-  });
-  w.page = add(at(group(at(page, 0, 2.55, 0.1), box(3.5, 0.14, 0.34, mat(C.pine), 0, 1.22, 0.12), ...[-1.1, 1.1].map((x) => {
-    const leg = box(0.12, 3.9, 0.12, mat(C.pine), x, 1.95, -0.1);
-    leg.rotation.z = -x * 0.08;
-    return leg;
-  })), 32.7, 0, -3.4));
-  w.page.rotation.y = 0.06;
-  // Sometimes an early version stands beside the page: the app in cardboard.
-  w.early = add(at(board(1.2, 2.1, (g, cw, ch) => {
-    g.fillStyle = "#d9b27c";
-    g.fillRect(0, 0, cw, ch);
-    g.fillStyle = "#fbf3e0";
-    g.fillRect(0.12, 0.16, cw - 0.24, ch - 0.32);
-    words(g, "early\nversion", cw / 2, 0.56, 0.32, { align: "center", fit: cw - 0.36 });
-    g.strokeStyle = "#8c93a3";
-    g.lineWidth = 0.03;
-    for (let i = 0; i < 3; i++) g.strokeRect(0.24, 1.15 + i * 0.27, cw - 0.48, 0.2);
-  }, { depth: 0.14 }), 35.05, 1.07, -2.9));
-  // Zach's writing desk, sloped towards the camera.
-  const slope = box(4.6, 0.12, 1.35, mat(C.pine), 0, 1.02, 0);
-  slope.rotation.x = 0.42;
-  w.desk = add(at(group(slope, ...[-2, 2].flatMap((x) => [-0.4, 0.4].map((z) => box(0.14, 1.05 - z * 0.45, 0.14, mat(C.walnut), x, 0.5 - z * 0.22, z)))), 30, 0, 2.55));
-  w.shops = [0, 1, 2, 3].map((i) => {
-    const shop = house(1.5, 1.15, 1.1, walls[(i * 2 + 1) % 6], roofs[i], { chimney: false, seed: 800 + i, lit: [] });
-    shop.add(box(1.4, 0.1, 0.5, mat([C.red, C.teal, C.yellow, C.plum][i]), 0, 1.12, 0.75));
-    return add(at(shop, 35.2 + i * 1.5, 4.28, -5.0));
-  });
-  add(box(6.5, 0.16, 1.7, mat(C.walnut), 37.45, 4.2, -5.05));
-  w.notes = [0, 1, 2, 3].map((i) => {
-    const note = board(1.15, 0.8, (g, cw, ch) => {
-      g.fillStyle = "#fffaf0";
-      g.fillRect(0, 0, cw, ch);
-      words(g, ["Hello,", "Hi there,", "Hello,", "Hi,"][i], 0.1, 0.25, 0.22);
-      g.strokeStyle = "#8c93a3";
-      g.lineWidth = 0.028;
-      for (let k = 0; k < 3; k++) {
-        g.beginPath();
-        g.moveTo(0.1, 0.38 + k * 0.13);
-        g.lineTo(0.95 - k * 0.12, 0.38 + k * 0.13);
-        g.stroke();
-      }
-    }, { depth: 0.015, px: 220 });
-    const ok = board(0.66, 0.36, (g, cw, ch) => {
-      g.fillStyle = C.denim;
-      g.fillRect(0, 0, cw, ch);
-      words(g, "SENT", cw / 2, 0.255, 0.21, { font: SANS, weight: 800, fill: "#fff", align: "center" });
-    }, { depth: 0.012 });
-    ok.position.set(0.22, -0.12, 0.02);
-    note.add(ok);
-    return Object.assign(add(note), { ok });
-  });
-  w.stamp = add(group(box(0.5, 0.2, 0.5, mat(C.walnut), 0, 0.1, 0), cyl(0.09, 0.13, 0.4, mat(C.walnut), 0, 0.4, 0), ball(0.17, brass(), 0, 0.68, 0)));
-  w.table = add(at(group(box(4.2, 0.16, 1.3, mat(C.pine), 0, 1.65, 0), ...[-1.9, 1.9].flatMap((x) => [-0.5, 0.5].map((z) => box(0.16, 1.6, 0.16, mat(C.walnut), x, 0.8, z)))), 37.9, 0, -2.5));
-  const glass = new THREE.MeshPhysicalMaterial({ color: "#e4f6f7", transparent: true, opacity: 0.24, roughness: 0.05, clearcoat: 1, side: 2, depthWrite: false });
-  w.jars = [36.9, 38.9].map((x) => {
-    const wall = mesh(new THREE.CylinderGeometry(0.72, 0.72, 2.05, 48, 1, true), glass, 0, 1.05, 0);
-    const lip = mesh(new THREE.TorusGeometry(0.72, 0.05, 12, 48).rotateX(Math.PI / 2), glass, 0, 2.08, 0);
-    const foot = cyl(0.72, 0.72, 0.06, glass, 0, 0.03, 0);
-    for (const part of [wall, lip, foot]) {
-      part.castShadow = false;
-      part.userData.flat = true;
-      part.renderOrder = 3;
-    }
-    const string = mesh(new THREE.TorusGeometry(0.75, 0.05, 12, 60).rotateX(Math.PI / 2), own(mat(C.red)), 0, 1.22, 0);
-    const tag = board(1.22, 0.42, (g, cw, ch) => {
-      g.fillStyle = C.red;
-      g.fillRect(0, 0, cw, ch);
-      words(g, "pass mark", cw / 2, 0.29, 0.25, { font: SANS, weight: 700, fill: "#fff", align: "center", fit: cw - 0.16 });
-    }, { depth: 0.02, glow: 0.12 });
-    const mark = group(string, at(tag, 0, 1.22, 0.84));
-    const told = at(board(1.22, 0.42, (g, cw, ch) => {
-      g.fillStyle = x > 38 ? C.good : C.ink;
-      g.fillRect(0, 0, cw, ch);
-      words(g, x > 38 ? "reached" : "too few", cw / 2, 0.29, 0.25, { font: SANS, weight: 700, fill: "#fff", align: "center", fit: cw - 0.16 });
-    }, { depth: 0.02, glow: 0.2 }), 0, 1.22, 0.88);
-    const name = at(board(1.8, 0.68, (g, cw, ch) => {
-      g.fillStyle = C.paper;
-      g.fillRect(0, 0, cw, ch);
-      words(g, x > 38 ? "Nell's idea" : "Ladder sharing", cw / 2, 0.27, 0.27, { font: SANS, weight: 700, align: "center", fit: cw - 0.16 });
-      words(g, "replies", cw / 2, 0.57, 0.27, { font: SANS, weight: 700, fill: C.red, align: "center", fit: cw - 0.16 });
-    }, { glow: 0.15 }), 0, -0.24, 0.85);
-    return Object.assign(add(at(group(wall, lip, foot, mark, told, name), x, 1.73, -2.4)), { mark, told });
-  });
-  const replyRnd = random(31);
-  w.replies = [2, 9].map((count, j) => Array.from({ length: count }, (_, i) => {
-    const reply = mesh(new RoundedBoxGeometry(0.58, 0.3, 0.42, 3, 0.05), mat(["#fff6e2", "#ffd9c7", "#d5ecf0", "#ffe9a8"][i % 4]));
-    reply.add(ball(0.05, mat(C.red), 0, 0.15, 0));
-    const angle = replyRnd() * 6.28;
-    const r = 0.27;
-    return Object.assign(add(reply), {
-      rest: new THREE.Vector3(w.jars[j].position.x + Math.cos(angle) * r, 1.95 + Math.floor(i / 2) * 0.34, -2.4 + (i % 2 ? 1 : -1) * r * 0.8),
-      turn: replyRnd() * 3,
-    });
-  }));
-
-  // The app: a phone on a wagon, with parts that click in.
-  const screen = (x, y, cw, ch, draw, glow = 0.12) => at(board(cw, ch, draw, { depth: 0.07, glow, px: 220 }), x, y, 0.2);
-  const app = group(box(2.5, 4.1, 0.32, mat("#222938", { roughness: 0.35 }), 0, 2.05, 0, 0.15), box(2.24, 3.84, 0.02, mat("#f4efe3"), 0, 2.05, 0.165, 0.01));
-  const parts = ["Sign-in", "Database", "Payments"].map((text, i) => screen(0, 0.38 + i * 0.42, 2.1, 0.37, (g, cw, ch) => {
-    g.fillStyle = [C.denim, "#28707a", "#7a5a2c"][i];
-    g.fillRect(0, 0, cw, ch);
-    words(g, text, 0.36, 0.265, 0.24, { font: SANS, weight: 700, fill: "#fff" });
-    g.fillStyle = C.good;
-    g.beginPath();
-    g.arc(0.19, 0.185, 0.07, 0, 7);
-    g.fill();
-  }));
-  const tiles = [
-    screen(0, 3.6, 2.1, 0.55, (g, cw, ch) => {
-      g.fillStyle = C.red;
-      g.fillRect(0, 0, cw, ch);
-      words(g, "Due this month", cw / 2, 0.37, 0.29, { font: SANS, weight: 800, fill: "#fff", align: "center", fit: cw - 0.3 });
-    }),
-    ...[["Hale", "Tue"], ["Ortiz", "Wed"], ["Finch", "Fri"]].map(([who, day], i) => screen(0, 3.0 - i * 0.53, 2.1, 0.47, (g, cw, ch) => {
-      g.fillStyle = "#ffffff";
-      g.fillRect(0, 0, cw, ch);
-      icon(g, "due", 0.25, 0.31, 0.24);
-      words(g, who, 0.52, 0.325, 0.29, { font: SANS, weight: 700 });
-      words(g, day, 1.95, 0.325, 0.27, { font: SANS, weight: 600, fill: C.teal, align: "right" });
-    })),
-  ];
-  app.add(...parts, ...tiles);
-  w.app = Object.assign(app, { parts, tiles });
-  w.appWagon = add(wagon());
-  w.appWagon.load.add(app);
-  const tick = board(0.7, 0.7, (g) => {
-    g.fillStyle = C.good;
-    g.fillRect(0, 0, 0.7, 0.7);
-    g.strokeStyle = "#fff";
-    g.lineWidth = 0.12;
-    g.beginPath();
-    g.moveTo(0.15, 0.37);
-    g.lineTo(0.3, 0.52);
-    g.lineTo(0.56, 0.19);
-    g.stroke();
-  }, { glow: 0.6 });
-  w.tick = tick;
-  // The pointer of the test browser.
-  const arrow = new THREE.Shape([[0, 0], [0, -0.95], [0.24, -0.72], [0.4, -1.08], [0.56, -1.0], [0.41, -0.66], [0.72, -0.64]].map(([x, y]) => new THREE.Vector2(x, y)));
-  const layer = (size, z, colour) => mesh(new THREE.ExtrudeGeometry(arrow, { depth: 0.05, bevelEnabled: true, bevelSize: size, bevelThickness: 0.02 }), mat(colour), 0, 0, z);
-  w.pointer = add(group(layer(0.085, 0, "#f4efe3"), layer(0.005, 0.06, C.ink)));
-
-  // The line of checks.
-  w.arches = X.arches.map((x, i) => {
-    const lamp = new THREE.MeshStandardMaterial({ color: "#39404d", emissive: "#000000", emissiveIntensity: 2.4, roughness: 0.3 });
-    const post = mat("#2d5963");
-    const text = ["types", "style", "tests", "build", "browser"][i];
-    const arch = group(box(0.42, 5.3, 0.42, post, 0, 2.65, -1.7), box(0.5, 0.5, 3.3, post, 0, 5.35, -0.25), box(0.2, 1.5, 0.2, post, 0, 4.75, -1.15));
-    const plate = board(1.75, 0.55, (g, cw, ch) => {
-      g.fillStyle = C.ink;
-      g.fillRect(0, 0, cw, ch);
-      words(g, text, cw / 2, 0.39, 0.37, { font: SANS, weight: 700, fill: C.paper, align: "center" });
-    }, { glow: 0.2 });
-    arch.children[2].rotation.x = -0.75;
-    arch.add(at(plate, 0, 5.35, 1.44), ball(0.34, lamp, 0, 5.95, 1.1));
-    const light = new THREE.PointLight("#58d68a", 0, 6, 1.8);
-    light.position.set(0, 5.6, 2.2);
-    if (i === 4) arch.add(light);
-    return Object.assign(add(at(arch, x, 0, 0)), { lamp, light });
-  });
-  const stripes = canvas(512, 64, (g) => {
-    for (let i = 0; i < 8; i++) {
-      g.fillStyle = i % 2 ? "#fff" : C.red;
-      g.fillRect(i * 64, 0, 64, 64);
-    }
-  });
-  // A level-crossing arm: it hangs up beside the last post and swings down across the track.
-  const disc = new THREE.CylinderGeometry(0.5, 0.5, 0.12, 48).rotateX(Math.PI / 2);
-  const bar = group(
-    mesh(new THREE.BoxGeometry(0.16, 0.34, 3.7), new THREE.MeshStandardMaterial({ map: stripes }), 0, 0, 1.85),
-    at(group(mesh(disc, mat(C.red)), box(0.62, 0.17, 0.04, mat("#f4efe3"), 0, 0, 0.07, 0.01)), 0, 0, 3.75),
-  );
-  w.barrier = add(at(bar, X.arches[4] + 0.42, 1.6, -1.7));
-
-  // Night round: a ring path, three lamps, a bell.
-  w.ring = add(at(mesh(new THREE.RingGeometry(2.5, 2.75, 90).rotateX(-Math.PI / 2), mat("#f3c65f")), X.app, 0.03, 0));
-  w.checks = ["It answers", "Stays private"].map((text, i) => {
-    const glow = new THREE.MeshStandardMaterial({ color: "#3a404c", emissive: "#000", emissiveIntensity: 2 });
-    const plate = board(3.3, 0.78, (g, cw, ch) => {
-      g.fillStyle = C.ink;
-      g.fillRect(0, 0, cw, ch);
-      words(g, text, 0.8, 0.52, 0.4, { font: SANS, weight: 700, fill: C.paper, fit: cw - 0.98 });
-    }, { glow: 0.4 });
-    const sign = group(plate, ball(0.2, glow, -1.25, 0, 0.08));
-    return Object.assign(add(at(sign, X.app + 3.55, 5.32 - i * 0.84, -1.6)), { glow });
-  });
-  w.checkPost = add(box(0.16, 5, 0.16, mat(C.walnut), X.app + 3.55, 2.5, -1.75));
-  const bellMetal = new THREE.MeshStandardMaterial({ color: "#f0b23c", metalness: 1, roughness: 0.22 });
-  const bellShape = [[0.02, 0.8], [0.2, 0.76], [0.32, 0.5], [0.4, 0.2], [0.6, 0]].map(([x, y]) => new THREE.Vector2(x, y));
-  const bell = group(mesh(new THREE.LatheGeometry(bellShape, 40), Object.assign(bellMetal, { side: 2 })), ball(0.12, brass(), 0, 0.02, 0));
-  bell.children.forEach((c) => (c.position.y -= 0.8));
-  w.bell = add(at(bell, 61.7, 5.2, -2.1));
-  w.bellPost = add(group(box(0.16, 5.5, 0.16, mat(C.walnut), 60.9, 2.75, -2.1), box(1.1, 0.14, 0.14, mat(C.walnut), 61.35, 5.4, -2.1)));
-  w.cord = add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 1, 8), mat(C.red)));
-
-  // Steps for the end: trust still to be earned.
-  w.steps = [0, 1, 2, 3].map((i) => add(box(1.5, 0.55 * (i + 1), 1.5, mat(["#e6d3ac", "#ddc18a", "#d3ae66", "#e0a63a"][i]), 56.6 + i * 1.5, 0, 2.1)));
-  // The levers that open the floor: only Zach pulls them.
-  w.levers = [[24.3, 2.35], [37.75, 2.35]].map(([x, z]) => {
-    const knob = ball(0.17, mat(C.red), 0, 0.95, 0);
-    const arm = at(group(cyl(0.05, 0.05, 0.95, brass(), 0, 0.47, 0, 12), knob), 0, 0.55, 0);
-    return Object.assign(add(at(group(box(0.5, 0.55, 0.5, mat(C.walnut), 0, 0.275, 0), arm), x, 0, z)), { arm, knob });
-  });
-  // The real app that people can be invited to: not Nell's, so it looks different.
-  w.realApp = add(board(1.05, 1.95, (g, cw, ch) => {
-    g.fillStyle = "#2b4a8c";
-    g.fillRect(0, 0, cw, ch);
-    g.fillStyle = "#f4f7ff";
-    g.fillRect(0.08, 0.14, cw - 0.16, ch - 0.28);
-    words(g, "the real\napp", cw / 2, 0.5, 0.24, { font: SANS, weight: 800, fill: "#2b4a8c", align: "center", fit: cw - 0.28 });
-    g.fillStyle = "#b9c8ee";
-    for (let i = 0; i < 3; i++) g.fillRect(0.18, 0.95 + i * 0.27, cw - 0.36, 0.18);
-  }, { depth: 0.12, glow: 0.35 }));
-  w.realApp.geometry.translate(0, 0.975, 0);
-  w.realApp.scale.setScalar(1.3);
-  w.realApp.rotation.y = -0.45;
-
-  // Nell's list, at the end.
-  w.list = add(board(1.05, 1.35, (g, cw, ch) => {
-    g.fillStyle = "#fffdf6";
-    g.fillRect(0, 0, cw, ch);
-    g.fillStyle = C.red;
-    g.fillRect(0, 0, cw, 0.3);
-    words(g, "Due", cw / 2, 0.23, 0.24, { font: SANS, weight: 800, fill: "#fff", align: "center" });
-    ["Hale", "Ortiz", "Finch"].forEach((n, i) => words(g, n, 0.32, 0.6 + i * 0.3, 0.26, { font: SANS, weight: 600 }));
-    g.strokeStyle = C.good;
-    g.lineWidth = 0.05;
-    g.beginPath();
-    g.moveTo(0.1, 0.52);
-    g.lineTo(0.16, 0.58);
-    g.lineTo(0.26, 0.42);
-    g.stroke();
-  }, { depth: 0.05 }));
-
-  // Light.
   w.sun = new THREE.DirectionalLight("#fff", 3);
   w.sun.castShadow = true;
   w.sun.shadow.mapSize.set(4096, 4096);
@@ -1018,9 +1422,5 @@ export function build() {
   add(w.sun.target);
   w.sky = new THREE.HemisphereLight("#fff", "#6b5038", 1);
   add(w.sky);
-  w.fill = new THREE.PointLight("#ffd9a0", 0, 30, 1.4);
-  add(w.fill);
-  w.drawerLight = new THREE.PointLight("#ffbe7a", 0, 12, 1.5);
-  add(w.drawerLight);
   return w;
 }

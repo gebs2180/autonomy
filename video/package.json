@@ -9,6 +9,7 @@
   "scripts": {
     "render": "node render.mjs",
     "check": "node check.mjs",
+    "overlap": "node overlap.mjs",
     "sheet": "node sheet.mjs"
   },
   "dependencies": {

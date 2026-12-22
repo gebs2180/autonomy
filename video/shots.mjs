@@ -1,3 +1,4 @@
+/* global window */
 /**
  * Stills of the stage at chosen seconds, without rendering the film. They go to out/shots/:
  *
@@ -29,5 +30,16 @@ for (const [i, second] of seconds.entries()) {
   console.log(`${String(i).padStart(3, "0")}.jpg  ${second.toFixed(2)} s`);
 }
 await stage.close();
-if (seconds.length > 4) execFileSync(ffmpeg, ["-y", "-v", "error", "-i", `${out}%03d.jpg`, "-vf", "scale=640:-1,tile=3x3:padding=6", "-q:v", "3", `${out}sheet-%02d.jpg`]);
-/* global window */
+if (seconds.length > 4)
+  execFileSync(ffmpeg, [
+    "-y",
+    "-v",
+    "error",
+    "-i",
+    `${out}%03d.jpg`,
+    "-vf",
+    "scale=640:-1,tile=3x3:padding=6",
+    "-q:v",
+    "3",
+    `${out}sheet-%02d.jpg`,
+  ]);
