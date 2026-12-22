@@ -355,7 +355,30 @@ prediction. If replies give a second outlet for the pain, add them to the resear
 
 ## Name ideas
 
-**Chosen: Tallybin** (Zach, 2026-12-07). **USPTO search: clear** (run and reported by Zach, 2026-12-21).
+**Being replaced** (Zach, 2026-12-21): spoken aloud, Tallybin is heard as "Taliban". Zach picks the new name and runs
+its USPTO search (queue C21).
+
+### New candidates, 2026-12-21
+
+Spoken test: "I track it all in (name). You should try (name).", in three computer voices (two American, one
+British), written down by speech recognition. Tallybin came back as "Taliban" six times out of six. "No hit" means a
+web search and an App Store search surfaced nothing; USPTO and Google Play weren't searched.
+
+| Name | Idea | Heard as | What the check found | Flag |
+|---|---|---|---|---|
+| **Clientbins** | the bins you buy, by client | "client bins", every time | No hit. `.com` and `.app` unregistered. | Descriptive, so a weaker trademark; "bins" can mean trash bins. |
+| **Shelfslip** | the receipt for what went on the shelf | "shelf slip", every time | No hit. `.com` and `.app` unregistered. | The meaning takes a moment. |
+| **Returnbasket** | what still goes back | "return basket", every time | No hit. `.com` unregistered. | Leans on returns, not the billing. |
+
+Dropped: **Basketslip** (Basket Slip, a shopping-trip app, reached the App Store on 2026-12-07); **Shelftally**,
+**Binledger**, **Keepledger**, **Keepslip**, **Haulbook** and **Tidytab** (apps with those names); **Cubbyledger**
+(several storage and home-inventory apps are called Cubby); **Pantryslip** and **Closetslip** (close to underwear when
+spoken); **Keptlist** (one voice came back as "Keplist"); **Binslip** ("Ben slip"); **Keptandbilled** ("Captain
+Build"); **Restockbook** (heard correctly, but describes a store's stock).
+
+### The first name
+
+**Tallybin** was chosen 2026-12-07 (Zach). **USPTO search: clear** (run and reported by Zach, 2026-12-21).
 
 Checked 2026-12-08 by web search only (app names and trademark aggregators in the results) and RDAP for domains.
 USPTO's own search wasn't queried for the other names. "No hit" means the

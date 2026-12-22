@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Tallybin gets a new name** (Zach, 2026-12-21). Spoken aloud it is heard as "Taliban": in a test with three voices,
+  speech recognition wrote "Taliban" all six times. No note has gone out under the name. Candidates are in the
+  [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas); Zach picks and runs the USPTO search (queue C21).
+  The app, page, notes, terms and video change once he has.
+- **Every future name is checked spoken aloud** (Zach, 2026-12-21), before it is proposed. The rule is in `AGENTS.md`.
+  Sitslot, Beforecard and Counterlot had the same test that day and were heard correctly.
 - **A test stops when bounces pass 5%, not at exactly 5%** (main session, 2026-12-21; Zach can overturn). The reply
   Worker's digest said to pause at 5%, while the envelope, `guards.md` and `scripts/due-today.mjs` say over 5%. The
   digest now matches them. With 20 notes sent, one bounce is exactly 5%. Zach deploys the Worker (A7).
