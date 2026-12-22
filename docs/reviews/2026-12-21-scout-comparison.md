@@ -1,7 +1,7 @@
 # Scouts on Opus 5.6 and Fable, compared
 
 Written by the main session, which also set up the Opus runs. **Provisional:** the critic hasn't scored the Opus
-briefs, and won't until `cal3` is read. The judging order was set before the runs
+briefs yet. `cal3` passed on 2026-12-21, so it can now. The judging order was set before the runs
 ([decisions](../decisions.md), "Three scouts run on Opus 5.6").
 
 Both sets started from commit `78d3a14` on 2026-12-21. Model, effort (max) and the instruction to look widely all
@@ -52,8 +52,8 @@ one of them free, and the critic marked it "hold", so this supports a known doub
 
 ## What happens next
 
-1. Read `cal3`. If the critic stays on Opus 5.6, correct the three claims above in the Opus briefs, merge #231 to #233
-   and score them in one run.
-2. Compare each niche's best score with Fable's. Those scores came from the critic on Opus 5.5, so Fable's four
-   briefs are scored again in the same run.
+1. **Done 2026-12-21:** `cal3` passed, the three claims above are corrected, and #231 to #233 are set to merge. Next, the
+   critic scores the five Opus briefs in one run.
+2. Compare each niche's best score with Fable's. Fable's came from the critic on Opus 5.5 and stay as they are: the
+   critic skips a scored brief, and Gate 1 uses those scores. So a difference of a point or so means little.
 3. Zach decides whether scouts stay on Fable. Until then they do.

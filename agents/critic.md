@@ -9,7 +9,7 @@ an agent").
 | Setting | Value |
 |---|---|
 | Workspace | `critic` |
-| Model | Claude Opus 5.6 (`claude-opus-5-6`), on trial until calibration run cal3 is read (Zach, 2026-12-21); effort `high` (Zach, 2026-12-10) |
+| Model | Claude Opus 5.6 (`claude-opus-5-6`), moved from Opus 5.5 (Zach, 2026-12-21) and kept after calibration run cal3; effort `high` (Zach, 2026-12-10) |
 | Tools | read and write files; web fetch (to spot-check sources); `git` to read the clone; the `run_status` custom tool. No web search: the critic judges what the scouts found, it doesn't do new research. No GitHub credential: the run workflow pushes and opens the PR. |
 | Trigger | Manual (`workflow_dispatch` of `agent-run.yml`) with a batch given as brief names or `empty` (all briefs with an empty Critic section), or calibration mode. Not scheduled until Zach says so. |
 | Cost budget per run | Set per run by the workflow as a hard session budget, not in this prompt. Pilot (calibration run 1): $5 (Zach, 2026-12-10); the current value is in `docs/decisions.md`. |
@@ -244,6 +244,7 @@ the mean of critic minus Zach for evidence / willingness to pay / ease / risk (p
 |---|---|---|---|---|---|
 | 2026-12-14 | Calibration run cal1 (critic pilot, no prompt change) | 3 of 4 | 5 of 5 | -0.25 / 0.00 / -1.00 / -1.50 | $0.87 |
 | 2026-12-14 | Calibration run cal2 (after #103: web-text rule, cited URLs in the task) | 3 of 4 | 5 of 6 | -0.25 / +0.75 / -1.25 / -1.50 | $1.44 |
+| 2026-12-21 | Calibration run cal3 (Claude Opus 5.6, no prompt change) | 3 of 4 | 6 of 6 | 0.00 / 0.00 / -1.25 / -1.25 | $1.16 |
 
 **cal1 notes (2026-12-14).** The first real run: workflow sign-in, session, `run_status`, `check-briefs` (passed, no
 retry) and the calibration report all worked; 3.3 minutes, $0.87 of the $5 cap ([run](https://github.com/gebs2180/autonomy/actions/runs/49200162797)).
@@ -257,6 +258,13 @@ sources this time (for example "quotes checked" on the Tallybin brief); cal1 cou
 $5 ([run](https://github.com/gebs2180/autonomy/actions/runs/49205366315)). Verdicts unchanged from cal1: Counterlot
 still hold against Zach's test, and Tallybin still hold (4 / 3 / 6 / 7). Willingness to pay moved softer (+0.75),
 risk and ease stay harsher; with four briefs, still a direction only.
+
+**cal3 notes (2026-12-21).** The same prompt and effort on Claude Opus 5.6; 3.9 minutes, $1.16
+([run](https://github.com/gebs2180/autonomy/actions/runs/50961460451)). It met the bar set before the run (at least 3 of
+4 verdicts, at most one pair out of order), so 5.6 stays. The verdict that differs is Counterlot again: Zach test,
+critic hold (5 / 3 / 7 / 6). Tallybin, blind: 4 / 3 / 6 / 7, rank 2 of 5, hold. It doesn't change Gate 1, which uses the
+scores in the briefs, not calibration runs. The run's files don't name the model; that it was 5.6 rests on Zach having
+applied the change first.
 
 **Blind run, 2026-12-06,** on the three `2026-12-06-*` briefs. Zach and the critic each scored without seeing the
 other's scores. Scores are evidence / willingness to pay / ease / risk.

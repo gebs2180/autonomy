@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **The critic stays on Opus 5.6** (main session, 2026-12-21; Zach can overturn). Calibration run cal3 matched 3 of
+  Zach's 4 verdicts with no pair out of order, inside the bar set before the run. Notes are in
+  [`agents/critic.md`](../agents/critic.md#calibration-runs).
+- **Fable's four briefs are not scored again** (main session, 2026-12-21; Zach can overturn). The critic skips a brief
+  that already has scores, and clearing them would erase the ones Gate 1 uses for the cleaners' test. So only the five
+  Opus briefs are scored, and the comparison with Fable crosses two critic models.
 - **Bowerkeep keeps Tallybin's internal names** (main session, 2026-12-21; Zach can overturn). Everything a person sees
   says Bowerkeep, at `bowerkeep.autoshed.app`, and the old address redirects there. The GitHub repo, the Workers and the
   databases stay `tallybin`: renaming them means moving data, secrets or access, and nobody outside sees them.

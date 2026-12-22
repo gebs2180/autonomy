@@ -22,11 +22,9 @@ What has a date, soonest first. Everything else below can wait.
 |---|---|---|---|
 | **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
 | **Sun Dec 27** | Bowerkeep: add its address to the Turnstile widget, then label its PR | 10 min | C22 |
-| **Before any real critic run** | Critic on Opus 5.6: apply the Terraform, then dispatch `cal3` | 10 min | E6 |
 | **Sun Jan 3** | Read Tallybin's terms draft | 20 min | D13 |
-| **Mon Jan 4** | Pet sitters: deploy the Sitslot page, approve the envelope | 60 min | C4 |
+| **Mon Jan 4** | Pet sitters: finish deploying the Sitslot page, approve the envelope | 60 min | C4 |
 | **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
-| **Mon Jan 4** | Deploy the reply Worker (bounce rule) | 2 min | A7 |
 | **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
@@ -37,7 +35,6 @@ What has a date, soonest first. Everything else below can wait.
 | A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Parked by Zach, 2026-12-18. **If it isn't done by Mon Jan 4, the Jan 5 sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; every send date then moves by the same number of weeks. | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
 | A2 | Tallybin: send the six Columbus drafts, then the rest of the list. Waits on A1 and D1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Tallybin's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
-| A7 | Before the Jan 5 sends: deploy the reply Worker again, so its digest stops a test when bounces pass 5%, not at exactly 5%. | A digest that agrees with the envelope | `decisions.md`, 2026-12-21, "A test stops when bounces pass 5%" |
 
 ## B. Accounts, servers and settings
 
@@ -52,7 +49,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the `sitslot` repo exists (2026-12-21); a build session is making the page. **By Mon Jan 4:** deploy and approve the envelope. About 60 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
+| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the page is built, with its database and Turnstile widget set up (2026-12-21). **By Mon Jan 4:** create the tables, set the six secrets, deploy, test the page and approve the envelope. About 60 minutes in all. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
@@ -73,7 +70,7 @@ What has a date, soonest first. Everything else below can wait.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | E4 | Hand-score five more briefs (30 minutes) | A calibration set with more than one non-drop | Weak points 6 |
-| E6 | Apply the agent Terraform after each merged prompt or model change. **Now:** apply the critic's move to Opus 5.6 (#219; the plan should show 0 to add, 1 to change, 0 to destroy), then dispatch the calibration run `cal3`. | The critic on Opus 5.6; no real briefs are scored until `cal3` is read | [`infra/anthropic/README.md`](../infra/anthropic/README.md), "Later prompt changes" |
+| E6 | Apply the agent Terraform after each merged prompt or model change. Nothing is waiting now. | Agents that match the repo | [`infra/anthropic/README.md`](../infra/anthropic/README.md), "Later prompt changes" |
 
 ## G. Live-app operations
 
@@ -127,6 +124,8 @@ Kept for a month so nobody asks again, then removed.
 | C17 | Cleaners' condition record: the name | **Answered** 2026-12-21: Beforecard (Zach). The USPTO search stays open as C19. |
 | C18 | Cleaners' condition record: the send window | **Answered** 2026-12-21: first notes Jan 26 to Feb 11, 2027, read about Mar 10, under the changed two-app cap and the per-mailbox cap (`decisions.md`) ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#timing)). **Moved by C20** the same day: first notes Feb 25 to Mar 25, read about Apr 20. |
 | C21 | Tallybin's new name and its USPTO search | **Done** 2026-12-21: Bowerkeep, no hits (Zach), recorded in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas). |
+| A7 | Deploy the reply Worker with the 5% bounce rule | **Done** 2026-12-21 (Zach). |
+| E7 | Move the critic to Opus 5.6 and run `cal3` | **Done** 2026-12-21: it passed, so 5.6 stays (`agents/critic.md`). |
 | C20 | Tallybin: approve its send envelope and window, and what "free for the first ten" means | **Answered** 2026-12-21 (Zach): [envelope](tests/2026-12-organizer-ledger-envelope.md) approved with Tallybin from Jan 5 beside the pet-sitter test (pet sitters' first notes Jan 5 to Feb 24, Tallybin's Jan 5 to Feb 25, the cleaners' Feb 25 to Mar 25); the eleventh and later organizers are told the ten free places are taken and go on the waitlist, invited as places open; all of N1 confirmed; no follow-up 2 after an account is created (`decisions.md`, "Tallybin's envelope and the three send windows"). |
 | C16 | Cleaners' condition record: demand B1, a disclosed price click on the page | **Answered** 2026-12-21: yes (Zach). The page counts "Choose plan" and says nothing is for sale and nothing was charged; the `app-template` mechanism is a separate build session ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#price-click-demand-b1)). |
 | D17 | Pick the next niches | **Answered** 2026-12-20: the top three, carpet and upholstery cleaners, independent florists and residential window cleaners (`niches.md`). |
