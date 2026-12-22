@@ -5,7 +5,7 @@
 for the niches without one.
 
 A quick pass from general knowledge (2026-12-07), about a minute per niche, with no sources checked.
-It exists only to pick which niches get an in-depth score like the nine in [niches.md](niches.md).
+It exists only to pick which niches get an in-depth score like the [first nine](archive/niche-scores-2026-12-07.md).
 Gaps of 1–3 points between totals are noise; read a score as "worth a closer look" or not.
 Factors and anchors follow `docs/niches.md`; hard-filtered, briefed, scored, dropped and live rows are skipped.
 

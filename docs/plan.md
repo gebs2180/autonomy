@@ -100,10 +100,8 @@ Whether to sell it is Zach's call. Recorded at Zach's request (Zach, 2026-12-15)
 
 ## Track from day one
 
-- Cost per idea tested.
-- Days from idea to live.
-- Share of apps with any revenue.
-- Manual fixes per deploy: the real autonomy score.
+Cost per idea tested, days from idea to live, share of apps with any revenue, and manual fixes per deploy (the real
+autonomy score). How each is counted, and the numbers: [`metrics.md`](metrics.md).
 
 ## Design layer (baked into the template)
 
@@ -115,21 +113,7 @@ Whether to sell it is Zach's call. Recorded at Zach's request (Zach, 2026-12-15)
 
 ## Agent infrastructure as code
 
-Anthropic Terraform provider, beta 0.1.0.
-
-- Source must be `anthropics/anthropic`; pin the version.
-- Phase 0: one workspace per agent role (scouts, critic, builders, ops) + a CI service account using workload
-  identity, no long-lived keys.
-- Phase 1: define the scout and critic agents in Terraform.
-- Agents open PRs with a plan; I run `apply` for org-level changes.
-- Still through the Admin API: developer keys, invites, usage reports.
-
-Known gaps, found while writing `infra/anthropic/` (checked 2026-12-04; details in its README):
-
-- **Workspace spend limits through the API are early access.** The provider has `anthropic_beta_spend_limit`, but
-  Anthropic must enable workspace limits for the org. Interim: set them in the Console; Terraform takes them over
-  once enabled.
-- **An Admin API key can't manage service accounts or federation.** Apply with `ant auth login --scope org:admin`
-  instead, a short-lived sign-in. Workload identity itself works: GitHub Actions OIDC, keyless.
-- **No CI plan of org resources yet.** It would need an `org:admin` federation rule, which only the Console can
-  create and which can change anything in the org. CI runs `fmt` and `validate` only.
+Done in Phases 0 and 1. What Terraform manages, how it signs in, where that differs from the original plan and the
+known gaps (spend limits, the Admin API key, no CI plan of org resources) are in
+[`infra/anthropic/README.md`](../infra/anthropic/README.md). Agents open PRs; I run `plan` and `apply`. Developer
+keys, invites and usage reports stay with the Admin API.
