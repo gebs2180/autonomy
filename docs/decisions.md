@@ -2,6 +2,12 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Autoshed gets its own explainer video, and Sitslot gets a demo video** (Zach, 2026-12-22). The first reverses "No
+  factory explainer video for now" (Zach, 2026-12-21). It explains how the lab works, for anyone curious.
+  - **Set by the main session** (Zach can overturn): app pages and outreach don't link the Autoshed video, because each
+    app stands on its own. Sitslot's video says everything as planned and labels its screens as a mockup. Counterlot
+    (parked) and Beforecard (no page yet) get no video now.
+  - Neither is published before the YouTube channel exists (queue B15).
 - **Four outreach changes before the first send** (Zach, 2026-12-22), from the
   [January 5 rehearsal](reviews/2026-12-22-jan5-rehearsal.md):
   - Bowerkeep's follow-up 1 offers the free place to the first ten, as the first note does, and has a second version
@@ -180,8 +186,8 @@ Newest first. Each entry says who decided and when.
   - **The email still links the landing page, not YouTube**, since the page is what each test measures (visits and
     the price click) and follow-up 1 carries one link. Linking the video instead can be tried in one trade once the
     basic numbers are known.
-  - **No factory explainer video for now.** A build-in-public channel about the lab sells to builders, not the trades;
-    it can be revisited once one app has paying customers.
+  - **No factory explainer video for now** (reversed 2026-12-22, above). A build-in-public channel about the lab sells
+    to builders, not the trades; it can be revisited once one app has paying customers.
 
 - **Outreach rules before the first send** (Zach and the main session, 2026-12-21). From the "Before the first send"
   rows of the [outreach comparison](research/2026-12-outreach-comparison.md#what-to-adopt) (PR #213):
