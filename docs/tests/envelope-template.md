@@ -44,7 +44,7 @@ so the rules are counts and checkpoints inside the window. The defaults below we
 session that rewrote this template and accepted by Zach on 2026-12-15 as the defaults; the contact rows for
 auto-replies, out-of-office notices, referrals and a reply from anyone at the business are N1, accepted by Zach on
 2026-12-21 (`decisions.md`, "Outreach rules before the first send"). An envelope may tighten them in its PR, never
-loosen them.
+loosen them. Zach set the bounce rule's 20-note start on 2026-12-22.
 
 | Level | Stop when | Then |
 |---|---|---|
@@ -52,7 +52,7 @@ loosen them.
 | **Contact** | A reply from anyone at the same business (a partner, a colleague, a second listed address) | Stops every contact at that business for this test, as if each had replied. |
 | **Contact** | An auto-reply or out-of-office notice (the Worker's `auto_reply` label, or an obvious away message) | Doesn't stop the contact. If it gives a return date, the next touch moves to the first business day on or after it; if not, the next touch keeps its date. Recorded as `reply_class = auto` or `ooo`. A moved touch counts against the cap on the day it goes. |
 | **Contact** | A referral ("write to my partner at …") | Stops the original contact; recorded as `reply_class = referral`. The new address is written to only if Zach adds it to the approved list, with the list rules applied; it then starts at the first note. |
-| **Test** | 2 complaints, or bounces over 5% of first notes sent | Stop all sending for the test; the main session drafts a note for Zach. |
+| **Test** | 2 complaints; or bounces over 5% of first notes sent once 20 have gone, and before that 2 bounces (Zach, 2026-12-22) | Stop all sending for the test; the main session drafts a note for Zach. |
 | **Test** | 2 angry or confused replies ("who are you, how did you get this address?") | Pause new first notes until Zach has read them and changed the note or the list. |
 | **Test** | More than 5 replies waiting for Zach's answer, or any reply unanswered for 2 business days | Pause new first notes until the queue is clear. A slow answer wastes the reply. |
 | **Channel: cold email** | Checkpoint after the first 30 first notes have had follow-up 1: no reply of any kind | Pause the channel. Zach decides: rewrite the note, change the list, or end the channel for this test. |

@@ -29,11 +29,11 @@ plans) moves the pet-sitter and cleaners' first notes later. Zach chose that ove
 | Merge fields | As in the template: `{first_name}` only where the organizer's own site gives the owner's first name in plain view as the contact; otherwise "Hi {business} team". First names stay in the private send log. |
 | Openers | One line per organizer from the organizer's own site, approved by Zach with the list (queue C11, 2026-12-20). Plain opener for rows with no signal: `You organize homes around {city}.` No opener states something the site doesn't say. |
 | Attachments | None. No pictures; the mockup stays on the page. |
-| Link | Follow-up 1 only: the organizer's own invite link to `bowerkeep.autoshed.app` (accounts are invite-only, and each opens with sample data; `decisions.md`, 2026-12-19). It is made for that organizer and recorded with their row in the private send log, which is how the account is tied to the list channel. A reply that asks for the page gets `https://bowerkeep.autoshed.app/?utm_source=direct-note` (test plan, "Form text"). No shorteners, no open or click tracking. |
+| Link | Follow-up 1 only: the organizer's own invite link to `bowerkeep.autoshed.app` (accounts are invite-only, and each opens with sample data; `decisions.md`, 2026-12-19). It is made for that organizer and recorded with their row in the private send log, which is how the account is tied to the list channel. Make each invite the morning its follow-up goes: label it `org-` and the list row number, one use, 60 days, and paste the link straight into the send log's `notes`, because `/admin` shows it once. Once ten places are taken, follow-up 1 carries the page link instead (below). A reply that asks for the page gets `https://bowerkeep.autoshed.app/?utm_source=direct-note` (test plan, "Form text"). No shorteners, no open or click tracking. |
 | Channels | Cold email and contact forms, under this envelope. The warm channels (the podcast host on Jan 4, the YouTube coach, NAPO-Ohio) are Zach's own messages from his own accounts and are in the test plan, not sent under the envelope. |
-| List rules | Business addresses published on the organizer's own site; professional organizers who show residential work, Columbus first, then Cleveland and Cincinnati, as the test plan says; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No NAPO or other directory as a list source, and no group's member list (test plan, "How organizers are reached"). No social routes (card shops only, D2). |
-| List | `lists/2026-12-organizer-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo (117 rows), approved with its openers by Zach on 2026-12-20 (queue C11). Never in this public repo. |
-| Size | 100 to 120 organizers (Zach, 2026-12-15); the approved list has 117. The prediction and pass mark are judged on the **first 30 contacted** (test plan, "Size"). |
+| List rules | Business addresses published on the organizer's own site; professional organizers who show residential work, Columbus first, then Cleveland and Cincinnati, then the other cities on the approved list; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No NAPO or other directory as a list source, and no group's member list (test plan, "How organizers are reached"). No social routes (card shops only, D2). |
+| List | `lists/2026-12-organizer-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo (117 rows, 113 ready to send), approved with its openers by Zach on 2026-12-20 (queue C11). Never in this public repo. |
+| Size | 100 to 120 organizers (Zach, 2026-12-15); the approved list has 117. The prediction and pass mark are judged on the **first 30 contacted** (test plan, "Size"): the first 30 in send order that didn't bounce, forms included. The report says how many of them never had a link. |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"): Bowerkeep's sends count inside those numbers, never beside them. **Follow-ups first:** on each sending day the follow-ups due (every test's) go first, and first notes fill what's left. |
 | Warm-up | The mailbox's first sending week, Tue Jan 5 to Thu Jan 7, 2027, allows 5 first notes a day **across the mailbox**, not per test. Bowerkeep's share: 2, 3 and 2 (7 in all); the pet-sitter test takes the other 3, 2 and 3. |
 | Order | Each sending day's first notes alternate Bowerkeep and pet-sitter rows while both have rows left. |
@@ -53,11 +53,13 @@ plans) moves the pet-sitter and cleaners' first notes later. Zach chose that ove
   using it would read wrong.
 - **"Yes" to follow-up 1** ("If you'd rather I set it up with you, just reply 'yes'") is a reply and an interest:
   Zach answers it himself; no further touch.
-- **The first ten** (Zach, 2026-12-21): the first note promises Bowerkeep free "for the first ten Ohio organizers",
-  and that means ten free accounts. Once ten organizers have accounts from this list, the eleventh and later who want
-  in are told the ten free places are taken and go on the waitlist, invited as places open. The first note says so
-  itself since 2026-12-21: "if those places are gone, I'll put you on the list for the next ones" (Zach,
-  2026-12-21, `decisions.md`).
+- **The first ten** (Zach, 2026-12-21): the first note promises Bowerkeep free "for the first ten organizers"
+  ("Ohio" dropped by Zach, 2026-12-22: 51 of the 117 rows are outside it), and that means ten free accounts. Once
+  ten organizers have accounts from this list, the eleventh and later who want in are told the ten free places are
+  taken and go on the waitlist, invited as places open. The first note says so itself since 2026-12-21: "if those
+  places are gone, I'll put you on the list for the next ones" (Zach, 2026-12-21, `decisions.md`).
+- **When the tenth account opens** (main session, 2026-12-22): Zach revokes every unused invite on `/admin` the same
+  day, and follow-up 1 switches to its "places taken" version.
 - **When a place opens** (Zach, 2026-12-21): when one of the ten buys, or has been inactive for 30 days. Count it from
   the admin page: places taken are the accounts active in the last 30 days, less the founding members. An inactive
   organizer keeps the account and the data. Six founding members is the number that brings in double Bowerkeep's cost.
@@ -206,7 +208,7 @@ Reply "no thanks" and I won't write again.
 
 From the [test plan](2026-12-organizer-ledger-test-plan.md#if-d1-builds-first-a-working-first-version), "If D1
 builds first: a working first version", word for word, with the first note's first-ten clause Zach approved on
-2026-12-21. Follow-up 2 is the plan's "same three letters as above",
+2026-12-21 and the follow-up 1 wording he approved on 2026-12-22. Follow-up 2 is the plan's "same three letters as above",
 written out from its "not built yet" follow-up 2. The review's "good luck with the January rush" stays dropped: the
 plan's text doesn't carry it.
 
@@ -222,7 +224,7 @@ Hi {first_name or "{business} team"},
 spreadsheet, memory?
 
 I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
-for the first ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
+for the first ten organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
 list for the next ones.
 
 {Zach's first and last name}
@@ -235,10 +237,22 @@ Reply "no thanks" and I won't write again.
 Three business days after the first note, in the same thread. `[invite link]` is the organizer's own invite link.
 
 ```text
-It's built, and free while it's early. Your own invite link (sample data is already in, so you can look around first):
+It's built, and free for the first ten organizers. There's still a place as I write this. Your own invite link (sample
+data is already in, so you can look around first):
 [invite link]
 
 If you'd rather I set it up with you, just reply "yes".
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+Once ten organizers have accounts, send this instead (Zach, 2026-12-22):
+
+```text
+It's built, but the first ten free places are taken. If you'd like the next one, the list is here:
+https://bowerkeep.autoshed.app/?utm_source=direct-note
 
 Zach
 Autoshed · [postal address]

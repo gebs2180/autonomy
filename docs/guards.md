@@ -241,7 +241,8 @@ It reads the private send log ([envelope template](tests/envelope-template.md#se
   carried to the next business day.
 - **First notes** that fit: follow-ups go first (N4), and sends already logged that day count. Zero outside Tuesday
   to Thursday. `--first-cap 5` sets the warm-up week's lower limit; `--send-cap` changes the daily total.
-- **Stops**: contacts a stop rule has ended and tests stopped by 2 complaints or bounces over 5% of first notes,
+- **Stops**: contacts a stop rule has ended and tests stopped by 2 complaints or by bounces (over 5% of first notes
+  once 20 have gone, 2 before that),
   whose follow-ups aren't listed. A person's reply (`referral`, `opt-out`, `no`, `answer`, `yes`), a bounce or a
   complaint ends the contact for its test, and a person's reply ends every other contact at the same business (the
   same `business` name, case ignored, or the same email domain unless it is free mail such as gmail.com) for that

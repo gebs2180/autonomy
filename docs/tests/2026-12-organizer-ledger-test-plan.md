@@ -31,10 +31,12 @@ answer two questions the research couldn't:
 
 ## The offer
 
+*(Superseded: Bowerkeep has been live since 2026-12-21, so the working-version texts below apply.)*
+
 Unlike Counterlot, there is no working product today. The offer is a place on the early list for a ledger that
 tracks, for each client: what was bought, where, what it cost, which card paid, the receipt, and what is still to be
 returned. The page says plainly that it isn't built yet and shows the planned $12 a month. It promises nothing else.
-If D1 builds a first version first, the offer becomes "try it", free for the first ten Ohio organizers, with a demo
+If D1 builds a first version first, the offer becomes "try it", free for the first ten organizers, with a demo
 that opens without an account.
 
 ## The test
@@ -276,7 +278,7 @@ Hi {first_name or "{business} team"},
 spreadsheet, memory?
 
 I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
-for the first ten Ohio organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
+for the first ten organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
 list for the next ones.
 
 {Zach's first and last name}
@@ -287,10 +289,22 @@ Reply "no thanks" and I won't write again.
 Follow-up 1:
 
 ```text
-It's built, and free while it's early. Your own invite link (sample data is already in, so you can look around first):
+It's built, and free for the first ten organizers. There's still a place as I write this. Your own invite link (sample
+data is already in, so you can look around first):
 [invite link]
 
 If you'd rather I set it up with you, just reply "yes".
+
+Zach
+Autoshed · [postal address]
+Reply "no thanks" and I won't write again.
+```
+
+Follow-up 1 once ten organizers have accounts (Zach, 2026-12-22):
+
+```text
+It's built, but the first ten free places are taken. If you'd like the next one, the list is here:
+https://bowerkeep.autoshed.app/?utm_source=direct-note
 
 Zach
 Autoshed · [postal address]

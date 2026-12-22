@@ -298,6 +298,8 @@ A checklist, not legal advice.
 
 ## Questions for Zach
 
+**Answered 2026-12-22 (Zach): yes to all four recommendations** ([decisions](../decisions.md)).
+
 1. Bounces: keep "over 5%" from the first note, or start it at 20 notes, with 2 bounces before that? (F3; I'd change it.)
 2. Follow-up 1: use the "first ten" wording, with a second version once they are gone? (F1; I'd use it.)
 3. "First ten Ohio organizers": drop "Ohio", or drop the 51 rows outside it? (F5; I'd drop the word.)
@@ -311,7 +313,7 @@ A checklist, not legal advice.
 
 - [ ] The postal address is approved. If not, stop here: the start moves to the first Tuesday after it is.
 - [ ] Sitslot: make the admin account, read the page once, approve the envelope (C4).
-- [ ] Answer the four questions above, if still open.
+- [x] Answer the four questions above (done 2026-12-22).
 - [ ] Delete the six December drafts.
 - [ ] The main session has put the address in every draft. No note contains `[`, `{` or "Tallybin".
 - [ ] Seed test: send each test's real first note, with a made-up business, to your Gmail, Outlook.com, Yahoo and

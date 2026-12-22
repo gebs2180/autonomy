@@ -91,6 +91,20 @@ describe("buildDigest", () => {
     expect(text).toContain("STOP RULE: bounce rate is over 5%. Pause this test.");
   });
 
+  it.each([
+    { contacts: 3, bounces: 1, stops: false },
+    { contacts: 19, bounces: 1, stops: false },
+    { contacts: 3, bounces: 2, stops: true },
+    { contacts: 19, bounces: 2, stops: true },
+  ])("before 20 notes, $bounces bounces of $contacts stops: $stops", ({ contacts, bounces, stops }) => {
+    const { text } = buildDigest(
+      empty({
+        tests: [{ testId: TEST, contacts, sendsLast24h: 3, followUps: 0, failedSends: 0, replied: 0, optOuts: 0, bounces, autoReplies: 0 }],
+      }),
+    );
+    expect(text.includes("STOP RULE")).toBe(stops);
+  });
+
   it("keeps a hostile subject on one line", () => {
     const { text } = buildDigest(
       withMessages([{ id: 1, receivedAt: now, fromAddress: "a@x.example", subject: "hi\r\nBcc: x@y", label: "reply", testId: null, contactEmail: "a@x.example", snippet: "", senderVerified: true }]),

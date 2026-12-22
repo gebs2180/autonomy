@@ -2,7 +2,18 @@
 
 Newest first. Each entry says who decided and when.
 
-- **Sitslot's page copy says what is planned, not what works** (main session, 2026-12-22; Zach can overturn). The page
+- **Four outreach changes before the first send** (Zach, 2026-12-22), from the
+  [January 5 rehearsal](reviews/2026-12-22-jan5-rehearsal.md):
+  - Bowerkeep's follow-up 1 offers the free place to the first ten, as the first note does, and has a second version
+    for when ten are taken. The offer no longer says "Ohio", because 51 of the 117 rows are outside it.
+  - The 23 sitters outside Ohio stay on the list and are sent last.
+  - The 5% bounce stop starts at 20 first notes. Before that, 2 bounces stop the test. This loosens the rule he
+    accepted on 2026-12-15: one bounce in the first week would have stopped a test. The due list and the reply
+    Worker's digest both follow it; the digest changes when Zach next deploys that Worker.
+  - Not settled by this: the pet-sitter envelope itself, which he still has to approve.
+- **Clearing Bowerkeep's sample data keeps what the organizer has made their own** (Zach, 2026-12-22): a sample
+  purchase moved to a real client stays.
+- **Sitslot's page copy says what is planned, not what works** (Zach, 2026-12-22). The page
   read as if the waitlist already ran. The new wording is in the
   [test plan](tests/2026-12-petsitter-waitlist-test-plan.md#landing-page-copy), and the first note drops
   "automatically", because the sitter still approves each booking.
