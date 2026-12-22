@@ -325,7 +325,8 @@ Short on purpose; one hour with an Ohio accountant covers all three:
 
 - The definition of first revenue (section 1).
 - Who gets the offer: accounts with a real entry, on day 14; no offer to inactive accounts.
-- The Payment Link payment limit of 20, and the suggested descriptor `AUTOSHED TALLYBIN`.
+- The Payment Link payment limit of 20, and the suggested descriptor `AUTOSHED TALLYBIN`
+  (now `AUTOSHED BOWERKEEP`, after the 2026-12-21 rename).
 - Payers matched to accounts by email, by the main session, from Zach's weekly line.
 - The `metrics.md` additions in section 5, and counting a $99 year as $8.25 a month beside cash.
 - One plan, one user, no tiers.

@@ -218,10 +218,10 @@ evidence 5, willingness to pay 3, ease 8, risk 7, verdict test). The comparison,
 it, are in the PR that added this file. Re-run the comparison whenever the rubric changes, and again after Gate 1 with
 real results.
 
-**Before and after every prompt change** (harness review change 4, Zach, 2026-12-08). Any change to `scout.md` or
-`critic.md`, including one from a prompt audit, ships with a calibration run before the change and one after it,
-each recorded as a row in "Calibration runs" below. A scout change needs the critic rows too: scouts write what the
-critic scores. This starts with the first change made after the critic can run; until then there is nothing to run.
+**After every prompt change** (Zach, 2026-12-18; before and after once the set has ten hand-scored briefs). Any change to
+the system prompt in `scout.md` or `critic.md`, including one from a prompt audit, ships with a calibration run after
+it, recorded as a row in "Calibration runs" below and compared with the row above it. A scout change needs the critic
+row too, but that row can't show the scout got better: the set's briefs are already written.
 To run one, dispatch `agent-run.yml` with `agent: critic` and calibration on (`README.md`, "Running an agent"): it
 builds the blind batch on a scratch branch, runs the critic, prints the comparison and a row for the table below in the
 run's summary, opens no PR and deletes the branch. The steps by hand are in `docs/guards.md`, "Critic calibration".

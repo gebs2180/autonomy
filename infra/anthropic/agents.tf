@@ -38,7 +38,8 @@ locals {
   }
 
   # High effort for both agents (Zach, 2026-12-10). Both models default to medium, so it is set.
-  # The scout stays on Opus 5.5; the critic is on Opus 5.6 for calibration run cal3 (Zach, 2026-12-21).
+  # The critic is on Opus 5.6 (Zach, 2026-12-21), kept after calibration run cal3. This scout is the API fallback and
+  # stays on Opus 5.5; real scout runs are Max-plan tasks on Fable (docs/decisions.md, 2026-12-18 and 2026-12-20).
   agent_models = {
     scout  = { id = "claude-opus-5-5", effort = "high" }
     critic = { id = "claude-opus-5-6", effort = "high" }

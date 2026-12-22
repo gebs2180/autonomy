@@ -383,7 +383,8 @@ teardown in each app's `docs/deploy.md` says so). What to do when a check fails 
 type with `dependabot/fetch-metadata` (pinned to a commit) and turns on auto-merge (`gh pr merge --auto --merge`) when
 the highest update in the PR is minor or patch; GitHub then merges once every required check passes. Majors, and
 groups with a major in them, get no action and wait for a person (Zach, 2026-12-20; queue B3). Autonomy leaves
-`/infra/anthropic` (the beta provider) manual, as its `dependabot.yml` says. A person pushing to a Dependabot branch
+`/infra/anthropic` (the beta provider) manual, as its `dependabot.yml` says. It also leaves
+`/workers/autoshed-site` manual until its check is required on `main`. A person pushing to a Dependabot branch
 turns auto-merge off. Alerts are separate and Zach's.
 
 ## Claude Code deny rules

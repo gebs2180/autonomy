@@ -2,6 +2,13 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Sitslot's page copy says what is planned, not what works** (main session, 2026-12-22; Zach can overturn). The page
+  read as if the waitlist already ran. The new wording is in the
+  [test plan](tests/2026-12-petsitter-waitlist-test-plan.md#landing-page-copy), and the first note drops
+  "automatically", because the sitter still approves each booking.
+- **The home-folder pre-commit hook is removed** (main session, 2026-12-21; Zach can overturn). This reverses one part
+  of "Guards for hand checks" (Zach, 2026-12-08). The stray home-folder repo is gone, and the hook only ran where the
+  mistake couldn't happen. `GIT_CEILING_DIRECTORIES` stays.
 - **The Cron Trigger limit is settled when the next app needs a slot** (Zach, 2026-12-21). All 5 of Workers Free's slots
   are used. The main session recommends Workers Paid then: $5 a month for the whole account, 1,000 slots, with a
   spending limit set the same day. The free alternative is merging Counterlot's two schedules into one.
@@ -445,7 +452,8 @@ Newest first. Each entry says who decided and when.
   - First revenue means the first real payment from a business that isn't the lab, as section 1 of the plan
     defines it.
   - The founding-year offer goes on day 14 only to accounts with a real entry; inactive accounts get no offer.
-  - The Payment Link is limited to 20 payments, and the suggested card descriptor is `AUTOSHED TALLYBIN`.
+  - The Payment Link is limited to 20 payments, and the suggested card descriptor is `AUTOSHED BOWERKEEP`
+    (`AUTOSHED TALLYBIN` before the 2026-12-21 rename).
   - The main session matches payers to accounts by email, from Zach's weekly line.
   - The `metrics.md` additions in section 5 are adopted. A $99 year counts as $8.25 a month, shown beside the cash.
   - One plan, one user, no tiers.
@@ -909,7 +917,7 @@ Newest first. Each entry says who decided and when.
     `docs/archive/reddit-experiment-2026-12.md`.
   - A hand-run step can't be part of an autonomous lab, and Claude's browsers block reddit.com. Nobody works around
     that block.
-  - Zach applies for Reddit's Data API (draft in `docs/research/reddit-api-application.md`). That's his account and
+  - Zach applies for Reddit's Data API (draft in `docs/archive/reddit-api-application.md`). That's his account and
     terms decision.
   - Every brief now has a required New entrants block: tools for the job from the last 24 months, who built them, and
     where the scout searched. Builder density counts buyers building their own.
