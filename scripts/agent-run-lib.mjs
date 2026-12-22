@@ -315,9 +315,8 @@ export function planOutputs({ role, files, existing, batch = [] }) {
 }
 
 /** Whether to send the one retry turn after a failed check. Returns { retry, reason }. */
-export function decideRetry({ checkPassed, retried, stopReason, nowMs, deadlineMs }) {
+export function decideRetry({ checkPassed, stopReason, nowMs, deadlineMs }) {
   if (checkPassed) return { retry: false, reason: "the check passed" };
-  if (retried) return { retry: false, reason: "the one retry was used" };
   if (stopReason === "budget_reached") {
     return { retry: false, reason: "the session budget was reached, so the session takes no new message" };
   }

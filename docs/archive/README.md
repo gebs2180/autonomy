@@ -15,3 +15,4 @@ They are kept as the record; nothing here is current guidance. What is still ope
 | [First agent runs: pilot steps](agent-pilots-2026-12.md) | 2026-12-21 | Pilots and calibration run 1 ran Dec 14; the budget step was dropped Dec 18 |
 | [First nine niche scores](niche-scores-2026-12-07.md) | 2026-12-21 | Superseded by the sourced niche files and the Dec 20 ranking |
 | [Reddit API application](reddit-api-application.md) | 2026-12-21 | Dropped by Zach Dec 18, never sent |
+| [Adding the Phase 1 agents with Terraform](phase1-agent-terraform-2026-12.md) | 2026-12-22 | Applied before the first runs on Dec 14; a short runbook for later changes replaces it |

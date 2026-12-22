@@ -97,13 +97,13 @@ themselves when `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `AN
   `scouts`, the `critic` agent and `critic-cloud` environment in `critic`.
 
 A first `plan` of the org resources showed **15 to add, 0 to change, 0 to destroy** (19 with spend limits on); those
-are applied. With the agents added, the next plan shows **4 to add, 0 to change, 0 to destroy**.
+are applied, and so are the 4 the agents added.
 
 ## Phase 1 agents
 
 `agents.tf` defines the two agents and their environments. Decided by Zach on 2026-12-10 (`docs/decisions.md`):
 Managed Agents in the `scouts` and `critic` workspaces, Opus 5.5 for both, no GitHub credential for the agents. The
-critic moved to Opus 5.6 for a calibration run (Zach, 2026-12-21).
+critic moved to Opus 5.6 on 2026-12-21 (Zach) and stays there after its calibration run (main session, same day).
 
 - **Where they live.** Managed Agents resources go in the workspace the provider's credential acts in, and an
   `org:admin`-only sign-in acts in none. So `agents.tf` adds a provider alias per workspace (`anthropic.scouts`,
@@ -145,7 +145,7 @@ Moved here from `docs/decisions.md` on 2026-12-14, so they sit beside the Terraf
 - **A provider alias and an `ant` sign-in per workspace** (`scouts`, `critic`). The provider's docs say Managed
   Agents resources go in the workspace the credential acts in, and an `org:admin`-only sign-in acts in none, so the
   existing admin block can't create them. Each alias also sets `workspace_id`, so a sign-in to the wrong workspace
-  stops the plan. Not yet run against the real org; Zach's Dec 13 plan is the test.
+  stops the plan.
 - **Two environments, not one:** `scout-cloud` and `critic-cloud`, one per workspace, because each is created in its
   alias's workspace. Four Actions variables: `SCOUT_AGENT_ID`, `CRITIC_AGENT_ID`, `SCOUT_ENVIRONMENT_ID`,
   `CRITIC_ENVIRONMENT_ID`. Both environments `unrestricted` for the pilots; the critic's may move to `limited` after.
@@ -169,6 +169,9 @@ gitignored `backend.hcl`.
 
 Do this in one PowerShell window kept for the purpose, in `~\projects\autonomy\infra\anthropic`. Close it when done.
 Nothing here is pasted into a Claude session.
+
+These steps are the first setup. For any apply after it, use [Later prompt changes](#later-prompt-changes), which adds
+the agent workspaces' sign-ins.
 
 ### 1. Install the tools (once)
 
@@ -323,95 +326,79 @@ ant auth logout --profile admin
 `logout` revokes the admin token on the server. If you had another profile active before step 3, switch back to it
 with `ant profile activate <name>`.
 
-## Runbook: adding the Phase 1 agents (checklist step 3, Sat Dec 13)
+## Later prompt changes
 
-About 30 minutes. Steps 1, 2 and 4 of the runbook above are done once and stay done; this replaces steps 3 and 5–10
-for this apply. Same PowerShell window rules: one window, closed at the end, nothing pasted into a Claude session.
+A merged change to a prompt (`agents/scout.md`, `agents/critic.md`) or to `agents.tf` reaches the agent only when you
+plan and apply. Any later change to the rest of this config takes the same steps, with a different plan to read. Setup
+steps 1, 2 and 4 above stay done. How the agents were first created is in the
+[archive](../../docs/archive/phase1-agent-terraform-2026-12.md).
 
-**Apply after session A's workflow PR has merged,** if it has: A edits the prompts in `agents/*.md`, and this config
-reads them from `main`. Applying earlier is fine too; the next plan then shows `1 to change` per edited agent.
+**Not yet run as written:** the commands come from the first agent apply, except that the workspace IDs in step 3 are
+now read from the Terraform state instead of typed in.
 
-### A1. Check the tools and the checkout
+**1. Update the checkout.**
 
 ```powershell
-git switch main; git pull
+Set-Location ~\projects\autonomy; git switch main; git pull
 ```
 
 ```powershell
-ant --version
+Set-Location ~\projects\autonomy\infra\anthropic
 ```
 
-`ant` should be 2.17.0 (see step 1). Then `cd infra\anthropic`.
+**2. State credentials and init.** The two R2 keys are typed at hidden prompts.
 
-### A2. State credentials and init
+```powershell
+Remove-Item Env:ANTHROPIC_API_KEY, Env:ANTHROPIC_AUTH_TOKEN -ErrorAction SilentlyContinue
+```
 
-Run step 5's three commands (clear the Anthropic variables, then the two R2 keys at hidden prompts). Then:
+```powershell
+$env:AWS_ACCESS_KEY_ID = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'R2 Access Key ID')).Password
+```
+
+```powershell
+$env:AWS_SECRET_ACCESS_KEY = [Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'R2 Secret Access Key')).Password
+```
 
 ```powershell
 terraform init "-backend-config=backend.hcl"
 ```
 
-`git status` must not show `.terraform.lock.hcl` modified. This PR doesn't change the provider, so `init` shouldn't
-either.
+`git status` must not show `.terraform.lock.hcl` modified. If it does, stop and ask in the main session.
 
-```powershell
-terraform output workspace_ids
-```
-
-Note the `scouts` and `critic` IDs (`wrkspc_...`) for the next step.
-
-### A3. Sign in three times
-
-The admin sign-in manages the org resources, as before. The two workspace sign-ins manage the agents: they use the
-default scopes (no `--scope`), and each is bound to one workspace. In each browser sign-in, pick the **lab**
-organization.
+**3. Sign in three times:** as admin for the org resources, then once per agent workspace. Pick the **lab** organization
+in each browser sign-in.
 
 ```powershell
 ant auth login --profile admin --scope org:admin
 ```
 
 ```powershell
-ant auth login --profile scouts --workspace-id <scouts wrkspc_ ID>
+ant auth login --profile scouts --workspace-id (terraform output -json workspace_ids | ConvertFrom-Json).scouts
 ```
 
 ```powershell
-ant auth login --profile critic --workspace-id <critic wrkspc_ ID>
+ant auth login --profile critic --workspace-id (terraform output -json workspace_ids | ConvertFrom-Json).critic
 ```
 
 ```powershell
 ant profile list
 ```
 
-All three profiles should be listed. If a profile already existed with another workspace, run
-`ant profile set workspace_id <ID> --profile <name>` and sign in again: setting the ID alone doesn't rebind a token.
+All three profiles should be listed. If the plan says a profile is in the wrong workspace, set that profile's ID with
+`ant profile set workspace_id` and sign in again: setting the ID alone doesn't rebind a token.
 
-### A4. Plan
+**4. Plan, and read it.**
 
 ```powershell
 terraform plan "-out=tfplan"
 ```
 
-**Not yet verified:** that these workspace sign-ins are what the provider wants for Managed Agents. Anthropic's docs
-say so ("an API key or profile for the workspace"), but nobody has run it. If the plan stops with an authentication
-or workspace error, don't work around it: copy the error text (never a token) into the main session.
+Expect one change per edited agent (for one: `Plan: 0 to add, 1 to change, 0 to destroy.`), showing only the `system` or
+`model` diff that was merged. Anything to add, destroy or replace, or a change you don't recognize, means stop.
 
-Check:
-
-- The summary line is `Plan: 4 to add, 0 to change, 0 to destroy.` Anything to change or destroy in the existing 15
-  resources means stop.
-- `anthropic_beta_environment.scouts`: `name = "scout-cloud"`, `networking = { unrestricted = {} }`.
-- `anthropic_beta_environment.critic`: `name = "critic-cloud"`, the same networking.
-- `anthropic_beta_agent.scout`:
-  - `model = { id = "claude-opus-5-5", effort = "high" }`;
-  - `system` starts with `You are a scout for Autoshed`;
-  - `tools` has the `agent_toolset_20260401` with `permission_policy = "always_allow"`, and a `custom` tool named
-    `run_status`;
-  - `multiagent` has `advisor`, `subagents` and `workflows` all `disabled`;
-  - no `mcp_servers` and no `skills`.
-- `anthropic_beta_agent.critic`: the same, except the model is `claude-opus-5-6`, `system` starts with
-  `You are the critic for Autoshed` and `configs` turns `web_search` off (`enabled = false`).
-
-### A5. Apply and check
+**5. Apply and check.** The second plan should say `No changes.`, and the edited agent's version should have gone up.
+Sessions started afterwards use the new version.
 
 ```powershell
 terraform apply tfplan
@@ -421,62 +408,11 @@ terraform apply tfplan
 terraform plan
 ```
 
-The second plan should say `No changes.`
-
-### A6. Set the Actions variables
-
-None of these is secret, so they are **variables**, not secrets. From `infra\anthropic`:
-
 ```powershell
-gh variable set SCOUT_AGENT_ID --repo gebs2180/autonomy --body "$(terraform output -raw scout_agent_id)"
+terraform output agent_versions
 ```
 
-```powershell
-gh variable set CRITIC_AGENT_ID --repo gebs2180/autonomy --body "$(terraform output -raw critic_agent_id)"
-```
-
-```powershell
-gh variable set SCOUT_ENVIRONMENT_ID --repo gebs2180/autonomy --body "$(terraform output -raw scout_environment_id)"
-```
-
-```powershell
-gh variable set CRITIC_ENVIRONMENT_ID --repo gebs2180/autonomy --body "$(terraform output -raw critic_environment_id)"
-```
-
-```powershell
-gh variable list --repo gebs2180/autonomy
-```
-
-The workflow also reads these auth and link variables. Set any that aren't set yet (`gh variable list` shows which):
-
-```powershell
-gh variable set ANTHROPIC_ORGANIZATION_ID --repo gebs2180/autonomy --body "<organization_id from terraform.tfvars>"
-```
-
-```powershell
-gh variable set ANTHROPIC_SERVICE_ACCOUNT_ID --repo gebs2180/autonomy --body "$(terraform output -json ci_service_account_ids | ConvertFrom-Json | Select-Object -ExpandProperty autonomy)"
-```
-
-```powershell
-gh variable set ANTHROPIC_RULE_SCOUTS --repo gebs2180/autonomy --body "$(terraform output -json ci_federation_rule_ids | ConvertFrom-Json | Select-Object -ExpandProperty autonomy-scouts)"
-```
-
-```powershell
-gh variable set ANTHROPIC_RULE_CRITIC --repo gebs2180/autonomy --body "$(terraform output -json ci_federation_rule_ids | ConvertFrom-Json | Select-Object -ExpandProperty autonomy-critic)"
-```
-
-```powershell
-gh variable set SCOUTS_WORKSPACE_ID --repo gebs2180/autonomy --body "$(terraform output -json workspace_ids | ConvertFrom-Json | Select-Object -ExpandProperty scouts)"
-```
-
-```powershell
-gh variable set CRITIC_WORKSPACE_ID --repo gebs2180/autonomy --body "$(terraform output -json workspace_ids | ConvertFrom-Json | Select-Object -ExpandProperty critic)"
-```
-
-The two workspace IDs are only for the workflow's Console links. `ENVIRONMENT_ID` is not needed: the workflow uses the
-two per-agent environment variables and falls back to it only when they are unset.
-
-### A7. Clean up
+**6. Clean up,** then close the window.
 
 ```powershell
 Remove-Item tfplan; Remove-Item Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY
@@ -485,12 +421,6 @@ Remove-Item tfplan; Remove-Item Env:AWS_ACCESS_KEY_ID, Env:AWS_SECRET_ACCESS_KEY
 ```powershell
 ant auth logout --profile admin; ant auth logout --profile scouts; ant auth logout --profile critic
 ```
-
-### Later prompt changes
-
-A merged change to `agents/scout.md` or `agents/critic.md` reaches the agent only when you plan and apply: the plan
-shows `1 to change` on that agent, with the `system` diff. Read the diff, apply, and check the new version in
-`terraform output agent_versions`. Sessions started afterwards use the new version.
 
 ## Admin API key
 

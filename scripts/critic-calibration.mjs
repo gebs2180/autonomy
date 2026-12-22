@@ -23,7 +23,8 @@ const root = resolve(here, "..");
 export const DIMENSIONS = ["evidence", "wtp", "ease", "risk"];
 const LABELS = { evidence: "evidence", wtp: "willingness to pay", ease: "ease", risk: "risk" };
 
-const criticText = (text) => {
+/** The trimmed text of a brief's Critic section, or null if it has none. */
+export const criticText = (text) => {
   const s = parseSections(parseFrontMatter(text).body).find((x) => x.title === "Critic");
   return s ? s.lines.join("\n").trim() : null;
 };

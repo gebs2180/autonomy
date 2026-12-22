@@ -2,9 +2,16 @@
 
 Prompts and settings for the lab's Phase 1 agents. Each agent resource is defined in Terraform
 (`anthropic_beta_agent`, provider `anthropics/anthropic` 0.1.0; see `infra/anthropic/README.md`) from the system prompt
-in its file here, and each run is started by hand with `.github/workflows/agent-run.yml` (see
-[Running an agent](#running-an-agent)). Phase 1's runtime was decided on 2026-12-10 (`docs/decisions.md`,
+in its file here. Phase 1's runtime was decided on 2026-12-10 (`docs/decisions.md`,
 `docs/archive/phase1-readiness-2026-12.md`).
+
+Zach starts every run by hand. Since 2026-12-18 (Zach) the two agents run in different places:
+
+- **Critic:** on the API, through `.github/workflows/agent-run.yml`, for real batches and calibration.
+- **Scout:** as a Claude Code scheduled task on the Max plan, one task per niche. The workflow's scout is the fallback.
+
+Both are in [Running an agent](#running-an-agent). The agents move back to the API once the apps take $200 of real
+revenue in one calendar month (Zach, 2026-12-18).
 
 | Agent | File | Workspace | Job |
 |---|---|---|---|
@@ -18,13 +25,15 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
 - **Input:** a niche, a run id, a cost budget in USD, a wall-clock limit, and a clone of the repo
   (`docs/scout-brief.md`, `briefs/`).
 - **Output:** 0–3 briefs in the `docs/scout-brief.md` format, with status `new`, and a PR body listing every candidate
-  it screened and why it dropped the rest, all written to the session's output folder. The run workflow opens one PR
-  with the briefs as new files `briefs/YYYY-MM-DD-<slug>.md`.
+  it screened and why it dropped the rest: one PR with the briefs as new files `briefs/YYYY-MM-DD-<slug>.md`. A
+  scheduled task pushes its own branch and opens that PR; in the fallback, the run workflow does it from the session's
+  output folder.
 - **Limits:** hard filters (no grading, pricing or anything Rawmark does; nothing that needs a lawyer; no Pokémon names,
   logos or card art; nothing for the financial services industry; at least three independent sources) and "flag,
   don't decide" on every legal, trademark and overlap question. It screens as widely as its budget allows and writes
   up at most 3.
-- **Tools:** web search, web fetch, read and write files, `git` to read the clone, and the `run_status` tool.
+- **Tools:** web search, web fetch, read and write files, `git` to read the clone, and (fallback only) the
+  `run_status` tool.
 
 ## Critic
 
@@ -43,9 +52,9 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
 
 - **Zach picks which ideas get tested and built.** Agents file and advise; the critic's verdicts are advice, and he may
   overrule them. Nothing moves a brief past `new` except him.
-- Scout and critic PRs are reviewed and merged by Zach. The agents hold no GitHub credential, and the run workflow
-  never merges or turns on auto-merge.
-- Money, accounts, spend limits, domains, legal and launch approval stay his, as in `docs/plan.md`. He dispatches every
+- Scout and critic PRs are reviewed and merged by Zach. The API agents hold no GitHub credential, and the run workflow
+  never merges or turns on auto-merge. Scheduled scouts push through Claude Code's own GitHub access.
+- Money, accounts, spend limits, domains, legal and launch approval stay his, as in `docs/plan.md`. He starts every
   run.
 - Outreach, ad spend and posting are his. The agents contact no one; agent-sent outreach is stage O2 of
   [`docs/outreach-autonomy.md`](../docs/outreach-autonomy.md), after O1's gate.
@@ -54,6 +63,9 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
   changes only by a decision in `docs/decisions.md`, so the scores stay comparable across the test.
 
 ## Run signals
+
+These are the run workflow's. A scheduled scout has no `run_status` tool and no dollar budget: its task prompt bounds
+it at 12 candidates screened, 5 researched, 3 written up and 120 minutes ([`scout.md`](scout.md), "Settings").
 
 From the harness review (`docs/archive/harness-review-2026-12.md`, change 1): an agent asked to stay within a budget
 must be able to see its spend and the time, not estimate them. Chosen on 2026-12-10 (Zach, the memo's
@@ -72,7 +84,7 @@ recommendation), in the order prompt audit finding 8 prefers:
    step interrupts the session.
 4. **Backstops:** the workspace spend limit and the prepaid credits with auto-reload off (`docs/plan.md`, Gate 0).
 
-**Task message.** Every run's task message starts with these lines, filled in by the workflow:
+**Task message.** Every workflow run's task message starts with these lines, filled in by the workflow:
 
 ```text
 Run id: <id>
@@ -97,7 +109,18 @@ changing a prompt or the run workflow: they are the evidence of what broke.
 
 ## Running an agent
 
-`.github/workflows/agent-run.yml`, dispatched by Zach from `main` (the Anthropic federation rules accept only `main`).
+### Scout run on the Max plan
+
+1. Each niche has its own scheduled task in Claude Code, copied from `scout-max-pilot`, with the same bounds and no
+   connectors, and its model pinned to `claude-fable-5-2` (Zach, 2026-12-20). The current ones are
+   `scout-carpet-cleaners`, `scout-florists` and `scout-window-cleaners`. Other niches wait for Gate 1.
+2. The tasks stay switched off. Zach starts one with **Run now**.
+3. The run pushes its own branch and opens its own PR. Read the screened list, each brief and "Problems with this run",
+   run the quote check on the new briefs and paste its table into the PR body
+   ([`docs/guards.md`, "Quote check"](../docs/guards.md#quote-check)). Merge only if you'd merge it by hand.
+
+The rest of this section is the workflow: critic runs, calibration and the fallback scout. Zach dispatches
+`.github/workflows/agent-run.yml` from `main` (the Anthropic federation rules accept only `main`).
 
 ### One-time setup
 
@@ -117,7 +140,8 @@ authenticates to Anthropic with the job's OIDC token and to GitHub with its own 
 | `CRITIC_ENVIRONMENT_ID` | `env_…` | `terraform output critic_environment_id` |
 | `SCOUTS_WORKSPACE_ID`, `CRITIC_WORKSPACE_ID` | `wrkspc_…` (optional) | `terraform output workspace_ids`; only for the Console link to each session |
 
-The `gh variable set` commands for all of them are in `infra/anthropic/README.md` (step A6). `ENVIRONMENT_ID` is read
+They are all set. The `gh variable set` commands used are in the
+[archive](../docs/archive/phase1-agent-terraform-2026-12.md#a6-set-the-actions-variables). `ENVIRONMENT_ID` is read
 only as a fallback when a per-agent environment variable is unset. "Allow GitHub Actions to create and approve pull
 requests" must stay on (Settings → Actions → General; on since 2026-12-10).
 
@@ -137,7 +161,7 @@ apply after a prompt change is merged, or the agents run the old prompt.
 
 When one is needed, and what it hides from the critic, is in `critic.md`, "Calibration".
 
-### Scout run
+### Scout run through the workflow (fallback)
 
 1. **Run workflow**: agent `scout`, niche as written in `docs/niches.md`, batch empty, a new run id, budget `8`,
    wall-clock limit `120`, calibration off.
@@ -165,11 +189,14 @@ When one is needed, and what it hides from the critic, is in `critic.md`, "Calib
 
 ### Pausing every run
 
-One switch stops every agent run before it starts: the repository variable `AGENT_RUNS_PAUSED` (AutopilotKit pointer
-P3, adopted with D2 on 2026-12-15). Unset, empty or `false` means runs go ahead; any other value pauses them. A paused
-dispatch shows only a `paused` job with a notice; `validate` and everything after it are skipped, so there is no
-checkout, no branch, no Anthropic call and no spend. The `run` job repeats the check, but a pause set after a run
-has started is only sure to stop it if the run is cancelled (below).
+Two switches. **Scheduled scouts** can't read the variable below (the cloud proxy refuses it), so each task's own on/off
+switch in Claude Code is what stops it (2026-12-18).
+
+**Workflow runs** all stop before they start with one switch: the repository variable `AGENT_RUNS_PAUSED`
+(AutopilotKit pointer P3, adopted with D2 on 2026-12-15). Unset, empty or `false` means runs go ahead; any other value
+pauses them. A paused dispatch shows only a `paused` job with a notice; `validate` and everything after it are
+skipped, so there is no checkout, no branch, no Anthropic call and no spend. The `run` job repeats the check, but a
+pause set after a run has started is only sure to stop it if the run is cancelled (below).
 
 Pause:
 
@@ -196,7 +223,7 @@ cancelled `run` job interrupts its session:
 gh run list --workflow agent-run.yml --status in_progress --repo gebs2180/autonomy --json databaseId --jq ".[].databaseId" | ForEach-Object { gh run cancel $_ --repo gebs2180/autonomy }
 ```
 
-Scheduled runs, when Zach allows them after Gate 1, go through the same workflow and so obey the same switch.
+Runs on a schedule, if Zach allows them after Gate 1, obey the switch of whichever place they run in.
 
 ### When a step fails
 
@@ -235,7 +262,7 @@ The logic is in `scripts/agent-run-lib.mjs` (unit-tested in `scripts/agent-run.t
 The scout reads the open web and the critic reads what the scout wrote, so a page can get an agent to copy text that
 is hidden in GitHub's rendered view but read in full by the next reader: a session, or the critic. Since 2026-12-14
 (security review findings H2 and M4) the workflow handles everything an agent writes in `scripts/agent-text.mjs`
-(tests in `scripts/agent-text.test.mjs`):
+(tests in `scripts/agent-text.test.mjs`). The check on briefs also runs in CI on every PR, however the PR was opened:
 
 - **Briefs are refused, not changed.** A brief is committed and read later as data, so it goes in as the agent wrote
   it or not at all. `findHiddenContent` fails a brief with an HTML comment or tag, an invisible character
@@ -277,15 +304,15 @@ Done items (Gate 0's boxes, models, the run workflow, calibration mode, the `bri
 replaced by dispatch inputs) were removed on 2026-12-14; git history has them. Two stay, under their old numbers,
 because `scout.md` points at item 4:
 
-**Item 4. GitHub write access: decided 2026-12-10 (Zach), option A.** The agents get no GitHub credential. They clone the
-public repo without a token and write their files and PR body to the session's output folder. The run workflow
-pushes the branch and opens the PR with its own `GITHUB_TOKEN`, which exists only for that job and expires with it.
-This settles prompt audit finding 7: the model holds nothing it could merge with, so "Zach reviews and merges" no
-longer rests on the prompt alone. The workflow's token could merge, but the workflow is reviewed code that never
-calls merge or auto-merge. A review rule on `main` waits until a later phase gives an agent push access.
-**Bash in the sandbox:** the Managed Agents toolset includes bash, while the prompts allow no shell beyond reading
-with git. With no GitHub credential and no secret in the sandbox, nothing sensitive is exposed; the limit is in the
-prompt only.
+**Item 4. GitHub write access: decided 2026-12-10 (Zach), option A.** This covers the API agents; scheduled scouts,
+since 2026-12-18, push through Claude Code's GitHub access. The agents get no GitHub credential. They clone the public
+repo without a token and write their files and PR body to the session's output folder. The run workflow pushes the
+branch and opens the PR with its own `GITHUB_TOKEN`, which exists only for that job and expires with it. This settles
+prompt audit finding 7: the model holds nothing it could merge with, so "Zach reviews and merges" no longer rests on
+the prompt alone. The workflow's token could merge, but the workflow is reviewed code that never calls merge or
+auto-merge. A review rule on `main` waits until a later phase gives an agent push access. **Bash in the sandbox:** the
+Managed Agents toolset includes bash, while the prompts allow no shell beyond reading with git. With no GitHub
+credential and no secret in the sandbox, nothing sensitive is exposed; the limit is in the prompt only.
 
 **Item 6, open.** Confirm the agent can read pages enough: several sites refuse automated fetching, which already limited
 the example brief. The scout pilots have run; their "found, not read" counts are the measure, and no decision is
