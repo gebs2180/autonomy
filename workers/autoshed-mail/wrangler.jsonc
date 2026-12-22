@@ -1,0 +1,59 @@
+/**
+ * The shared mail Worker (README.md): the only holder of the lab apps' Resend key. Apps call it through a service
+ * binding; it has no address of its own.
+ *
+ * Environments
+ * - Top level = local development and tests. Never deploy it.
+ * - env.production = the one deployed Worker, script name "autoshed-mail".
+ *
+ * No `routes`, `workers_dev: false` and `preview_urls: false` in both blocks: nothing on the internet can reach it.
+ * No `triggers`: the account's five Cron Triggers are all used, and this Worker needs none.
+ * test/config.test.ts checks all of this.
+ *
+ * Bindings and secrets are NOT inherited by environments: repeat them in every env block.
+ * After changing them, run `npm.cmd run typegen`.
+ *
+ * The daily limits and the sender domain are in src/config.ts, not here: they are code, so tests check them.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "autoshed-mail-local",
+  "main": "./src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // ---------------------------------------------------------------- local (top level)
+  "secrets": { "required": ["RESEND_API_KEY"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "autoshed-mail-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+
+  "env": {
+    // -------------------------------------------------------------- production
+    "production": {
+      "name": "autoshed-mail",
+      // The Autoshed lab account (`npx.cmd wrangler whoami`), as in app-template and autoshed-site. Not a secret.
+      "account_id": "5e36ff3b0d724c5ae832f7c8b4886076",
+      "workers_dev": false,
+      "preview_urls": false,
+      // A deploy is refused until the key is set (README.md, "First deploy").
+      "secrets": { "required": ["RESEND_API_KEY"] },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "autoshed-mail",
+          // Filled in by the create command in README.md ("First deploy", step 1).
+          "database_id": "REPLACE_WITH_DATABASE_ID",
+          "migrations_dir": "migrations",
+        },
+      ],
+    },
+  },
+}
