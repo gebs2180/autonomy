@@ -43,6 +43,7 @@ What has a date, soonest first. Everything else below can wait.
 | B15 | Create a YouTube brand channel named Autoshed (a brand account, not the personal channel), for one demo video per app. Not needed before Jan 5; Tallybin's video goes up in January. | The per-app demo videos on YouTube | `decisions.md`, 2026-12-21, "Standalone app brands" |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 | B16 | Three security items for Zach, about 12 minutes; the main session prepares the PRs and settings lines | Safer merges and tokens | `autoshed-private`, state review private report, 2026-12-21 |
+| B17 | Shared mail Worker: create its database, set its Resend key and deploy it, once. Being built since 2026-12-21; the main session sends the commands when it is ready. | New apps send email without a key of their own | `decisions.md`, 2026-12-21 |
 
 ## C. The live tests
 
