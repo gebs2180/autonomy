@@ -10,9 +10,9 @@ the end.
 
 Outreach is the lab's bottleneck. As of 2026-12-10:
 
-- Research and building are fast. Three ideas are test-ready (Counterlot, Tallybin, pet sitters), and an app goes
+- Research and building are fast. Three ideas are test-ready (Counterlot, Bowerkeep, pet sitters), and an app goes
   live within a day of the build decision.
-- One outreach has gone out: 10 emails for Counterlot on 2026-12-07, with no replies yet. Tallybin's 6 drafts have
+- One outreach has gone out: 10 emails for Counterlot on 2026-12-07, with no replies yet. Bowerkeep's 6 drafts have
   waited a day on a postal address.
 - Every send needs Zach's hands: the list, each email, the address and the sending account. Samples are 6–10
   contacts, too few for a pass or fail to mean much.

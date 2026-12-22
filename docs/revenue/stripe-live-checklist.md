@@ -17,11 +17,11 @@ Its length isn't published ([eligibility][mp-elig]).
 - [ ] **A1 is cleared:** the postal mailbox's Form 1583 is approved. Its address goes in the public support address
   below, and it is in `autoshed-private/outreach-postal-address.md`. Don't activate with the home address as the
   support address: Stripe shows the support address to customers ([activate][activate]).
-- [ ] Use **the lab's own Stripe account**, the one whose test keys Tallybin's preview uses. Never Rawmark's or
+- [ ] Use **the lab's own Stripe account**, the one whose test keys Bowerkeep's preview uses. Never Rawmark's or
   Combpatible's.
 - [ ] To hand: your SSN, a bank account's routing and account number for payouts, a phone number you're happy for
   buyers to see, and an authenticator app or passkey for two-step sign-in.
-- [ ] Optional: Tallybin's terms page live with the refund rule ([terms draft](terms-draft.md), read on Jan 3). Stripe
+- [ ] Optional: Bowerkeep's terms page live with the refund rule ([terms draft](terms-draft.md), read on Jan 3). Stripe
   doesn't require it to activate. You need it before you make the Payment Link.
 
 ## 1. Activate the account
@@ -54,8 +54,8 @@ Private: these are for Stripe's identity check, not shown to buyers.
 | Field | Enter | Public? | Source |
 |---|---|---|---|
 | Industry | The closest software choice, such as "Software as a service" | No | Not in the docs read; pick what the list offers |
-| Website | `https://autoshed.app` (the lab's site). If the form asks for the product's page, `https://tallybin.autoshed.app`. | **Yes** | [activate][activate]: customers see "Business name and website URL" |
-| Product description | *Autoshed makes small web apps for small businesses. The first, Tallybin, is a purchase ledger for professional organizers: they record what they buy for clients, what was returned, and what to invoice. Sold as a yearly subscription to the software, paid once online, delivered instantly, no physical goods or services.* | No | Matches Managed Payments' "fully automated digital product" ([eligibility][mp-elig]) |
+| Website | `https://autoshed.app` (the lab's site). If the form asks for the product's page, `https://bowerkeep.autoshed.app`. | **Yes** | [activate][activate]: customers see "Business name and website URL" |
+| Product description | *Autoshed makes small web apps for small businesses. The first, Bowerkeep, is a purchase ledger for professional organizers: they record what they buy for clients, what was returned, and what to invoice. Sold as a yearly subscription to the software, paid once online, delivered instantly, no physical goods or services.* | No | Matches Managed Payments' "fully automated digital product" ([eligibility][mp-elig]) |
 
 ### 1.4 Public details
 
@@ -65,18 +65,18 @@ Settings, Public details ([activate][activate]).
 | Field | Enter | Public? | Source |
 |---|---|---|---|
 | Public business name | `Autoshed` | **Yes** | [activate][activate] |
-| Statement descriptor | `AUTOSHED TALLYBIN` (17 characters). Rules: 5–22 Latin characters, at least one letter, none of `<` `>` `\` `'` `"` `*`, and it must reflect the business name. | **Yes** (card statement) | [statement descriptors][descriptor]; descriptor decided by the main session, 2026-12-19 |
-| Shortened descriptor (prefix) | `AUTOSHED` (8 characters; the limit is 2–10). Without one, Stripe cuts the full descriptor to 10 characters for the card prefix: `AUTOSHED T`. | **Yes** | [statement descriptors][descriptor] |
+| Statement descriptor | `AUTOSHED BOWERKEEP` (18 characters). Rules: 5–22 Latin characters, at least one letter, none of `<` `>` `\` `'` `"` `*`, and it must reflect the business name. | **Yes** (card statement) | [statement descriptors][descriptor]; descriptor decided by the main session, 2026-12-19, with the app's name then |
+| Shortened descriptor (prefix) | `AUTOSHED` (8 characters; the limit is 2–10). Without one, Stripe cuts the full descriptor to 10 characters for the card prefix: `AUTOSHED B`. | **Yes** | [statement descriptors][descriptor] |
 | Support email | `support@autoshed.app` (already forwards to your inbox, queue G3) | **Yes** | [activate][activate]; Managed Payments asks you to keep it accurate ([how it works][mp-how]) |
 | Support phone | A number you're happy for buyers to see. Not your home line unless you're fine with that. | **Yes** | [activate][activate] |
 | Support address | The postal mailbox address from `autoshed-private/outreach-postal-address.md` (needs A1). Never the home address. | **Yes** | [activate][activate]; [receipts][receipts] list a support address among the public details receipts need |
 | Support site URL | `https://autoshed.app`, or leave it empty if optional | **Yes** | [activate][activate] |
-| Privacy policy URL | `https://tallybin.autoshed.app/privacy` | **Yes** (linked from checkout) | [customize Payment Links][pl-custom]; [receipts][receipts] |
-| Terms of service URL | `https://tallybin.autoshed.app/terms`. Needed before a Payment Link can ask buyers to accept your terms. | **Yes** | [customize Payment Links][pl-custom] |
+| Privacy policy URL | `https://bowerkeep.autoshed.app/privacy` | **Yes** (linked from checkout) | [customize Payment Links][pl-custom]; [receipts][receipts] |
+| Terms of service URL | `https://bowerkeep.autoshed.app/terms`. Needed before a Payment Link can ask buyers to accept your terms. | **Yes** | [customize Payment Links][pl-custom] |
 
-**One account for every app.** The descriptor names Tallybin, and Managed Payments doesn't allow a per-payment
+**One account for every app.** The descriptor names Bowerkeep, and Managed Payments doesn't allow a per-payment
 descriptor suffix ([Payment Links with Managed Payments][mp-links]). When a second app sells, change the descriptor
-to something like `AUTOSHED APPS`. With Managed Payments, the statement reads `LINK.COM* AUTOSHED TALLYBIN`
+to something like `AUTOSHED APPS`. With Managed Payments, the statement reads `LINK.COM* AUTOSHED BOWERKEEP`
 ([how it works][mp-how]).
 
 ### 1.5 Bank account for payouts
@@ -106,7 +106,7 @@ disputes ([how it works][mp-how]). Decided for every paid digital app (Zach, 202
   as activation, so the review runs while outreach starts.
 - [ ] **Eligibility, for reference.** A fully automated digital product, sold directly, not through a marketplace;
   no physical goods, professional services or live events; a direct integration, not Connect; a low dispute rate
-  ([eligibility][mp-elig]). Tallybin fits.
+  ([eligibility][mp-elig]). Bowerkeep fits.
 - [ ] **Refund setting:** in the same Managed Payments settings. By default "eligible refund requests are
   automatically approved without contacting you" ([how it works][mp-how]). **Leave it on.** It matches the 30-day,
   no-questions refund rule in the [terms draft](terms-draft.md). Either way, Stripe may refund within 60 days of the

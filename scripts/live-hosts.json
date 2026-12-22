@@ -4,8 +4,8 @@
   "driftIgnore": ["*.md", "docs/", ".github/", "test/", "scripts/"],
   "apps": [
     {
-      "name": "tallybin",
-      "url": "https://tallybin.autoshed.app",
+      "name": "bowerkeep",
+      "url": "https://bowerkeep.autoshed.app",
       "repo": "gebs2180/tallybin",
       "branch": "main",
       "drift": "fail"
@@ -41,11 +41,11 @@
       "contentType": "text/html"
     },
     {
-      "name": "autoshed.app tracked link to Tallybin",
-      "url": "https://autoshed.app/go/direct-note/tallybin",
+      "name": "autoshed.app tracked link to Bowerkeep",
+      "url": "https://autoshed.app/go/direct-note/bowerkeep",
       "method": "HEAD",
       "status": 302,
-      "location": "https://tallybin.autoshed.app/?utm_source=direct-note&utm_campaign=tallybin"
+      "location": "https://bowerkeep.autoshed.app/?utm_source=direct-note&utm_campaign=bowerkeep"
     },
     {
       "name": "hello.autoshed.app redirect",

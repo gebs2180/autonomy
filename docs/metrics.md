@@ -21,7 +21,7 @@ is counted was decided by Zach on 2026-12-04 (see `decisions.md`).
 | Brief | Stage | Cost (USD) | My hours | Build decided | Live | Days to live | Revenue | Deploys | Manual fixes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [card-shop-release-drawings](../briefs/2026-12-04-card-shop-release-drawings.md) (Counterlot) | parked 2026-12-18 (outreach sent 2026-12-07: 10 shops by email; no follow-ups; to return with a wider list) | 0 | | 2026-12-06 | 2026-12-06 | 0 | none | | |
-| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Tallybin) | testing (landing page live since 2026-12-09; first version on preview since 2026-12-19, invite-only early access; use-based pass mark set 2026-12-18; no note sent yet, sends from 2027-01-05 at the earliest) | 0.53 (half of `critic-api2`) | | 2026-12-18 | 2026-12-19 | 1 | none | | |
+| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Bowerkeep, Tallybin until 2026-12-21) | testing (landing page live since 2026-12-09; first version on preview since 2026-12-19, invite-only early access; use-based pass mark set 2026-12-18; no note sent yet, sends from 2027-01-05 at the earliest) | 0.53 (half of `critic-api2`) | | 2026-12-18 | 2026-12-19 | 1 | none | | |
 | [petsitter-holiday-waitlist](../briefs/2026-12-09-petsitter-holiday-waitlist.md) | brief (first O1 test, sends from 2027-01-05 at the earliest; prediction and pass mark accepted 2026-12-15; the name awaits Zach, queue C4) | 5.66 (`pilot3` $5.13 and half of `critic-api2`) | | | | | | | |
 
 Stages: `brief` → `testing` (landing page) → `building` → `live` → `retired`. A retired app keeps its row.
@@ -94,10 +94,10 @@ Added 2026-12-18 for the [Max-plan pilot](proposals/2026-12-max-subscription-age
 found the same lead and Zach judged the Max run's call to drop it the better one. Opening a PR from a scheduled run
 is still untested.
 
-Critic pilot, same day, both from `601b260`, scoring the Tallybin ledger and the pet-sitter waitlist briefs (a first
+Critic pilot, same day, both from `601b260`, scoring the Bowerkeep ledger and the pet-sitter waitlist briefs (a first
 try with batch `empty` matched no brief and scored nothing).
 
-| Run | Route | Sources read | Pet-sitter waitlist | Tallybin ledger | Cost | Wall time | Notes |
+| Run | Route | Sources read | Pet-sitter waitlist | Bowerkeep ledger | Cost | Wall time | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `critic-api2` | API, [PR #136](https://github.com/gebs2180/autonomy/pull/136) | 20 of 20 | evidence 2, WTP 5: drop (a cited quote isn't on `hcpetsit.com`) | 3, 3: drop | $1.06 of $5 | 4.2 min | PR got no CI (opened by the workflow token) |
 | `critic-max2` | Scheduled task, [PR #135](https://github.com/gebs2180/autonomy/pull/135) (closed) | about 10, two PSI pages refused (403) | 5, 4: test | 4, 3: hold | No change on the usage page | about 2 min | Opened its own PR; CI ran and passed |

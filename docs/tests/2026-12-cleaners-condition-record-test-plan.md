@@ -7,7 +7,7 @@ on the page (C16, [Price click](#price-click-demand-b1)); **version B** of the p
 with no customer tap (C15, [Customer sign-off](#customer-sign-off-the-legal-question)); the name **Beforecard**
 (C17), with the USPTO search still his before launch (queue C19); and first notes from Tue 2027-01-26 under the
 changed cap of two apps in test and the per-mailbox cap (C18), moved the same day to **Thu 2027-02-25** when Zach
-set Tallybin's window (C20, [Timing](#timing)). Nothing is built, registered or
+set Bowerkeep's window (C20, [Timing](#timing)). Nothing is built, registered or
 sent, and no money is spent.
 
 **A waitlist test by design**, like the pet-sitter test (D1 for that test, main session, 2026-12-20): cleaners get an
@@ -270,14 +270,14 @@ settled for cold mail through the main session, as for the pet-sitter test).
   The cap still holds for tests with a live app.
 - **The mailbox cap:** at most 15 first notes and 30 sends a day in all, across every test sending from the mailbox
   (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"). Follow-ups go first, and first notes
-  fill what's left (N4), so the mailbox sends about 30 first notes a week, not 45. The pet-sitter and Tallybin tests
+  fill what's left (N4), so the mailbox sends about 30 first notes a week, not 45. The pet-sitter and Bowerkeep tests
   share the first notes from Jan 5 to Feb 24, and this test starts when the pet-sitter test's are done, so at most
   two tests send first notes at once (Zach, 2026-12-21; queue C20).
 - **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, **Thu 2027-02-25 to Thu 2027-03-25**. Each batch
   alternates carpet and window rows so both trades get the same days. Follow-up 1 three business days later,
   follow-up 2 five business days after that; the last follow-up 2 goes **Tue 2027-04-06**. Every sending day is in
   the combined table in
-  [Tallybin's envelope](2026-12-organizer-ledger-envelope.md#combined-daily-sends). (Was Tue Jan 26 to Thu Feb 11,
+  [Bowerkeep's envelope](2026-12-organizer-ledger-envelope.md#combined-daily-sends). (Was Tue Jan 26 to Thu Feb 11,
   last follow-up 2 Wed Feb 24, set earlier on 2026-12-21 under C18.)
 - **Season:** the window brief's season note (Prediction) was written for January, both trades' slow season. Late
   February and March are nearer spring booking, so owners may have less time to read and answer. The question looks
@@ -295,7 +295,7 @@ settled for cold mail through the main session, as for the pet-sitter test).
 4. **Name:** Beforecard (Zach, 2026-12-21). **Zach's USPTO search** is recorded in [Name](#name-ideas) before launch
    (queue C19).
 5. **The page exists** at `beforecard.autoshed.app`, built from `gebs2180/app-template`, with the copy below. Zach
-   creates the repo and deploys, as for Tallybin.
+   creates the repo and deploys, as for Bowerkeep.
 6. **The page matches the notes.** Read them together before sending.
    - **Page check passed:** the headline and blind test in [page-check.md](page-check.md), and no word from the list
      in [The offer](#the-offer).

@@ -83,7 +83,7 @@ describe("root page", () => {
 });
 
 describe("hello.autoshed.app", () => {
-  it.each(["/", "/go/direct-note/tallybin", "/anything?x=https://evil.example"])("redirects %s to the root page", async (path) => {
+  it.each(["/", "/go/direct-note/bowerkeep", "/anything?x=https://evil.example"])("redirects %s to the root page", async (path) => {
     const response = await get(`https://hello.autoshed.app${path}`);
     expect(response.status).toBe(302);
     expect(response.headers.get("location")).toBe("https://autoshed.app/");
@@ -92,35 +92,35 @@ describe("hello.autoshed.app", () => {
 
 describe("tracked links", () => {
   it("redirects to the allow-listed page with utm_source and utm_campaign, and counts the click", async () => {
-    const response = await get("https://autoshed.app/go/direct-note/tallybin");
+    const response = await get("https://autoshed.app/go/direct-note/bowerkeep");
     expect(response.status).toBe(302);
     expect(response.headers.get("location")).toBe(
-      "https://tallybin.autoshed.app/?utm_source=direct-note&utm_campaign=tallybin",
+      "https://bowerkeep.autoshed.app/?utm_source=direct-note&utm_campaign=bowerkeep",
     );
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("set-cookie")).toBeNull();
     expect(await counts()).toEqual([
-      { day: "2027-01-06", channel: "direct-note", campaign: "tallybin", clicks: 1, bot_clicks: 0 },
+      { day: "2027-01-06", channel: "direct-note", campaign: "bowerkeep", clicks: 1, bot_clicks: 0 },
     ]);
   });
 
   it("accepts one trailing slash", async () => {
-    const response = await get("https://autoshed.app/go/host/tallybin/");
+    const response = await get("https://autoshed.app/go/host/bowerkeep/");
     expect(response.status).toBe(302);
   });
 
   it("ignores the request's query string and never forwards it", async () => {
-    const response = await get("https://autoshed.app/go/group/tallybin?utm_source=ads&next=https://evil.example");
-    expect(response.headers.get("location")).toBe("https://tallybin.autoshed.app/?utm_source=group&utm_campaign=tallybin");
+    const response = await get("https://autoshed.app/go/group/bowerkeep?utm_source=ads&next=https://evil.example");
+    expect(response.headers.get("location")).toBe("https://bowerkeep.autoshed.app/?utm_source=group&utm_campaign=bowerkeep");
   });
 
   it("adds up clicks per day, channel and campaign", async () => {
-    await get("https://autoshed.app/go/intro/tallybin");
-    await get("https://autoshed.app/go/intro/tallybin");
-    await get("https://autoshed.app/go/social/tallybin");
+    await get("https://autoshed.app/go/intro/bowerkeep");
+    await get("https://autoshed.app/go/intro/bowerkeep");
+    await get("https://autoshed.app/go/social/bowerkeep");
     expect(await counts()).toEqual([
-      { day: "2027-01-06", channel: "intro", campaign: "tallybin", clicks: 2, bot_clicks: 0 },
-      { day: "2027-01-06", channel: "social", campaign: "tallybin", clicks: 1, bot_clicks: 0 },
+      { day: "2027-01-06", channel: "intro", campaign: "bowerkeep", clicks: 2, bot_clicks: 0 },
+      { day: "2027-01-06", channel: "social", campaign: "bowerkeep", clicks: 1, bot_clicks: 0 },
     ]);
   });
 
@@ -130,37 +130,37 @@ describe("tracked links", () => {
     ["a crawler", { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" }, "GET"],
     ["a HEAD request", {}, "HEAD"],
   ])("counts %s as a bot click, and still redirects", async (_name, headers, method) => {
-    const response = await get("https://autoshed.app/go/direct-note/tallybin", { headers, method });
+    const response = await get("https://autoshed.app/go/direct-note/bowerkeep", { headers, method });
     expect(response.status).toBe(302);
     expect(await counts()).toEqual([
-      { day: "2027-01-06", channel: "direct-note", campaign: "tallybin", clicks: 0, bot_clicks: 1 },
+      { day: "2027-01-06", channel: "direct-note", campaign: "bowerkeep", clicks: 0, bot_clicks: 1 },
     ]);
   });
 
   it("stops counting a link at the daily cap but keeps redirecting", async () => {
     await env.DB.prepare(
-      "INSERT INTO link_click (day, channel, campaign, clicks, bot_clicks) VALUES ('2027-01-06', 'host', 'tallybin', ?1, 0)",
+      "INSERT INTO link_click (day, channel, campaign, clicks, bot_clicks) VALUES ('2027-01-06', 'host', 'bowerkeep', ?1, 0)",
     )
       .bind(DAILY_CLICK_CAP)
       .run();
-    const response = await get("https://autoshed.app/go/host/tallybin");
+    const response = await get("https://autoshed.app/go/host/bowerkeep");
     expect(response.status).toBe(302);
     expect(await counts()).toEqual([
-      { day: "2027-01-06", channel: "host", campaign: "tallybin", clicks: DAILY_CLICK_CAP, bot_clicks: 0 },
+      { day: "2027-01-06", channel: "host", campaign: "bowerkeep", clicks: DAILY_CLICK_CAP, bot_clicks: 0 },
     ]);
   });
 
   it.each([
-    "/go/email/tallybin", // unknown channel
+    "/go/email/bowerkeep", // unknown channel
     "/go/direct-note/counterlot", // unknown campaign
-    "/go/Direct-Note/tallybin", // names are lowercase
+    "/go/Direct-Note/bowerkeep", // names are lowercase
     "/go/direct-note/constructor", // not an own key
     "/go/direct-note/__proto__",
-    "/go/direct-note/tallybin/extra",
-    "/go/direct-note//tallybin",
-    "/go/direct-note/tallybin//",
-    "/go/direct-note/tallybin%2F",
-    "/go/direct-note/%74allybin",
+    "/go/direct-note/bowerkeep/extra",
+    "/go/direct-note//bowerkeep",
+    "/go/direct-note/bowerkeep//",
+    "/go/direct-note/bowerkeep%2F",
+    "/go/direct-note/%62owerkeep",
     "/go/direct-note/https:%2F%2Fevil.example",
     "/go/direct-note",
   ])("404s %s without counting", async (path) => {
@@ -174,7 +174,7 @@ describe("tracked links", () => {
     const broken = { ...env, DB: { prepare: () => { throw new Error("D1 down"); } } as unknown as D1Database };
     const ctx = createExecutionContext();
     const response = await handleRequest(
-      new Request("https://autoshed.app/go/direct-note/tallybin", { headers: { "user-agent": BROWSER } }),
+      new Request("https://autoshed.app/go/direct-note/bowerkeep", { headers: { "user-agent": BROWSER } }),
       broken,
       ctx,
       now,
@@ -206,13 +206,13 @@ describe("allow-list", () => {
   });
 
   it.each([
-    "http://tallybin.autoshed.app/",
+    "http://bowerkeep.autoshed.app/",
     "https://autoshed.app.evil.example/",
     "https://evilautoshed.app/",
-    "https://user:pass@tallybin.autoshed.app/",
-    "https://tallybin.autoshed.app:8443/",
+    "https://user:pass@bowerkeep.autoshed.app/",
+    "https://bowerkeep.autoshed.app:8443/",
     "javascript:alert(1)",
-    "//tallybin.autoshed.app/",
+    "//bowerkeep.autoshed.app/",
   ])("rejects %s as a destination", (destination) => {
     expect(isAllowedDestination(destination)).toBe(false);
   });

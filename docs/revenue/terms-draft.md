@@ -1,12 +1,12 @@
-# Tallybin terms and privacy: draft for the founding-member year
+# Bowerkeep terms and privacy: draft for the founding-member year
 
 > **Draft for Zach's approval (legal). Not live.** Prepared 2026-12-20 for item 5 of the
 > [first-revenue plan](../research/2027-01-first-revenue-plan.md#terms-refunds-and-privacy-item-5), for his read on
 > **Sun Jan 3** (moved from Jan 10 on 2026-12-21, so the first users don't join on terms about to change).
-> It builds on Tallybin's current `/terms` and `/privacy`
+> It builds on Bowerkeep's current `/terms` and `/privacy`
 > (`gebs2180/tallybin` `main`, `56b5f75`, both "Last changed December 19, 2026"), whose wording is already waiting
 > for his approval (`decisions.md`, 2026-12-19). It doesn't fork them: approving this approves those pages with these
-> changes. Once approved, a Tallybin build session puts the text into `app/routes/terms.tsx` and
+> changes. Once approved, a Bowerkeep build session puts the text into `app/routes/terms.tsx` and
 > `app/routes/privacy.tsx` and updates their content tests; CI deploys `preview` on merge.
 
 Plain English, no legal claims beyond what the lab does. Marks: **[Professional]** means worth a lawyer's or
@@ -17,7 +17,7 @@ accountant's look; **[Zach]** means a choice only he can make. Stripe facts cite
 From the 2026-12-19 entries in `decisions.md` and the operations review (`reviews/2026-12-14-live-app-ops.md`,
 section 8):
 
-1. **30 days' notice before Tallybin stops.** Kept as it is, and tied to the refund rule: a founding member whose year
+1. **30 days' notice before Bowerkeep stops.** Kept as it is, and tied to the refund rule: a founding member whose year
    is cut short gets the unused months back (point 7).
 2. **Who is the business behind it.** The draft says "Autoshed, run by one developer". **[Zach]** Whether the live
    page also gives your legal name and the postal mailbox address. They aren't written here because this repo is
@@ -36,7 +36,7 @@ The current six points become nine. New or changed text is in **bold** in the su
 |---|---|---|
 | — | "The short version, for early access. Last changed December 19, 2026." | "The short version. Last changed [the date it goes live]." |
 | 1 | — | **New: who runs it** |
-| 2 | Early access is free | **Changed: free until Tallybin becomes a paid app, with 30 days' notice** |
+| 2 | Early access is free | **Changed: free until Bowerkeep becomes a paid app, with 30 days' notice** |
 | 3 | — | **New: the founding-member year** |
 | 4 | — | **New: paying through Stripe** |
 | 5 | — | **New: refunds** |
@@ -51,26 +51,26 @@ The full text, as it would read on the page:
 >
 > The short version. Last changed [date].
 >
-> 1. **Who runs it.** Tallybin is made by Autoshed, run by one developer in Ohio, for organizing businesses in the
+> 1. **Who runs it.** Bowerkeep is made by Autoshed, run by one developer in Ohio, for organizing businesses in the
 >    United States.
-> 2. **Early access is free until Tallybin becomes a paid app.** We'll email you at least 30 days before that day.
+> 2. **Early access is free until Bowerkeep becomes a paid app.** We'll email you at least 30 days before that day.
 >    There's nothing to pay to use it until then, and no card is asked for. Nothing is ever charged unless you choose
 >    to pay.
 > 3. **The founding-member year.** If we offer it to you, you can pay $99, once, plus any sales tax, for 12
->    months of Tallybin. The 12 months start on the day it becomes a paid app, not the day you pay. It doesn't
+>    months of Bowerkeep. The 12 months start on the day it becomes a paid app, not the day you pay. It doesn't
 >    renew by itself and no card is kept for later. A month before it
 >    ends, we email you the price to renew; founding members keep the $99 price for as long as they renew each year.
 > 4. **Paying.** Payment is taken on Stripe's checkout page. Sold through Link, a Stripe company, is the merchant of
 >    record: it charges your card, works out and collects any sales tax, and emails your receipt, under its own
->    customer terms shown at checkout. Your card statement shows `LINK.COM* AUTOSHED TALLYBIN`. We never see your
+>    customer terms shown at checkout. Your card statement shows `LINK.COM* AUTOSHED BOWERKEEP`. We never see your
 >    card number.
 > 5. **Refunds.** Changed your mind? Email the help address within 30 days of paying and we refund the full amount, no
 >    questions asked. Link's own refund policy also applies, and Link may refund some requests by itself, up to 60
 >    days after you pay.
-> 6. **It's new and may break.** Tallybin is a first version, run by one developer. It comes as it is, without a
+> 6. **It's new and may break.** Bowerkeep is a first version, run by one developer. It comes as it is, without a
 >    promise that it is always up or free of mistakes. Keep your own receipts, and check totals before you bill a
 >    client.
-> 7. **If we stop.** If we stop running Tallybin, we email you at least 30 days before, and you can download your data
+> 7. **If we stop.** If we stop running Bowerkeep, we email you at least 30 days before, and you can download your data
 >    until then. If you paid for a year that we cut short, we refund the months you didn't get. We may close an
 >    account that is used to harm the service or other people.
 > 8. **Your data is yours.** You can download it or delete your account at any time from your account page. The
@@ -130,7 +130,7 @@ And in the existing paragraph, "Nobody else." becomes "Nobody else, apart from S
 
 **2. A new section, "If you pay", after "If you joined the early-access list".**
 
-> We keep a short record of each founding member, outside Tallybin: your email address, the date you paid, Stripe's
+> We keep a short record of each founding member, outside Bowerkeep: your email address, the date you paid, Stripe's
 > reference for the payment, and when your year ends. We use it to honor your year and your price, and to answer
 > questions about your payment. We keep it while your year runs and afterwards for as long as tax rules require
 > records of sales.
@@ -142,12 +142,12 @@ And in the existing paragraph, "Nobody else." becomes "Nobody else, apart from S
   shows more, such as country or the card's last four digits, the lab still uses only those, and the sentence stays
   true. **[Zach]** Check one payment in test mode and tell the main session if the list should change.
 - **Where the record lives.** `autoshed-private`, kept by the main session. When the grant script exists
-  ([payment-link-settings.md](payment-link-settings.md#the-gap)), the record moves into Tallybin's `purchase`
+  ([payment-link-settings.md](payment-link-settings.md#the-gap)), the record moves into Bowerkeep's `purchase`
   table; then this section says so, and the account download includes it.
 - **How long.** **[Professional]** How long a sole proprietor must keep sales records. The draft says "as long as tax
   rules require" rather than a number nobody has checked.
 - **Deleting an account** doesn't delete the payment record (it's a sales record). The new section says why.
-  `USER_OWNED_TABLES` doesn't change, because the record isn't in Tallybin's database yet.
+  `USER_OWNED_TABLES` doesn't change, because the record isn't in Bowerkeep's database yet.
 - **The home page's privacy note** covers the early-access form only and needs no change.
 
 ## For a professional, in one list

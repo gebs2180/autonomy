@@ -32,7 +32,7 @@ Approved by Zach, 2026-12-21, before the first send. It doesn't change once resu
   |---|---|---|---|
   | 1 | Pet sitters | 6 + 4 = 10 | test |
   | 2 | Cleaners' condition record | window 5 + 3 = 8, carpet 5 + 2 = 7 | hold |
-  | 3 | Tallybin | 3 + 3 = 6 | drop |
+  | 3 | Bowerkeep | 3 + 3 = 6 | drop |
 
 - **Each test's outcome** is its own pass mark's answer: pass, in between or drop. The cleaners count as one test, by
   the whole-list mark.
@@ -53,7 +53,7 @@ expire on **2027-12-06**, so rotate them before then.
 
 ## Niches
 
-Pokémon collecting was the first niche (Zach, 2026-12-04). Professional organizers (Tallybin) and pet sitters are
+Pokémon collecting was the first niche (Zach, 2026-12-04). Professional organizers (Bowerkeep) and pet sitters are
 being tested now. Carpet and upholstery cleaners, independent florists and residential window cleaners are active
 too, and Pokémon collecting is parked (Zach, 2026-12-20). I want to expand to more niches quickly
 ([`niches.md`](niches.md)).

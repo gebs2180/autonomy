@@ -1,7 +1,8 @@
 # Organizer purchase ledger demand test: outreach plan
 
 Draft for Zach, 2026-12-08; prediction, pass mark, name and outreach set by Zach on 2026-12-07 (relayed by the main
-session). The app is **Tallybin**; the page is live at `tallybin.autoshed.app` (since 2026-12-09).
+session). The app is **Bowerkeep**, called Tallybin until 2026-12-21 ([Name ideas](#name-ideas)); the page, live since
+2026-12-09, is at `bowerkeep.autoshed.app`.
 
 **Status (2026-12-15): nothing is sent and no money is spent.** D2 (`decisions.md`, Zach, 2026-12-15) changed how it
 is sent: a Google Workspace mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organizer, two
@@ -11,7 +12,7 @@ text before anything goes ([queue](../zach-queue.md) A2); the pre-send check of 
 [2026-12-tallybin-validation.md](2026-12-tallybin-validation.md). Zach approves the list, the openers and the note
 text before anything goes out.
 
-**D1 answered 2026-12-18** (`decisions.md`): Tallybin gets a working first version before outreach, so the "first
+**D1 answered 2026-12-18** (`decisions.md`): Bowerkeep gets a working first version before outreach, so the "first
 version" notes below are the ones that apply and the "page" notes no longer do. The six drafts wait for A1
 ([queue](../zach-queue.md) A2).
 
@@ -77,7 +78,7 @@ The outreach review expects this to land "in between" (section 2) and the replie
 
 ### First-version prediction and pass mark (set by Zach, 2026-12-18)
 
-Tallybin now gets a working first version before its sends (`decisions.md`, 2026-12-18), so the measure moves from
+Bowerkeep now gets a working first version before its sends (`decisions.md`, 2026-12-18), so the measure moves from
 sign-ups to use. Zach approved these on 2026-12-18, before any note was sent; they replace the 2026-12-07 prediction
 and pass mark above for this test, which stay as the record of what was set first.
 
@@ -159,8 +160,8 @@ which form the list's notes use is settled through the main session first.
 ## Before anything is sent
 
 1. **Prediction and pass mark:** set (Zach, 2026-12-07).
-2. **Name and go-ahead:** Tallybin, Phase 2 approved (Zach, 2026-12-07).
-3. **The landing page exists** on `tallybin.autoshed.app`, built from `gebs2180/app-template`: headline, what the
+2. **Name and go-ahead:** Phase 2 approved, as Tallybin (Zach, 2026-12-07); renamed Bowerkeep (Zach, 2026-12-21).
+3. **The landing page exists** on `bowerkeep.autoshed.app`, built from `gebs2180/app-template`: headline, what the
    ledger does, planned price, "not built yet", an early-list form (business email, optional business name and
    city, and the one question) and a privacy note. It collects nothing else. Live since 2026-12-09; the setup
    checklist is [archived](../archive/2026-12-tallybin-setup-checklist.md). Add the "who's behind this" line (D2).
@@ -233,7 +234,7 @@ Follow-up 1, three business days later, same thread:
 
 ```text
 In case something concrete is easier to react to, this is what I'd build:
-https://tallybin.autoshed.app/?utm_source=direct-note
+https://bowerkeep.autoshed.app/?utm_source=direct-note
 
 It isn't built. The page has a list for early access if it looks useful. Does it miss anything you'd need?
 
@@ -317,7 +318,7 @@ subject field, use the note's subject. A form can't thread: one follow-up by ema
 or none.
 
 - A form's message box often strips line breaks. The text reads fine as one block.
-- When someone replies, send the page as `https://tallybin.autoshed.app/?utm_source=direct-note` (or the tracked
+- When someone replies, send the page as `https://bowerkeep.autoshed.app/?utm_source=direct-note` (or the tracked
   link, once adopted), so their sign-up is counted as coming from the list. Without the tag the page records it as
   "none".
 
@@ -355,7 +356,7 @@ prediction. If replies give a second outlet for the pain, add them to the resear
 
 ## Name ideas
 
-**Being replaced** (Zach, 2026-12-21): spoken aloud, Tallybin is heard as "Taliban". He chose **Bowerkeep** the
+**Replaced** (Zach, 2026-12-21): spoken aloud, Tallybin is heard as "Taliban". He chose **Bowerkeep** the
 same day; his USPTO search had no hits, and he confirmed the name.
 
 What a closer look at Bowerkeep found before that search:
@@ -434,7 +435,7 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
-| 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Tallybin, 2026-12-07. USPTO search clear, 2026-12-21. | Done |
+| 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Go-ahead 2026-12-07, as Tallybin; Bowerkeep since 2026-12-21, USPTO search clear. | Done |
 | 3 | ~~Phase 2: landing page and an outreach list.~~ Done: page live since 2026-12-09, list in this folder. | |
 | 4 | ~~Decide D1, and whether the list grows to 100 to 120.~~ Done: first version (2026-12-18); list of 117 rows (2026-12-15, 2026-12-20). | |
 | 5 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
