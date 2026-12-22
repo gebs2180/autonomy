@@ -37,3 +37,13 @@ updates:
     cooldown:
       default-days: 3
     versioning-strategy: increase
+
+  # Every bump waits for a person: its tests (autoshed-site.yml) aren't a required check, so auto-merge wouldn't wait
+  # for them. dependabot-automerge.yml leaves this directory out.
+  - package-ecosystem: npm
+    directory: /workers/autoshed-site
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    versioning-strategy: increase
