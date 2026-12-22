@@ -100,8 +100,8 @@ queue's [Delegated](zach-queue.md#delegated-to-the-main-session) section.
 - People-named email addresses stay out of the public repo.
 - Before pointing Zach at a doc, make sure it's on local `main` or send the file.
 
-**Checks that replace judgment:** listed in [`guards.md`](guards.md): template drift, repository settings, the
-home-folder commit guard, the brief check, critic calibration, and the template's banned-terms check.
+**Checks that replace judgment:** listed in [`guards.md`](guards.md): template drift, repository settings,
+the brief check, critic calibration, and the template's banned-terms check.
 
 ## Evaluation
 
