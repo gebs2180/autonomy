@@ -8,6 +8,12 @@ Newest first. Each entry says who decided and when.
     app stands on its own. Sitslot's video says everything as planned and labels its screens as a mockup. Counterlot
     (parked) and Beforecard (no page yet) get no video now.
   - Neither is published before the YouTube channel exists (queue B15).
+  - **The Autoshed video shows the final state** (Zach, 2026-12-22), with agents opening their own fixes, and leaves out
+    his last name. Agents don't do all of it yet, so before publishing it either waits or says it shows how Autoshed is
+    designed to run (not settled).
+  - **The ink sketch and flat versions are kept, the toy shed and pixel art ones dropped** (Zach, 2026-12-22), out of
+    four styles. The final pick is still open. Until then the two finalists stay draft PRs without auto-merge. `video/`,
+    the first toy shed version, is removed.
 - **Four outreach changes before the first send** (Zach, 2026-12-22), from the
   [January 5 rehearsal](reviews/2026-12-22-jan5-rehearsal.md):
   - Bowerkeep's follow-up 1 offers the free place to the first ten, as the first note does, and has a second version
