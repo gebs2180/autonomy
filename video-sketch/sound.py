@@ -3,8 +3,10 @@
 There are three pieces of music to choose from. Each is a steady background with a short hook that comes and goes:
 
   d  The Bowerkeep video's track, in D at 100 beats a minute: bouncing synth plucks, a pad, a bass, light percussion.
-  e  Airy electronica in A, about 92: wide pads, a soft pulse, a deep bass and a slow, light beat.
-  f  Ambient, in F, about 72: a few soft piano notes in a long echo, over a warm pad.
+  e  Lightly upbeat, in F at about 104: a looping synth hook, warm chords and a soft drum machine.
+  f  Dreamier, in E flat at about 84: a softer hook with a long echo, wide chords and a sparser drum machine.
+
+The settings of e and f (tempo, brightness, how much the hook plays, how loud the drums are) are in GROOVES.
 
 All three thin out when the app goes quiet, fill up again when it answers, and end on a chord after the voice. The
 sounds (pencil, brush, doors, feet, the dog) come from the same list of moments as the picture: out/timeline.json.
@@ -15,7 +17,6 @@ Writes effects.wav to the folder, and music-d.wav and so on for each letter give
 import json
 import sys
 import wave
-from functools import cache
 
 import numpy as np
 
@@ -103,25 +104,6 @@ def bass(p, length, decay):
     t = clock(length)
     a = 2 * np.pi * hz(p) * t
     return (np.sin(a) + 0.4 * np.sin(2 * a) + 0.15 * np.sin(3 * a)) * np.exp(-t * decay) * edges(t, length, 0.008, 0.05)
-
-
-def glow(p, length):
-    """A soft, hollow synth note that opens slowly and fades."""
-    t = clock(length)
-    v = sum(g * np.sin(2 * np.pi * hz(p) * 2 ** (c / 1200) * h * t) for c in (-4, 4) for h, g in ((1, 1), (2, 0.12), (3, 0.1)))
-    return v * np.exp(-t * 0.8) * edges(t, length, 0.09, 0.4)
-
-
-@cache
-def felt(p, length=4.5):
-    """A piano with felt between the hammers and the strings: a dull start, few overtones, and a long fall."""
-    t = clock(length)
-    v = np.zeros_like(t)
-    for c in (-0.8, 0.8):
-        for h in range(1, 8):
-            f = hz(p) * 2 ** (c / 1200) * h * np.sqrt(1 + 0.0004 * h * h)  # a stiff string's overtones are a little sharp
-            v += np.sin(2 * np.pi * f * t) / h**1.7 * np.exp(-t * (0.55 + 0.45 * h) * (hz(p) / 262) ** 0.5)
-    return v * edges(t, length, 0.012, 0.8) + 0.05 * np.pad(tap(90, 500, 40, 0.2), (0, len(t) - int(0.2 * SR)))
 
 
 def hiss(length, decay, low):
@@ -259,110 +241,132 @@ def track_d(path):
     report("d", count, spans)
 
 
-def track_e(path):
-    """Airy electronica in A: wide pads, a soft pulse that stays on one note, a deep bass and a slow, light beat."""
-    count = 62
+# Tracks e and f are made by one function from the settings below. To change how one feels, change its numbers:
+#   tempo          beats a minute; it moves a little, so that whole bars fit the film
+#   bright         0 is dull, 1 is open: the overtones of the hook, the chords and the pad
+#   hook_on, _off  how many bars the hook stays, then rests; it is also away at the start and while the app is quiet
+#   drums          how loud the drum machine is; the other levels are beside it
+# The drum, bass and chord patterns are one bar of sixteenth notes: X is a full hit, x a soft one.
+GROOVES = {
+    "e": {
+        "tempo": 104, "bright": 0.6, "hook_in": 8, "hook_on": 8, "hook_off": 4, "drums": 0.42,
+        "levels": {"pad": 0.45, "keys": 0.55, "hook": 0.85, "bass": 0.48},
+        # In F, a bar each: F, A minor, D minor, B flat, with their sevenths. The bass note, then the chord.
+        "chords": ((41, (53, 57, 60, 64)), (45, (55, 60, 64, 69)), (38, (57, 60, 62, 65)), (46, (58, 62, 65, 69))),
+        "chord_bars": 1, "last": (36, (55, 58, 62, 65)), "home": (41, (53, 57, 60, 64, 69)),
+        # Phrases of two bars, played in turn: (beat, note). They start alike and end a little differently.
+        "phrase_bars": 2,
+        "hook": (
+            ((0.5, 69), (1, 72), (1.5, 76), (2.5, 74), (4, 72)),
+            ((0.5, 69), (1, 72), (1.5, 76), (2.5, 74), (4, 69)),
+            ((0.5, 69), (1, 72), (1.5, 76), (2.5, 74), (4, 72), (5.5, 76)),
+            ((0.5, 69), (1, 72), (1.5, 77), (2.5, 76), (4, 74), (5.5, 69)),
+        ),
+        "note": {"length": 0.8, "decay": 3.4, "rise": 0.008}, "echo": (0.75, 0.3, 2),
+        "kick": "X.....X...x.....", "clap": "....X.......X...", "hat": "x.X.x.X.x.X.x.Xx", "rim": "................",
+        "bass": "X.....X...x.....", "keys": "X.....x.........", "ring": 0.7, "room": 0.25, "size": 1.4,
+    },
+    "f": {
+        "tempo": 84, "bright": 0.35, "hook_in": 8, "hook_on": 8, "hook_off": 4, "drums": 0.3,
+        "levels": {"pad": 0.75, "keys": 0.4, "hook": 0.75, "bass": 0.5},
+        # In E flat, two bars each: A flat, E flat, F minor, B flat, all with softening extra notes.
+        "chords": ((44, (55, 60, 63, 70)), (39, (55, 58, 62, 67)), (41, (56, 60, 63, 67)), (46, (56, 60, 63, 65))),
+        "chord_bars": 2, "last": (46, (56, 60, 63, 65)), "home": (39, (51, 58, 62, 67, 70)),
+        "phrase_bars": 4,
+        "hook": (
+            ((0, 75), (1, 79), (2.5, 77), (4, 75), (8, 74), (10, 70)),
+            ((0, 75), (1, 79), (2.5, 77), (4, 72), (8, 70), (10, 72)),
+            ((0, 75), (1, 79), (2.5, 77), (4, 75), (8, 74), (10, 79)),
+            ((0, 75), (1, 79), (2.5, 82), (4, 79), (8, 77), (10, 72)),
+        ),
+        "note": {"length": 1.9, "decay": 1.3, "rise": 0.05}, "echo": (0.75, 0.45, 4),
+        "kick": "X.........x.....", "clap": "................", "hat": "..x...x...x...x.", "rim": "........X.......",
+        "bass": "X.........x.....", "keys": "X...............", "ring": 2.2, "room": 0.5, "size": 3.0,
+    },
+}
+
+
+def clap():
+    """A drum machine's clap: three quick bursts, then a short tail."""
+    v = hiss(0.2, 24, 1100) * 0.7
+    for at in (0, 0.011, 0.022):
+        burst = hiss(0.03, 130, 1100)
+        a = int(at * SR)
+        v[a : a + len(burst)] += burst
+    return v
+
+
+def groove(name, path):
+    """A short looping synth hook over warm chords and a soft drum machine, from the settings in GROOVES."""
+    g = GROOVES[name]
+    count = round((dur - TAIL) * g["tempo"] / 240)
     bar = (dur - TAIL) / count
     beat = bar / 4
     quiet, cause, fix, well = (round(t / bar) for t in (OUT, said["cause"], said["fix"], ON))
-    # Bass, the pad's notes, and the pulse's: A for four bars, then F sharp minor and D for two each.
-    A, FSM, D = (33, (52, 57, 61, 64, 71), (57, 64, 71)), (30, (52, 57, 61, 66, 68), (57, 61, 68)), (38, (50, 57, 61, 66, 69), (57, 62, 66))
-    plan = [(b, *((A, 4) if b % 8 == 0 else (FSM, 2) if b % 8 == 4 else (D, 2))) for b in range(count) if b % 8 in (0, 4, 6)]
-    plan[-1] = (count - 2, D, 2)  # so that the last chord is led into
-    # Six slow notes over four bars: (beat, note, beats long).
-    hook = ((0, 76, 3), (3, 73, 1), (4, 71, 3.5), (8, 73, 3), (11, 71, 1), (12, 69, 3.5))
-    buses = {name: np.zeros((2, n)) for name in ("pad", "pulse", "hook", "bass", "kit")}
-    spans = []
-    for first, (root, chord, notes), long in plan:
-        for i, p in enumerate(chord):
-            add(buses["pad"], first * bar, pad(p, long * bar + 1.6, 1.6, 1.8, 9, 9, 1.35), 1, 0.6 * (i % 2 * 2 - 1))
-        for b in range(first, first + long):
-            s = b * bar
-            if b >= 2 and not quiet <= b < cause:
-                # Eighths on the same A, with two other notes on the accents. It opens and closes over eight bars.
-                swell = 0.5 - 0.5 * np.cos(2 * np.pi * (b % 8 + 0.5) / 8)
-                for e, i in enumerate((0, 0, 1, 0, 0, 1, 0, 2)):
-                    if b < fix and b >= quiet and i == 0:
-                        continue
-                    v = synth(notes[i], 0.55, 4, 1.7 - 0.5 * swell, 0.02, 4) * (0.8 if i else 0.5) * (0.75 + 0.25 * swell)
-                    side = 0.35 if i else -0.1
-                    add(buses["pulse"], s + e * beat / 2, v, 1, side)
-                    add(buses["pulse"], s + (e + 1.5) * beat / 2, v, 0.28, -side)
-            if b >= 4 and not quiet <= b < fix:
-                add(buses["bass"], s, bass(root, 2.4 * beat, 1.1))
-                add(buses["bass"], s + 2.5 * beat, bass(root, 1.4 * beat, 1.6), 0.6)
-            if b >= 6 and not quiet <= b < well:
-                add(buses["kit"], s, thud(48, 40, 12, 0.32), 0.9)
-                if b % 2:
-                    add(buses["kit"], s + 3.5 * beat, thud(48, 40, 14, 0.3), 0.45)
-                add(buses["kit"], s + 2 * beat, hiss(0.24, 20, 900), 0.45, 0.05)
-                for e in (1, 3, 5, 7):
-                    add(buses["kit"], s + e * beat / 2, hiss(0.09, 45, 5000), 0.13, 0.35)
-    for first in (8, 12, 28, 32, 56):
-        s = first * bar
-        for x, p, long in hook:
-            v = glow(p, long * beat + 0.5)
-            add(buses["hook"], s + x * beat, v, 1, 0.1)
-            add(buses["hook"], s + (x + 1.5) * beat, v, 0.22, -0.4)
-        spans.append((s, s + 15.5 * beat + 0.5))
-    end = count * bar
-    for i, p in enumerate((45, 57, 61, 64, 71)):
-        add(buses["pad"], end, pad(p, dur - end, 0.3, 1.5, 9, 9, 1.35), 1.2, 0.5 * (i % 2 * 2 - 1))
-        add(buses["pulse"], end + 0.05 * i, synth(p, 2.4, 1.5, 1.6, 0.02, 4), 0.8)
-    add(buses["bass"], end, bass(33, 2.4, 0.9))
-    mix(path, buses, {"pad": 0.75, "pulse": 0.6, "hook": 0.42, "bass": 0.6, "kit": 0.3}, room=0.4, size=2.6, dull=16)
-    report("e", count, spans)
+    dark = 2.3 - 1.1 * g["bright"]
+    long = g["chord_bars"]
+    buses = {part: np.zeros((2, n)) for part in ("pad", "keys", "hook", "bass", "kit")}
+    drums = {
+        "kick": lambda: thud(50, 55, 13, 0.3),
+        "clap": lambda: 0.6 * clap(),
+        "hat": lambda: 0.3 * hiss(0.06, 65, 6000),
+        "rim": lambda: 0.5 * tap(1200, 3200, 55),
+    }
+    pans = {"kick": 0, "clap": 0.05, "hat": 0.25, "rim": -0.2}
 
+    def steps(pattern):
+        return ((i * beat / 4, 1 if hit == "X" else 0.55) for i, hit in enumerate(pattern) if hit != ".")
 
-def track_f(path):
-    """Ambient, in F: a few soft piano notes in a long echo, over a warm pad. No drums."""
-    count = 48
-    bar = (dur - TAIL) / count
-    beat = bar / 4
-    quiet, cause = (round(t / bar) for t in (OUT, said["cause"]))
-    well = np.ceil(2 * ON / bar) / 2
-    # Two bars each: F, D minor, B flat, C. The low note, the pad's notes, and the piano's.
-    chords = (
-        (41, (53, 57, 60, 67), (57, 60, 64)),
-        (38, (50, 57, 60, 65), (57, 60, 65)),
-        (46, (50, 53, 57, 65), (57, 62, 65)),
-        (36, (48, 55, 62, 65), (60, 62, 67)),
-    )
-    # Six notes over four bars.
-    hook = ((0, 72), (3, 69), (4, 67), (8, 69), (11, 65), (12, 67))
-    sung = (8, 20, 32, 44)
-    buses = {name: np.zeros((2, n)) for name in ("pad", "piano", "hook")}
-    spans = []
-    for b in range(0, count, 2):
+    for b in range(count):
         s = b * bar
-        root, chord, notes = chords[b // 2 % 4]
-        for i, p in enumerate((root, *chord)):
-            add(buses["pad"], s, pad(p, 2 * bar + 2, 2.0, 2.2, 7, 5, 1.7), 0.8 if i else 0.25, 0.45 * (i % 2 * 2 - 1) if i else 0)
-        busy = any(0 <= b - first < 4 for first in sung)
-        for x, p, g in ((0, root, 0.6), (1.5, notes[0], 0.6), (3, notes[1], 0.7), (5, notes[2], 0.75), (6.5, notes[1], 0.55)):
-            at = b + x / 4
-            if at < 1 or (busy and x in (3, 5)):  # the hook has the room to itself
-                continue
-            if quiet <= at < well and (at < cause or x > 0):  # only the low note, once the cause is found
-                continue
-            touch = g * rng.uniform(0.9, 1) * (0.6 if quiet <= at < well else 1)
-            add(buses["piano"], s + x * beat + rng.uniform(0, 0.02), felt(p), touch, (p - 57) / 60)
-    for first in sung:
-        for x, p in hook:
-            add(buses["hook"], (first + x / 4) * bar + rng.uniform(0, 0.02), felt(p), rng.uniform(0.9, 1), 0.12)
-        spans.append((first * bar, (first + 3) * bar + 2.5))
+        root, chord = g["last"] if b // long == (count - 1) // long else g["chords"][b // long % len(g["chords"])]
+        if b % long == 0:
+            for i, p in enumerate(chord):
+                add(buses["pad"], s, pad(p, min(long, count - b) * bar + 0.6, 0.5, 0.8, 7, 6, dark), 1, 0.45 * (i % 2 * 2 - 1))
+        if not quiet <= b < cause:
+            for x, v in steps(g["keys"]):
+                for i, p in enumerate(chord):
+                    add(buses["keys"], s + x + 0.008 * i, synth(p, g["ring"], 3 / g["ring"], dark + 0.2, 0.012), v, 0.25 * (i % 2 * 2 - 1))
+        if b >= 2 and not quiet <= b < fix:
+            for x, v in steps(g["bass"]):
+                add(buses["bass"], s + x, bass(root, 1.6 * beat, 2.2), v)
+        if b >= 4 and not quiet <= b < well:
+            for drum, sound in drums.items():
+                for x, v in steps(g[drum]):
+                    add(buses["kit"], s + x, sound(), v, pans[drum])
+
+    # The hook: whole phrases only, in its turn, and never while the app is quiet.
+    spans, played = [], 0
+    apart, echo, repeats = g["echo"]
+    phrase = g["phrase_bars"]
+    for b in range(g["hook_in"], count - phrase + 1, phrase):
+        before = b + phrase <= quiet and (b - g["hook_in"]) % (g["hook_on"] + g["hook_off"]) < g["hook_on"]
+        if not (before or b >= well):
+            continue
+        notes = g["hook"][played % len(g["hook"])]
+        played += 1
+        for x, p in notes:
+            v = synth(p, g["note"]["length"], g["note"]["decay"], dark, g["note"]["rise"])
+            for k in range(repeats + 1):
+                add(buses["hook"], b * bar + (x + k * apart) * beat, v, echo**k, 0.1 if k == 0 else 0.4 * (k % 2 * 2 - 1))
+        spans.append((b * bar, (b + phrase) * bar))
+
     end = count * bar
-    for i, p in enumerate((41, 53, 60, 64, 69)):
-        add(buses["piano"], end + 0.07 * i, felt(p), 0.9 if i else 0.6, (p - 57) / 60)
-        add(buses["pad"], end, pad(p, dur - end, 0.4, 1.5, 7), 0.5, 0.4 * (i % 2 * 2 - 1))
-    mix(path, buses, {"pad": 0.6, "piano": 0.8, "hook": 0.75}, dry=(), room=0.75, size=5.0, dull=24, rise=1.5)
-    report("f", count, spans)
+    root, chord = g["home"]
+    for i, p in enumerate(chord):
+        add(buses["keys"], end + 0.04 * i, synth(p, 2.5, 1.4, dark, 0.012), 1.1, 0.25 * (i % 2 * 2 - 1))
+        add(buses["pad"], end, pad(p, dur - end, 0.2, 1.2, 7, 6, dark), 0.9, 0.45 * (i % 2 * 2 - 1))
+    add(buses["bass"], end, bass(root, 2.4, 1.0))
+    mix(path, buses, {**g["levels"], "kit": g["drums"]}, room=g["room"], size=g["size"])
+    report(name, count, spans)
 
 
-for letter, track in (("d", track_d), ("e", track_e), ("f", track_f)):
-    if letter in wanted:
-        rng = np.random.default_rng(11)
-        track(f"{folder}/music-{letter}.wav")
+for letter in wanted:
+    rng = np.random.default_rng(11)
+    if letter == "d":
+        track_d(f"{folder}/music-d.wav")
+    else:
+        groove(letter, f"{folder}/music-{letter}.wav")
 
 # ---------- sounds ----------
 

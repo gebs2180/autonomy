@@ -110,15 +110,18 @@ they all use, and they take turns. The films land in `out/`:
 
 ## The three pieces of music
 
-`sound.py` makes them. Each is a steady background of long chords, with a short hook that is away for more than half the
-film. The music thins out when the app goes quiet, fills up again when it answers, and ends on a chord after the
-voice. Zach picks one, and the other two then go.
+`sound.py` makes them. Each is a steady background with a short hook that comes and goes. The music thins out when the
+app goes quiet, fills up again when it answers, and ends on a chord after the voice.
 
 | | Feel | Tempo | Key | Instruments | Hook plays |
 |---|---|---|---|---|---|
 | d | The Bowerkeep video's track, fitted to this film | 100 | D major | Bouncing synth plucks, soft synth hook, pad, bass, light percussion | 37% of the film |
-| e | Airy, slow electronica | 92 | A major | Wide pads, soft pulsing synth, hollow synth hook, deep bass, slow light beat | 32% |
-| f | Ambient | 72 | F major | Soft felt-style piano, warm pad, long echo, no drums | 31% |
+| e | Lightly upbeat groove | 104 | F major | Short looping synth hook, warm electric chords, pad, round bass, soft drum machine | 56% |
+| f | Dreamier, slower groove | 84 | E flat major | Softer synth hook with a long echo, wide pad, deep bass, sparser drum machine | 49% |
+
+e and f are made by one function from the settings in `GROOVES`, in `sound.py`: `tempo`, `bright`, `hook_on` and
+`hook_off` (how many bars the hook stays and rests) and `drums` (how loud the drum machine is). The chords, the hook's
+notes and the drum patterns are there too.
 
 This makes the full-size film with one of them, `autoshed-sketch.mp4`, and a smaller copy, `autoshed-sketch-720p.mp4`.
 It keeps the picture already drawn:
