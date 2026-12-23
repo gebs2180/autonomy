@@ -21,7 +21,7 @@ Its length isn't published ([eligibility][mp-elig]).
   Combpatible's.
 - [ ] To hand: your SSN, a bank account's routing and account number for payouts, a phone number you're happy for
   buyers to see, and an authenticator app or passkey for two-step sign-in.
-- [ ] Optional: Bowerkeep's terms page live with the refund rule ([terms draft](terms-draft.md), read by Dec 28). Stripe
+- [ ] Optional: Bowerkeep's terms page live with the refund rule ([terms draft](terms-draft.md)). Stripe
   doesn't require it to activate. You need it before you make the Payment Link.
 
 ## 1. Activate the account
@@ -132,7 +132,7 @@ disputes ([how it works][mp-how]). Decided for every paid digital app (Zach, 202
 
 Send the main session one line: "Stripe live: activated, Managed Payments review pending" (or approved). No keys, no
 screenshots of the bank section. The main session moves D13 on. The next step is the
-[Payment Link](payment-link-settings.md) by Jan 17 ([runbook](january-runbook.md)).
+[Payment Link](payment-link-settings.md) by the [runbook](january-runbook.md)'s date.
 
 ## Needs a professional's look
 

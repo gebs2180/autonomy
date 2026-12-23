@@ -27,23 +27,17 @@ app, so there is one set of notes, the page version.
 | List | Built 2026-12-21, awaiting the main session's approval (Zach, 2026-12-21): `lists/2026-12-cleaners-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo, never in this public one (lists rule, Zach and the main session, 2026-12-20). 60 sendable rows a trade, with reserves, each with `trade`, kind of buyer, contact route and opener set from the business's own site. |
 | Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"). **Follow-ups first** (N4, main session, 2026-12-21): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left. Before each batch Zach counts the day's sends for every test, Bowerkeep's and the pet-sitter test's included. |
-| Warm-up | None: the mailbox's warm-up week is Dec 29–31, before this test. |
+| Warm-up | None: the mailbox's [warm-up week](schedule.md#warm-up-week) comes before this test. |
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
-| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. Business days are Monday to Friday except US federal holidays: Martin Luther King Jr. Day (Mon Jan 18) and **Presidents' Day (Mon Feb 15) don't count**, and nothing is sent on them. A form contact gets one follow-up by email if the site publishes an address, or none. |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. Business days are Monday to Friday except US federal holidays, which don't count, and nothing is sent on them ([the dates](schedule.md#holidays)). A form contact gets one follow-up by email if the site publishes an address, or none. |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus this test's additions below |
-| Window | First notes Wed 2027-02-24 to Wed 2027-03-24, once the pet-sitter test's are done (Zach, 2026-12-21, queue C20; a day earlier since his 2026-12-23 change); last follow-up 2 Mon 2027-04-05; result read about Mon 2027-04-19. Was Jan 26 to Feb 11, Feb 24 and Mar 10 (main session, 2026-12-21), before follow-ups first and MLK Day. |
+| Window | First notes Wed 2027-02-24 to Wed 2027-03-24, once the pet-sitter test's are done (Zach, 2026-12-21, queue C20; a day earlier since his 2026-12-23 change); last follow-up 2 Mon 2027-04-05; result read about Mon 2027-04-19. Day by day: [schedule](schedule.md#combined-daily-sends). |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, [Open before approval](#open-before-approval)) |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
-**The schedule at these caps** (recomputed 2026-12-21): 45 first notes a week no longer fits once follow-ups go
-first. A Thursday's 15 first notes put 15 follow-up 1s and then 15 follow-up 2s on the following Tuesdays, so in
-steady state a Tuesday holds 30 follow-ups and no first notes, and the mailbox sends about 30 first notes a week.
-The pet-sitter test, slowed the same way (and by MLK Day) and sharing first notes with Bowerkeep from Jan 6 (Zach,
-2026-12-23), finishes its first notes on Wed Feb 24. This test starts when the pet-sitter test's first notes are
-done, so at most two tests send first notes at once. Every sending day of all three tests is in the combined table in
-[Bowerkeep's envelope](2026-12-organizer-ledger-envelope.md#combined-daily-sends), which counts no replies, so it is
-the latest each date can be.
+**The schedule at these caps** counts no replies, so it is the latest each date can be. This test starts when the
+pet-sitter test's first notes are done, so at most two tests send first notes at once ([schedule](schedule.md)).
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 
@@ -182,7 +176,7 @@ tracked in [Zach's queue](../zach-queue.md), section C.
    Zach, 2026-12-21): this test's real first notes, one per trade, to the four seed mailboxes
    ([checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10) before the first batch; any
    spam folder or authentication fail, and no batch goes.
-7. ~~**The window.**~~ Feb 24 to Mar 24, set with Bowerkeep's envelope (Zach, 2026-12-21 and 2026-12-23; queue C20; [Window](#fields)).
+7. ~~**The window.**~~ Set with Bowerkeep's envelope (Zach, 2026-12-21 and 2026-12-23; queue C20; [Window](#fields)).
 
 ## Draft log
 

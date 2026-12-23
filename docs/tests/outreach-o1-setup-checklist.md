@@ -302,7 +302,7 @@ The outreach review's changes to the warm-up are in: the December phase is real,
 
 | When | Most first notes a day | Notes |
 |---|---|---|
-| From setup to Dec 28 | 0 | Two or three genuine conversations a day from the mailbox with people who will reply, across Gmail, Outlook, Yahoo and iCloud. Replies are what count. No outreach. |
+| From setup to the day before the [first sends](schedule.md#warm-up-week) | 0 | Two or three genuine conversations a day from the mailbox with people who will reply, across Gmail, Outlook, Yahoo and iCloud. Replies are what count. No outreach. |
 | The first sending week | 5 | Tuesday to Thursday, 9 to 11 AM recipient time (D2). |
 | After that | the envelope's cap | Follow-ups may go any weekday, 9:00–16:00 recipient time. |
 | Throughout | — | The envelope's stop rules: per contact, per test and per channel. |

@@ -347,17 +347,17 @@ Quote answers in the result without the organizer's name or business.
 ## When to read the result
 
 **Changed by Zach, 2026-12-21, before the first send** (it was once, after the whole list): the prediction and pass
-mark are read on the **first 30 organizers contacted**, about **Fri Jan 29, 2027**. Read them **once**, on the earlier
-of:
+mark are read on the **first 30 organizers contacted** ([date](schedule.md#windows-and-read-dates)). Read them **once**,
+on the earlier of:
 
 - each of the first 30 has had the first note and both follow-ups (or a stop rule ended them), and 14 days have passed
-  since the last of their follow-up 2s (Jan 15 in the [envelope's](2026-12-organizer-ledger-envelope.md) schedule). If
+  since the last of their follow-up 2s ([schedule](schedule.md#windows-and-read-dates)). If
   one of them has an account younger than 14 days and an entry from it could change the result, wait until its 14 days
   end; or
 - Zach decides to stop, or a test-level stop rule stops it.
 
 Zach decides grow, hold or drop on that read. The rest of the list keeps going meanwhile unless he stops it. It is
-reported separately, about Wed Mar 10, and doesn't change the first result.
+reported separately, on its own date in the schedule, and doesn't change the first result.
 
 Report, each time and by channel:
 contacted, replied by touch, interest, signed up, bounces and opt-outs, as counts with ranges; the
@@ -456,10 +456,8 @@ Times are estimates.
 | 6 | ~~Approve the list and openers~~ (done 2026-12-20, queue C11). Approve the envelope; the six Gmail drafts are redrafted from the new notes. | 15 min |
 | 7 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
 | 8 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
-| 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about ten weeks (Dec 29 to Mar 10) |
+| 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about ten weeks |
 | 10 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 10 to 13 hours over about ten weeks (Dec 29 to Mar 10), plus the one-time
-mailbox setup. It was 5 to 8 hours over three to five weeks before the
-[envelope](2026-12-organizer-ledger-envelope.md) set the window (queue C20): sharing the mailbox with the pet-sitter
-test spreads the 117 first notes over eight weeks.
+Total hands-on time for Zach: about 10 to 13 hours over about ten weeks, plus the one-time mailbox setup. Sharing the
+mailbox with the pet-sitter test spreads the 117 first notes over eight weeks ([schedule](schedule.md)).

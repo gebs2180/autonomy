@@ -1,7 +1,8 @@
 # Pet-sitter holiday waitlist demand test: outreach plan
 
 **Status (2026-12-15): chosen, not started.** Zach made this the first O1 test, sending from Jan 5, on 2026-12-10
-(`docs/decisions.md`, outreach autonomy plan); it now starts Wed Jan 6, after Bowerkeep's first 30 (Zach, 2026-12-23).
+(`docs/decisions.md`, outreach autonomy plan); it now starts after Bowerkeep's first 30 (Zach,
+2026-12-23; [schedule](schedule.md)).
 D2 (Zach, 2026-12-15) changed how it is sent: a Google Workspace mailbox, the outreach review's notes, two follow-ups,
 an `{opener}` per sitter, 100 to 120 contacts with two counts, warm channels first and stop rules per channel. This
 plan and the [envelope](2026-12-petsitter-waitlist-envelope.md) are updated to match. The prediction and pass mark
@@ -140,7 +141,7 @@ described in the [free tools README](../outreach/free-tools/README.md).
 | 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Week of Dec 28 or Jan 4 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
 | 2 | **The dog-walker business group's admin** (P3) | Same week | Ask the admin first whether a "how do you handle holiday overflow?" question is welcome; post only with a yes, from Zach's own account | No admin answer in 7 days closes it. One post; answer comments for two days; no second post |
 | 3 | ~~**Warm intros**~~ | — | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
-| 4 | **The list**: cold email and contact forms | Jan 6 to Feb 24, first notes | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
+| 4 | **The list**: cold email and contact forms | The [schedule](schedule.md#windows-and-read-dates) | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
 
 Links carry the channel: `direct-note` for the list, `host` and `group` for the others. The per-channel
 tracked-link format is being built in another session (`autoshed.app/go/<channel>/<campaign>` proposed); until it is
@@ -149,15 +150,12 @@ form the list's notes use is settled through the main session before the envelop
 
 ## Timing
 
-- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, Wed Jan 6 to Wed Feb 24, 2027, once Bowerkeep's first 30
-  have gone, then sharing each day's first notes with it (Zach, 2026-12-23). Follow-ups three and then five business
-  days later, going first under the mailbox cap, with Martin Luther King Jr. Day and Presidents' Day skipped; the last
-  follow-up 2 goes about Mon Mar 8. Reaching 120 adds about a week. The envelope has the schedule. (Was Jan 5 to 21,
-  last follow-up 2 about Feb 2, before follow-ups first and MLK Day.)
+- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, once Bowerkeep's first 30 have gone, then sharing each
+  day's first notes with it (Zach, 2026-12-23). The dates are in the [send schedule](schedule.md#windows-and-read-dates).
 - **Why January still works:** the question looks back at the holidays while the memory is fresh, and sitters are
   quieter. PSI says 53% of sitters start taking holiday bookings six months ahead, so summer requests start arriving
   in January and February: the next booking windows are spring break and Easter (2027-03-28), then summer.
-- **Reading the result:** 14 days after the last follow-up 2, about **Mon Mar 22, 2027** (a week later at 120).
+- **Reading the result:** 14 days after the last follow-up 2 ([date](schedule.md#windows-and-read-dates)).
 
 ## Before anything is sent
 
@@ -358,8 +356,8 @@ Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the 
 2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
 3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
 4. ~~**Name**~~ Sitslot (Zach, 2026-12-21). USPTO search clear (Zach, 2026-12-21).
-5. ~~**Send window.**~~ January (2026-12-10); now Jan 6 to Feb 24 for first notes, after Bowerkeep's first 30
-   (Zach, 2026-12-23).
+5. ~~**Send window.**~~ January (2026-12-10); now after Bowerkeep's first 30 (Zach, 2026-12-23;
+   [schedule](schedule.md)).
 6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
 7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
 8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
@@ -388,12 +386,10 @@ Times are estimates.
 | 4 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
 | 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |
 | 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
-| 7 | Send first notes Tuesday to Thursday mornings, Jan 6 to Feb 24; follow-ups as they fall due. | about 20 min a sending day |
-| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks (Jan 6 to Mar 22) |
+| 7 | Send first notes Tuesday to Thursday mornings ([schedule](schedule.md)); follow-ups as they fall due. | about 20 min a sending day |
+| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks |
 | 9 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 12 to 14 hours over about twelve weeks (the warm channels from Dec 28, the read
-about Mar 22), plus the one-time mailbox setup. More than the December plan's 3 to 4, because the list is three times
-longer and has two follow-ups; and more than the 8 to 10 hours over six to seven weeks planned before 2026-12-21,
-because sharing the mailbox with Bowerkeep (queue C20) spreads the same sends over nine weeks instead of four, so
+Total hands-on time for Zach: about 12 to 14 hours over about twelve weeks (the warm channels to the read), plus the
+one-time mailbox setup. Sharing the mailbox with Bowerkeep spreads the sends over nine weeks, so
 replies are read for longer.
