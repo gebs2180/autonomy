@@ -1,6 +1,71 @@
 # Fresh niche ranking, 2026-12-22
 
-Work in progress. The ranking rule was committed first (3b80e76), then this blind ranking, before any old file was opened.
+**Two niches are worth a test, not three: chimney sweeps first, monument makers second.** Trophy shops are the reserve.
+This is desk research and advice only; Zach picks which niches become active, and nothing gets scouted before Gate 1.
+
+Up to four other niches, trophy shops included, also pass the two bars on paper (payment proof, and at least 100
+businesses to reach). I still don't recommend them. Customers there pay for software that runs the whole business, and
+in three of the four none was found praising the narrow job we would build. In the fourth, meat-share farms, one farmer
+does, but a free tool now covers most of the job and I couldn't show 100 farms to reach.
+
+## The picks
+
+### 1. Chimney sweeps: an inspection report with photos, for the homeowner
+
+- **Why:** they already pay for this exact job. [ChimSpect](https://chimspect.com/) costs $135 to $280 a month.
+  [Inspection Fire](https://inspectionfire.com/chimney-inspection-software/) starts at $149, and owners at two named
+  companies praise it. One says it "doubled my closing rate".
+- **Weakest point:** [FlueSpect](https://fluespect.com/pricing) appeared in October 2026 at $19 a month and claims the
+  same job. It shows no customers yet. I also found no sweep complaining about paperwork or about those prices.
+- **Watch for:** the app must record what the sweep found and never judge a chimney safe. Lists show phones and some
+  websites, not emails.
+
+### 2. Monument makers: the family approves the stone's design, then sees where it is
+
+- **Why:** it has the clearest complaint from owners. One shop on [MonuDesk](https://monudesk.com/customers) (from $149
+  a month) describes 50 calls a day, 40 of them clients "asking where we are in the process". Others there praise its
+  drawing approvals.
+- **Weakest point:** [MonuOS](https://monuos.com/pricing) does both jobs for $60, though it names no customers. Shops
+  pay for a whole order system, and a separate small app could mean entering each order twice.
+- **Watch for:** a small trade. About half the listings sampled were really monument firms.
+
+### Reserve. Trophy shops: collect the list of names and get it signed off
+
+- **Why:** a shop's own blog says the most common delay is
+  ["the list of awardees"](https://awardcrafters.blogspot.com/2026/01/trophy-engraving-in-manassas-how-to.html). This job
+  can stand alone, and I found no tool under $30 that does all of it outside Shopify.
+- **Weakest point:** nobody was found paying for this job, or saying what it costs them. Emailed spreadsheets are normal.
+
+### Reddit searches for Zach
+
+I didn't read Reddit. The subreddit names are from memory, so if one doesn't exist, search all of Reddit instead.
+
+| Niche | Where | Search words |
+|---|---|---|
+| Chimney sweeps | r/woodstoving | `chimney sweep report photos` |
+| | r/woodstoving | `level 2 inspection report` |
+| | r/sweatystartup | `chimney sweep software` |
+| | r/smallbusiness | `chimney inspection report app` |
+| | all of Reddit | `ChimSpect` |
+| Monument makers | r/askfuneraldirectors | `headstone proof approval` |
+| | r/askfuneraldirectors | `headstone taking so long` |
+| | r/smallbusiness | `monument company software` |
+| | all of Reddit | `MonuDesk OR StoneSpot` |
+| Trophy shops | r/Laserengraving | `customer proof approval names` |
+| | r/smallbusiness | `trophy shop orders names spreadsheet` |
+| | r/CommercialPrinting | `customer approved proof typo reprint` |
+| | all of Reddit | `trophy shop software` |
+
+**What would make each one hold up:**
+
+- **Chimney sweeps:** two or three sweeps saying reports take too long, or that ChimSpect-type tools cost too much. Drop
+  it if sweeps say their scheduling software already makes a good enough report, or if FlueSpect has happy users.
+- **Monument makers:** shop owners, not families, complaining about status calls or slow approvals, and running orders on
+  paper or spreadsheets. Drop it if they say they'd only want a full order system.
+- **Trophy shops:** an owner giving hours lost or a costly redo over names. Without that, leave it on the bench.
+
+The rest of this file is the evidence: the rule, the 27 niches ranked, the old rankings, the challenge, and what wasn't
+checked. The rule was committed first (3b80e76), then the blind ranking (3608cd2), before any old file was opened.
 
 ## The ranking rule
 
@@ -87,3 +152,100 @@ agreements. Meat-share reach rests on a sample of six profiles.
 order: chimney sweeps, Christmas light installers, bounce-house rentals, farriers, meat-share farms, interior designers,
 trophy shops, monument makers. Only chimney sweeps have proof of payment for the same job. For the other seven, people
 pay for wider software, and nobody was seen paying for the narrow job alone.
+
+The table and paragraph above are left as they were committed. Later corrections are in the next two sections.
+
+## Compared with the old rankings
+
+Done after the blind ranking was committed. The old files are the [quick scores](../niches-quickscore.md) (2026-12-07, no
+sources), the [2026-12-20 ranking](2026-12-next-niches.md) and the per-niche files in [niches/](niches/). Both gave
+five factors equal weight, 25 points in all.
+
+**One grade changed because of a fact I had missed:**
+
+- **Christmas light installers: gap Partly → Filled, so no longer recommendable.** The
+  [old file](niches/christmas-light-installers.md) names Pin Drop. Its page says it records
+  ["the bin the kit lives in"](https://pindrop.it/industries/holiday-christmas-light-installation) and which bin
+  each takedown went into, from [$7.99 a month](https://pindrop.it/pricing). It names no light installer as a customer.
+  The old file also credits ServicePro with bin tracking. That didn't hold up: its page only lists bin tracking as
+  [something lighting software should have](https://servicepro.co/blog/christmas-light-software).
+
+**Old facts that were new to me but changed no grade:**
+
+- **Interior designers.** The [old file](niches/interior-designers.md) names Meti, an assistant that
+  [emails suppliers when an order confirmation is missing](https://jellyfish-violet-e5sr.squarespace.com/podcast/metis-ai-will-save-you-hours-of-time-tracking-orders).
+  Its own website is now a 404. A tool that can't be bought doesn't fill the gap, but someone tried this job and may have
+  stopped.
+- **Farriers.** A 2026 trade survey says farriers still prefer pen and paper, and since 2024
+  ["have been moving away from using phones and computers"](https://www.americanfarriers.com/articles/15546-farrier-business-trends-reveal-shifting-priorities)
+  for scheduling and invoicing.
+
+**The big differences, and why:**
+
+| Niche | Old scores (of 25) | Now | Why it moved |
+|---|---|---|---|
+| Home inspectors | quick 18, sourced 14 | 1 on payment, filled | Payment proof is the best of all, as the old file also found (5 of 5). Crowding pulled the old total down; here it only marks the gap as filled |
+| Backflow testers, process servers, cemeteries, show barns, trophy shops, monuments, estate sales, vending | never scored | 2, 3, 6, 14, 16, 17, 18, 20 | New to the lab's sourced research. Ranking by payment brought them up |
+| Christmas lights | quick 19, sourced 19, then dropped | 7, now filled | Same end as the old deep check: the job is a habit more than a pain, and cheap tools have reached it |
+| Chimney sweeps | quick 19, sourced 16 | 4 | The old file didn't find ChimSpect's prices and testimonials, the only same-job payment proof among the niches that aren't filled |
+| Farriers | quick 19, sourced 14 | 9 | The old score rested on route planning and gave payment 2 of 5. An operator's review lifts payment here, for wider software |
+| Senior move managers | quick 19, sourced 16, on the shortlist | 21 | Easy to reach, but the only proof of payment is a vendor's claim. Under a payment-first rule that sinks it |
+| Pool cleaning, pooper-scoopers, horse boarding | quick 17 to 18, sourced 14 to 15 | 10, 11, 19, all filled | Agreement: people pay, and cheap tools already do it |
+| Dumpster rentals | quick 17, sourced 13 | 23 | The old file found public prices of $79.99 to $299; I graded a different, narrower job lower |
+
+**Old favorites that didn't reach the 27.** The first look dropped them, nearly always on a search snippet:
+
+- Buyers pay, but the trade is already well served: screen printers, piano tuners, escape rooms, mobile groomers,
+  voice teachers, laundromats, boarding kennels, coffee roasters.
+- Payment proof was weaker: longarm quilting, tent rentals, trash can cleaning, furniture upholsterers.
+
+**Where the two agree.** Both rankings found the same pattern: where buyers clearly pay, a cheap tool usually does the
+job already.
+
+## What the challenge changed
+
+A separate agent tried to disprove the top five. It got the claims and links, not my ranking or how sure I was. The five
+were the unfilled niches that cleared both bars after the comparison: chimney sweeps, bounce houses, farriers, meat-share
+farms and interior designers. That round weakened four of them, so a second agent challenged the next two in line, trophy
+shops and monument makers. I then had the pages behind the main corrections read again.
+
+| Niche | What held | What failed or was corrected | Result |
+|---|---|---|---|
+| **Chimney sweeps** | ChimSpect's prices. The old free app is dead. FlueSpect shows no customers | Payment is stronger: Inspection Fire's price and two named companies were added. The gap is smaller: FlueSpect's $19 plan already lists photo tagging and PDF certificates | **P4 same job, B, Partly. First pick** |
+| **Monument makers** | MonuDesk's price and 18 customers with testimonials; StoneSpot's 32 | Owners' complaints are stronger than I had. [MonuOS](https://monuos.com/pricing) does both jobs for $60. TributeIQ's page doesn't say families can see its free status. The full [BBB list](https://www.bbb.org/us/category/monuments) is 3,258, but only about 33 of 60 sampled listings were monument firms | **P4, B, Partly. Second pick** |
+| **Trophy shops** | BizWizard's price and eight named shops | Gap Open → Partly: [Nemi Proofs](https://apps.shopify.com/nemi-proofs) (free, $12 or $29, Shopify, no reviews) and [AJ-Hub](https://www.awardjunkies.com/trophy-shop-software) from $79 were missed. No customer of BizWizard mentions names or proofs | **P4 wider, B, Partly. Reserve** |
+| **Interior designers** | DesignFiles' price and testimonials. No cheap ship-date chaser found | The one quote about lost time came from someone who runs a procurement service, and it wasn't about ship dates. No designer is on record with this problem | P4 wider, B, Open. Not recommended |
+| **Meat-share farms** | One Barn2Door farmer praises it for deposits and final charges | The second "customer" story came from a rival's founder. Reach A isn't shown for farms that sell shares: Eatwild puts [57 of 630](https://www.eatwild.com/find-farms.php) under "Bulk Quantities". [CutSheetPro](https://apps.shopify.com/cutsheetpro)'s free plan does the whole job, one animal at a time, on Shopify | P4 wider, reach unproven, Partly. Not recommended |
+| **Bounce houses** | Booking software is paid for. Oklahoma requires daily inspection records | [Mitti](https://mitti.com/pricing) (formerly SafetyCulture) is free for up to 10 people and has a [free inflatable template](https://mitti.com/library/hospitality/inflatable-device-inspection-form). The operator quoted about cleaning schedules had already solved it with Booqable | P4 wider, B, Partly but nearly filled. Not recommended |
+| **Farriers** | One farrier says the app is "well worth" its price | Reach B → C: on the first page of the [149 listings](https://www.bbb.org/us/category/horseshoeing), about 5 to 7 of 15 are farriers. The evidence on missed visits is from 2010 | P4 wider, **C. Fails the reach bar** |
+
+**Two judgment calls to know about:**
+
+- **Monument makers moved from eighth of the eight unfilled niches to second.** On payment alone they were level with six
+  others. The challenge showed shops praising the exact job (approvals and fewer status calls) inside the software they
+  pay for. Among the other "wider" niches only one meat-share farmer does that.
+- **I was stricter than the rule at the end.** Trophy shops, interior designers and bounce houses still pass both bars as
+  written, and meat-share farms might. The bars accept payment for wider software, which turned out too generous. I
+  left the rule alone and recommended fewer.
+
+## Not verified
+
+- **Reach is an estimate for both picks.** On 12 state pages of the chimney trade body's list, about 79 firms look like
+  chimney firms and about 83 of all 275 firms link a website. I expect well over 100 nationally, but nobody counted.
+  For monument makers, the BBB shows 225 listings per search, perhaps 125 of them real monument firms.
+- **Email addresses.** No list for either pick shows them. Of five monument shops' home pages opened, two showed an email.
+  The [Carolinas association](https://mbcarolinas.org/members) lists 22 shops, 19 with websites. No chimney or trophy
+  shop's own site was sampled.
+- **Testimonials are on the vendors' own pages,** mostly undated. ChimSpect's give initials and no company. Inspection
+  Fire says its two quotes are about the product in general, not the $149 version.
+- **Checked by the challenge agents but not read again:** the website counts, the BBB samples, the interior-designer and
+  meat-share quotes, StoneSpot, AJ-Hub and the Oklahoma rule.
+- **Found, not read (the site refused automated reading):** Capterra, GetApp, Software Advice, G2, two engraving forum
+  threads, two Graphics Pro articles and a Farm Progress article. The challenge agent asked Capterra a second time after
+  a refusal, and was refused again.
+- **Didn't load:** [MeatSuite](https://www.meatsuite.com/), Cornell's directory of farms. Its reported 300 or so New York
+  farms could rescue the reach of meat-share farms.
+- **Interior designers:** three cheap tools were seen only in search results or couldn't be read, so "Open" is not certain.
+- **Counts** were made by a page-reading tool, so treat them as close, not exact.
+- **Trademark, insurance and legal questions** weren't looked at, including the use of fire-code wording in a chimney
+  report. That text belongs to its publisher.
