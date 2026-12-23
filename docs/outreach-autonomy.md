@@ -123,7 +123,8 @@ the rest:
 3. Replies: Cloudflare Email Routing into a Worker. (Changed by D2, 2026-12-15: replies land in a Workspace mailbox,
    and the Worker gets a copy.)
 4. Postal address: a virtual mailbox (about $10 a month), set up by Zach.
-5. First test under O1: pet sitters, from Jan 5.
+5. First test under O1: pet sitters, from Jan 5. (Changed by Zach, 2026-12-23: Bowerkeep first, then pet sitters;
+   [schedule](tests/schedule.md).)
 6. Paid ads: none.
 7. Footer wording as written above; Zach can still change it before the first O1 send.
 

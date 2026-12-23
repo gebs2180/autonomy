@@ -39,7 +39,7 @@ copy and refuses anything outside it; the agent can't edit that copy. How O2 sen
 ### Stop rules
 
 Set in the envelope before the first send, never loosened after it (AutopilotKit pointer P2, adopted with D2 as G10;
-[review](../reviews/2026-12-15-autopilotkit.md)). Theirs run for 28 and 56 days; a test here runs about three weeks,
+[review](../reviews/2026-12-15-autopilotkit.md)). Theirs run for 28 and 56 days; a test here runs about four to eight weeks,
 so the rules are counts and checkpoints inside the window. The defaults below were proposed on 2026-12-15 by the
 session that rewrote this template and accepted by Zach on 2026-12-15 as the defaults; the contact rows for
 auto-replies, out-of-office notices, referrals and a reply from anyone at the business are N1, accepted by Zach on

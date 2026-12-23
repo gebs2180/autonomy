@@ -3,8 +3,8 @@
 **Status: draft, awaiting Zach.** Written 2026-12-10 by a build session from the
 [envelope template](envelope-template.md); rewritten 2026-12-15 for D2 (`decisions.md`, Zach, 2026-12-15): the
 mailbox, the outreach review's notes, two follow-ups, `{opener}`, 100 to 120 contacts and stop rules per channel.
-Nothing is sent from it until Zach approves it in a PR. The first test under O1 of the
-[outreach autonomy plan](../outreach-autonomy.md) (Zach, 2026-12-10).
+Nothing is sent from it until Zach approves it in a PR. The second test under O1 of the
+[outreach autonomy plan](../outreach-autonomy.md), after Bowerkeep (Zach, 2026-12-23).
 
 **D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, not a
 working app. The notes below are the page version from the
@@ -27,7 +27,7 @@ on 2026-12-22, because no working version exists.
 | List rules | Business addresses published on the sitter's own site; independent in-home pet sitters in Columbus, then Cleveland, Cincinnati and Dayton, then the 23 outside Ohio, sent last (Zach, 2026-12-22); no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or association directories as a list source. No social routes (card shops only, D2). |
 | List | The sitter list in the private `gebs2180/autoshed-private` repo (110 rows: 87 in Ohio, 23 outside it), approved with its openers by Zach on 2026-12-20. Never in this public repo. |
 | Size | 100 to 120 contacts (D2) |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). |
 | Warm-up | None of its own: the mailbox's [first sending week](schedule.md#warm-up-week) is all Bowerkeep's (Zach, 2026-12-23). |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus the test plan's two additions (below) |
