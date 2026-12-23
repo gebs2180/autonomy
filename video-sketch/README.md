@@ -102,36 +102,27 @@ The first render downloads the voice model (326 MB) into `.cache/`. If Python is
 `python3`, set `PYTHON` to its full path. When several renders share a computer, set `RENDER_LOCK` to a folder name
 they all use, and they take turns. The films land in `out/`:
 
-- `autoshed-sketch-music-d-phone.mp4`, `-music-e-phone.mp4` and `-music-f-phone.mp4`: the whole film with each of the
-  three pieces of music, 1280x720 and under 28 MB, to send to a phone.
+- `autoshed-sketch.mp4`: the film, 1920x1080.
+- `autoshed-sketch-720p.mp4`: a smaller copy, 1280x720 and under 60 MB.
+- `autoshed-sketch-phone.mp4`: 1280x720 and under 28 MB, to send to a phone.
 - `autoshed-sketch-voice.mp4`: voice only, full size.
 - `autoshed-sketch-silent.mp4`: no sound at all, full size.
 - `autoshed-sketch-thumbnail.png`, `narration.wav`.
 
-## The three pieces of music
+## The music
 
-`sound.py` makes them. Each is a steady background with a short hook that comes and goes. The music thins out when the
-app goes quiet, fills up again when it answers, and ends on a chord after the voice.
+`sound.py` makes it: a lightly upbeat background in F major at about 104 beats a minute, with a short looping synth
+hook, warm electric chords, a pad, a round bass and a soft drum machine. The hook comes and goes, and plays for 56% of
+the film. The music thins out when the app goes quiet, fills up again when it answers, and ends on a chord after the
+voice. Zach picked it from six pieces (2026-12-22), where it was called e. The code of the other five (a, b, c, d and
+f) is in this folder's git history.
 
-| | Feel | Tempo | Key | Instruments | Hook plays |
-|---|---|---|---|---|---|
-| d | The Bowerkeep video's track, fitted to this film | 100 | D major | Bouncing synth plucks, soft synth hook, pad, bass, light percussion | 37% of the film |
-| e | Lightly upbeat groove | 104 | F major | Short looping synth hook, warm electric chords, pad, round bass, soft drum machine | 56% |
-| f | Dreamier, slower groove | 84 | E flat major | Softer synth hook with a long echo, wide pad, deep bass, sparser drum machine | 49% |
+To change how it feels, change `GROOVE` in `sound.py`: `tempo`, `bright`, `hook_on` and `hook_off` (how many bars the
+hook stays and rests) and `drums` (how loud the drum machine is). The chords, the hook's notes and the drum patterns
+are there too.
 
-e and f are made by one function from the settings in `GROOVES`, in `sound.py`: `tempo`, `bright`, `hook_on` and
-`hook_off` (how many bars the hook stays and rests) and `drums` (how loud the drum machine is). The chords, the hook's
-notes and the drum patterns are there too.
-
-This makes the full-size film with one of them, `autoshed-sketch.mp4`, and a smaller copy, `autoshed-sketch-720p.mp4`.
-It keeps the picture already drawn:
-
-```powershell
-npm.cmd run render -- --reuse --music d
-```
-
-After a change to `sound.py` or `cues.mjs` alone, `--reuse` without a letter redoes the sound. It stops with an error if the lines or pauses
-have changed since the picture was drawn:
+After a change to `sound.py` or `cues.mjs` alone, `--reuse` keeps the picture already drawn and redoes the sound and
+the films. It stops with an error if the lines or pauses have changed since the picture was drawn:
 
 ```powershell
 npm.cmd run render -- --reuse

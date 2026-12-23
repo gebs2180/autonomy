@@ -1,12 +1,12 @@
 /**
  * Checks the rendered films: length, size and codecs, blank or frozen pictures, loudness of the whole and of the music
  * against the voice, and what a speech-to-text model hears against the script. Saves a still for every second to
- * out/stills/ to look at. The film with each piece of music is checked, and the full-size film if there is one.
+ * out/stills/ to look at.
  *
  *   npm run check
  */
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { env, pipeline } from "@huggingface/transformers";
@@ -15,9 +15,8 @@ import ffmpeg from "ffmpeg-static";
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
 const { scenes } = JSON.parse(readFileSync(path("out/timeline.json"), "utf8"));
 const problems = [];
-const TRACKS = ["d", "e", "f"];
-const phones = TRACKS.map((track) => `autoshed-sketch-music-${track}-phone.mp4`);
-const full = existsSync(path("out/autoshed-sketch.mp4")) ? ["autoshed-sketch.mp4"] : [];
+/** The films with the whole sound: full size, and small enough for a phone. */
+const films = ["autoshed-sketch.mp4", "autoshed-sketch-phone.mp4"];
 
 /** Runs a program and gives [what it printed on standard error, its standard output]. */
 function start(program, args) {
@@ -71,8 +70,8 @@ if (flag === "--listen") {
   await listen(film);
   process.exit();
 }
-// The voice alone, and the versions where music and effects could get in the way.
-const heard = ["autoshed-sketch-voice.mp4", ...phones, ...full].map((name) =>
+// The voice alone, and the films where music and effects could get in the way.
+const heard = ["autoshed-sketch-voice.mp4", ...films].map((name) =>
   start(process.execPath, [fileURLToPath(import.meta.url), "--listen", name]),
 );
 
@@ -88,10 +87,9 @@ async function look(name, size = "1920x1080") {
   if (!name.includes("silent") && !/Audio: aac/.test(text)) problems.push(`${name} has no AAC sound`);
   for (const found of text.match(/black_start\S*|freeze_start: \S+/g) ?? []) problems.push(`${name}: ${found}`);
 }
-await Promise.all([...full, "autoshed-sketch-voice.mp4", "autoshed-sketch-silent.mp4"].map((name) => look(name)));
-const small = full.length ? ["autoshed-sketch-720p.mp4"] : [];
-await Promise.all([...phones, ...small].map((name) => look(name, "1280x720")));
-for (const [name, most] of [...small.map((film) => [film, 60]), ...phones.map((film) => [film, 28])]) {
+await Promise.all(["autoshed-sketch.mp4", "autoshed-sketch-voice.mp4", "autoshed-sketch-silent.mp4"].map((name) => look(name)));
+for (const [name, most] of [["autoshed-sketch-720p.mp4", 60], ["autoshed-sketch-phone.mp4", 28]]) {
+  await look(name, "1280x720");
   const megabytes = statSync(path(`out/${name}`)).size / 1e6;
   console.info(`${name}: ${megabytes.toFixed(1)} MB`);
   if (megabytes >= most) problems.push(`${name} is ${megabytes.toFixed(1)} MB, not under ${most}`);
@@ -103,17 +101,14 @@ async function loudness(name) {
   const summary = text.slice(text.lastIndexOf("Summary:"));
   return { level: Number(summary.match(/I:\s+(\S+)/)[1]), peak: Number(summary.match(/Peak:\s+(\S+)/)[1]) };
 }
-const under = TRACKS.map((track) => `music-under-${track}.wav`);
 const levels = Object.fromEntries(
-  await Promise.all([...full, ...phones, "voice.wav", ...under].map(async (name) => [name, await loudness(name)])),
+  await Promise.all([...films, "voice.wav", "music-under.wav"].map(async (name) => [name, await loudness(name)])),
 );
 console.table(levels);
-for (const name of under) {
-  const gap = levels["voice.wav"].level - levels[name].level;
-  console.info(`${name} is ${gap.toFixed(1)} LU under the voice.`);
-  if (Math.abs(gap - 20) > 1) problems.push(`${name} is ${gap.toFixed(1)} LU under the voice, not about 20`);
-}
-for (const name of [...full, ...phones]) {
+const gap = levels["voice.wav"].level - levels["music-under.wav"].level;
+console.info(`The music is ${gap.toFixed(1)} LU under the voice.`);
+if (Math.abs(gap - 20) > 1) problems.push(`the music is ${gap.toFixed(1)} LU under the voice, not about 20`);
+for (const name of films) {
   if (Math.abs(levels[name].level + 16) > 1) problems.push(`${name} is at ${levels[name].level} LUFS, not about -16`);
   if (levels[name].peak > -1) problems.push(`${name} peaks above -1 dBTP`);
 }
