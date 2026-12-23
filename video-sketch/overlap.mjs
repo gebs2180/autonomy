@@ -6,14 +6,15 @@
  * feet following their swing); the stills around every door and hand-over are what checks the boxes themselves.
  *
  * It also follows every mark Zach paints: he and his brush must be drawn before the surface, and the paint must end at
- * the tip of the brush, from the first touch to the last.
+ * the tip of the brush, from the first touch to the last. A mark on a page, a card or a sign must lie wholly on it, with
+ * a margin, for as long as it is seen.
  *
  * node overlap.mjs   exits with 1 when something overlaps that isn't on the list of meant contacts, or a mark is wrong.
  */
 import { narrate } from "./narration.mjs";
 import { direct } from "./stage/beats.js";
 import { foot } from "./stage/cast.js";
-import { crook, Pen } from "./stage/ink.js";
+import { crook, Pen, RED } from "./stage/ink.js";
 import { CART, DOOR, GATE, LANE, solids } from "./stage/place.js";
 
 const RATE = 60;
@@ -285,7 +286,60 @@ for (const [out, back] of film.brushOut) {
     if (gap > CLOSE) bad(u, `the hand is ${gap.toFixed(0)} from the pot when the brush leaves it or goes back`);
   }
 }
+/**
+ * How far the paint stays inside the paper it is on: from the edge of each red line, at its full width and with the most
+ * the hand wobbles, to the inner side of the outline. The largest bare shape a thing draws is its paper.
+ */
+const MARGIN = 3;
+const WOBBLE = 1.6;
+const area = (p) => abs(p.reduce((sum, [x, y], i) => sum + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0)) / 2;
+const inside = (p, [x, y]) => p.reduce((is, [ax, ay], i) => {
+  const [bx, by] = p[(i + 1) % p.length];
+  return ay > y !== by > y && x < ax + ((bx - ax) * (y - ay)) / (by - ay) ? !is : is;
+}, false);
+const toEdge = (p, [x, y]) => min(...p.map(([ax, ay], i) => {
+  const [dx, dy] = [p[(i + 1) % p.length][0] - ax, p[(i + 1) % p.length][1] - ay];
+  const k = min(1, max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - ax - k * dx, y - ay - k * dy);
+}));
+const room = (paper, outline, strokes) => min(...strokes.flatMap(({ line, upto, w, calm }) =>
+  Array.from({ length: Math.ceil((line.length / 2 - 1) * upto) + 1 }, (_, i) => {
+    const spot = [line[2 * i], line[2 * i + 1]];
+    return (inside(paper, spot) ? 1 : -1) * toEdge(paper, spot) - w / 2 - WOBBLE * calm - outline;
+  })));
+console.log(`\nHow far the paint stays inside its paper (at least ${MARGIN}):`);
+const papers = new Map(film.painted.map((mark) => [mark.name, mark]));
+for (const [name, { t, long, front, board, draw }] of papers) {
+  if (typeof front === "number" && !board) {
+    console.log(`  ${name}: free`);
+    continue;
+  }
+  let [least, when, seen, last] = [Infinity, 0, 0, 0];
+  // A thing is followed to the end of the film, wherever it is carried.
+  const marks = film.painted.filter((mark) => mark.name === name);
+  const until = board ? t + long + 1 : film.length;
+  for (let n = Math.ceil(marks[0].t * RATE); n < until * RATE; n++) {
+    const u = n / RATE;
+    const pen = new Pen(1);
+    if (board) draw(pen, u);
+    else {
+      const p = front.at(u);
+      if (!p) continue;
+      front.draw(pen, u, p.by ? p.by.pose(u) : undefined);
+    }
+    const strokes = pen.ops.filter((op) => op.c === RED && op.upto > 0);
+    if (!strokes.length) continue;
+    const paper = board ?? pen.ops.filter((op) => op.k === 1).map((op) => op.poly).reduce((a, b) => (area(b) > area(a) ? b : a));
+    const left = room(paper, 1.5, strokes);
+    seen++;
+    last = u;
+    if (left < least) [least, when] = [left, u];
+  }
+  if (!seen) bad(t, `${name}: no paint seen on it`);
+  if (!(least >= MARGIN)) bad(when, `${name}: the paint is ${least.toFixed(1)} inside the edge`);
+  console.log(`  ${name}: ${least.toFixed(1)} at least, over ${seen} moments up to ${last.toFixed(2)}`);
+}
 if (film.painted.length !== film.heard.strokes.length) astray.push("a stroke is heard that is not painted");
-console.log(`\nPaint that is not at the brush, or a brush behind the paper: ${astray.length}`);
+console.log(`\nPaint that is not at the brush or runs off its paper, or a brush behind the paper: ${astray.length}`);
 for (const a of astray) console.log(`  ${a}`);
 process.exit(wrong.length || vanished.length || astray.length ? 1 : 0);

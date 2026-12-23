@@ -401,7 +401,11 @@ function archNear(pen, a) {
   letter(pen, a.name, x - 73, y - 14, 25, { align: 0, w: 3.1 });
   pen.poly(box2(x + 47, y - 39, 27, 27), { w: 2.2, over: 1 });
 }
-/** The empty box on the gate's board. */
+/** The gate's board, and the middle of the empty box on it. */
+export const gateBoard = () => {
+  const [x, y] = at(GATE.x, 215, GATE.near - 16);
+  return [[x - 66, y - 46], [x + 80, y - 48], [x + 81, y + 6], [x - 65, y + 5]];
+};
 export const gateBox = () => {
   const [x, y] = at(GATE.x, 215, GATE.near - 16);
   return [x - 38, y - 22];
@@ -606,7 +610,7 @@ export function world(T) {
     block(p, g.x - 9, g.x + 9, 0, 215, g.near - 14, g.near, { w: 3 });
     p.hatch(front(g.x - 9, g.x, 0, 215, g.near - 14), { gap: 12, w: 1.4 });
     const [x, y] = at(g.x, 215, g.near - 16);
-    p.shape([[x - 66, y - 46], [x + 80, y - 48], [x + 81, y + 6], [x - 65, y + 5]], { w: 3 });
+    p.shape(gateBoard(), { w: 3 });
     letter(p, "open", x - 9, y - 9, 29, { align: 0, w: 3.4 });
     p.poly(box2(x - 54, y - 37, 31, 31), { w: 2.3, over: 1 });
   });

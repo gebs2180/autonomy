@@ -5,6 +5,10 @@
  *
  *   npm run render                 everything
  *   npm run render -- --reuse      keep the picture already drawn; redo the sound
+ *   npm run render -- --music b    also make the full-size films, with that piece of music
+ *
+ * There are three pieces of music to choose from (sound.py describes them). Each is laid over the same phone-size
+ * picture; the full-size film is made once a piece is chosen with --music.
  *
  * RENDER_LOCK names a folder that several renders on one computer take turns on: it is made before the frames are
  * drawn and removed after them.
@@ -13,6 +17,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { setTimeout as wait } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 import ffmpeg from "ffmpeg-static";
 
@@ -28,8 +33,11 @@ const PAGES = 4;
 const NAME = "autoshed-sketch";
 /** Loudness of the narration, near what video sites play at. */
 const LOUDNESS = "I=-16:TP=-1.5:LRA=11";
-/** Levels of the other tracks against the narration. The music also dips a little while the voice speaks. */
-const MUSIC = "-15dB";
+/** The pieces of music that sound.py can make. */
+const TRACKS = ["a", "b", "c"];
+/** How loud each piece is, in LUFS, before it dips a little while the voice speaks. About 20 LU under it once dipped. */
+const MUSIC = -32;
+/** Level of the sounds against the narration. */
 const EFFECTS = "-17dB";
 const AAC = ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart"];
 
@@ -132,7 +140,14 @@ async function encodePicture() {
   ]);
 }
 
-async function encodeSound() {
+/** Loudness of a sound file in LUFS. */
+async function loudness(name) {
+  const text = await run(ffmpeg, ["-hide_banner", "-nostats", "-i", `${out}${name}`, "-af", "ebur128", "-f", "null", "-"]);
+  return Number(text.slice(text.lastIndexOf("Summary:")).match(/I:\s+(\S+)/)[1]);
+}
+
+/** Raises the narration to its level, and makes the version of the film with the voice alone. */
+async function encodeVoice() {
   // Measured first, then raised by one fixed amount, so the voice isn't pumped up and down.
   const measured = await run(ffmpeg, [
     ...["-hide_banner", "-i", `${out}narration.wav`],
@@ -146,32 +161,56 @@ async function encodeSound() {
   await run(ffmpeg, ["-y", "-v", "error", "-i", `${out}narration.wav`, "-af", level, "-ar", "48000", "-ac", "2", voice]);
   const silent = `${out}${NAME}-silent.mp4`;
   await run(ffmpeg, ["-y", "-v", "error", "-i", silent, "-i", voice, "-map", "0:v", "-map", "1:a", ...AAC, `${out}${NAME}-voice.mp4`]);
+}
+
+/** The whole sound with one piece of music: mix-a.wav and so on. */
+async function mixSound(track) {
   // The music as it is heard, dipped under the voice, is kept as a file so that check.mjs can measure it.
-  const duck = `[1:a]volume=${MUSIC}[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=1.45:attack=300:release=1500:knee=6[d]`;
+  const gain = MUSIC - (await loudness(`music-${track}.wav`));
+  const duck = `[1:a]volume=${gain.toFixed(2)}dB[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=1.45:attack=300:release=1500:knee=6[d]`;
   await run(ffmpeg, [
-    ...["-y", "-v", "error", "-i", voice, "-i", `${out}music.wav`],
-    ...["-filter_complex", duck, "-map", "[d]", `${out}music-under.wav`],
+    ...["-y", "-v", "error", "-i", `${out}voice.wav`, "-i", `${out}music-${track}.wav`],
+    ...["-filter_complex", duck, "-map", "[d]", `${out}music-under-${track}.wav`],
   ]);
   const mix =
-    `[3:a]volume=${EFFECTS}[e];[1:a][2:a][e]amix=inputs=3:normalize=0:duration=first,` +
+    `[2:a]volume=${EFFECTS}[e];[0:a][1:a][e]amix=inputs=3:normalize=0:duration=first,` +
     "alimiter=limit=0.79:level=0[o]";
   await run(ffmpeg, [
-    ...["-y", "-v", "error", "-i", silent, "-i", voice, "-i", `${out}music-under.wav`, "-i", `${out}effects.wav`],
-    ...["-filter_complex", mix, "-map", "0:v", "-map", "[o]", ...AAC, `${out}${NAME}.mp4`],
+    ...["-y", "-v", "error", "-i", `${out}voice.wav`, "-i", `${out}music-under-${track}.wav`, "-i", `${out}effects.wav`],
+    ...["-filter_complex", mix, "-map", "[o]", `${out}mix-${track}.wav`],
   ]);
-  // A small copy, for sending and for phones.
+}
+
+/** Films small enough to send to a phone, one with each piece of music over the same picture. */
+async function encodePhone(length) {
+  // In two passes so that its size is known beforehand; check.mjs holds each film to 28 MB.
+  const picture = `${out}phone-picture.mp4`;
+  const phone = [
+    ...["-y", "-v", "error", "-i", `${out}${NAME}-silent.mp4`, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow"],
+    ...["-b:v", `${Math.floor((26e6 * 8) / length / 1000) - 96}k`, "-passlogfile", `${out}phone`, "-an"],
+  ];
+  await run(ffmpeg, [...phone, "-pass", "1", "-f", "null", "-"]);
+  await run(ffmpeg, [...phone, "-pass", "2", picture]);
+  for (const track of TRACKS) {
+    await run(ffmpeg, [
+      ...["-y", "-v", "error", "-i", picture, "-i", `${out}mix-${track}.wav`, "-map", "0:v", "-map", "1:a"],
+      ...["-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", `${out}${NAME}-music-${track}-phone.mp4`],
+    ]);
+  }
+}
+
+/** The full-size film, and a smaller copy for sending, with the chosen piece of music. */
+async function encodeFull(track) {
+  const film = `${out}${NAME}.mp4`;
   await run(ffmpeg, [
-    ...["-y", "-v", "error", "-i", `${out}${NAME}.mp4`, "-vf", "scale=1280:720:flags=lanczos"],
+    ...["-y", "-v", "error", "-i", `${out}${NAME}-silent.mp4`, "-i", `${out}mix-${track}.wav`],
+    ...["-map", "0:v", "-map", "1:a", ...AAC, film],
+  ]);
+  await run(ffmpeg, [
+    ...["-y", "-v", "error", "-i", film, "-vf", "scale=1280:720:flags=lanczos"],
     ...["-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "2600k", "-bufsize", "5200k"],
     ...["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", `${out}${NAME}-720p.mp4`],
   ]);
-  // One small enough to send to a phone, in two passes so that its size is known beforehand; check.mjs holds it to 28 MB.
-  const phone = [
-    ...["-y", "-v", "error", "-i", `${out}${NAME}.mp4`, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow"],
-    ...["-b:v", `${Math.floor((26e6 * 8) / length / 1000) - 96}k`, "-passlogfile", `${out}phone`],
-  ];
-  await run(ffmpeg, [...phone, "-pass", "1", "-an", "-f", "null", "-"]);
-  await run(ffmpeg, [...phone, "-pass", "2", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", `${out}${NAME}-phone.mp4`]);
 }
 
 // Rounded before it is split, so 59.99 becomes 1:00 and never 0:60.
@@ -216,12 +255,15 @@ function writeScript(scenes) {
   writeFileSync(path(`${NAME}.vtt`), `WEBVTT\n\n${blocks.join("\n")}`);
 }
 
+const { values } = parseArgs({ options: { reuse: { type: "boolean", default: false }, music: { type: "string" } } });
+const { reuse, music } = values;
+if (music !== undefined && !TRACKS.includes(music)) throw new Error(`--music is one of ${TRACKS.join(", ")}.`);
+
 mkdirSync(out, { recursive: true });
 const { voice, scenes, length } = await narrate();
 console.info(`${scenes.length} scenes, ${length.toFixed(1)} seconds`);
 writeFileSync(path("out/narration.wav"), narrationWav(voice, scenes, length));
 const timeline = JSON.stringify({ length, scenes, cues: cues(direct(scenes)) }, null, 2);
-const reuse = process.argv.includes("--reuse");
 const drawn = path("out/picture-timeline.json"); // the timeline the finished picture was drawn from
 const drawnFrom = existsSync(path(`out/${NAME}-silent.mp4`)) && existsSync(drawn) ? readFileSync(drawn, "utf8") : "";
 if (reuse && drawnFrom !== timeline) {
@@ -229,7 +271,7 @@ if (reuse && drawnFrom !== timeline) {
 }
 writeFileSync(path("out/timeline.json"), timeline);
 writeScript(scenes);
-await run(python, [path("sound.py"), `${out}timeline.json`, `${out}music.wav`, `${out}effects.wav`]);
+await run(python, [path("sound.py"), `${out}timeline.json`, out, ...TRACKS]);
 if (!reuse) {
   rmSync(drawn, { force: true }); // a stopped render leaves no picture to reuse
   await locked(async () => {
@@ -238,5 +280,11 @@ if (!reuse) {
   });
   writeFileSync(drawn, timeline);
 }
-await encodeSound();
-console.info(`Done: ${NAME}.mp4 (the film), -voice, -silent, -720p, -phone and -thumbnail.png in ${out}`);
+// Films of an earlier picture or piece of music would only be mistaken for this one's.
+for (const old of ["", "-720p", "-phone"]) rmSync(`${out}${NAME}${old}.mp4`, { force: true });
+await encodeVoice();
+await Promise.all(TRACKS.map(mixSound));
+await encodePhone(length);
+if (music) await encodeFull(music);
+const full = music ? `${NAME}.mp4 (the film, with music ${music}), -720p, ` : "";
+console.info(`Done: ${full}-music-${TRACKS.join("-phone, -music-")}-phone, -voice, -silent and -thumbnail.png in ${out}`);

@@ -654,10 +654,11 @@ export function bird(pen, x, y, { flap = null, dir = 1, t = 0 } = {}) {
   pen.pop();
 }
 
-/** What Zach allows a sender: three lines on a card, and his tick at each. The left bottom corner region is held. */
+/** What Zach allows a sender: three lines on a card, held by its right edge, and his tick at each. The card is wide
+ *  enough on the left for the whole of each tick; overlap.mjs measures that. */
 export const limitTick = (i) => tickWay(-72, -67 + i * 27, 20);
 export function limits(pen, x, y) {
-  pen.shape(box2(x - 39, y - 57, 78, 86), { w: 2.6, over: 1.5 });
+  pen.shape(box2(x - 51, y - 57, 90, 86), { w: 2.6, over: 1.5 });
   ["who", "how many", "words"].forEach((word, i) => {
     letter(pen, word, x - 19, y - 35 + i * 27, 10.8, { align: 0, w: 1.9 });
     pen.shape(box2(x - 35, y - 45 + i * 27, 13, 13), { w: 1.6, over: 0.5 });

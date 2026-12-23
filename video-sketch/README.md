@@ -73,7 +73,9 @@ brush and the hand are in front of it.
 
 `overlap.mjs` measures this too, for every mark: no paint before the brush touches, the wet end at the tip, no paint
 that goes away again, the brush in front from the reach until it is away, and the hand at the pot whenever the brush
-leaves it or goes back. `marks.mjs` draws the same moments close up, at the film's own thirty stills a second.
+leaves it or goes back. It also holds the ticks on the job slip, the good page, the limits card and the gate's sign at
+least three pixels inside their paper or board for as long as they are seen. The crosses and ticks at the jars are
+free. `marks.mjs` draws the same moments close up, at the film's own thirty stills a second.
 
 ## Render it
 
@@ -100,14 +102,30 @@ The first render downloads the voice model (326 MB) into `.cache/`. If Python is
 `python3`, set `PYTHON` to its full path. When several renders share a computer, set `RENDER_LOCK` to a folder name
 they all use, and they take turns. The films land in `out/`:
 
-- `autoshed-sketch.mp4`: voice, music and effects. The main version.
-- `autoshed-sketch-720p.mp4`: the same, small.
-- `autoshed-sketch-phone.mp4`: the same again, under 28 MB, to send to a phone.
-- `autoshed-sketch-voice.mp4`: voice only.
-- `autoshed-sketch-silent.mp4`: no sound at all.
+- `autoshed-sketch-music-a-phone.mp4`, `-music-b-phone.mp4` and `-music-c-phone.mp4`: the whole film with each of the
+  three pieces of music, 1280x720 and under 28 MB, to send to a phone.
+- `autoshed-sketch-voice.mp4`: voice only, full size.
+- `autoshed-sketch-silent.mp4`: no sound at all, full size.
 - `autoshed-sketch-thumbnail.png`, `narration.wav`.
 
-After a change to `sound.py` or `cues.mjs` alone, this keeps the picture. It stops with an error if the lines or pauses
+## The three pieces of music
+
+`sound.py` makes them, each with its own tune, key, tempo and band. Zach picks one, and the other two then go.
+
+| | Feel | Tempo | Key | Band |
+|---|---|---|---|---|
+| a | Warm, lightly upbeat | 113 | F major | Rippling synth arpeggio, soft synth lead, warm pad, round bass, light percussion |
+| b | Relaxed lo-fi | 76, swung | E flat major | Electric piano, round bass, soft slow drums |
+| c | Playful and light | 123, swung | G major | Marimba, vibraphone, walking double bass, brushes, finger snaps |
+
+This makes the full-size film with one of them, `autoshed-sketch.mp4`, and a smaller copy, `autoshed-sketch-720p.mp4`.
+It keeps the picture already drawn:
+
+```powershell
+npm.cmd run render -- --reuse --music a
+```
+
+After a change to `sound.py` or `cues.mjs` alone, `--reuse` without a letter redoes the sound. It stops with an error if the lines or pauses
 have changed since the picture was drawn:
 
 ```powershell
@@ -159,7 +177,7 @@ Every tool is free to use. No stock art, stock music, samples, recordings or typ
 
 | Used for | What | License |
 |---|---|---|
-| Voice | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), a blend of its voices `af_heart` and `af_bella`, the same as in `video/` | Apache-2.0 |
+| Voice | [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), a blend of its voices `af_heart` and `af_bella` | Apache-2.0 |
 | Running the voice | [kokoro-js](https://github.com/hexgrad/kokoro) | Apache-2.0 |
 | Pronunciation, inside kokoro-js | [phonemizer.js](https://github.com/xenova/phonemizer.js), which contains eSpeak NG | Apache-2.0; eSpeak NG is GPL-3.0 |
 | Speech check | [Transformers.js](https://github.com/huggingface/transformers.js) and Whisper base.en | Apache-2.0 |

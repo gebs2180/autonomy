@@ -1,12 +1,12 @@
 /**
- * Checks the rendered film: length, size and codecs, blank or frozen pictures, loudness of the whole and of the music
+ * Checks the rendered films: length, size and codecs, blank or frozen pictures, loudness of the whole and of the music
  * against the voice, and what a speech-to-text model hears against the script. Saves a still for every second to
- * out/stills/ to look at.
+ * out/stills/ to look at. The film with each piece of music is checked, and the full-size film if there is one.
  *
  *   npm run check
  */
 import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { env, pipeline } from "@huggingface/transformers";
@@ -15,6 +15,9 @@ import ffmpeg from "ffmpeg-static";
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
 const { scenes } = JSON.parse(readFileSync(path("out/timeline.json"), "utf8"));
 const problems = [];
+const TRACKS = ["a", "b", "c"];
+const phones = TRACKS.map((track) => `autoshed-sketch-music-${track}-phone.mp4`);
+const full = existsSync(path("out/autoshed-sketch.mp4")) ? ["autoshed-sketch.mp4"] : [];
 
 /** Runs a program and gives [what it printed on standard error, its standard output]. */
 function start(program, args) {
@@ -68,31 +71,30 @@ if (flag === "--listen") {
   await listen(film);
   process.exit();
 }
-// The voice alone, and the main version, where music and effects could get in the way.
-const heard = ["autoshed-sketch-voice.mp4", "autoshed-sketch.mp4"].map((name) =>
+// The voice alone, and the versions where music and effects could get in the way.
+const heard = ["autoshed-sketch-voice.mp4", ...phones, ...full].map((name) =>
   start(process.execPath, [fileURLToPath(import.meta.url), "--listen", name]),
 );
 
 /** Length, codecs, and black or frozen stretches of one film. */
-async function look(name) {
+async function look(name, size = "1920x1080") {
   const [text] = await run("-i", path(`out/${name}`), "-vf", "scale=960:-2,blackdetect=d=0.2,freezedetect=n=0.0003:d=1.5", "-f", "null", "-");
   const [, hours, minutes, seconds] = text.match(/Duration: (\d+):(\d+):([\d.]+)/);
   const length = hours * 3600 + minutes * 60 + Number(seconds);
   const streams = text.slice(0, text.indexOf("Stream mapping")).match(/(Video|Audio): .*/g);
   console.info(`${name}: ${length} s\n  ${streams.join("\n  ")}`);
   if (length < 135 || length > 165) problems.push(`${name} is ${length} seconds long`);
-  if (!/Video: h264.* 1920x1080/.test(text)) problems.push(`${name} is not H.264 at 1920x1080`);
+  if (!new RegExp(`Video: h264.* ${size}`).test(text)) problems.push(`${name} is not H.264 at ${size}`);
   if (!name.includes("silent") && !/Audio: aac/.test(text)) problems.push(`${name} has no AAC sound`);
   for (const found of text.match(/black_start\S*|freeze_start: \S+/g) ?? []) problems.push(`${name}: ${found}`);
 }
-await Promise.all(["autoshed-sketch.mp4", "autoshed-sketch-voice.mp4", "autoshed-sketch-silent.mp4"].map(look));
-
-for (const [name, most] of [["autoshed-sketch-720p.mp4", 60], ["autoshed-sketch-phone.mp4", 28]]) {
+await Promise.all([...full, "autoshed-sketch-voice.mp4", "autoshed-sketch-silent.mp4"].map((name) => look(name)));
+const small = full.length ? ["autoshed-sketch-720p.mp4"] : [];
+await Promise.all([...phones, ...small].map((name) => look(name, "1280x720")));
+for (const [name, most] of [...small.map((film) => [film, 60]), ...phones.map((film) => [film, 28])]) {
   const megabytes = statSync(path(`out/${name}`)).size / 1e6;
-  const [about] = await run("-i", path(`out/${name}`), "-t", "0.1", "-f", "null", "-");
   console.info(`${name}: ${megabytes.toFixed(1)} MB`);
   if (megabytes >= most) problems.push(`${name} is ${megabytes.toFixed(1)} MB, not under ${most}`);
-  if (!/Video: h264.* 1280x720/.test(about) || !/Audio: aac/.test(about)) problems.push(`${name} is not 1280x720 with sound`);
 }
 
 /** Loudness (LUFS) and true peak (dBTP) of a file's sound. */
@@ -101,18 +103,24 @@ async function loudness(name) {
   const summary = text.slice(text.lastIndexOf("Summary:"));
   return { level: Number(summary.match(/I:\s+(\S+)/)[1]), peak: Number(summary.match(/Peak:\s+(\S+)/)[1]) };
 }
+const under = TRACKS.map((track) => `music-under-${track}.wav`);
 const levels = Object.fromEntries(
-  await Promise.all(["autoshed-sketch.mp4", "autoshed-sketch-voice.mp4", "voice.wav", "music-under.wav"].map(async (name) => [name, await loudness(name)])),
+  await Promise.all([...full, ...phones, "voice.wav", ...under].map(async (name) => [name, await loudness(name)])),
 );
 console.table(levels);
-const under = levels["voice.wav"].level - levels["music-under.wav"].level;
-console.info(`The music is ${under.toFixed(1)} LU under the voice.`);
-if (Math.abs(under - 21) > 1.5) problems.push(`the music is ${under.toFixed(1)} LU under the voice, not about 21`);
-if (levels["autoshed-sketch.mp4"].peak > -1) problems.push("the main version peaks above -1 dBTP");
+for (const name of under) {
+  const gap = levels["voice.wav"].level - levels[name].level;
+  console.info(`${name} is ${gap.toFixed(1)} LU under the voice.`);
+  if (Math.abs(gap - 20) > 1) problems.push(`${name} is ${gap.toFixed(1)} LU under the voice, not about 20`);
+}
+for (const name of [...full, ...phones]) {
+  if (Math.abs(levels[name].level + 16) > 1) problems.push(`${name} is at ${levels[name].level} LUFS, not about -16`);
+  if (levels[name].peak > -1) problems.push(`${name} peaks above -1 dBTP`);
+}
 
 rmSync(path("out/stills"), { recursive: true, force: true });
 mkdirSync(path("out/stills"), { recursive: true });
-await run("-i", path("out/autoshed-sketch.mp4"), "-vf", "fps=1", "-q:v", "2", `${path("out/stills/")}%03d.jpg`);
+await run("-i", path("out/autoshed-sketch-silent.mp4"), "-vf", "fps=1", "-q:v", "2", `${path("out/stills/")}%03d.jpg`);
 
 for (const [, said] of await Promise.all(heard)) console.info(said.toString().trim());
 console.info(problems.length ? `Problems:\n${problems.join("\n")}` : "No problems with length, size, codecs, picture or levels.");
