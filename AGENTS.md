@@ -19,6 +19,9 @@ research session brief starts from `docs/templates/session-brief.md`.
 - Anything else that is reversible is the main session's call (Zach, 2026-12-18): it records the call in
   `docs/decisions.md` and lists it in the weekly summary, and Zach can overturn it. Build sessions still ask the main
   session, not Zach.
+- **Raise doubts when you notice them** (Zach, 2026-12-23), about any decision or approach, settled ones included: say
+  what worries you, the evidence and what you'd do instead. Build sessions tell the main session, which tells Zach. If
+  you work around something odd, report the oddity too. The decision stays with whoever owns it.
 - Pin every Terraform provider version. The Anthropic provider's source is `anthropics/anthropic`.
 - No long-lived keys for CI: use workload identity. One exception: each app repo's preview-deploy Cloudflare token,
   scoped to Workers and D1, created by Zach (`docs/decisions.md`, 2026-12-18).
