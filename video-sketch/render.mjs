@@ -5,7 +5,7 @@
  *
  *   npm run render                 everything
  *   npm run render -- --reuse      keep the picture already drawn; redo the sound
- *   npm run render -- --music b    also make the full-size films, with that piece of music
+ *   npm run render -- --music d    also make the full-size films, with that piece of music
  *
  * There are three pieces of music to choose from (sound.py describes them). Each is laid over the same phone-size
  * picture; the full-size film is made once a piece is chosen with --music.
@@ -34,7 +34,7 @@ const NAME = "autoshed-sketch";
 /** Loudness of the narration, near what video sites play at. */
 const LOUDNESS = "I=-16:TP=-1.5:LRA=11";
 /** The pieces of music that sound.py can make. */
-const TRACKS = ["a", "b", "c"];
+const TRACKS = ["d", "e", "f"];
 /** How loud each piece is, in LUFS, before it dips a little while the voice speaks. About 20 LU under it once dipped. */
 const MUSIC = -32;
 /** Level of the sounds against the narration. */
@@ -163,7 +163,7 @@ async function encodeVoice() {
   await run(ffmpeg, ["-y", "-v", "error", "-i", silent, "-i", voice, "-map", "0:v", "-map", "1:a", ...AAC, `${out}${NAME}-voice.mp4`]);
 }
 
-/** The whole sound with one piece of music: mix-a.wav and so on. */
+/** The whole sound with one piece of music: mix-d.wav and so on. */
 async function mixSound(track) {
   // The music as it is heard, dipped under the voice, is kept as a file so that check.mjs can measure it.
   const gain = MUSIC - (await loudness(`music-${track}.wav`));

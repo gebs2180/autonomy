@@ -102,7 +102,7 @@ The first render downloads the voice model (326 MB) into `.cache/`. If Python is
 `python3`, set `PYTHON` to its full path. When several renders share a computer, set `RENDER_LOCK` to a folder name
 they all use, and they take turns. The films land in `out/`:
 
-- `autoshed-sketch-music-a-phone.mp4`, `-music-b-phone.mp4` and `-music-c-phone.mp4`: the whole film with each of the
+- `autoshed-sketch-music-d-phone.mp4`, `-music-e-phone.mp4` and `-music-f-phone.mp4`: the whole film with each of the
   three pieces of music, 1280x720 and under 28 MB, to send to a phone.
 - `autoshed-sketch-voice.mp4`: voice only, full size.
 - `autoshed-sketch-silent.mp4`: no sound at all, full size.
@@ -110,19 +110,21 @@ they all use, and they take turns. The films land in `out/`:
 
 ## The three pieces of music
 
-`sound.py` makes them, each with its own tune, key, tempo and band. Zach picks one, and the other two then go.
+`sound.py` makes them. Each is a steady background of long chords, with a short hook that is away for more than half the
+film. The music thins out when the app goes quiet, fills up again when it answers, and ends on a chord after the
+voice. Zach picks one, and the other two then go.
 
-| | Feel | Tempo | Key | Band |
-|---|---|---|---|---|
-| a | Warm, lightly upbeat | 113 | F major | Rippling synth arpeggio, soft synth lead, warm pad, round bass, light percussion |
-| b | Relaxed lo-fi | 76, swung | E flat major | Electric piano, round bass, soft slow drums |
-| c | Playful and light | 123, swung | G major | Marimba, vibraphone, walking double bass, brushes, finger snaps |
+| | Feel | Tempo | Key | Instruments | Hook plays |
+|---|---|---|---|---|---|
+| d | The Bowerkeep video's track, fitted to this film | 100 | D major | Bouncing synth plucks, soft synth hook, pad, bass, light percussion | 37% of the film |
+| e | Airy, slow electronica | 92 | A major | Wide pads, soft pulsing synth, hollow synth hook, deep bass, slow light beat | 32% |
+| f | Ambient | 72 | F major | Soft felt-style piano, warm pad, long echo, no drums | 31% |
 
 This makes the full-size film with one of them, `autoshed-sketch.mp4`, and a smaller copy, `autoshed-sketch-720p.mp4`.
 It keeps the picture already drawn:
 
 ```powershell
-npm.cmd run render -- --reuse --music a
+npm.cmd run render -- --reuse --music d
 ```
 
 After a change to `sound.py` or `cues.mjs` alone, `--reuse` without a letter redoes the sound. It stops with an error if the lines or pauses

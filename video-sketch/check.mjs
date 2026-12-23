@@ -15,7 +15,7 @@ import ffmpeg from "ffmpeg-static";
 const path = (name) => fileURLToPath(new URL(name, import.meta.url));
 const { scenes } = JSON.parse(readFileSync(path("out/timeline.json"), "utf8"));
 const problems = [];
-const TRACKS = ["a", "b", "c"];
+const TRACKS = ["d", "e", "f"];
 const phones = TRACKS.map((track) => `autoshed-sketch-music-${track}-phone.mp4`);
 const full = existsSync(path("out/autoshed-sketch.mp4")) ? ["autoshed-sketch.mp4"] : [];
 
