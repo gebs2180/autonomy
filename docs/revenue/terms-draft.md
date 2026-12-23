@@ -2,7 +2,8 @@
 
 > **Draft for Zach's approval (legal). Not live.** Prepared 2026-12-20 for item 5 of the
 > [first-revenue plan](../research/2027-01-first-revenue-plan.md#terms-refunds-and-privacy-item-5), for his read on
-> **Sun Jan 3** (moved from Jan 10 on 2026-12-21, so the first users don't join on terms about to change).
+> **Mon Dec 28** (moved from Jan 3 on 2026-12-23: the first invites go out Jan 4, and nobody should join on terms
+> about to change).
 > It builds on Bowerkeep's current `/terms` and `/privacy`
 > (`gebs2180/tallybin` `main`, `56b5f75`, both "Last changed December 19, 2026"), whose wording is already waiting
 > for his approval (`decisions.md`, 2026-12-19). It doesn't fork them: approving this approves those pages with these

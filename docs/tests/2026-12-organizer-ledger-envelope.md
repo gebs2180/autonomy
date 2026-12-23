@@ -1,6 +1,7 @@
 # Send envelope: Bowerkeep, organizer purchase ledger
 
-**Status: approved by Zach, 2026-12-21** ([queue](../zach-queue.md) C20), with Bowerkeep from Jan 5. Written
+**Status: approved by Zach, 2026-12-21** ([queue](../zach-queue.md) C20). **Window moved up by Zach, 2026-12-23:** first
+sends Tue Dec 29, with Bowerkeep's first 30 before any pet-sitter note. Written
 2026-12-21 by a docs session from the [envelope template](envelope-template.md), for the
 [test plan](2026-12-organizer-ledger-test-plan.md), whose step 8 ("Before anything is sent") requires an approved
 envelope before any cold send. Row N3 of the
@@ -12,10 +13,8 @@ and stop rules are the template's defaults (D2 and G10, Zach, 2026-12-15) with t
 **D1 answered for this test** (`decisions.md`, 2026-12-18): Bowerkeep has a working first version, so the notes below
 are the test plan's "If D1 builds first" set. Its "not built yet" set doesn't apply and isn't copied here.
 
-**The window moved the other two tests.** Under the mailbox cap, with follow-ups first and Martin Luther King Jr. Day
-not a business day, Bowerkeep sending from Jan 5 (as the [January runbook](../revenue/january-runbook.md) step 5
-plans) moves the pet-sitter and cleaners' first notes later. Zach chose that over sending Bowerkeep last (2026-12-21;
-[The window and the mailbox cap](#the-window-and-the-mailbox-cap)).
+**All three tests share one mailbox's cap,** so this window sets the others: the pet-sitter test starts Jan 6 and the
+cleaners' test Feb 24 ([The window and the mailbox cap](#the-window-and-the-mailbox-cap)).
 
 ## Fields
 
@@ -35,19 +34,20 @@ plans) moves the pet-sitter and cleaners' first notes later. Zach chose that ove
 | List | `lists/2026-12-organizer-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo (117 rows, 113 ready to send), approved with its openers by Zach on 2026-12-20 (queue C11). Never in this public repo. |
 | Size | 100 to 120 organizers (Zach, 2026-12-15); the approved list has 117. The prediction and pass mark are judged on the **first 30 contacted** (test plan, "Size"): the first 30 in send order that didn't bounce, forms included. The report says how many of them never had a link. |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"): Bowerkeep's sends count inside those numbers, never beside them. **Follow-ups first:** on each sending day the follow-ups due (every test's) go first, and first notes fill what's left. |
-| Warm-up | The mailbox's first sending week, Tue Jan 5 to Thu Jan 7, 2027, allows 5 first notes a day **across the mailbox**, not per test. Bowerkeep's share: 2, 3 and 2 (7 in all); the pet-sitter test takes the other 3, 2 and 3. |
-| Order | Each sending day's first notes alternate Bowerkeep and pet-sitter rows while both have rows left. |
-| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link; follow-up 2 five business days after that, the last touch. Then never again for this test. Business days are Monday to Friday except US federal holidays: Martin Luther King Jr. Day (Mon Jan 18) and Presidents' Day (Mon Feb 15) don't count, and nothing is sent on them. A form contact gets at most one follow-up, by email, and only if the site publishes an address. |
+| Warm-up | The mailbox's first sending week, Tue Dec 29 to Thu Dec 31, 2026, allows 5 first notes a day **across the mailbox**, not per test. All 15 are Bowerkeep's. |
+| Order | Bowerkeep's first 30 go before any pet-sitter first note (Zach, 2026-12-23). After that, each sending day's first notes alternate Bowerkeep and pet-sitter rows while both have rows left. |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link; follow-up 2 five business days after that, the last touch. Then never again for this test. Business days are Monday to Friday except US federal holidays: New Year's Day (Fri Jan 1), Martin Luther King Jr. Day (Mon Jan 18) and Presidents' Day (Mon Feb 15) don't count, and nothing is sent on them. A form contact gets at most one follow-up, by email, and only if the site publishes an address. |
 | Stop rules | The template's table (with N1), plus this test's additions below |
-| Window | First notes Tue 2027-01-05 to Thu 2027-02-25; last follow-up 2 by Tue 2027-03-09; the result read about Tue 2027-03-23 (14 days after, test plan "When to read the result"). Zach, 2026-12-21 (queue C20). The first 30 are contacted by Thu Jan 14. |
+| Window | First notes Tue 2026-12-29 to Thu 2027-02-11; last follow-up 2 by Wed 2027-02-24; the whole list read about Wed 2027-03-10 (14 days after, test plan "When to read the result"). The first 30, which decide the pass mark, are contacted by Tue Jan 5 and read about Fri Jan 29. Zach, 2026-12-23. |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, below) |
 | Kill switch | Zach stops sending. There is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 
-- **Cold-email checkpoint:** Bowerkeep's first 30 first notes go Jan 5 to Jan 14, so their follow-up 1s are done on Wed
-  Jan 20. If no organizer has replied at all by then, Bowerkeep's next first notes (Thu Jan 21) wait for Zach.
+- **Cold-email checkpoint:** Bowerkeep's first 30 first notes go Dec 29 to Jan 5, so their follow-up 1s are done on Fri
+  Jan 8. If no organizer has replied at all by then, Bowerkeep's next first notes (Tue Jan 12) wait for Zach. The 15
+  that go on Jan 6 and 7 are sent before this check.
 - **An account counts as an answer for the touches:** an organizer who creates an account from their invite link gets
   no follow-up 2. They are counted at "signed up" (test plan, "The test"), and a "last note from me" to someone who is
   using it would read wrong.
@@ -66,69 +66,73 @@ plans) moves the pet-sitter and cleaners' first notes later. Zach chose that ove
 
 ## The window and the mailbox cap
 
-The plan before this envelope, at the per-mailbox cap: the pet-sitter test's first notes Jan 5–21 (105 notes), the
-cleaners' test's Jan 26–Feb 11 (120), and no Bowerkeep cold sends set. Two things the 2026-12-21 rules changed make
-that plan not fit, even before Bowerkeep is added:
+**Zach's choice (2026-12-23): start Tue Dec 29, and send Bowerkeep's first 30 first notes before any pet-sitter
+note.** It replaces his 2026-12-21 choice (both tests from Jan 5, alternating rows). Bowerkeep is the only test with a
+working app, and the [January runbook](../revenue/january-runbook.md)'s founding offers wait on it. The daily caps,
+follow-up gaps, stop rules and pass mark are unchanged. After the first 30, the two tests share each day's first notes,
+alternating rows. The cleaners' test starts once the pet-sitter test's first notes are done, so at most two tests send
+first notes at once (Zach's hours, G9's reasoning).
+
+| Test | First notes | Last follow-up 2 | Read about |
+|---|---|---|---|
+| Bowerkeep (117) | Tue Dec 29 – Thu Feb 11 (first 30 by Tue Jan 5) | Wed Feb 24 (first 30: Fri Jan 15) | First 30, the pass mark: Fri Jan 29. Whole list: Wed Mar 10 |
+| Pet sitters (105) | Wed Jan 6 – Wed Feb 24 | Mon Mar 8 | Mon Mar 22 |
+| Cleaners (120) | Wed Feb 24 – Wed Mar 24 | Mon Apr 5 | Mon Apr 19 |
+
+What sets the pace:
 
 - **Follow-ups first (N4).** A Thursday's first notes have follow-up 1 on the next Tuesday and follow-up 2 on the
   Tuesday after, so once both are 15, a Tuesday holds 30 follow-ups and no first notes. In steady state the mailbox
   sends about 30 first notes a week, not 45.
-- **MLK Day isn't a business day.** Wednesday Jan 13's follow-up 1s move to Tue Jan 19, and Thursday Jan 14's to Wed
-  Jan 20, so those two days have 20 follow-ups each and room for only 10 first notes.
+- **Holidays aren't business days.** Fri Jan 1, Mon Jan 18 and Mon Feb 15 push follow-ups a day later.
 
-With those alone, the pet-sitter test reaches 105 first notes on Thu Jan 28, not Jan 21, and the cleaners' test
-starts Wed Jan 27 and ends its first notes Feb 25.
+**The tradeoff Zach accepted:** 15 of the 30 deciding notes go out in the holiday week, when fewer people may be at
+their inbox. Their two follow-ups land on normal working days, from Jan 4.
 
-**Zach's choice (2026-12-21): Bowerkeep from Jan 5, beside the pet-sitter test**, because the
-[January runbook](../revenue/january-runbook.md) (step 5, "First Bowerkeep sends", Tue Jan 5 onward) and its founding
-offers from about Jan 22 depend on it, and Bowerkeep is the only test with a working app. The two tests share each
-day's first notes, alternating rows. The cleaners' test starts once the pet-sitter test's first notes are done, so at
-most two tests send first notes at once (Zach's hours, G9's reasoning).
+**If a first-30 note bounces,** a replacement goes first on Wed Jan 6 (Bowerkeep keeps going first until 30 have been
+contacted without a bounce), and the first read moves to Tue Feb 2.
 
-| Test | First notes | Last follow-up 2 | Read about |
+**If the postal address isn't approved by Mon Dec 28** (still Bowerkeep's 30 first in every case):
+
+| First sends | Bowerkeep's 30th | First read | Pet sitters start |
 |---|---|---|---|
-| Pet sitters (105) | Tue Jan 5 – Wed Feb 24 (was Jan 5–21) | Mon Mar 8 (was Feb 2) | Mon Mar 22 (was Feb 16) |
-| Bowerkeep (117) | Tue Jan 5 – Thu Feb 25 | Tue Mar 9 | First 30, the pass mark: Wed Feb 10. Whole list: Tue Mar 23 |
-| Cleaners (120) | Thu Feb 25 – Thu Mar 25 (was Jan 26 – Feb 11) | Tue Apr 6 (was Feb 24) | Tue Apr 20 (was Mar 10) |
-
-**The alternative, not chosen: Bowerkeep last.** The pet-sitter test runs alone, then shares with the cleaners from
-Jan 27: pet sitters Jan 5–28 (last follow-up 2 Feb 9), cleaners Jan 27–Feb 25 (Mar 9), and Bowerkeep's first notes Mar 2–25
-(Apr 6). The last send is Apr 6 either way; the choice is which tests read first. It keeps the pet-sitter and cleaners'
-dates closer to what Zach set, but Bowerkeep's cold notes, and with them the runbook's founding offers, wait until
-March.
+| Wed Dec 30 | Wed Jan 6 | Tue Feb 2 | Thu Jan 7 |
+| Thu Dec 31 | Thu Jan 7 | Wed Feb 3 | Tue Jan 12 |
+| Tue Jan 5 | Tue Jan 12 | Mon Feb 8 | Wed Jan 13 |
 
 ### Combined daily sends
 
-Every sending day from Mon Jan 4 to the last follow-up, under Zach's choice. Counted with no replies, bounces or
+Every sending day from Tue Dec 29 to the last follow-up, under Zach's choice. Counted with no replies, bounces or
 stops, so it is the most the mailbox could have to send: every reply, opt-out or bounce removes later follow-ups,
 which leaves room for more first notes and ends each test a little sooner. FN is first notes, FU1 and FU2 are
 follow-ups 1 and 2. No day has more than 15 first notes or 30 sends, and no follow-up waits past its due day, so the
-+3 and +8 business-day spacing holds throughout. Days not listed send nothing (weekends, Jan 18, Feb 15, and
-weekdays with nothing due). Mon Jan 4 has no cold sends; the organizer podcast host's note that day is Zach's own
-warm message (queue C12).
++3 and +8 business-day spacing holds throughout. Days not listed send nothing (weekends, Jan 1, Jan 18, Feb 15, and
+weekdays with nothing due). The organizer podcast host's note on Mon Jan 4 is Zach's own warm message (queue C12) and
+isn't counted.
 
 | Day | Pet sitters | Bowerkeep | Cleaners | First notes | Sends |
 |---|---|---|---|---|---|
-| Mon Jan 4 | — | — | — | 0 | 0 |
-| Tue Jan 5 | 3 FN | 2 FN | — | 5 | 5 |
-| Wed Jan 6 | 2 FN | 3 FN | — | 5 | 5 |
-| Thu Jan 7 | 3 FN | 2 FN | — | 5 | 5 |
-| Fri Jan 8 | 3 FU1 | 2 FU1 | — | 0 | 5 |
-| Mon Jan 11 | 2 FU1 | 3 FU1 | — | 0 | 5 |
-| Tue Jan 12 | 7 FN, 3 FU1 | 8 FN, 2 FU1 | — | 15 | 20 |
-| Wed Jan 13 | 8 FN | 7 FN | — | 15 | 15 |
+| Tue Dec 29 | — | 5 FN | — | 5 | 5 |
+| Wed Dec 30 | — | 5 FN | — | 5 | 5 |
+| Thu Dec 31 | — | 5 FN | — | 5 | 5 |
+| Mon Jan 4 | — | 5 FU1 | — | 0 | 5 |
+| Tue Jan 5 | — | 15 FN, 5 FU1 | — | 15 | 20 |
+| Wed Jan 6 | 8 FN | 7 FN, 5 FU1 | — | 15 | 20 |
+| Thu Jan 7 | 7 FN | 8 FN | — | 15 | 15 |
+| Fri Jan 8 | — | 15 FU1 | — | 0 | 15 |
+| Mon Jan 11 | 8 FU1 | 7 FU1, 5 FU2 | — | 0 | 20 |
+| Tue Jan 12 | 5 FN, 7 FU1 | 5 FN, 8 FU1, 5 FU2 | — | 10 | 30 |
+| Wed Jan 13 | 8 FN | 7 FN, 5 FU2 | — | 15 | 20 |
 | Thu Jan 14 | 7 FN | 8 FN | — | 15 | 15 |
-| Fri Jan 15 | 7 FU1, 3 FU2 | 8 FU1, 2 FU2 | — | 0 | 20 |
-| Tue Jan 19 | 5 FN, 8 FU1, 2 FU2 | 5 FN, 7 FU1, 3 FU2 | — | 10 | 30 |
-| Wed Jan 20 | 5 FN, 7 FU1, 3 FU2 | 5 FN, 8 FU1, 2 FU2 | — | 10 | 30 |
+| Fri Jan 15 | 5 FU1 | 5 FU1, 15 FU2 | — | 0 | 25 |
+| Tue Jan 19 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
+| Wed Jan 20 | 7 FU1, 7 FU2 | 8 FU1, 8 FU2 | — | 0 | 30 |
 | Thu Jan 21 | 8 FN | 7 FN | — | 15 | 15 |
-| Fri Jan 22 | 5 FU1 | 5 FU1 | — | 0 | 10 |
-| Mon Jan 25 | 5 FU1, 7 FU2 | 5 FU1, 8 FU2 | — | 0 | 25 |
+| Mon Jan 25 | 5 FU2 | 5 FU2 | — | 0 | 10 |
 | Tue Jan 26 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
 | Wed Jan 27 | 7 FN, 7 FU2 | 8 FN, 8 FU2 | — | 15 | 30 |
 | Thu Jan 28 | 8 FN | 7 FN | — | 15 | 15 |
-| Fri Jan 29 | 5 FU2 | 5 FU2 | — | 0 | 10 |
-| Mon Feb 1 | 7 FU1, 5 FU2 | 8 FU1, 5 FU2 | — | 0 | 25 |
+| Mon Feb 1 | 7 FU1 | 8 FU1 | — | 0 | 15 |
 | Tue Feb 2 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
 | Wed Feb 3 | 7 FN | 8 FN | — | 15 | 15 |
 | Thu Feb 4 | 8 FN | 7 FN | — | 15 | 15 |
@@ -138,16 +142,16 @@ warm message (queue C12).
 | Thu Feb 11 | 8 FN | 7 FN | — | 15 | 15 |
 | Tue Feb 16 | 7 FU1, 7 FU2 | 8 FU1, 8 FU2 | — | 0 | 30 |
 | Wed Feb 17 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
-| Thu Feb 18 | 7 FN | 8 FN | — | 15 | 15 |
-| Tue Feb 23 | 7 FU1, 7 FU2 | 8 FU1, 8 FU2 | — | 0 | 30 |
-| Wed Feb 24 | 5 FN, 8 FU2 | 10 FN, 7 FU2 | — | 15 | 30 |
-| Thu Feb 25 | — | 7 FN | 8 FN | 15 | 15 |
-| Mon Mar 1 | 5 FU1 | 10 FU1 | — | 0 | 15 |
-| Tue Mar 2 | 7 FU2 | 7 FU1, 8 FU2 | 8 FU1 | 0 | 30 |
+| Thu Feb 18 | 15 FN | — | — | 15 | 15 |
+| Tue Feb 23 | 15 FU1, 7 FU2 | 8 FU2 | — | 0 | 30 |
+| Wed Feb 24 | 2 FN, 8 FU2 | 7 FU2 | 13 FN | 15 | 30 |
+| Thu Feb 25 | — | — | 15 FN | 15 | 15 |
+| Mon Mar 1 | 2 FU1 | — | 13 FU1 | 0 | 15 |
+| Tue Mar 2 | 15 FU2 | — | 15 FU1 | 0 | 30 |
 | Wed Mar 3 | — | — | 15 FN | 15 | 15 |
 | Thu Mar 4 | — | — | 15 FN | 15 | 15 |
-| Mon Mar 8 | 5 FU2 | 10 FU2 | 15 FU1 | 0 | 30 |
-| Tue Mar 9 | — | 7 FU2 | 15 FU1, 8 FU2 | 0 | 30 |
+| Mon Mar 8 | 2 FU2 | — | 15 FU1, 13 FU2 | 0 | 30 |
+| Tue Mar 9 | — | — | 15 FU1, 15 FU2 | 0 | 30 |
 | Wed Mar 10 | — | — | 15 FN | 15 | 15 |
 | Thu Mar 11 | — | — | 15 FN | 15 | 15 |
 | Mon Mar 15 | — | — | 15 FU1, 15 FU2 | 0 | 30 |
@@ -156,17 +160,10 @@ warm message (queue C12).
 | Thu Mar 18 | — | — | 15 FN | 15 | 15 |
 | Mon Mar 22 | — | — | 15 FU1, 15 FU2 | 0 | 30 |
 | Tue Mar 23 | — | — | 15 FU1, 15 FU2 | 0 | 30 |
-| Wed Mar 24 | — | — | 15 FN | 15 | 15 |
-| Thu Mar 25 | — | — | 7 FN | 7 | 7 |
-| Mon Mar 29 | — | — | 15 FU1, 15 FU2 | 0 | 30 |
-| Tue Mar 30 | — | — | 7 FU1, 15 FU2 | 0 | 22 |
-| Mon Apr 5 | — | — | 15 FU2 | 0 | 15 |
-| Tue Apr 6 | — | — | 7 FU2 | 0 | 7 |
-
-**How Zach uses it:** the table is the plan, not a quota. Each sending day the follow-ups actually due go first; then
-first notes up to 15, and up to 30 sends in all, alternating the open tests' rows. When replies have removed
-follow-ups, the extra room goes to first notes, and the dates above move earlier, never later. The daily due list
-(row L2 of the comparison, being built in a separate PR) will print these counts from the send log.
+| Wed Mar 24 | — | — | 2 FN | 2 | 2 |
+| Mon Mar 29 | — | — | 2 FU1, 15 FU2 | 0 | 17 |
+| Tue Mar 30 | — | — | 15 FU2 | 0 | 15 |
+| Mon Apr 5 | — | — | 2 FU2 | 0 | 2 |
 
 ## Contact forms (N6)
 
@@ -190,9 +187,9 @@ in the [setup checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailbo
 folders in the private send log. Inbox (or Outlook's "Other" tab) in all four, and SPF, DKIM and DMARC passing, or no
 batch goes. The pet-sitter test seeds its own first note the same way; both can go the same morning.
 
-If A1 isn't done by Mon Jan 4, the Jan 5 sends wait, for this test and every other: no note goes without the postal
-address the law requires, and no batch goes before its seed test. The warm-up week then starts on the first Tuesday
-after A1 lands, and every date in this envelope moves by the same number of weeks.
+If A1 isn't approved by Mon Dec 28, the Dec 29 sends wait, for this test and every other: no note goes without the
+postal address the law requires, and no batch goes before its seed test. The dates for a later start are in
+[The window and the mailbox cap](#the-window-and-the-mailbox-cap).
 
 ## Footer (CAN-SPAM)
 
@@ -284,7 +281,8 @@ Zach decides each of these in the main session; the session that relays the answ
 tracked in [Zach's queue](../zach-queue.md).
 
 1. ~~**Approve this envelope**~~ (N3; queue C20). Approved by Zach, 2026-12-21, with its stop rules.
-2. ~~**The window.**~~ Bowerkeep from Jan 5 beside the pet-sitter test (Zach, 2026-12-21; queue C20).
+2. ~~**The window.**~~ Bowerkeep from Dec 29, its first 30 before any pet-sitter note (Zach, 2026-12-23; replaces his
+   Jan 5 choice of 2026-12-21, queue C20).
 3. **Postal address** (queue A1): written into the footer once Form 1583 is approved; the seed test (N7) follows.
 4. ~~**The first ten.**~~ Ten free accounts; the eleventh and later are told the places are taken and go on the
    waitlist, invited as places open (Zach, 2026-12-21; queue C20).

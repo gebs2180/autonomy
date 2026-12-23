@@ -5,7 +5,7 @@ session keeps it. When Zach answers, the answer goes in `decisions.md` (or the d
 moves to [Closed](#closed). Other docs point here instead of keeping their own "waiting on Zach" lists.
 
 Seeded on 2026-12-14 from the deduplicated queue in the [cleanup review](reviews/2026-12-14-cleanup.md) (sections
-A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-22;
+A–G, same numbers), plus [H](#h-from-the-docs-cleanup) from the cleanup itself. Last updated 2026-12-23;
 last full pass 2026-12-21, after the [state review](reviews/2026-12-21-state-review.md).
 
 **Zach's time:** one 30-minute sitting a week (Sunday), with only what the rules keep his. Everything reversible that
@@ -20,27 +20,28 @@ What has a date, soonest first. Everything else below can wait.
 
 | By | Ask | Time | Row |
 |---|---|---|---|
-| **Now** | Form 1583: the notary and approval take days, and no test sends without it | as A1 says | A1 |
-| **Sun Jan 3** | Read Bowerkeep's terms draft | 20 min | D13 |
-| **Mon Jan 4** | Pet sitters: approve the envelope | 20 min | C4 |
-| **Mon Jan 4** | Connect the Workspace mailbox | — | A5 |
-| **Fri Jan 8** | Stripe live mode and Managed Payments | 45 min | D13 |
+| **Now** | Form 1583: **approved** by Mon Dec 28, not just sent in, for the Dec 29 sends | as A1 says | A1 |
+| **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
+| **Mon Dec 28** | Read Bowerkeep's terms draft | 20 min | D13 |
+| **Mon Dec 28** | Connect the Workspace mailbox, then the seed test | 30 min | A5 |
+| **Once A1 is approved** | Stripe live mode and Managed Payments | 45 min | D13 |
+| **Tue Jan 5** | Pet sitters: approve the envelope | 20 min | C4 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
 ## A. Sends to buyers
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Parked by Zach, 2026-12-18. **If it isn't done by Mon Jan 4, the Jan 5 sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; every send date then moves by the same number of weeks. | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
+| A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Zach plans to finish it within days (2026-12-23). **If it isn't approved by Mon Dec 28, the Dec 29 sends wait** (N7, Zach, 2026-12-21; date moved 2026-12-23): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; the later dates are in [Bowerkeep's envelope](tests/2026-12-organizer-ledger-envelope.md#the-window-and-the-mailbox-cap). | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
 | A2 | Bowerkeep (was Tallybin): send the six Columbus drafts, then the rest of the list. Waits on A1. The six drafts need redrafting from D2's notes and openers; the list grows to 100 to 120 (2026-12-15). | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
-| A5 | Early January, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
+| A5 | By Mon Dec 28, before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
 
 ## B. Accounts, servers and settings
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | B4 | Fence session permissions, and the rest of the security report's top five | Safe agent runs | Security report (its own list, not repeated here) |
-| B15 | Create a YouTube brand channel named Autoshed (a brand account, not the personal channel), for one demo video per app. Not needed before Jan 5; Tallybin's video goes up in January. | The per-app demo videos on YouTube | `decisions.md`, 2026-12-21, "Standalone app brands" |
+| B15 | Create a YouTube brand channel named Autoshed (a brand account, not the personal channel), for one demo video per app. Not needed before the first sends; Bowerkeep's video goes up in January, and the Autoshed video is ready. | The per-app demo videos on YouTube | `decisions.md`, 2026-12-21, "Standalone app brands" |
 | B14 | Remove the unused `app-template` federation rule (Terraform apply). Low. | Smaller blast radius | [`infra/anthropic/README.md`](../infra/anthropic/README.md); [design review](reviews/2026-12-07-design-review.md) A2 |
 | B16 | Three security items for Zach, about 12 minutes; the main session prepares the PRs and settings lines | Safer merges and tokens | `autoshed-private`, state review private report, 2026-12-21 |
 
@@ -48,7 +49,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| C4 | Pet sitters, for the Jan 5 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the page is live at `sitslot.autoshed.app` (2026-12-21; smoke test passed). The newest version is live, and Zach made the admin account and joined the waitlist by hand (2026-12-22). **By Mon Jan 4:** approve the envelope. The Jan 5 start is confirmed (Zach, 2026-12-21). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
+| C4 | Pet sitters, for the Wed Jan 6 start: the name is **Sitslot** (Zach, 2026-12-21). The USPTO search is clear and the page is live at `sitslot.autoshed.app` (2026-12-21; smoke test passed). The newest version is live, and Zach made the admin account and joined the waitlist by hand (2026-12-22). **By Tue Jan 5:** approve the envelope. It starts Jan 6, after Bowerkeep's first 30 (Zach, 2026-12-23). It is the only scheduled test the critic marked "test", which Gate 1 needs. | The pet-sitter test; Gate 1 | [Test plan](tests/2026-12-petsitter-waitlist-test-plan.md#before-anything-is-sent) |
 | C10 | Counterlot: a release in the test window; which entity signs shop terms; was the design gate checked. **Parked** until a shop says yes. Before Counterlot's sign-up or checkout is turned on, a session re-bases its shared files on the template: it lacks the template's owner-scoped queries, refund matching and account-deletion check (state review 2026-12-19, A1; main session's work, no ask). | Reading Counterlot's result | [Design review](reviews/2026-12-07-design-review.md), open questions 2, 3 and 11 |
 | C13 | Tallybin: show a credit when an invoiced purchase is later marked returned (today it shows nothing owed and no credit). Do it once a real user hits it; a session's work, no ask. | Correct balances for returns after invoicing | `decisions.md`, 2026-12-20, "Tallybin ledger edge cases" |
 | C19 | Cleaners' condition record: the USPTO trademark search on **Beforecard** (Classes 9 and 42), plus the App Store and Google Play by name; send back the result to record in the test plan | Launch of `beforecard.autoshed.app` (the legal gate) | [Test plan, Name ideas](tests/2026-12-cleaners-condition-record-test-plan.md#name-ideas) |
@@ -57,7 +58,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with Stripe live mode and Managed Payments the week of Jan 4 (needs A1 first), and the Payment Link on Jan 17. The terms draft is read first, on Jan 3. | A first paying customer in late January or February | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
+| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with the terms draft by Mon Dec 28, then Stripe live mode and Managed Payments as soon as A1 is approved, and the Payment Link by Jan 17. | A first paying customer in late January or February | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. The paid year starts when the paywall ships (Zach, 2026-12-21), so before that day a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
@@ -77,7 +78,7 @@ What has a date, soonest first. Everything else below can wait.
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | Run the first database export, once the main session has set where exports live and for how long (Zach, 2026-12-21) | The deletion promise | Operations review |
-| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft on Jan 3. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
+| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft by Dec 28. (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 
@@ -119,14 +120,14 @@ Kept for a month so nobody asks again, then removed.
 | C14 | Cleaners' condition record: approve the plan, prediction and pass mark | **Answered** 2026-12-21: approved as written (Zach): 60 carpet and 60 window cleaners, the prediction, the pass and drop marks, and the price-click target of 4 at $12 a month ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md)). |
 | C15 | Cleaners' condition record: the legal flag on the customer sign-off | **Answered** 2026-12-21: version B on the test page, an emailed copy with no customer tap (Zach). Follow-up 1 asks cleaners whether they want a sign-off; version A stays open for a pass ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#customer-sign-off-the-legal-question)). |
 | C17 | Cleaners' condition record: the name | **Answered** 2026-12-21: Beforecard (Zach). The USPTO search stays open as C19. |
-| C18 | Cleaners' condition record: the send window | **Answered** 2026-12-21: first notes Jan 26 to Feb 11, 2027, read about Mar 10, under the changed two-app cap and the per-mailbox cap (`decisions.md`) ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#timing)). **Moved by C20** the same day: first notes Feb 25 to Mar 25, read about Apr 20. |
+| C18 | Cleaners' condition record: the send window | **Answered** 2026-12-21: first notes Jan 26 to Feb 11, 2027, read about Mar 10, under the changed two-app cap and the per-mailbox cap (`decisions.md`) ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#timing)). **Moved by C20** the same day, and again 2026-12-23: first notes Feb 24 to Mar 24, read about Apr 19. |
 | B17 | Shared mail Worker: create its database, set its Resend key and deploy it | **Done** 2026-12-22 (Zach): deployed, and `autoshed.app/status/mail` answers `ok`. Next, the main session moves the apps to it one at a time. |
 | C22 | Bowerkeep (was Tallybin): put the new address live | **Done** 2026-12-21 (Zach): `bowerkeep.autoshed.app` and its tracked link work, and a test sign-up got both emails. Resend had been refusing the app's key as invalid, so it sent no email until he set a new one. |
 | C21 | Tallybin's new name and its USPTO search | **Done** 2026-12-21: Bowerkeep, no hits (Zach), recorded in the [test plan](tests/2026-12-organizer-ledger-test-plan.md#name-ideas). |
 | A8 | Redeploy the reply Worker with the new bounce rule and the clearer opt-out wording | **Done** 2026-12-22 (Zach), version `3220e612`. |
 | A7 | Deploy the reply Worker with the 5% bounce rule | **Done** 2026-12-21 (Zach). |
 | E7 | Move the critic to Opus 5.6 and run `cal3` | **Done** 2026-12-21: it passed, so 5.6 stays (`agents/critic.md`). |
-| C20 | Tallybin: approve its send envelope and window, and what "free for the first ten" means | **Answered** 2026-12-21 (Zach): [envelope](tests/2026-12-organizer-ledger-envelope.md) approved with Tallybin from Jan 5 beside the pet-sitter test (pet sitters' first notes Jan 5 to Feb 24, Tallybin's Jan 5 to Feb 25, the cleaners' Feb 25 to Mar 25); the eleventh and later organizers are told the ten free places are taken and go on the waitlist, invited as places open; all of N1 confirmed; no follow-up 2 after an account is created (`decisions.md`, "Tallybin's envelope and the three send windows"). |
+| C20 | Tallybin: approve its send envelope and window, and what "free for the first ten" means | **Answered** 2026-12-21 (Zach): [envelope](tests/2026-12-organizer-ledger-envelope.md) approved with Tallybin from Jan 5 beside the pet-sitter test (pet sitters' first notes Jan 5 to Feb 24, Tallybin's Jan 5 to Feb 25, the cleaners' Feb 25 to Mar 25); the eleventh and later organizers are told the ten free places are taken and go on the waitlist, invited as places open; all of N1 confirmed; no follow-up 2 after an account is created (`decisions.md`, "Tallybin's envelope and the three send windows"). **Windows moved up** 2026-12-23: Bowerkeep from Dec 29, its first 30 before any pet-sitter note. |
 | C16 | Cleaners' condition record: demand B1, a disclosed price click on the page | **Answered** 2026-12-21: yes (Zach). The page counts "Choose plan" and says nothing is for sale and nothing was charged; the `app-template` mechanism is a separate build session ([test plan](tests/2026-12-cleaners-condition-record-test-plan.md#price-click-demand-b1)). |
 | D17 | Pick the next niches | **Answered** 2026-12-20: the top three, carpet and upholstery cleaners, independent florists and residential window cleaners (`niches.md`). |
 | D18 | Approve how Gate 1 compares the critic's ranking with the results | **Approved** 2026-12-21, as drafted ([`plan.md`](plan.md#gate-1-how-the-ranking-is-compared)). |
