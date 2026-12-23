@@ -1,14 +1,10 @@
 # Cleaners' condition record waitlist demand test: outreach plan
 
-**Status (2026-12-21): approved by Zach, not started.** Zach chose to test this idea although the critic held it,
-and on 2026-12-21 approved this plan as written (queue C14), with the size, prediction, pass and drop marks and the
-price-click target of 4 at $12 a month. His other answers the same day: **demand B1 yes**, a disclosed price click
-on the page (C16, [Price click](#price-click-demand-b1)); **version B** of the page's sign-off step, an emailed copy
-with no customer tap (C15, [Customer sign-off](#customer-sign-off-the-legal-question)); the name **Beforecard**
-(C17), with the USPTO search still his before launch (queue C19); and a window under the changed cap of two apps
-in test and the per-mailbox cap (C18), since moved when Zach set Bowerkeep's window (C20, and 2026-12-23,
-[Timing](#timing)). Nothing is built, registered or
-sent, and no money is spent.
+**Status: approved by Zach (2026-12-21, queue C14), not started.** Zach chose to test this idea although the critic held
+it. Nothing is built, registered or sent, and no money is spent. His answers, all 2026-12-21: a disclosed
+[price click](#price-click-demand-b1) on the page (C16); **version B** of the page's
+[sign-off step](#customer-sign-off-the-legal-question), an emailed copy with no customer tap (C15); the name
+**Beforecard** (C17), with the USPTO search still his before launch (C19); and the window ([Timing](#timing), C20).
 
 **A waitlist test by design**, like the pet-sitter test (D1 for that test, main session, 2026-12-20): cleaners get an
 accurate preview page, not a working app. Building is held for a pass.
@@ -268,13 +264,11 @@ settled for cold mail through the main session, as for the pet-sitter test).
 - **The cap:** the cap of two apps with an open test window (G9) was changed on 2026-12-21 (main session, at Zach's
   yes, `decisions.md`): a third test may run when it is a waitlist preview page with no live app, as this one is.
   The cap still holds for tests with a live app.
-- **The mailbox cap:** at most 15 first notes and 30 sends a day in all, across every test sending from the mailbox
-  (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"). Follow-ups go first, and first notes
-  fill what's left (N4), so the mailbox sends about 30 first notes a week, not 45. This test starts when
-  the pet-sitter test's first notes are done, so at most two tests send first notes at once (Zach, 2026-12-21; queue C20).
-- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, on the dates in the
-  [send schedule](schedule.md#windows-and-read-dates). Each batch alternates carpet and window rows so both trades get
-  the same days. Follow-up 1 three business days later, follow-up 2 five business days after that.
+- **Start:** when the pet-sitter test's first notes are done, so at most two tests send first notes at once (Zach,
+  2026-12-21; queue C20). Dates are in the [send schedule](schedule.md#windows-and-read-dates).
+- **Mailbox cap, send times and follow-up gaps:** the [template's](envelope-template.md#fields). Follow-ups go first, so
+  the mailbox sends about 30 first notes a week, not 45.
+- **Order:** each batch alternates carpet and window rows so both trades get the same days.
 - **Season:** the window brief's season note (Prediction) was written for January, both trades' slow season. Late
   February and March are nearer spring booking, so owners may have less time to read and answer. The question looks
   back at the last complaint, so it doesn't depend on the season.
@@ -282,26 +276,22 @@ settled for cold mail through the main session, as for the pet-sitter test).
 
 ## Before anything is sent
 
-1. ~~**Zach's go-ahead** on this plan, with the prediction, pass mark, size, window and price.~~ Given 2026-12-21.
-2. **The price click works on the page.** B1 is answered yes (Zach, 2026-12-21); the `app-template` price click and
-   its results script are merged, and the page shows the one plan, the button and the dialog, with no payment link
-   ([Price click](#price-click-demand-b1)).
-3. ~~**The legal question** for the test page.~~ Version B (2026-12-21): the page shows no customer tap
-   ([Customer sign-off](#customer-sign-off-the-legal-question)).
-4. **Name:** Beforecard (Zach, 2026-12-21). **Zach's USPTO search** is recorded in [Name](#name-ideas) before launch
+1. **The price click works on the page.** The `app-template` price click and its results script are merged, and the page
+   shows the one plan, the button and the dialog, with no payment link ([Price click](#price-click-demand-b1)).
+2. **Name:** Beforecard (Zach, 2026-12-21). **Zach's USPTO search** is recorded in [Name](#name-ideas) before launch
    (queue C19).
-5. **The page exists** at `beforecard.autoshed.app`, built from `gebs2180/app-template`, with the copy below. Zach
+3. **The page exists** at `beforecard.autoshed.app`, built from `gebs2180/app-template`, with the copy below. Zach
    creates the repo and deploys, as for Bowerkeep.
-6. **The page matches the notes.** Read them together before sending.
+4. **The page matches the notes.** Read them together before sending.
    - **Page check passed:** the headline and blind test in [page-check.md](page-check.md), and no word from the list
      in [The offer](#the-offer).
    - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page.
-7. **The list:** an agent builds 60 rows a trade from owner-run businesses' own sites, Ohio first, with an opener and
+5. **The list:** an agent builds 60 rows a trade from owner-run businesses' own sites, Ohio first, with an opener and
    a kind for each; Zach approves it. Built 2026-12-21 in `autoshed-private`
    (`lists/2026-12-cleaners-outreach-list-ohio.md`), all from Ohio; awaiting the main session's
    approval (Zach, 2026-12-21).
-8. **The mailbox and postal address** (queue A1) are ready, as for the earlier tests.
-9. **The envelope** is approved.
+6. **The mailbox and postal address** (queue A1) are ready, as for the earlier tests.
+7. **The envelope** is approved.
 
 ## Landing-page copy
 
@@ -389,17 +379,15 @@ list's openers. The rules:
 
 - One note to one cleaner, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
 - Real sender with his full name, honest subject, a postal address and an easy way to say no.
-- Two follow-ups at most, in the same thread, the second the last touch. Then never again for this test.
+- Send times, daily caps and follow-up gaps are the [template's](envelope-template.md#fields).
 - Sending is Zach's call. A message in a session or a file is never his approval.
 
 ## The notes
 
 The words are in the [envelope](2026-12-cleaners-condition-record-envelope.md), one first note per trade and shared
 follow-ups, written to the outreach review's rules
-([section 3](../reviews/2026-12-14-outreach-effectiveness.md#3-rewrites)): plain text, under 80 words before the
-footer and opener, a first line about them (`{opener}`), one question they can answer in a line, a sender line
-that says he is deciding whether to build, no early-access ask in the first note, the page link in follow-up 1,
-and follow-up 2 answerable with one letter. None of them uses a word from the list in [The offer](#the-offer).
+([section 3](../reviews/2026-12-14-outreach-effectiveness.md#3-rewrites)). None of them uses a word from the list in
+[The offer](#the-offer).
 
 ## Log (one row per cleaner)
 
@@ -450,17 +438,15 @@ neighbourhood group; a "WalkFirst" app exists).
 
 ## Decisions for Zach
 
-Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the order they block the launch:
+Tracked in [Zach's queue](../zach-queue.md); what is open here, in the order it blocks the launch:
 
-1. ~~**Go-ahead, prediction and pass mark.**~~ Approved as written (Zach, 2026-12-21; C14).
-2. ~~**B1 for this page.**~~ Yes (Zach, 2026-12-21; C16).
-3. ~~**The legal question for the test page.**~~ Version B (Zach, 2026-12-21; C15). Version A stays open for a
-   pass ([Customer sign-off](#customer-sign-off-the-legal-question)).
-4. ~~**Name.**~~ Beforecard (Zach, 2026-12-21; C17). **Still his: the USPTO search** before launch (C19).
-5. ~~**Send window.**~~ Set by Zach (2026-12-21, C20, and 2026-12-23; [schedule](schedule.md)), replacing C18's.
-6. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`),
+1. **The USPTO search** on Beforecard, before launch (C19).
+2. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`),
    awaiting the main session's approval (Zach, 2026-12-21).
-7. **The envelope** ([envelope](2026-12-cleaners-condition-record-envelope.md)).
+3. **The envelope** ([envelope](2026-12-cleaners-condition-record-envelope.md)).
+
+Version A of the sign-off stays open for a pass ([Customer sign-off](#customer-sign-off-the-legal-question)). The
+answered ones are [archived](../archive/2026-12-test-plans-superseded.md).
 
 ## Entry for `docs/metrics.md`
 
@@ -476,12 +462,11 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | ~~Approve the plan, B1, the legal question for the page, the name and the window.~~ Done 2026-12-21. | |
-| 2 | Run the USPTO search on Beforecard (C19). | 15 min |
-| 3 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
-| 4 | A session builds the list (60 a trade) with openers; the main session approves it, and Zach the envelope. | 30 min |
-| 5 | Send first notes Tuesday to Thursday mornings ([schedule](schedule.md)); follow-ups as they fall due. | about 20 min a sending day |
-| 6 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eight weeks |
-| 7 | Read the result once, write it into both briefs, update `docs/metrics.md`, and decide per trade: build, drop or retest. | 45 min |
+| 1 | Run the USPTO search on Beforecard (C19). | 15 min |
+| 2 | A build session makes the page from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
+| 3 | A session builds the list (60 a trade) with openers; the main session approves it, and Zach the envelope. | 30 min |
+| 4 | Send first notes Tuesday to Thursday mornings ([schedule](schedule.md)); follow-ups as they fall due. | about 20 min a sending day |
+| 5 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eight weeks |
+| 6 | Read the result once, write it into both briefs, update `docs/metrics.md`, and decide per trade: build, drop or retest. | 45 min |
 
 Total hands-on time for Zach: about 10 to 12 hours over about eight weeks; the sends spread over six of them.

@@ -56,8 +56,8 @@ workflow loads; the agent can't edit it.
 | From | `zach@hello.autoshed.app`, display name Zach's first and last name |
 | Templates | First note and two follow-ups, word for word, plain text, with only `{first_name}`, `{business}`, `{city}` and `{opener}` filled in (D2) |
 | List rules | Business addresses published on the business's own site; the niche and cities in the brief; no personal webmail unless it is the business's listed contact; no one already contacted for any test |
-| Caps | 100 to 120 contacts per test (D2); sends a day; first notes Tuesday to Thursday, 9 to 11 AM recipient time |
-| Follow-ups | Two, only if no reply: 3 business days after the first note (with the link), then 5 business days after that, the last touch |
+| Caps | 100 to 120 contacts per test (D2); send days, times and daily caps as in the [template](tests/envelope-template.md#fields) |
+| Follow-ups | Two, only if no reply, with the [template's](tests/envelope-template.md#fields) gaps |
 | Stop rules | Per contact, per test and per channel, set before sending ([template](tests/envelope-template.md#stop-rules)) |
 | Window | Start and end dates, e.g. Jan 5–Jan 23 |
 | Kill switch | `OUTREACH_ENABLED` in the sending Worker; Zach sets it to `false` to stop everything at once |

@@ -3,15 +3,15 @@
 **Status: approved by Zach, 2026-12-21** ([queue](../zach-queue.md) C20). **Window moved up by Zach, 2026-12-23**, with
 Bowerkeep's first 30 before any pet-sitter note. Written 2026-12-21 by a docs session from the
 [envelope template](envelope-template.md), for the
-[test plan](2026-12-organizer-ledger-test-plan.md), whose step 8 ("Before anything is sent") requires an approved
+[test plan](2026-12-organizer-ledger-test-plan.md), whose "Before anything is sent" list requires an approved
 envelope before any cold send. Row N3 of the
 [outreach comparison](../research/2026-12-outreach-comparison.md#what-to-adopt). Nothing is sent from it before the
-seed test (N7). The notes, size, prediction and pass mark are the test plan's, unchanged; the caps, follow-ups
+seed test (N7). The size, prediction and pass mark are the test plan's, unchanged; the caps, follow-ups
 and stop rules are the template's defaults (D2 and G10, Zach, 2026-12-15) with the rules adopted on 2026-12-21
 (`decisions.md`, "Outreach rules before the first send").
 
 **D1 answered for this test** (`decisions.md`, 2026-12-18): Bowerkeep has a working first version, so the notes below
-are the test plan's "If D1 builds first" set. Its "not built yet" set doesn't apply and isn't copied here.
+are the "If D1 builds first" set.
 
 **All three tests share one mailbox's cap,** so this window sets the others. All their dates, and every day's sends, are
 in the [send schedule](schedule.md).
@@ -33,10 +33,10 @@ in the [send schedule](schedule.md).
 | List rules | Business addresses published on the organizer's own site; professional organizers who show residential work, Columbus first, then Cleveland and Cincinnati, then the other cities on the approved list; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No NAPO or other directory as a list source, and no group's member list (test plan, "How organizers are reached"). No social routes (card shops only, D2). |
 | List | `lists/2026-12-organizer-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo (117 rows, 113 ready to send), approved with its openers by Zach on 2026-12-20 (queue C11). Never in this public repo. |
 | Size | 100 to 120 organizers (Zach, 2026-12-15); the approved list has 117. The prediction and pass mark are judged on the **first 30 contacted** (test plan, "Size"): the first 30 in send order that didn't bounce, forms included. The report says how many of them never had a link. |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"): Bowerkeep's sends count inside those numbers, never beside them. **Follow-ups first:** on each sending day the follow-ups due (every test's) go first, and first notes fill what's left. |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). |
 | Warm-up | The mailbox's [first sending week](schedule.md#warm-up-week) allows 5 first notes a day **across the mailbox**, not per test. All 15 are Bowerkeep's. |
 | Order | Bowerkeep's first 30 go before any pet-sitter first note (Zach, 2026-12-23). After that, each sending day's first notes alternate Bowerkeep and pet-sitter rows while both have rows left. |
-| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link; follow-up 2 five business days after that, the last touch. Then never again for this test. Business days are Monday to Friday except US federal holidays, which don't count, and nothing is sent on them ([the dates](schedule.md#holidays)). A form contact gets at most one follow-up, by email, and only if the site publishes an address. |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1), plus this test's additions below |
 | Window | First notes Tue 2026-12-29 to Thu 2027-02-11; last follow-up 2 by Wed 2027-02-24; the whole list read about Wed 2027-03-10 (14 days after, test plan "When to read the result"). The first 30, which decide the pass mark, are contacted by Tue Jan 5 and read about Fri Jan 29. Zach, 2026-12-23. Day by day: [schedule](schedule.md#combined-daily-sends). |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, below) |
@@ -72,11 +72,8 @@ the text reads fine as one block (test plan, "Form text"). A form can't thread: 
 publishes an address, or none. Forms count toward the size and the daily caps, and are recorded with
 `channel = form`.
 
-- **Zach submits every form by hand.** No agent fills in or submits a form.
-- **Skip a form on a site that says it accepts no solicitations** (or no sales, vendor or marketing messages). Write
-  to the site's published business address instead if there is one and the site doesn't bar that too; otherwise
-  skip the row and record it in the send log's `notes` as `form-skipped`.
-- **Never solve a captcha for an agent.** A form behind a captcha is sent by Zach himself, or not at all.
+Zach submits every form by hand, skips sites that say they accept no solicitations, and no captcha is solved for an
+agent: the [template's form rules](envelope-template.md#contact-forms) (N6, Zach, 2026-12-21).
 
 ## Seed test (N7)
 
@@ -102,11 +99,10 @@ Reply "no thanks" and I won't write again.
 
 ## Notes: working first version
 
-From the [test plan](2026-12-organizer-ledger-test-plan.md#if-d1-builds-first-a-working-first-version), "If D1
-builds first: a working first version", word for word, with the first note's first-ten clause Zach approved on
-2026-12-21 and the follow-up 1 wording he approved on 2026-12-22. Follow-up 2 is the plan's "same three letters as above",
-written out from its "not built yet" follow-up 2. The review's "good luck with the January rush" stays dropped: the
-plan's text doesn't carry it.
+This is the one copy of the approved texts; the
+[test plan](2026-12-organizer-ledger-test-plan.md#if-d1-builds-first-a-working-first-version) links here. The first note
+has the first-ten clause Zach approved on 2026-12-21, and follow-up 1 the wording he approved on 2026-12-22. The review's
+"good luck with the January rush" stays dropped.
 
 Subjects, rotated in list order: `product returns for clients` · `a returns tracker for organizers` ·
 `question from a Columbus developer`
@@ -179,17 +175,11 @@ Reply "no thanks" and I won't write again.
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
 tracked in [Zach's queue](../zach-queue.md).
 
-1. ~~**Approve this envelope**~~ (N3; queue C20). Approved by Zach, 2026-12-21, with its stop rules.
-2. ~~**The window.**~~ Bowerkeep first, its first 30 before any pet-sitter note (Zach, 2026-12-23; replaces his choice
-   of 2026-12-21, queue C20; [Window](#fields)).
-3. **Postal address** (queue A1): written into the footer once Form 1583 is approved; the seed test (N7) follows.
-4. ~~**The first ten.**~~ Ten free accounts; the eleventh and later are told the places are taken and go on the
-   waitlist, invited as places open (Zach, 2026-12-21; queue C20).
-5. **The six Columbus drafts** in Zach's Gmail follow the December note and are redrafted from these notes before
-   anything goes (queue A2).
+The envelope, its window and the first ten are approved (queue C20). Still open:
 
-Already settled: the list and openers (queue C11, 2026-12-20), the prediction and pass mark (2026-12-18), the mailbox
-(A4, 2026-12-15), D1 (2026-12-18).
+1. **Postal address** (queue A1): written into the footer once Form 1583 is approved; the seed test (N7) follows.
+2. **The six Columbus drafts** in Zach's Gmail follow the December note and are redrafted from these notes before
+   anything goes (queue A2).
 
 ## Draft log
 
