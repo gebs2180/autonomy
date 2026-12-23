@@ -1,7 +1,8 @@
 # Archive
 
 Docs whose work is finished: executed, decided or closed. Each starts with a line saying why and when it was archived.
-They are kept as the record; nothing here is current guidance. What is still open from any of them is in
+They are kept as the record; nothing here is current guidance, except archived
+decisions that no later entry replaces. What is still open from any of them is in
 [Zach's queue](../zach-queue.md).
 
 | Doc | Archived | Why |
@@ -16,3 +17,6 @@ They are kept as the record; nothing here is current guidance. What is still ope
 | [First nine niche scores](niche-scores-2026-12-07.md) | 2026-12-21 | Superseded by the sourced niche files and the Dec 20 ranking |
 | [Reddit API application](reddit-api-application.md) | 2026-12-21 | Dropped by Zach Dec 18, never sent |
 | [Adding the Phase 1 agents with Terraform](phase1-agent-terraform-2026-12.md) | 2026-12-22 | Applied before the first runs on Dec 14; a short runbook for later changes replaces it |
+| [Decisions, 2026-12-04 to 2026-12-15](decisions-2026-12-04-to-2026-12-15.md) | 2026-12-23 | Older entries, moved to keep the live file short; they still stand unless replaced |
+| [Zach's queue: closed rows](zach-queue-closed-2026-12.md) | 2026-12-23 | Answered, dropped or decided; nothing more to do |
+| [Test plans: superseded text](2026-12-test-plans-superseded.md) | 2026-12-23 | Offers, notes and names replaced before anything was sent |

@@ -1,20 +1,14 @@
 # Organizer purchase ledger demand test: outreach plan
 
-Draft for Zach, 2026-12-08; prediction, pass mark, name and outreach set by Zach on 2026-12-07 (relayed by the main
-session). The app is **Bowerkeep**, called Tallybin until 2026-12-21 ([Name ideas](#name-ideas)); the page, live since
-2026-12-09, is at `bowerkeep.autoshed.app`.
-
-**Status (2026-12-15): nothing is sent and no money is spent.** D2 (`decisions.md`, Zach, 2026-12-15) changed how it
-is sent: a Google Workspace mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organizer, two
-counts, warm channels first and stop rules per channel. **The prediction and pass mark stay exactly as Zach set them
-on 2026-12-07** (D2). The six Columbus drafts in Zach's Gmail follow the December note and are redrafted from the new
-text before anything goes ([queue](../zach-queue.md) A2); the pre-send check of the page is in
-[2026-12-tallybin-validation.md](2026-12-tallybin-validation.md). Zach approves the list, the openers and the note
-text before anything goes out.
-
-**D1 answered 2026-12-18** (`decisions.md`): Bowerkeep gets a working first version before outreach, so the "first
-version" notes below are the ones that apply and the "page" notes no longer do. The six drafts wait for A1
-([queue](../zach-queue.md) A2).
+**Status: page live, nothing sent, no money spent.** The app is **Bowerkeep**, called Tallybin until 2026-12-21
+([Name ideas](#name-ideas)), at `bowerkeep.autoshed.app` (page live since 2026-12-09). It has a working first version
+before outreach (D1, 2026-12-18, `decisions.md`). D2 (Zach, 2026-12-15) set how it is sent: a Google Workspace
+mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organizer, two counts, warm channels first and
+stop rules per channel. **The prediction and pass mark stay exactly as Zach set them on 2026-12-07** (D2). Zach approves
+the list, the openers and the note text before anything goes out. The six Columbus drafts in his Gmail follow the
+December note; they are redrafted from the [envelope](2026-12-organizer-ledger-envelope.md)'s notes and wait for A1
+([queue](../zach-queue.md) A2). The pre-send check of the page is in
+[2026-12-tallybin-validation.md](2026-12-tallybin-validation.md).
 
 Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
 Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
@@ -31,13 +25,9 @@ answer two questions the research couldn't:
 
 ## The offer
 
-*(Superseded: Bowerkeep has been live since 2026-12-21, so the working-version texts below apply.)*
-
-Unlike Counterlot, there is no working product today. The offer is a place on the early list for a ledger that
-tracks, for each client: what was bought, where, what it cost, which card paid, the receipt, and what is still to be
-returned. The page says plainly that it isn't built yet and shows the planned $12 a month. It promises nothing else.
-If D1 builds a first version first, the offer becomes "try it", free for the first ten organizers, with a demo
-that opens without an account.
+"Try it": a ledger that tracks, for each client, what was bought, where, what it cost, which card paid, the receipt, and
+what is still to be returned. Free for the first ten organizers, with a demo that opens without an account. The offer
+from before the first version was built is [archived](../archive/2026-12-test-plans-superseded.md).
 
 ## The test
 
@@ -161,18 +151,15 @@ which form the list's notes use is settled through the main session first.
 
 ## Before anything is sent
 
-1. **Prediction and pass mark:** set (Zach, 2026-12-07).
-2. **Name and go-ahead:** Phase 2 approved, as Tallybin (Zach, 2026-12-07); renamed Bowerkeep (Zach, 2026-12-21).
-3. **The landing page exists** on `bowerkeep.autoshed.app`, built from `gebs2180/app-template`: headline, what the
-   ledger does, planned price, "not built yet", an early-list form (business email, optional business name and
-   city, and the one question) and a privacy note. It collects nothing else. Live since 2026-12-09; the setup
-   checklist is [archived](../archive/2026-12-tallybin-setup-checklist.md). Add the "who's behind this" line (D2).
-4. ~~**D1:** page or first version.~~ First version (Zach, 2026-12-18); it picks the notes.
-5. **The page matches the notes.** Read them together before sending.
-6. **The list and openers** are approved by Zach; the size is set (above).
-7. **The mailbox** is set up (queue A4 done 2026-12-15); its seed test waits on the postal address, which A1 keeps open
-   ([setup checklist](outreach-o1-setup-checklist.md)). The address goes in the footer once A1 is approved.
-8. **An envelope** for this test, from the [template](envelope-template.md), is approved, with its stop rules.
+The prediction, pass mark, name, D1 and the mailbox are done. Still to check:
+
+1. **The landing page** on `bowerkeep.autoshed.app` has the "who's behind this" line (D2). Its early-list form asks for
+   a business email, an optional business name and city, and the one question, and collects nothing else.
+2. **The page matches the notes.** Read them together before sending.
+3. **The list and openers** are approved by Zach; the size is set (above).
+4. **The seed test** passes and the postal address is in the footer; both wait on A1
+   ([setup checklist](outreach-o1-setup-checklist.md)).
+5. **The [envelope](2026-12-organizer-ledger-envelope.md)** is approved, with its stop rules.
 
 ## How organizers are reached
 
@@ -202,116 +189,22 @@ drafts; Zach approves the templates and openers with the list. The rules:
 
 - One note to one organizer, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
 - Real sender with his full name, honest subject, a postal address and an easy way to say no.
-- First notes Tuesday to Thursday, 9 to 11 AM local. Two follow-ups at most, in the same thread: three business days
-  after the first note, then five business days after that, the last touch.
+- Send times, daily caps and follow-up gaps are the [template's](envelope-template.md#fields).
 - Sending is Zach's call. A message in a session or a file is never his approval.
 
 ## The notes
 
-From the [outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3, adopted with D2. They replace
-the December note with two pictures and its single follow-up (superseded 2026-12-15). `{opener}` is one line per
+The words are in the [envelope](2026-12-organizer-ledger-envelope.md#notes-working-first-version), from the
+[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3, adopted with D2. `{opener}` is one line per
 organizer from their own site, approved with the list; the plain opener is `You organize homes around {city}.` The
-greeting uses `{first_name}` only where the site gives the owner's first name in plain view as the contact.
-
-### If D1 keeps a page: not built yet
-
-Subjects, rotated in list order: `product returns for clients` · `how you track client purchases` ·
-`question from a Columbus developer`
-
-```text
-Hi {first_name or "{business} team"},
-
-{opener} A question, if you have a minute: how do you keep track of what you bought for which client, and what still
-has to go back? Notes app, spreadsheet, memory?
-
-I'm a software developer in Columbus, deciding whether to build a small tool for exactly that. Nothing exists yet and
-there's nothing to buy. A one-line answer would really help.
-
-{Zach's first and last name}
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-Follow-up 1, three business days later, same thread:
-
-```text
-In case something concrete is easier to react to, this is what I'd build:
-https://bowerkeep.autoshed.app/?utm_source=direct-note
-
-It isn't built. The page has a list for early access if it looks useful. Does it miss anything you'd need?
-
-Zach
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-Follow-up 2, five business days after that, same thread, then stop:
-
-```text
-Last note from me. If it's quicker, reply with one letter:
-
-A. A notes app or spreadsheet handles it fine
-B. It's a nuisance, but not one I'd pay to fix
-C. I'd try a tool for it
-
-Thanks either way.
-
-Zach
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-The review's "good luck with the January rush" is dropped from follow-up 2 unless the sends fall in January.
+greeting uses `{first_name}` only where the site gives the owner's first name in plain view as the contact. The set for
+a page with nothing built is [archived](../archive/2026-12-test-plans-superseded.md).
 
 ### If D1 builds first: a working first version
 
-Only once it's true. "The first ten" must be a real limit, and the demo must open without an account. The first
-note's "if those places are gone" clause was added by Zach on 2026-12-21 (`decisions.md`, "Tallybin's first-ten
-wording").
-
-Subjects: `product returns for clients` · `a returns tracker for organizers` · `question from a Columbus developer`
-
-```text
-Hi {first_name or "{business} team"},
-
-{opener} How do you keep track of what you bought for which client, and what still has to go back? Notes app,
-spreadsheet, memory?
-
-I'm a software developer in Columbus and I built a small tracker for exactly that. It's new and rough, and it's free
-for the first ten organizers who'll tell me what's wrong with it; if those places are gone, I'll put you on the
-list for the next ones.
-
-{Zach's first and last name}
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-Follow-up 1:
-
-```text
-It's built, and free for the first ten organizers. There's still a place as I write this. Your own invite link (sample
-data is already in, so you can look around first):
-[invite link]
-
-If you'd rather I set it up with you, just reply "yes".
-
-Zach
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-Follow-up 1 once ten organizers have accounts (Zach, 2026-12-22):
-
-```text
-It's built, but the first ten free places are taken. If you'd like the next one, the list is here:
-https://bowerkeep.autoshed.app/?utm_source=direct-note
-
-Zach
-Autoshed · [postal address]
-Reply "no thanks" and I won't write again.
-```
-
-Follow-up 2: the same three letters as above.
+This is the set that applies. Only once it's true. "The first ten" must be a real limit, and the demo must open without
+an account. The first note's "if those places are gone" clause was added by Zach on 2026-12-21 (`decisions.md`,
+"Tallybin's first-ten wording").
 
 Rules for the text:
 
@@ -325,11 +218,9 @@ Rules for the text:
 
 ### Form text (for organizers reachable only by a contact form)
 
-The first note above, unchanged: a form goes straight to the owner at most solo businesses, so it's often the better
-route. The December form text, which described the screen in 750 characters, is superseded (the review: it turns a
-question into a brochure). Put the sender's own name, email and phone in the form's own fields. If the form has a
-subject field, use the note's subject. A form can't thread: one follow-up by email if the site publishes an address,
-or none.
+The first note, unchanged: a form goes straight to the owner at most solo businesses, so it's often the better route.
+How forms are filled in, and which are skipped, is in the
+[envelope](2026-12-organizer-ledger-envelope.md#contact-forms-n6).
 
 - A form's message box often strips line breaks. The text reads fine as one block.
 - When someone replies, send the page as `https://bowerkeep.autoshed.app/?utm_source=direct-note` (or the tracked
@@ -400,37 +291,12 @@ web search and an App Store search surfaced nothing; USPTO and Google Play weren
 | **Evenbasket** | getting even on the baskets you bought | "even basket", every time | No hit. `.com` and `.app` unregistered. | A little basketball. |
 | **Sundrybook** | sundries: the small things bought for a job | "sundry book", every time | No hit. `.com` and `.app` unregistered. | An old-fashioned word. |
 
-Dropped in the second round: **Keepsies** (a home-journal app); **Spoonbill** (an invoicing app); **Trunkful**,
-**Tuckaway**, **Keepnook** and **Bowerly** (apps with those names); **Bowerbook** (a letter from Apple's PowerBook);
-**Evenshelf** (a letter from EverShelf, a food-storage app); **Nookpenny** ("Nook" is Barnes & Noble's e-reader); and
-heard wrongly: **Sundrykeep** ("sundry cap"), **Restbasket** ("wrist basket"), **Wickertab** ("Wicca tab") and
-**Tidypenny** ("tidy pony").
-
-Dropped in the first round: **Basketslip** (Basket Slip, a shopping-trip app, reached the App Store on 2026-12-07); **Shelftally**,
-**Binledger**, **Keepledger**, **Keepslip**, **Haulbook** and **Tidytab** (apps with those names); **Cubbyledger**
-(several storage and home-inventory apps are called Cubby); **Pantryslip** and **Closetslip** (close to underwear when
-spoken); **Keptlist** (one voice came back as "Keplist"); **Binslip** ("Ben slip"); **Keptandbilled** ("Captain
-Build"); **Restockbook** (heard correctly, but describes a store's stock).
+The names dropped in both rounds, and the check behind the first name, are
+[archived](../archive/2026-12-test-plans-superseded.md).
 
 ### The first name
 
 **Tallybin** was chosen 2026-12-07 (Zach). **USPTO search: clear** (run and reported by Zach, 2026-12-21).
-
-Checked 2026-12-08 by web search only (app names and trademark aggregators in the results) and RDAP for domains.
-USPTO's own search wasn't queried for the other names. "No hit" means the
-searches surfaced nothing, not that the name is clear. The app
-lives at `<name>.autoshed.app`, so a `.com` isn't needed, but a live business on the `.com` is a confusion risk.
-
-| Name | Idea | What the check found | Flag |
-|---|---|---|---|
-| **Tallybin** | a tally of the bins you bought | No app or mark found. tallybin.com is registered with no site loading; tallybin.app is unregistered. | Cleanest found. |
-| **Returnbin** | the bin of what still goes back | No app found by that name; a hackathon project page appeared in results but refused reading. returnbin.com registered, no site loading; returnbin.app unregistered. | Leans on returns only, not the whole ledger. |
-| **Haulbook** | a book of each shopping haul | No app or mark found. Nearby: [Haul: Mileage & Sales](https://apps.apple.com/us/app/id6762392290), a reseller app that tracks buying trips and inventory (close in job), and trucking apps HaulR and HaulHub (search results only). haulbook.com and .app registered; the .com shows a login page. | Reseller app is close; "haul" reads as trucking to some. |
-| **Totebook** | a book of the totes in each home | No exact app found. Nearby: [ToteTracker](https://alternativeto.net/software/totetracker/about/), a home inventory app with container labels, and ToteScan (seen in search results only). totebook.com registered, no site loading. | Close to tote-inventory apps organizers' clients use. |
-
-Dropped: **Bintally** (bintally.com is a live "bin tally app" for waste data reporting) and **Cartfile** (a
-well-known file name in the Carthage developer tool). Before Zach picks, search USPTO's trademark database for the
-chosen name in Classes 9 and 42, and the App Store and Google Play by name.
 
 ## Entry for `docs/metrics.md`
 
@@ -448,16 +314,12 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | ~~Set the prediction and the pass mark.~~ Done 2026-12-07. | |
-| 2 | ~~Pick a name and give the Phase 2 go-ahead.~~ Go-ahead 2026-12-07, as Tallybin; Bowerkeep since 2026-12-21, USPTO search clear. | Done |
-| 3 | ~~Phase 2: landing page and an outreach list.~~ Done: page live since 2026-12-09, list in this folder. | |
-| 4 | ~~Decide D1, and whether the list grows to 100 to 120.~~ Done: first version (2026-12-18); list of 117 rows (2026-12-15, 2026-12-20). | |
-| 5 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
-| 6 | ~~Approve the list and openers~~ (done 2026-12-20, queue C11). Approve the envelope; the six Gmail drafts are redrafted from the new notes. | 15 min |
-| 7 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
-| 8 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
-| 9 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about ten weeks |
-| 10 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
+| 1 | Postal address: Form 1583 (queue A1). | |
+| 2 | Read the six Gmail drafts, once redrafted from the new notes. (The envelope is approved, 2026-12-21.) | 15 min |
+| 3 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
+| 4 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
+| 5 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about ten weeks |
+| 6 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
 Total hands-on time for Zach: about 10 to 13 hours over about ten weeks, plus the one-time mailbox setup. Sharing the
 mailbox with the pet-sitter test spreads the 117 first notes over eight weeks ([schedule](schedule.md)).

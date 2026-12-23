@@ -26,10 +26,10 @@ app, so there is one set of notes, the page version.
 | List rules | Business addresses published on the business's own site; owner-run residential carpet and upholstery cleaners, and residential window cleaners, Ohio first, as the test plan says; no franchise locations of national brands, commercial-only, restoration-only or janitorial firms; no personal webmail unless it is the business's listed contact; no one already contacted for any test; no one on the suppression list. No marketplaces, Facebook groups, Nextdoor or unread association directories as a list source. No social routes (card shops only, D2). |
 | List | Built 2026-12-21, awaiting the main session's approval (Zach, 2026-12-21): `lists/2026-12-cleaners-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo, never in this public one (lists rule, Zach and the main session, 2026-12-20). 60 sendable rows a trade, with reserves, each with `trade`, kind of buyer, contact route and opener set from the business's own site. |
 | Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
-| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, across every test sending from it that day (main session, 2026-12-21, `decisions.md`, "One mailbox cap across tests"). **Follow-ups first** (N4, main session, 2026-12-21): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left. Before each batch Zach counts the day's sends for every test, Bowerkeep's and the pet-sitter test's included. |
+| Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any weekday, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). Before each batch Zach counts the day's sends for every test, Bowerkeep's and the pet-sitter test's included. |
 | Warm-up | None: the mailbox's [warm-up week](schedule.md#warm-up-week) comes before this test. |
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
-| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. Business days are Monday to Friday except US federal holidays, which don't count, and nothing is sent on them ([the dates](schedule.md#holidays)). A form contact gets one follow-up by email if the site publishes an address, or none. |
+| Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus this test's additions below |
 | Window | First notes Wed 2027-02-24 to Wed 2027-03-24, once the pet-sitter test's are done (Zach, 2026-12-21, queue C20; a day earlier since his 2026-12-23 change); last follow-up 2 Mon 2027-04-05; result read about Mon 2027-04-19. Day by day: [schedule](schedule.md#combined-daily-sends). |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, [Open before approval](#open-before-approval)) |
@@ -150,33 +150,22 @@ only if it has a free-text message field; answer only the fields that fit, and n
 measurement. A form can't thread: one follow-up by email if the site publishes an address, or none. Forms count
 toward the size and the daily caps, and are recorded with `channel = form`.
 
-Form rules (N6, Zach, 2026-12-21; [template](envelope-template.md#contact-forms)):
-
-- **Zach submits every form by hand.** No agent fills in or submits a form.
-- **Skip a form on a site that says it accepts no solicitations** (or no sales, vendor or marketing messages). Write
-  to the site's published business address instead if there is one and the site doesn't bar that too; otherwise skip
-  the row and record `form-skipped` in the send log's `notes`.
-- **Never solve a captcha for an agent.** A form behind a captcha is sent by Zach himself, or not at all.
+Zach submits every form by hand, skips sites that say they accept no solicitations, and no captcha is solved for an
+agent: the [template's form rules](envelope-template.md#contact-forms) (N6, Zach, 2026-12-21).
 
 ## Open before approval
 
 Zach decides each of these in the main session; the session that relays the answers updates this file. They are
 tracked in [Zach's queue](../zach-queue.md), section C.
 
-1. ~~**The test plan approved.**~~ Approved as written (Zach, 2026-12-21).
-2. ~~**B1 for this page.**~~ Answered yes (Zach, 2026-12-21): the page carries a disclosed price click (test plan,
-   "Price click"). It changes the page, not these notes.
-3. ~~**The legal question.**~~ Version B on the page (Zach, 2026-12-21). Follow-up 1 asks cleaners whether they'd
-   want a customer sign-off; no note offers one.
-4. **The page:** `beforecard.autoshed.app` live, page-checked ([page-check.md](page-check.md)) and matching the
+1. **The page:** `beforecard.autoshed.app` live, page-checked ([page-check.md](page-check.md)) and matching the
    notes; Zach's USPTO search on Beforecard done (queue C19).
-5. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`);
+2. **The list and openers:** built 2026-12-21 in `autoshed-private` (`lists/2026-12-cleaners-outreach-list-ohio.md`);
    awaiting the main session's approval (Zach, 2026-12-21).
-6. **Postal address** (queue A1): written into the footer once Form 1583 is approved. Then the **seed test** (N7,
+3. **Postal address** (queue A1): written into the footer once Form 1583 is approved. Then the **seed test** (N7,
    Zach, 2026-12-21): this test's real first notes, one per trade, to the four seed mailboxes
    ([checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10) before the first batch; any
    spam folder or authentication fail, and no batch goes.
-7. ~~**The window.**~~ Set with Bowerkeep's envelope (Zach, 2026-12-21 and 2026-12-23; queue C20; [Window](#fields)).
 
 ## Draft log
 

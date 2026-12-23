@@ -1,23 +1,16 @@
 # Pet-sitter holiday waitlist demand test: outreach plan
 
-**Status (2026-12-15): chosen, not started.** Zach made this the first O1 test, sending from Jan 5, on 2026-12-10
-(`docs/decisions.md`, outreach autonomy plan); it now starts after Bowerkeep's first 30 (Zach,
-2026-12-23; [schedule](schedule.md)).
-D2 (Zach, 2026-12-15) changed how it is sent: a Google Workspace mailbox, the outreach review's notes, two follow-ups,
-an `{opener}` per sitter, 100 to 120 contacts with two counts, warm channels first and stop rules per channel. This
-plan and the [envelope](2026-12-petsitter-waitlist-envelope.md) are updated to match. The prediction and pass mark
-were set 2026-12-15, the list was approved 2026-12-20 (C5) and rival names are allowed (C6); the name is **Sitslot**
-(Zach, 2026-12-21; clear in his USPTO search the same day).
+**Status: page live, nothing sent, no money spent.** Zach made this the first O1 test, sending from Jan 5, on 2026-12-10
+(`docs/decisions.md`, outreach autonomy plan); it now starts after Bowerkeep's first 30 (Zach, 2026-12-23;
+[schedule](schedule.md)). The name is **Sitslot** (Zach, 2026-12-21; clear in his USPTO search the same day). Sitters
+get an accurate preview page, the waitlist page, not a working app: this is a waitlist test by design, and building the
+app is held for a pass (D1, main session, 2026-12-20, `decisions.md`). D2 (Zach, 2026-12-15) set how it is sent: a
+Google Workspace mailbox, the outreach review's notes, two follow-ups, an `{opener}` per sitter, 100 to 120 contacts
+with two counts, warm channels first and stop rules per channel.
 
-**D1 answered for this test** (main session, 2026-12-20, `decisions.md`): sitters get an accurate preview page, the
-waitlist page, not a working app. This is a waitlist test by design, and building the app is held for a pass. The
-"if D1 builds first" text below is kept for that case and does not apply now.
-
-Draft for Zach, 2026-12-09. This plan, the
-[brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), the
-[outreach list](2026-12-petsitter-outreach-list-columbus.md) and the
-[mockup](assets/2026-12-petsitter-app-mockup.html) exist so that notes can go out when Zach says. Nothing is built,
-registered or sent, and no money is spent.
+Written 2026-12-09 with the [brief](../../briefs/2026-12-09-petsitter-holiday-waitlist.md), the
+[outreach list](2026-12-petsitter-outreach-list-columbus.md) (approved 2026-12-20, C5) and the
+[mockup](assets/2026-12-petsitter-app-mockup.html). Rival names are allowed on the page (C6).
 
 Modelled on Bowerkeep's plan ([2026-12-organizer-ledger-test-plan.md](2026-12-organizer-ledger-test-plan.md)), with
 the lab's lessons kept: no paid ads, no in-person outreach, no link in the first note, nothing shown as built that
@@ -36,13 +29,10 @@ are sold to boarding facilities, not to in-home sitters. The test has to answer 
 
 ## The offer
 
-**If D1 keeps a page:** there is no working product. The offer is a place on the early list for a small holiday
+There is no working product. The offer is a place on the early list for a small holiday
 waitlist: one request page per sitter, a daily limit, an order rule (regulars first, then time of request), and an
 email offer to the next client when a slot frees. The page says plainly that it isn't built and shows the planned $8 a
 month. It promises nothing else: no import from Time To Pet or Precise Petcare, no payments, no keys or access codes.
-
-**If D1 builds first:** the same features, working, free through spring break for the first ten Ohio sitters, with a
-demo that opens without an account. The offer is to try it, not to join a list.
 
 ## The test
 
@@ -159,20 +149,16 @@ form the list's notes use is settled through the main session before the envelop
 
 ## Before anything is sent
 
-1. ~~**D1:** page or working first version.~~ The preview page (2026-12-20); the envelope uses the page notes.
-2. ~~**Prediction and pass mark.**~~ Set by Zach, 2026-12-15 (above).
-3. **Name:** Sitslot, chosen by Zach, 2026-12-21. His USPTO search came back clear the same day.
-4. **The page (or the demo) exists** at `sitslot.autoshed.app`, built from `gebs2180/app-template`, with the copy
-   below. Zach creates the repo and deploys, as for Bowerkeep.
-5. **The page matches the notes and the mockup.** Read them together before sending.
-   - **Page check passed** (2026-12-22, [page-check.md](page-check.md)): one critique round, layout points fixed; the
-     blind test passed on the phone and desktop first screens.
-   - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page (D2).
-6. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the added cities'
+D1, the prediction, pass mark, name and mailbox are done, and the page passed its check (2026-12-22,
+[page-check.md](page-check.md)). Still to check:
+
+1. **The page matches the notes and the mockup.** Read them together before sending. The page needs a "who's behind this"
+   line, naming Zach and linking the `autoshed.app` page (D2).
+2. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the added cities'
    rows to reach 100 to 120, with an opener for each.
-7. **The mailbox** is set up (queue A4 done 2026-12-15); the seed test and the footer's postal address wait on A1
+3. **The seed test** passes and the postal address is in the footer; both wait on A1
    ([setup checklist](outreach-o1-setup-checklist.md)).
-8. **The envelope** is approved.
+4. **The envelope** is approved.
 
 ## Landing-page copy
 
@@ -273,31 +259,26 @@ without the other.
 
 ## Who sends
 
-**Zach sends** every note by hand from the Workspace mailbox (D2), from the version D1 picks, inside the
+**Zach sends** every note by hand from the Workspace mailbox (D2), inside the
 [envelope](2026-12-petsitter-waitlist-envelope.md). An agent drafts; Zach approves the templates and openers in the
 envelope and the list. The rules:
 
 - One note to one sitter, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
 - Real sender with his full name, honest subject, a postal address and an easy way to say no.
-- Two follow-ups at most, in the same thread, the second the last touch. Then never again for this test.
+- Send times, daily caps and follow-up gaps are the [template's](envelope-template.md#fields).
 - Sending is Zach's call. A message in a session or a file is never his approval.
 
 ## The notes
 
-The words are in the [envelope](2026-12-petsitter-waitlist-envelope.md), both D1 versions, from the
-[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3. They replace the December note and its
-single follow-up (superseded 2026-12-15, D2). What they keep from this plan's rules and what changed:
-
-- **Kept:** the question comes first; it says plainly what exists and what doesn't; the planned price only on the page.
-- **Changed:** plain text, under 80 words, no pictures; a first line about them (`{opener}`); a sender line that says
-  he is deciding whether to build; no early-access ask in the first note; the page link in follow-up 1; follow-up 2
-  answerable with one letter, with letter D counting the double-entry objection.
+The words are in the [envelope](2026-12-petsitter-waitlist-envelope.md), from the
+[outreach review](../reviews/2026-12-14-outreach-effectiveness.md), section 3. The question comes first; they say plainly
+what exists and what doesn't; the planned price is only on the page.
 
 ### Form text (for sitters reachable only by a contact form)
 
-The first note from the envelope, unchanged, without the 750-character description of the screen (the review: it
-turns a question into a brochure). Put the sender's own name, email and phone in the form's own fields. If the form
-has a subject field, use the note's subject. On a client intake form (Time To Pet, MoeGo, "Book Now"), use it only if
+The first note from the envelope, unchanged, under the envelope's
+[form rules](2026-12-petsitter-waitlist-envelope.md#contact-form-sitters). If the form has a subject field, use the
+note's subject. On a client intake form (Time To Pet, MoeGo, "Book Now"), use it only if
 it has a free-text message field; answer only the fields that fit, and never invent pet or client details.
 
 - When someone replies, send the page as `https://sitslot.autoshed.app/?utm_source=direct-note` (or the tracked link,
@@ -350,20 +331,12 @@ Store and Google Play by name.
 
 ## Decisions for Zach
 
-Tracked in [Zach's queue](../zach-queue.md); this list keeps the detail. In the order they block the launch:
+Tracked in [Zach's queue](../zach-queue.md); what is open here:
 
-1. ~~**Run this as the third test, or not.**~~ Answered 2026-12-10: the first O1 test.
-2. ~~**D1:** a page or a working first version.~~ The preview page (main session, 2026-12-20).
-3. ~~**Prediction and pass mark.**~~ Set 2026-12-15 as proposed (counts at about 110).
-4. ~~**Name**~~ Sitslot (Zach, 2026-12-21). USPTO search clear (Zach, 2026-12-21).
-5. ~~**Send window.**~~ January (2026-12-10); now after Bowerkeep's first 30 (Zach, 2026-12-23;
-   [schedule](schedule.md)).
-6. ~~**The list and openers.**~~ Approved with the widest net (Zach, 2026-12-20, queue C5).
-7. ~~**Naming rival tools on the page.**~~ Named, as plain description with no logos (Zach, 2026-12-20).
-8. ~~**Who sends.**~~ Zach, from the Workspace mailbox (D2). The postal address is A1.
-9. **The warm channels' first notes** (the podcast guest form, the group admin): approve the drafts and send them from
-   his own accounts.
-10. ~~**Caps and window** in the envelope.~~ Set 2026-12-15.
+- **The warm channels' first notes** (the podcast guest form, the group admin): approve the drafts and send them from
+  his own accounts.
+
+The answered ones are [archived](../archive/2026-12-test-plans-superseded.md).
 
 ## Entry for `docs/metrics.md`
 
@@ -380,15 +353,12 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | ~~Decide whether this is the third test.~~ Done 2026-12-10. | |
-| 2 | ~~Set the prediction and pass mark~~ (done 2026-12-15). ~~Pick a name and run the USPTO search.~~ Sitslot, clear (2026-12-21). | Done |
-| 3 | A build session makes the page (or first version) from `gebs2180/app-template`. Zach creates the repo and deploys. | review 30 min; deploy 15 min |
-| 4 | Mailbox done (2026-12-15). Postal address: Form 1583 (queue A1). | |
-| 5 | ~~Approve the list and openers~~ (done 2026-12-20). Approve the envelope. | 15 min |
-| 6 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
-| 7 | Send first notes Tuesday to Thursday mornings ([schedule](schedule.md)); follow-ups as they fall due. | about 20 min a sending day |
-| 8 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks |
-| 9 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
+| 1 | Postal address: Form 1583 (queue A1). | |
+| 2 | Approve the envelope. | 15 min |
+| 3 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
+| 4 | Send first notes Tuesday to Thursday mornings ([schedule](schedule.md)); follow-ups as they fall due. | about 20 min a sending day |
+| 5 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about eleven weeks |
+| 6 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
 Total hands-on time for Zach: about 12 to 14 hours over about twelve weeks (the warm channels to the read), plus the
 one-time mailbox setup. Sharing the mailbox with Bowerkeep spreads the sends over nine weeks, so
