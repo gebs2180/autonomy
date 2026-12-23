@@ -25,8 +25,10 @@ does, but a free tool now covers most of the job and I couldn't show 100 farms t
 - **Why:** it has the clearest complaint from owners. One shop on [MonuDesk](https://monudesk.com/customers) (from $149
   a month) describes 50 calls a day, 40 of them clients "asking where we are in the process". Others there praise its
   drawing approvals.
-- **Weakest point:** [MonuOS](https://monuos.com/pricing) does both jobs for $60, though it names no customers. Shops
-  pay for a whole order system, and a separate small app could mean entering each order twice.
+- **Weakest point:** [MonuOS](https://monuos.com/pricing) does both jobs for $60. The one shop it names,
+  [Trinity Monuments](https://monuos.com/trinity-monuments-case-study), helped shape the product, and the page doesn't
+  say whether it pays (corrected by the main session, 2026-12-22). Shops pay for a whole order system, and a separate
+  small app could mean entering each order twice.
 - **Watch for:** a small trade. About half the listings sampled were really monument firms.
 
 ### Reserve. Trophy shops: collect the list of names and get it signed off
