@@ -87,12 +87,13 @@ async function look(name) {
 }
 await Promise.all(["autoshed-sketch.mp4", "autoshed-sketch-voice.mp4", "autoshed-sketch-silent.mp4"].map(look));
 
-const small = path("out/autoshed-sketch-720p.mp4");
-const megabytes = statSync(small).size / 1e6;
-const [about] = await run("-i", small, "-t", "0.1", "-f", "null", "-");
-console.info(`autoshed-sketch-720p.mp4: ${megabytes.toFixed(1)} MB`);
-if (megabytes >= 60) problems.push(`the small copy is ${megabytes.toFixed(1)} MB, not under 60`);
-if (!/Video: h264.* 1280x720/.test(about) || !/Audio: aac/.test(about)) problems.push("the small copy is not 1280x720 with sound");
+for (const [name, most] of [["autoshed-sketch-720p.mp4", 60], ["autoshed-sketch-phone.mp4", 28]]) {
+  const megabytes = statSync(path(`out/${name}`)).size / 1e6;
+  const [about] = await run("-i", path(`out/${name}`), "-t", "0.1", "-f", "null", "-");
+  console.info(`${name}: ${megabytes.toFixed(1)} MB`);
+  if (megabytes >= most) problems.push(`${name} is ${megabytes.toFixed(1)} MB, not under ${most}`);
+  if (!/Video: h264.* 1280x720/.test(about) || !/Audio: aac/.test(about)) problems.push(`${name} is not 1280x720 with sound`);
+}
 
 /** Loudness (LUFS) and true peak (dBTP) of a file's sound. */
 async function loudness(name) {

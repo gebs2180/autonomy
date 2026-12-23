@@ -195,7 +195,7 @@ window.start = ({ scenes, address, thumbnail = false }) => {
       if (!seen) continue;
       const pose = who.pose(thumbnail && who.id === "zach" ? poster.zach : t);
       const draw = { zach: cast.zach, rosa: cast.rosa, watchdog: cast.dog }[who.id] ?? cast.agent;
-      live(pose.z - 0.5, pose.x, 0, pose.z, (pen) => {
+      live(thumbnail ? pose.z - 0.5 : b.drawnAt(who, t), pose.x, 0, pose.z, (pen) => {
         shadow(pen, who.id === "watchdog" ? 58 : 50);
         draw(pen, pose);
       }, seen[2] ? part(t, seen[0], seen[2]) : 1);
@@ -207,9 +207,9 @@ window.start = ({ scenes, address, thumbnail = false }) => {
       const p = thing.at(now);
       if (!p) continue;
       const with_ = p.by?.pose(t);
-      live(p.z - 0.7 + thing.nearer, p.x, p.h, p.z, (pen) => thing.draw(pen, now, with_), thing.drawn ? part(t, thing.from, thing.drawn) : 1);
+      live(thumbnail ? p.z - 0.7 + thing.nearer : b.drawnAt(thing, t), p.x, p.h, p.z, (pen) => thing.draw(pen, now, with_), thing.drawn ? part(t, thing.from, thing.drawn) : 1);
     }
-    for (const m of b.marks) if (t >= m.t && t < (m.until ?? 999)) live(m.z, 0, 0, 0, (pen) => m.draw(pen, part(t, m.t, m.long)), 1, 9999);
+    for (const m of b.marks) if (t >= m.t && t < (m.until ?? 999)) live(m.z, 0, 0, 0, (pen) => m.draw(pen, part(t, m.t, m.long), t), 1, 9999);
     for (const r of b.replies) if (t >= r.t) live(r.z, 0, 0, 0, (pen) => r.draw(pen, t), 1, 9999);
     b.extra?.(live, t);
 

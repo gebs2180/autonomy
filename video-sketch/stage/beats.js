@@ -3,7 +3,7 @@
  * draws on a canvas, so the check for overlaps (overlap.mjs) runs the same story without a browser.
  */
 import * as cast from "./cast.js";
-import { at, clamp, KX, KZ, lerp, part, soft } from "./ink.js";
+import { at, clamp, KX, KZ, lerp, part, RED, soft } from "./ink.js";
 import { Actor, openings, put, take, Thing, Track } from "./move.js";
 import { APP, ARCHES, BENCH, CARD, CART, CLOCK, COUNTER, CRATES, DOOR, DROPPED, EASEL, GATE, HOME, HOOK, LANE, SHED, STOOLS, TABLE, TEMPLATE } from "./place.js";
 import { gateBox, hammer as drawHammer, jarAt, leafPage, tickAt } from "./world.js";
@@ -110,9 +110,9 @@ export function direct(scenes) {
   };
   /** What can be heard of the paint and the dog; cues.mjs reads it. */
   const heard = { dips: [], strokes: [], barks: [] };
-  const dip = (t) => {
+  const dip = (t, reach = 0.32) => {
     heard.dips.push(t);
-    zach.hand(1, t - 0.32, inPot, 0.32);
+    zach.hand(1, t - reach, inPot, reach);
     brush.go(t, zach, 1);
     brushOut.push([t, 999]);
     brushTurn.push([t - 0.001, 1.42], [t, 1.42]);
@@ -124,21 +124,94 @@ export function direct(scenes) {
     turnTo(t - 0.35, 1.42, 0.34);
     brushOut.at(-1)[1] = t;
     brush.lie(t, null);
+    painted.at(-1).away = t;
     zach.hand(1, t, then, 0.3);
   };
-  /** The bristles follow points { x, h, z } in the world, at a turn, from t for `long` seconds. */
-  const paintAt = (t, long, points, turn = -0.15, reach = 0.35) => {
-    heard.strokes.push({ t, long, x: points[0][0] });
+  /** How far along the brush the paint comes off; the last of the bristles hides the wet end of the line. */
+  const BRISTLES = 57;
+  /** The place on the page where the paint comes off, from where the hand and the brush are drawn. */
+  const tipAt = (t) => {
+    const { x, z } = zach.at(t);
+    const [hx, hh] = zach.arm(1, t).on;
+    const [fx, fy] = at(x, 0, z);
+    const turn = keys(...brushTurn)(t);
+    return [fx + hx + BRISTLES * cos(turn), fy - hh + BRISTLES * sin(turn)];
+  };
+  /** Everything he paints: { t, long, on(t), draw(pen, t), front }. overlap.mjs measures it. */
+  const painted = [];
+  /**
+   * The brush goes along `ways`, a list of strokes in page units from `on(t)`, from t for `long` seconds, and off the
+   * surface between them. The paint is where the tip has been and nowhere else, so the two cannot drift apart.
+   * z: how deep the tip is. front: the thing he paints, or the depth it is drawn at; Zach is drawn before it until the
+   * brush is away.
+   */
+  const paintAt = (t, long, ways, { z, front, turn = 0, reach = 0.35, on = () => [0, 0], ...line }) => {
+    const sizes = ways.map((way) => way.slice(1).map((p, i) => Math.hypot(p[0] - way[i][0], p[1] - way[i][1])));
+    // An even pace, and twice as fast through the air.
+    const legs = ways.flatMap((way, n) => [
+      ...(n ? [{ from: ways[n - 1].at(-1), to: way[0], far: Math.hypot(way[0][0] - ways[n - 1].at(-1)[0], way[0][1] - ways[n - 1].at(-1)[1]) / 2 }] : []),
+      ...sizes[n].map((far, i) => ({ from: way[i], to: way[i + 1], far, n })),
+    ]);
+    const all = legs.reduce((sum, leg) => sum + leg.far, 0);
+    let gone = t;
+    for (const leg of legs) {
+      leg.a = gone;
+      gone += (long * leg.far) / all;
+      leg.b = gone;
+    }
     const f = (u) => {
-      const k = clamp((u - t) / long) * (points.length - 1);
-      const i = min(points.length - 2, Math.floor(k));
-      const p = points.length === 1 ? points[0] : points[i].map((v, j) => lerp(v, points[i + 1][j], k - i));
-      return { x: p[0] - 56 * cos(turn), h: p[1] + 56 * sin(turn), z: p[2] };
+      const leg = legs.find((l) => u < l.b) ?? legs.at(-1);
+      const k = clamp((u - leg.a) / (leg.b - leg.a));
+      // Off the surface: back along the brush.
+      const off = u > gone ? 12 * soft((u - gone) / 0.12) : leg.n === undefined ? 7 * sin(k * PI) : 0;
+      const [ox, oy] = on(u);
+      const px = ox + lerp(leg.from[0], leg.to[0], k) - (BRISTLES + off) * cos(turn);
+      const py = oy + lerp(leg.from[1], leg.to[1], k) - (BRISTLES + off) * sin(turn);
+      return { x: px - KX * z, h: -py - KZ * z, z };
     };
+    heard.strokes.push({ t, long, x: f(t).x });
     turnTo(t - reach, turn, reach);
     zach.hand(1, t - reach, f, reach);
+    // Where the tip goes while it touches, once everything he does is known.
+    let trails = null;
+    const trace = () => ways.map((_, n) => {
+      const own = legs.filter((l) => l.n === n);
+      const [from, to] = [own[0].a, own.at(-1).b];
+      const steps = Math.ceil((to - from) * 240);
+      const points = [];
+      const far = [0];
+      for (let i = 0; i <= steps; i++) {
+        const u = lerp(from, to, i / steps);
+        const [tip, o] = [tipAt(u), on(u)];
+        points.push([tip[0] - o[0], tip[1] - o[1]]);
+        if (i) far.push(far[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+      }
+      return { from, to, points, far };
+    });
+    const draw = (pen, now) => {
+      if (now <= t) return;
+      for (const { from, to, points, far } of (trails ??= trace())) {
+        if (now <= from) continue;
+        const i = clamp((now - from) / (to - from)) * (far.length - 1);
+        const last = min(far.length - 2, Math.floor(i));
+        pen.stroke(points, { c: RED, ...line, upto: lerp(far[last], far[last + 1], i - last) / far.at(-1) });
+      }
+    };
+    if (painted.length) painted.at(-1).away = min(painted.at(-1).away, t - reach);
+    painted.push({ t, long, on, draw, front, reach, away: 999 });
+    return draw;
   };
-  /** Red marks, in world places turned to paper: { t, long, draw(pen, k), z }. */
+  /** The depth at which something is drawn: where it is, with whoever holds it, or for Zach just before what he paints. */
+  const drawnAt = (what, t) => {
+    if (typeof what === "number") return what;
+    const holder = what instanceof Thing && what.key(t).actor;
+    if (holder) return drawnAt(holder, t);
+    const { z } = what.at(t);
+    if (what instanceof Thing) return z - 0.7 + what.nearer;
+    const now = what === zach && painted.find((p) => t >= p.t - p.reach && t < p.away);
+    return now ? min(z - 0.5, drawnAt(now.front, t) - 0.6) : z - 0.5;
+  };
+  /** Marks, in world places turned to paper: { t, long, draw(pen, k, t), z }. */
   const marks = [];
 
   /* ---------- Rosa's shop ---------- */
@@ -233,13 +306,22 @@ export function direct(scenes) {
   const card = { x: CARD[0] - 17, h: CARD[1] - 8, z: CARD[2] - 6 };
   /** Straight out from the stand, so that nothing sweeps through the pot. */
   const cardOut = { ...card, h: card.h + 6, z: 184 };
-  const slip = new Thing("job slip", [-2, 36, -36, 16, -2, 2], sheet((t) => ({ lines: 3, mark: part(t, s("pick", 0.45), 0.45) })), { from: T.reveal - 0.1 }).lie(0, card);
+  const slip = new Thing("job slip", [-2, 36, -36, 16, -2, 2], sheet((t) => ({ lines: 3, mark: (pen) => tickSlip(pen, t) })), { from: T.reveal - 0.1 }).lie(0, card);
   slip.until = s("read", 2.4);
   things.push(slip);
   /** Where a page goes from a hand on Zach's left into his. */
   const HAND = { x: -232, h: 165, z: 205 };
   // Zach picks the trade. The scout needs no more than the clock.
-  paintAt(s("pick", 0.45), 0.45, [[CARD[0] - 14, 172, 230], [CARD[0] - 6, 162, 230], [CARD[0] + 16, 184, 230]], 0.12, 0.3);
+  /** A tick on a page in the stand. The page is drawn from its own middle; see sheet(). */
+  const tickSheet = (page, t, reach) => paintAt(t, 0.45, [cast.tickWay(0, 0, 30.4)], {
+    z: card.z, front: page, turn: 0.85, reach, w: 6.1, calm: 0.6, taper: 0.6,
+    on: (u) => {
+      const p = page.at(u);
+      const [x, y] = at(p.x, p.h, p.z);
+      return [x + 17, y - 10];
+    },
+  });
+  const tickSlip = tickSheet(slip, s("pick", 0.45), 0.3);
   rest(s("pick", 1.4));
   const rung = s("pick", 2.0);
   marks.push({ z: SHED.deep - 8, t: rung, until: rung + 1.3, long: 1.3, draw: (pen, k) => cast.ringing(pen, ...at(CLOCK.x, CLOCK.h, SHED.deep - 8), k) });
@@ -264,7 +346,7 @@ export function direct(scenes) {
   const leafA = { x: -1655, h: 176, z: 236 };
   const leafB = { x: -1905, h: 180, z: 220 };
   const pageA = new Thing("the thin page", [-2, 36, -36, 16, -2, 2], sheet({ lines: 3, thin: true }), { from: 0 }).lie(0, leafA);
-  const pageB = new Thing("the good page", [-2, 36, -36, 16, -2, 2], sheet((t) => ({ lines: 6, links: true, mark: part(t, s("choose", 0.75), 0.5) })), { from: 0 }).lie(0, leafB);
+  const pageB = new Thing("the good page", [-2, 36, -36, 16, -2, 2], sheet({ lines: 6, links: true }), { from: 0 }).lie(0, leafB);
   pageA.from = pageB.from = T.left + 1.6;
   take(scout, 0, pageA, scout.free + 0.15, [-44, 88], { reach: 0.3, back: 0.3 });
   scout.go(scout.free + 0.3, [[-1850, LANE]], { v: 350 });
@@ -354,13 +436,12 @@ export function direct(scenes) {
   pageB.go(s("choose", 0.28), zach, 1);
   zach.hand(0, s("choose", 0.3), null, 0.3);
   zach.face(s("choose", 0.1), 0.6);
-  put(zach, 1, pageB, s("choose", 0.52), card, null, { reach: 0.24, via: cardOut });
-  // The brush again, and the first red tick that matters.
-  dip(s("choose", 0.82));
-  const tickPage = s("choose", 1.12);
-  paintAt(tickPage, 0.45, [[CARD[0] - 14, 172, 230], [CARD[0] - 6, 162, 230], [CARD[0] + 16, 184, 230]], 0.12, 0.2);
+  put(zach, 1, pageB, s("choose", 0.52), card, card, { reach: 0.24, via: cardOut });
+  // Straight from the page to the brush again, and the first red tick that matters.
+  dip(s("choose", 0.82), 0.29);
+  const tickPage = tickSheet(pageB, s("choose", 1.12), 0.2);
   rest(s("choose", 2.2));
-  pageB.draw = sheet((t) => ({ lines: 6, links: true, mark: part(t, tickPage, 0.45) }));
+  pageB.draw = sheet((t) => ({ lines: 6, links: true, mark: (pen) => tickPage(pen, t) }));
   // Takes the pot along.
   zach.hand(1, s("choose", 2.3), { ...potPlace, h: potPlace.h + 54 }, 0.25);
   pot.go(s("choose", 2.55), zach, 1);
@@ -395,12 +476,14 @@ export function direct(scenes) {
   zach.go(s("small", 0.45), [[-198, 200], [-190, LANE], [560, LANE], [800, 112], [1008, 168]], { v: 335 });
   // One pass mark on each jar, before anything is sent.
   const [throws, stands] = [1440, 1748];
-  /** A place on the front of a jar; the brush and the hand stay before the glass. */
-  const jarFace = (i, x, h) => [STOOLS[i].x + x + KX * 20, STOOLS[i].high + h + KZ * 20, 202];
+  /** On the front of a jar; the brush and the hand stay before the glass. */
+  const onJar = (z, t, long, ways, o) => {
+    const draw = paintAt(t, long, ways, { z: 202, front: z, ...o });
+    marks.push({ z, t, long, draw: (pen, k, now) => draw(pen, now) });
+  };
   const line = (i, t) => {
-    paintAt(t, 0.65, [jarFace(i, -27, 52), jarFace(i, 27, 54)], 0);
     const [jx, jy] = jarAt(i);
-    marks.push({ z: 235, t, long: 0.65, draw: (pen) => pen.stroke([[jx - 32, jy - 51], [jx - 10, jy - 49], [jx + 12, jy - 51], [jx + 33, jy - 50]], { w: 6, c: 1, calm: 0.6, taper: 0.4 }) });
+    onJar(235, t, 0.65, [[[jx - 32, jy - 51], [jx - 10, jy - 49], [jx + 12, jy - 51], [jx + 33, jy - 50]]], { turn: 0.9, w: 6, calm: 0.6, taper: 0.4 });
   };
   dip(s("mark", -0.45));
   line(0, s("mark", 0.1));
@@ -417,10 +500,19 @@ export function direct(scenes) {
   runner.face(arrived, -1);
   runner.hand(0, arrived, [-84, 156], 0.3).hand(1, arrived, [70, 118], 0.3);
   const allowed = [0.75, 1.75, 2.75].map((d) => s("send", d));
-  const limits = new Thing("the limits card", [-79, 1, -30, 84, -2, 2], (pen, t) => cast.limits(pen, -39, -27, allowed.map((a) => part(t, a, 0.3))), { from: arrived - 3.9 }).go(arrived - 3.8, runner, 0);
+  const ticks = [];
+  const limits = new Thing("the limits card", [-79, 1, -30, 84, -2, 2], (pen, t) => {
+    cast.limits(pen, -39, -27);
+    for (const tick of ticks) tick(pen, t);
+  }, { from: arrived - 3.9 }).go(arrived - 3.8, runner, 0);
   allowed.forEach((t, n) => {
-    const p = [stands - 84 - 57, 156 + 57 - n * 27, LANE - 8];
-    paintAt(t, 0.3, [[p[0] - 8, p[1], p[2]], [p[0] - 3, p[1] - 7, p[2]], [p[0] + 9, p[1] + 8, p[2]]], 0.05, 0.3);
+    ticks.push(paintAt(t, 0.3, [cast.limitTick(n)], {
+      z: LANE - 8, front: limits, turn: 0.15, reach: 0.3, w: 4.5, calm: 0.6, taper: 0.6,
+      on: (u) => {
+        const p = limits.at(u);
+        return at(p.x, p.h, p.z);
+      },
+    }));
   });
   rest(s("send", 3.5));
   runner.feel(s("send", 3.2), s("send", 3.8), { nod: 1.4 });
@@ -483,15 +575,13 @@ export function direct(scenes) {
   dip(s("stop", 0.95));
   const [cx, cy] = jarAt(0);
   const crossAt = s("stop", 1.35);
-  paintAt(crossAt, 0.75, [jarFace(0, -34, 80), jarFace(0, 34, 12), jarFace(0, 34, 80), jarFace(0, -34, 12)], 0, 0.3);
-  marks.push({ z: 234, t: crossAt, long: 0.75, draw: (pen, k) => cast.cross(pen, cx, cy - 44, 74, k, 1, 9) });
+  onJar(234, crossAt, 0.75, cast.crossWays(cx, cy - 44, 74), { turn: -0.5, reach: 0.3, w: 9, calm: 0.7 });
   zach.hand(1, crossAt + 0.8, [66, 176], 0.25);
   zach.feel(crossAt + 0.8, crossAt + 1.4, { nod: 2 });
   zach.go(e("stop", 0.1), [[1242, 168]], { v: 380 });
   const [tx, ty] = jarAt(1);
   const passAt = s("go", 0.45);
-  paintAt(passAt, 0.45, [jarFace(1, -6, 170), jarFace(1, 4, 154), jarFace(1, 34, 196)], -0.25);
-  marks.push({ z: 234, t: passAt, long: 0.45, draw: (pen, k) => cast.tick(pen, tx + 12, ty - 128, 58, k, 1, 9) });
+  onJar(234, passAt, 0.45, [cast.tickWay(tx + 12, ty - 128, 58)], { turn: 0.05, w: 9, calm: 0.6, taper: 0.6 });
   rest(passAt + 1.0);
   // On to the gate, where he waits.
   zach.go(passAt + 1.05, [[1400, 110], [2470, 40], [2560, 40]], { v: 360 });
@@ -575,10 +665,8 @@ export function direct(scenes) {
   zach.face(s("open", -0.35), 1);
   dip(s("open", 0.12));
   const [gx, gy] = gateBox();
-  const gz = GATE.near - 24;
-  const spot = ([px, py]) => [px - 0.45 * gz, -py - 0.42 * gz, gz];
-  paintAt(opens, 0.45, [spot([gx - 14, gy + 1]), spot([gx - 4, gy + 12]), spot([gx + 17, gy - 16])], -0.2, 0.32);
-  marks.push({ z: GATE.near - 17, t: opens, long: 0.45, draw: (pen, k) => cast.tick(pen, gx, gy - 1, 44, k, 1, 8) });
+  const tickOpen = paintAt(opens, 0.45, [cast.tickWay(gx, gy - 1, 44)], { z: GATE.near - 24, front: GATE.near - 17, turn: -1.1, reach: 0.32, w: 8, calm: 0.6, taper: 0.6 });
+  marks.push({ z: GATE.near - 17, t: opens, long: 0.45, draw: (pen, k, now) => tickOpen(pen, now) });
   rest(opens + 1.05);
   // A bird sits on the sign for as long as nobody touches it.
   const lands = s("gate", 1.5);
@@ -878,7 +966,7 @@ export function direct(scenes) {
   const camera = (t) => ({ x: camX(t), zoom: Math.exp(camZ(t)), y: lerp(812, 790, wide(t)) });
 
   return {
-    length, T, L, s, e, heard, people, things, marks, replies, doors, bars, gateLeaf, camera, light, lock, add, kiosk, kioskLift, roll, passed, onCart, broke, mend, opens, rung, look, outAt, onAt, wrote, away, lift, zach, dog, fixer, maker, runner, lantern, there,
+    length, T, L, s, e, heard, painted, brushOut, inPot, drawnAt, tipAt, people, things, marks, replies, doors, bars, gateLeaf, camera, light, lock, add, kiosk, kioskLift, roll, passed, onCart, broke, mend, opens, rung, look, outAt, onAt, wrote, away, lift, zach, dog, fixer, maker, runner, lantern, there,
     /** The app: what is on it, by the second. */
     app: (t) => ({ light: light(t), broken: lock(t), tagK: t > opens - 20 ? t : 0, tagBlank: t > outAt && t < s("well", 0.45), awning: part(t, add.awning, 0.55), sign: part(t, add.sign, 0.5), lamp: part(t, add.lamp, 0.4) }),
     cart: { from: lift + 0.6, long: 0.9 },

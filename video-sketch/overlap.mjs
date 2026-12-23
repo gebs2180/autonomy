@@ -5,7 +5,10 @@
  * the gate are followed as they swing. The boxes were measured from the drawings (body, hands and feet apart, hands and
  * feet following their swing); the stills around every door and hand-over are what checks the boxes themselves.
  *
- * node overlap.mjs   exits with 1 when something overlaps that isn't on the list of meant contacts.
+ * It also follows every mark Zach paints: he and his brush must be drawn before the surface, and the paint must end at
+ * the tip of the brush, from the first touch to the last.
+ *
+ * node overlap.mjs   exits with 1 when something overlaps that isn't on the list of meant contacts, or a mark is wrong.
  */
 import { narrate } from "./narration.mjs";
 import { direct } from "./stage/beats.js";
@@ -230,4 +233,59 @@ console.log(`\nOverlaps that are not meant: ${wrong.length}`);
 for (const f of wrong) console.log(`  ${show(f)}`);
 console.log(`\nMoved while in the picture: ${vanished.length}`);
 for (const v of vanished) console.log(`  ${v}`);
-process.exit(wrong.length || vanished.length ? 1 : 0);
+
+/**
+ * The paint itself, from what is drawn: the red strokes of each mark, cut off where the drawing cuts them off. Its wet
+ * end may be no further from the tip than the line is thick, and paint that is there stays there.
+ */
+const CLOSE = 5;
+const astray = [];
+const bad = (u, what) => astray.push(`${u.toFixed(2)}: ${what}`);
+console.log(`\nPainted by hand: ${film.painted.length}`);
+for (const mark of film.painted) {
+  const { t, long, on, draw, reach, away, front } = mark;
+  const at = (u) => {
+    const pen = new Pen(1);
+    draw(pen, u);
+    return pen.ops.filter((op) => op.upto > 0).map(({ line, upto, w }) => {
+      const last = (line.length / 2 - 1) * upto;
+      const m = min(line.length / 2 - 2, Math.floor(last));
+      return { w, upto, end: [0, 1].map((i) => lerp(line[2 * m + i], line[2 * m + 2 + i], last - m)) };
+    });
+  };
+  let [far, frames, share] = [0, 0, 0];
+  const until = min(away, t + long + 1);
+  for (let n = Math.ceil((t - reach) * RATE); n < until * RATE; n++) {
+    const u = n / RATE;
+    if (!(film.drawnAt(film.zach, u) < film.drawnAt(front, u))) bad(u, "Zach is drawn behind what he paints");
+    const strokes = at(u);
+    if (u <= t && strokes.length) bad(u, "paint before the brush touches");
+    const sum = strokes.reduce((a, s) => a + s.upto, 0);
+    if (sum < share) bad(u, "paint goes away again");
+    share = sum;
+    const wet = strokes.at(-1);
+    if (u <= t || !wet || wet.upto >= 1) continue;
+    const [ox, oy] = on(u);
+    const [tx, ty] = film.tipAt(u);
+    const gap = Math.hypot(ox + wet.end[0] - tx, oy + wet.end[1] - ty);
+    far = max(far, gap);
+    frames++;
+    if (gap > CLOSE) bad(u, `the paint ends ${gap.toFixed(1)} from the tip`);
+  }
+  if (!frames) bad(t, "no paint seen under way");
+  if (at(t + long + 0.05).some((s) => s.upto < 1)) bad(t + long, "not finished when the brush leaves");
+  console.log(`  ${t.toFixed(2)}–${(t + long).toFixed(2)}: ${frames} moments with wet paint, its end at most ${far.toFixed(1)} from the tip`);
+}
+// The brush changes from the pot to the hand, and back, only where the hand is.
+for (const [out, back] of film.brushOut) {
+  for (const u of [out, back - 0.001].filter((v) => v < film.length)) {
+    const { x, h, z } = film.inPot(u);
+    const hand = film.zach.arm(1, u)?.at;
+    const gap = hand ? Math.hypot(hand[0] - x, hand[1] - h, hand[2] - z) : Infinity;
+    if (gap > CLOSE) bad(u, `the hand is ${gap.toFixed(0)} from the pot when the brush leaves it or goes back`);
+  }
+}
+if (film.painted.length !== film.heard.strokes.length) astray.push("a stroke is heard that is not painted");
+console.log(`\nPaint that is not at the brush, or a brush behind the paper: ${astray.length}`);
+for (const a of astray) console.log(`  ${a}`);
+process.exit(wrong.length || vanished.length || astray.length ? 1 : 0);

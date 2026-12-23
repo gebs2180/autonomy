@@ -390,7 +390,7 @@ export function lantern(pen, light = 0, swing = 0) {
 }
 
 /** A sheet of writing, centred. mark: a red tick 0..1. */
-export function page(pen, { w = 34, h = 44, turn = 0, mark = 0, cross = 0, lines = 5, links = false, thin = false } = {}) {
+export function page(pen, { w = 34, h = 44, turn = 0, mark = null, lines = 5, links = false, thin = false } = {}) {
   pen.push(0, 0, turn);
   pen.shape(box2(-w / 2, -h / 2, w, h), { w: thin ? 1.6 : 2.4, over: 1.5 });
   for (let i = 0; i < lines; i++) {
@@ -399,13 +399,16 @@ export function page(pen, { w = 34, h = 44, turn = 0, mark = 0, cross = 0, lines
     pen.stroke([[-w * 0.36, y], [end, y + 0.5]], { w: 1.5, calm: 0.7 });
     if (links && i % 2) pen.stroke([[-w * 0.36, y + 3.4], [end, y + 3.9]], { w: 1 });
   }
-  if (mark) tick(pen, 0, 0, w * 0.8, mark);
+  mark?.(pen);
   pen.pop();
 }
-/** A tick in red paint. */
+/** The way a brush goes for a tick, and for the two strokes of a cross. */
+export const tickWay = (x, y, size) => [[-0.42, 0.02], [-0.14, 0.34], [0.5, -0.46]].map(([a, b]) => [x + a * size, y + b * size]);
+export const crossWays = (x, y, size) => [-1, 1].map((d) => [[x + (d * size) / 2, y - size / 2], [x - (d * size) / 2, y + size / 2]]);
+/** A tick that draws itself. What Zach paints comes from his brush instead: see paintAt in beats.js. */
 export function tick(pen, x, y, size, k, c = RED, w = size * 0.2) {
   if (k <= 0) return;
-  const p = [[-0.42, 0.02], [-0.14, 0.34], [0.5, -0.46]].map(([a, b]) => [x + a * size, y + b * size]);
+  const p = tickWay(x, y, size);
   const [a, b] = [part(k, 0, 0.35), part(k, 0.35, 0.65)];
   pen.stroke([p[0], [lerp(p[0][0], p[1][0], a), lerp(p[0][1], p[1][1], a)], ...(b > 0 ? [[lerp(p[1][0], p[2][0], b), lerp(p[1][1], p[2][1], b)]] : [])], { w, c, calm: 0.6, taper: 0.6 });
 }
@@ -652,12 +655,12 @@ export function bird(pen, x, y, { flap = null, dir = 1, t = 0 } = {}) {
 }
 
 /** What Zach allows a sender: three lines on a card, and his tick at each. The left bottom corner region is held. */
-export function limits(pen, x, y, ticks) {
+export const limitTick = (i) => tickWay(-72, -67 + i * 27, 20);
+export function limits(pen, x, y) {
   pen.shape(box2(x - 39, y - 57, 78, 86), { w: 2.6, over: 1.5 });
   ["who", "how many", "words"].forEach((word, i) => {
     letter(pen, word, x - 19, y - 35 + i * 27, 10.8, { align: 0, w: 1.9 });
     pen.shape(box2(x - 35, y - 45 + i * 27, 13, 13), { w: 1.6, over: 0.5 });
-    tick(pen, x - 33, y - 40 + i * 27, 20, ticks[i], RED, 4.5);
   });
 }
 /** A letter that asks for money back. */

@@ -102,8 +102,9 @@ export class Pen {
       if (y > b[3]) b[3] = y;
     }
   }
-  /** One stroke along points. w: width, c: ink, red or pencil, calm: how steady the hand is, quick: how fast. */
-  stroke(points, { w = 3, c = INK, calm = 1, quick = 1, a = 1, taper = 1, flat = false } = {}) {
+  /** One stroke along points. w: width, c: ink, red or pencil, calm: how steady the hand is, quick: how fast,
+   *  upto: the share of it that is there yet; the rest of the line stays as it will be. */
+  stroke(points, { w = 3, c = INK, calm = 1, quick = 1, a = 1, taper = 1, flat = false, upto = 1 } = {}) {
     const p = points.map((q) => this.to(q));
     let length = 0;
     const at = [0];
@@ -121,7 +122,7 @@ export class Pen {
       line[2 * i + 1] = lerp(p[j - 1][1], p[j][1], f);
     }
     this.grow(p);
-    this.ops.push({ k: 0, line, length, w: w * this.bold * this.k ** 0.6, c, calm: calm * clamp(this.k, 0.3, 1.2), cost: length / quick, a, taper, flat, grain: max(1, this.k), s: (this.seed += 1.37) });
+    this.ops.push({ k: 0, line, length, w: w * this.bold * this.k ** 0.6, c, calm: calm * clamp(this.k, 0.3, 1.2), cost: length / quick, a, taper, flat, upto, grain: max(1, this.k), s: (this.seed += 1.37) });
     return this;
   }
   line(x1, y1, x2, y2, o) {
@@ -285,6 +286,7 @@ export function paint(ink, wash, pen, { k = 1, boil = 0, thin = 1, keep = false,
       if (f <= 0) continue;
     }
     if (op.k === 0) {
+      f *= op.upto;
       const p = keep ? ((op.kept ??= [])[boil] ??= wobbled(op, boil)) : wobbled(op, boil);
       const n = p.length / 5;
       const last = f >= 1 ? n - 1 : (n - 1) * f;

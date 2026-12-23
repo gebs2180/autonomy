@@ -10,6 +10,7 @@
     "render": "node render.mjs",
     "overlap": "node overlap.mjs",
     "near": "node near.mjs",
+    "marks": "node marks.mjs",
     "check": "node check.mjs",
     "sheet": "node sheet.mjs"
   },

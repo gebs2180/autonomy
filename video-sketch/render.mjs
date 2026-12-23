@@ -165,6 +165,13 @@ async function encodeSound() {
     ...["-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "2600k", "-bufsize", "5200k"],
     ...["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", `${out}${NAME}-720p.mp4`],
   ]);
+  // One small enough to send to a phone, in two passes so that its size is known beforehand; check.mjs holds it to 28 MB.
+  const phone = [
+    ...["-y", "-v", "error", "-i", `${out}${NAME}.mp4`, "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow"],
+    ...["-b:v", `${Math.floor((26e6 * 8) / length / 1000) - 96}k`, "-passlogfile", `${out}phone`],
+  ];
+  await run(ffmpeg, [...phone, "-pass", "1", "-an", "-f", "null", "-"]);
+  await run(ffmpeg, [...phone, "-pass", "2", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", `${out}${NAME}-phone.mp4`]);
 }
 
 // Rounded before it is split, so 59.99 becomes 1:00 and never 0:60.
@@ -232,4 +239,4 @@ if (!reuse) {
   writeFileSync(drawn, timeline);
 }
 await encodeSound();
-console.info(`Done: ${NAME}.mp4 (the film), -voice, -silent, -720p and -thumbnail.png in ${out}`);
+console.info(`Done: ${NAME}.mp4 (the film), -voice, -silent, -720p, -phone and -thumbnail.png in ${out}`);

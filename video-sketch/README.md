@@ -16,7 +16,7 @@ files stay out of git, and nothing here is published or linked from the site.
 | `stage/move.js`, `beats.js`, `film.js` | How things move, what happens when, and the drawing of one frame |
 | `voice.mjs`, `narration.mjs` | The voice, and the timeline worked out from how long each line takes to say |
 | `cues.mjs`, `sound.py` | The moments that make a sound, and the music and sound effects |
-| `render.mjs`, `overlap.mjs`, `near.mjs`, `check.mjs`, `sheet.mjs`, `shots.mjs` | The commands below |
+| `render.mjs`, `overlap.mjs`, `near.mjs`, `marks.mjs`, `check.mjs`, `sheet.mjs`, `shots.mjs` | The commands below |
 
 ## The idea, and the two it beat
 
@@ -65,6 +65,16 @@ The run lists each of them with its seconds, and counts apart the contacts that 
 example someone taking their place before the camera arrives. `near.mjs` draws ten stills a second around every door,
 bar, gate, pick-up and hand-over, for a person to look at.
 
+## The paint comes off the brush
+
+A painted mark has no clock of its own. `paintAt` in `beats.js` moves the hand, works out where the tip of the brush
+has been, and draws the paint there and nowhere else. While he paints, Zach is drawn after the thing he paints, so the
+brush and the hand are in front of it.
+
+`overlap.mjs` measures this too, for every mark: no paint before the brush touches, the wet end at the tip, no paint
+that goes away again, the brush in front from the reach until it is away, and the hand at the pot whenever the brush
+leaves it or goes back. `marks.mjs` draws the same moments close up, at the film's own thirty stills a second.
+
 ## Render it
 
 You need Node 24 or later, and Python 3.12 or later with NumPy. FFmpeg comes with the packages. From this folder, in
@@ -92,6 +102,7 @@ they all use, and they take turns. The films land in `out/`:
 
 - `autoshed-sketch.mp4`: voice, music and effects. The main version.
 - `autoshed-sketch-720p.mp4`: the same, small.
+- `autoshed-sketch-phone.mp4`: the same again, under 28 MB, to send to a phone.
 - `autoshed-sketch-voice.mp4`: voice only.
 - `autoshed-sketch-silent.mp4`: no sound at all.
 - `autoshed-sketch-thumbnail.png`, `narration.wav`.
@@ -113,6 +124,10 @@ npm.cmd run overlap
 
 ```powershell
 npm.cmd run near
+```
+
+```powershell
+npm.cmd run marks
 ```
 
 ```powershell
