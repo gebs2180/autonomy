@@ -49,10 +49,15 @@ const words = (text) =>
     .filter(Boolean)
     .join(" ");
 
+/** The speech recogniser. The first call on a computer downloads it into .cache/. */
+function recogniser() {
+  env.cacheDir = path(".cache");
+  return pipeline("automatic-speech-recognition", "onnx-community/whisper-base.en_timestamped", { dtype: "fp32" });
+}
+
 /** What a speech recogniser hears in one film, line by line, against the script. */
 async function listen(name) {
-  env.cacheDir = path(".cache");
-  const hear = await pipeline("automatic-speech-recognition", "onnx-community/whisper-base.en_timestamped", { dtype: "fp32" });
+  const hear = await recogniser();
   const [, pcm] = await run("-i", path(`out/${name}`), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-");
   const samples = new Float32Array(pcm.buffer.slice(pcm.byteOffset, pcm.byteOffset + pcm.length));
   let same = 0;
@@ -70,6 +75,8 @@ if (flag === "--listen") {
   await listen(film);
   process.exit();
 }
+// Loaded once here first: on a first run, processes that start together would all download it into the same files.
+await (await recogniser()).dispose();
 // The voice alone, and the films where music and effects could get in the way.
 const heard = ["autoshed-sketch-voice.mp4", ...films].map((name) =>
   start(process.execPath, [fileURLToPath(import.meta.url), "--listen", name]),
