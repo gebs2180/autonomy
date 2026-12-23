@@ -15,6 +15,9 @@ Newest first. Each entry says who decided and when.
     four styles. `video/`, the first toy shed version, is removed.
   - **The ink sketch is the Autoshed video** (Zach, 2026-12-22), with the looping synth track he picked from six. Its
     source is `video-sketch/`. The flat version's PR is closed without merging; its branch and film are kept.
+- **Sign-up and account confirmation are tightened in every app** (Zach, 2026-12-22): the template, Bowerkeep, Sitslot
+  and Counterlot, all live since the same day. The template's preview also stops open sign-up. The admin account is
+  only ever made with `npm run admin:create`.
 - **Four outreach changes before the first send** (Zach, 2026-12-22), from the
   [January 5 rehearsal](reviews/2026-12-22-jan5-rehearsal.md):
   - Bowerkeep's follow-up 1 offers the free place to the first ten, as the first note does, and has a second version

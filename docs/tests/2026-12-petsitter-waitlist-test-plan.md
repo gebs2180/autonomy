@@ -167,7 +167,8 @@ form the list's notes use is settled through the main session before the envelop
 4. **The page (or the demo) exists** at `sitslot.autoshed.app`, built from `gebs2180/app-template`, with the copy
    below. Zach creates the repo and deploys, as for Bowerkeep.
 5. **The page matches the notes and the mockup.** Read them together before sending.
-   - **Page check passed:** the headline and blind test in [page-check.md](page-check.md).
+   - **Page check passed** (2026-12-22, [page-check.md](page-check.md)): one critique round, layout points fixed; the
+     blind test passed on the phone and desktop first screens.
    - **A "who's behind this" line** on the page, naming Zach and linking the `autoshed.app` page (D2).
 6. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the added cities'
    rows to reach 100 to 120, with an opener for each.
@@ -219,9 +220,9 @@ purpose: the answers tell us whether that's a deal-breaker.)
 
 **Privacy** (reworded by the main session, 2026-12-21, to match what the code stores):
 
-> We store your business email and the answers you give here, with the date and which link brought you, to tell you when
-> Sitslot is ready and to learn how sitters handle holiday bookings. No tracking pixels, and we never share it. Ask us
-> to delete it any time at `privacy@autoshed.app`.
+> We store your business email and the answers you give here, with the date and which link brought you, to tell you if and
+> when Sitslot is ready and to learn how sitters handle holiday bookings. No tracking pixels, and we never share it. Ask
+> us to delete it any time at `privacy@autoshed.app`.
 >
 > We also count page views by day and source, without cookies. To stop spam, we keep a scrambled form of your network
 > address when you use the form, and delete it at the next visit to this site after a day. Cloudflare hosts this site
