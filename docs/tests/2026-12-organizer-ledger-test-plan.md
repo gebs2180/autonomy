@@ -4,8 +4,10 @@
 ([Name ideas](#name-ideas)), at `bowerkeep.autoshed.app` (page live since 2026-12-09). It has a working first version
 before outreach (D1, 2026-12-18, `decisions.md`). D2 (Zach, 2026-12-15) set how it is sent: a Google Workspace
 mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organizer, two counts, warm channels first and
-stop rules per channel. **The prediction and pass mark stay exactly as Zach set them on 2026-12-07** (D2). Zach approves
-the list, the openers and the note text before anything goes out. The six Columbus drafts in his Gmail follow the
+stop rules per channel. **The prediction and pass mark are the use-based ones Zach set on 2026-12-18**
+([below](#first-version-prediction-and-pass-mark-set-by-zach-2026-12-18)); the 2026-12-07 ones stay as the record.
+Zach approved the list and openers on 2026-12-20 and the note text with the envelope. The six Columbus drafts in
+his Gmail follow the
 December note; they are redrafted from the [envelope](2026-12-organizer-ledger-envelope.md)'s notes and wait for A1
 ([queue](../zach-queue.md) A2). The pre-send check of the page is in
 [2026-12-tallybin-validation.md](2026-12-tallybin-validation.md).
@@ -85,7 +87,7 @@ and pass mark above for this test, which stay as the record of what was set firs
 
 ### Size: grows to 100 to 120 (Zach, 2026-12-15)
 
-The list grows from 37 to 100 to 120 organizers. The prediction and pass mark stay as written and are judged on the
+The list grows from 37 to 100 to 120 organizers. The prediction and pass mark are judged on the
 **first 30 organizers contacted**, the size they were set for; the whole list is reported beside them as a separate
 count, so the larger sample can't make the original test easier to pass.
 
@@ -156,7 +158,7 @@ The prediction, pass mark, name, D1 and the mailbox are done. Still to check:
 1. **The landing page** on `bowerkeep.autoshed.app` has the "who's behind this" line (D2). Its early-list form asks for
    a business email, an optional business name and city, and the one question, and collects nothing else.
 2. **The page matches the notes.** Read them together before sending.
-3. **The list and openers** are approved by Zach; the size is set (above).
+3. **The list and openers** were approved by Zach on 2026-12-20; the size is set (above).
 4. **The seed test** passes and the postal address is in the footer; both wait on A1
    ([setup checklist](outreach-o1-setup-checklist.md)).
 5. **The [envelope](2026-12-organizer-ledger-envelope.md)** is approved, with its stop rules.
@@ -179,13 +181,13 @@ The prediction, pass mark, name, D1 and the mailbox are done. Still to check:
   account. Never a group's member list.
 - **Where (Zach, 2026-12-07):** Columbus first, then Cleveland and Cincinnati: organizers who show residential work
   on their site, ranked by signs of product shopping. No visits, so location matters only for a shared Ohio postal
-  address and the sender line. List: 37 organizers in
-  [2026-12-organizer-outreach-list-ohio.md](2026-12-organizer-outreach-list-ohio.md).
+  address and the sender line. List: the 117 approved rows named in the
+  [envelope](2026-12-organizer-ledger-envelope.md).
 
 ## Who sends
 
 **Zach sends** (Zach, 2026-12-07) every note by hand from the Workspace mailbox (D2), inside the envelope. An agent
-drafts; Zach approves the templates and openers with the list. The rules:
+drafts; Zach approved the templates with the envelope, and the openers with the list. The rules:
 
 - One note to one organizer, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
 - Real sender with his full name, honest subject, a postal address and an easy way to say no.

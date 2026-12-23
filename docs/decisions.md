@@ -15,6 +15,12 @@ Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 a
     go out about Jan 18 (was about Jan 22).
   - **Not decided:** a second mailbox, which would read the last test about Mar 10 instead of Apr 19.
 
+- **Live docs keep each changeable fact in one place** (main session, 2026-12-23, after Zach asked whether the docs need
+  a cleanup). Send dates live in [the send schedule](tests/schedule.md), and other docs link to it. Closed queue rows
+  and older decisions move to the archive word for word.
+  - **Mismatches settled** by the newest decision on each: Bowerkeep's test goes first, its pass mark is the use-based
+    one of 2026-12-18, and follow-ups go on business days, never holidays.
+
 - **The name Sitslot stays** (Zach, 2026-12-23), after the main session questioned it.
 
 - **Niche research starts over with the new model** (Zach, 2026-12-22). One session on Opus 5.6 screens the whole long

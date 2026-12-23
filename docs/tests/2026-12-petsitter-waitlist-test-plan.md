@@ -128,7 +128,7 @@ described in the [free tools README](../outreach/free-tools/README.md).
 
 | # | Channel | When | What | Stop rule (G10, set now) |
 |---|---|---|---|---|
-| 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Week of Dec 28 or Jan 4 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
+| 1 | **The weekly sitter podcast's guest form** (P1 in the research) | Dec 29 to 30 | One note through the guest form, built around holiday capacity, offering a free holiday slot planner (a sheet) as something to share | One follow-up after 7 days; no answer 14 days after the first note closes it for this test |
 | 2 | **The dog-walker business group's admin** (P3) | Same week | Ask the admin first whether a "how do you handle holiday overflow?" question is welcome; post only with a yes, from Zach's own account | No admin answer in 7 days closes it. One post; answer comments for two days; no second post |
 | 3 | ~~**Warm intros**~~ | — | **Dropped** (Zach, 2026-12-20): asking friends doesn't repeat across the number of apps the lab plans to test | — |
 | 4 | **The list**: cold email and contact forms | The [schedule](schedule.md#windows-and-read-dates) | The [envelope](2026-12-petsitter-waitlist-envelope.md) | The envelope's stop rules: per contact, per test, cold-email checkpoint, forms |
@@ -154,8 +154,8 @@ D1, the prediction, pass mark, name and mailbox are done, and the page passed it
 
 1. **The page matches the notes and the mockup.** Read them together before sending. The page needs a "who's behind this"
    line, naming Zach and linking the `autoshed.app` page (D2).
-2. **The list:** Zach approves the [outreach list](2026-12-petsitter-outreach-list-columbus.md) and the added cities'
-   rows to reach 100 to 120, with an opener for each.
+2. **The list:** approved with its openers by Zach on 2026-12-20: the 110 rows named in the
+   [envelope](2026-12-petsitter-waitlist-envelope.md).
 3. **The seed test** passes and the postal address is in the footer; both wait on A1
    ([setup checklist](outreach-o1-setup-checklist.md)).
 4. **The envelope** is approved.
@@ -260,8 +260,8 @@ without the other.
 ## Who sends
 
 **Zach sends** every note by hand from the Workspace mailbox (D2), inside the
-[envelope](2026-12-petsitter-waitlist-envelope.md). An agent drafts; Zach approves the templates and openers in the
-envelope and the list. The rules:
+[envelope](2026-12-petsitter-waitlist-envelope.md). An agent drafts; Zach approves the templates in the
+envelope and approved the openers with the list. The rules:
 
 - One note to one sitter, by email or contact form. Plain text, no pictures, no bulk tool, mail merge or tracking.
 - Real sender with his full name, honest subject, a postal address and an easy way to say no.

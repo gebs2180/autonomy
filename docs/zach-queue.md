@@ -88,7 +88,7 @@ them in the weekly summary; Zach can overturn any of them.
 
 | # | Item | Main session's call |
 |---|---|---|
-| C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Since 2026-12-21 each list as a whole and its openers too (Zach). | When the pet-sitter test is unparked, and before Tallybin's sends |
+| C5, C11 (part) | The edge rows in both lists (out-of-area, likely-dead, `not taking clients`, rows 11 and 33, the paused one), applied by the lists' own rules. Since 2026-12-21 each list as a whole and its openers too (Zach). | Before each test's first sends ([schedule](tests/schedule.md)) |
 | G6 (part) | Where database exports live and how long they're kept (Zach, 2026-12-21). Running them, and any promise to users, stays Zach's. | To decide before the first export |
 | D10 (part) | Drafting the weekly hours from session times (Zach, 2026-12-21) | From the next weekly summary |
 
