@@ -7,7 +7,7 @@ Newest first. Each entry says who decided and when.
   alternating first rows (Zach, 2026-12-21). Caps, follow-up gaps, stop rules and pass marks are unchanged.
   - **New dates:** Bowerkeep's first 30 go out by Tue Jan 5 and are read Fri Jan 29 (was Feb 10), its whole list Wed
     Mar 10. Pet sitters start Wed Jan 6, read Mon Mar 22 (unchanged). Cleaners go Feb 24 to Mar 24, read Mon Apr 19.
-    Every sending day is in [Bowerkeep's envelope](tests/2026-12-organizer-ledger-envelope.md#combined-daily-sends).
+    Every sending day is in [the send schedule](tests/schedule.md#combined-daily-sends).
   - **It depends on the postal address** being approved by Mon Dec 28. The dates for a later start are in the envelope.
   - **Tradeoff he accepted:** 15 of the 30 deciding notes go out in the holiday week.
   - **Stripe live mode** is set up as soon as the address is approved, not the week of Jan 4. The first paid offers can

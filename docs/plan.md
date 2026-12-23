@@ -17,7 +17,7 @@ hours are not counted (main session's reading, `decisions.md`). Expand to new ni
 | Phase | Weeks | Work | Gate that ends it |
 |---|---|---|---|
 | 0 · Foundation | W1–W2 (Dec 4–17) | Niche + guardrails | **Gate 0, Dec 18**: foundation ready |
-| 1 · Find gaps | From Dec 6 until Gate 1, about Apr 19 at the earliest | Scouts + critic; I run 1 test every 1–2 weeks (a landing page or a small first version) | **Gate 1, when three tests have been read**: each against a pass mark set before its first send, at least one of them a critic *test* pick, and the critic's rank order agrees with the outcomes in at least two ([how that is compared](#gate-1-how-the-ranking-is-compared)). Dated by that event, not the calendar; Jan 15 is a progress check (Zach, 2026-12-19) |
+| 1 · Find gaps | From Dec 6 until Gate 1 ([earliest date](tests/schedule.md#windows-and-read-dates)) | Scouts + critic; I run 1 test every 1–2 weeks (a landing page or a small first version) | **Gate 1, when three tests have been read**: each against a pass mark set before its first send, at least one of them a critic *test* pick, and the critic's rank order agrees with the outcomes in at least two ([how that is compared](#gate-1-how-the-ranking-is-compared)). Dated by that event, not the calendar; Jan 15 is a progress check (Zach, 2026-12-19) |
 | 2 · Agents build | After Gate 1 | MVPs from the template; I approve ~1 in 20 ideas | **Gate 2, after Gate 1**: 5 clean auto-deploys in a row |
 | 3 · Run | After Gate 2 | Ongoing ops + reports | — |
 

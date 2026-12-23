@@ -2,8 +2,8 @@
 
 Prepared 2026-12-20 for item 6 of the
 [first-revenue plan](../research/2027-01-first-revenue-plan.md#3-what-must-be-true-before-charging). Zach makes the
-link himself in the Dashboard (money), by about **Sun Jan 17**, after the launch approval and with the terms page live
-([runbook](january-runbook.md)). About 15 minutes.
+link himself in the Dashboard (money), after the launch approval and with the terms page live, by the date in
+the [runbook](january-runbook.md#the-steps). About 15 minutes.
 
 Every Stripe claim cites a page [read on 2026-12-20](#sources); none shows a "last updated" date. Where Stripe's docs
 don't say, the line says so.

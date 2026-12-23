@@ -21,8 +21,8 @@ is counted was decided by Zach on 2026-12-04 (see `decisions.md`).
 | Brief | Stage | Cost (USD) | My hours | Build decided | Live | Days to live | Revenue | Deploys | Manual fixes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [card-shop-release-drawings](../briefs/2026-12-04-card-shop-release-drawings.md) (Counterlot) | parked 2026-12-18 (outreach sent 2026-12-07: 10 shops by email; no follow-ups; to return with a wider list) | 0 | | 2026-12-06 | 2026-12-06 | 0 | none | | |
-| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Bowerkeep, Tallybin until 2026-12-21) | testing (landing page live since 2026-12-09; first version on preview since 2026-12-19, invite-only early access; use-based pass mark set 2026-12-18; no note sent yet, sends from 2026-12-29 at the earliest) | 0.53 (half of `critic-api2`) | | 2026-12-18 | 2026-12-19 | 1 | none | | |
-| [petsitter-holiday-waitlist](../briefs/2026-12-09-petsitter-holiday-waitlist.md) | testing (Sitslot; landing page live; sends from 2027-01-06 at the earliest; prediction and pass mark accepted 2026-12-15; the envelope awaits Zach, queue C4) | 5.66 (`pilot3` $5.13 and half of `critic-api2`) | | | | | | | |
+| [organizer-client-purchase-ledger](../briefs/2026-12-08-organizer-client-purchase-ledger.md) (Bowerkeep, Tallybin until 2026-12-21) | testing (landing page live since 2026-12-09; first version on preview since 2026-12-19, invite-only early access; use-based pass mark set 2026-12-18; no note sent yet; dates in the [send schedule](tests/schedule.md)) | 0.53 (half of `critic-api2`) | | 2026-12-18 | 2026-12-19 | 1 | none | | |
+| [petsitter-holiday-waitlist](../briefs/2026-12-09-petsitter-holiday-waitlist.md) | testing (Sitslot; landing page live; dates in the [send schedule](tests/schedule.md); prediction and pass mark accepted 2026-12-15; the envelope awaits Zach, queue C4) | 5.66 (`pilot3` $5.13 and half of `critic-api2`) | | | | | | | |
 
 Stages: `brief` → `testing` (landing page) → `building` → `live` → `retired`. A retired app keeps its row.
 
