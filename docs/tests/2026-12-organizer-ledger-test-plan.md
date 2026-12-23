@@ -6,7 +6,8 @@ before outreach (D1, 2026-12-18, `decisions.md`). D2 (Zach, 2026-12-15) set how 
 mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organizer, two counts, warm channels first and
 stop rules per channel. **The prediction and pass mark are the use-based ones Zach set on 2026-12-18**
 ([below](#first-version-prediction-and-pass-mark-set-by-zach-2026-12-18)); the 2026-12-07 ones stay as the record.
-Zach approved the list and openers on 2026-12-20 and the note text with the envelope. The six Columbus drafts in his Gmail follow the
+Zach approved the list and openers on 2026-12-20 and the note text with the envelope. The six Columbus drafts in
+his Gmail follow the
 December note; they are redrafted from the [envelope](2026-12-organizer-ledger-envelope.md)'s notes and wait for A1
 ([queue](../zach-queue.md) A2). The pre-send check of the page is in
 [2026-12-tallybin-validation.md](2026-12-tallybin-validation.md).
