@@ -2,6 +2,14 @@
 
 Newest first. Each entry says who decided and when.
 
+- **Niche research starts over with the new model** (Zach, 2026-12-22). One session on Opus 5.6 screens the whole long
+  list and new ideas without seeing the old scores, then recommends up to three niches. The three tests carry on
+  unchanged, and other niches still aren't scouted before Gate 1 unless Zach says so.
+  - **Set by the main session** (Zach can overturn): proof that small operators already pay comes first, then at least
+    100 businesses that can be contacted by hand. The older ranking counted payment as one of five equal factors.
+  - **Reddit stays unread.** A new model doesn't change its block on our browsers or its terms, which allow automated
+    access only through its approved API. The session gives Zach a few searches per pick to skim by hand.
+
 - **Autoshed gets its own explainer video, and Sitslot gets a demo video** (Zach, 2026-12-22). The first reverses "No
   factory explainer video for now" (Zach, 2026-12-21). It explains how the lab works, for anyone curious.
   - **Set by the main session** (Zach can overturn): app pages and outreach don't link the Autoshed video, because each
