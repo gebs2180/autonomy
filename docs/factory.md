@@ -111,7 +111,7 @@ the brief check, critic calibration, and the template's banned-terms check.
   per deploy ([`metrics.md`](metrics.md)).
 - **Outreach (from O1):** draft edit rate, reply rate, sign-up rate, opt-outs, bounces, complaints, Zach's minutes per
   test.
-- **Gate 1 (once three tests are read, about Apr 20 at the earliest):** do the critic's picks match each test's agreed
+- **Gate 1 (once three tests are read, about Apr 19 at the earliest):** do the critic's picks match each test's agreed
   success measure?
 - **Gate 2 (after Gate 1):** five clean auto-deploys in a row.
 - **Prompt changes:** one `scripts/critic-calibration.mjs` run after each scout or critic prompt change, until the
@@ -125,7 +125,7 @@ monetization readiness and improvements. It reads only, verifies every finding, 
 [`reviews/`](reviews/README.md) (one PR, auto-merge), one private report in `~/projects/autoshed-private`, and five
 actions ranked by value per Zach-minute, sent to the main session.
 
-- **When:** monthly, and before each gate (Gate 1 is about Apr 20 at the earliest). Not more often: a review that lands
+- **When:** monthly, and before each gate (Gate 1 is about Apr 19 at the earliest). Not more often: a review that lands
   before the last one's actions are done mostly repeats it.
 - **On Zach's computer**, in a local Claude Code session in `~/projects/autonomy`, not a cloud session: a cloud
   session can't reach the private folder, the live hosts or Actions secret names. The skill names fallbacks for
