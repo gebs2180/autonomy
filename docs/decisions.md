@@ -3,6 +3,10 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **The cleaners' price and idea may be reopened if a check finds a job worth $39 or more a month** (Zach,
+  2026-12-24, "Run the check"). The check recommends and Zach decides. Until then the test keeps its idea, $12 price
+  and dates.
+
 - **Bowerkeep can show the $99 offer in the app, built switched off** (main session, 2026-12-24, under Zach's
   delegation). `/admin` shows only totals, so nobody can see which accounts qualify; the app can. The card stays
   hidden while `FOUNDING_OFFER_URL` is empty. Turning it on is Zach's, and so is the privacy wording it needs first:

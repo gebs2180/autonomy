@@ -28,7 +28,6 @@ What has a date, soonest first. Everything else below can wait.
 | **Sun Jan 10** | Bowerkeep: confirm the launch, then make the $99 Payment Link | 20 min | D13 |
 | **Tue Jan 26** | Pet sitters: approve the envelope, with its first note's Christmas line reworded | 20 min | C4 |
 | **Sun Jan 31, night** | Deactivate the $99 Payment Link | 2 min | D13 |
-| **Before Feb 24** | Cleaners: may the price and idea be reopened if a check finds a job worth $39 or more a month? ([Why](research/2026-12-24-lab-revenue-models.md)) | 5 min | None yet |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
 ## A. Sends to buyers
