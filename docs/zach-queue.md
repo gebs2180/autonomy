@@ -4,7 +4,7 @@ Everything that waits on Zach, on one page: each live ask, what it unblocks and 
 session keeps it. When Zach answers, the answer goes in `decisions.md` (or the doc that holds the detail) and the row
 moves to [Closed](#closed). Other docs point here instead of keeping their own "waiting on Zach" lists.
 
-Last updated 2026-12-23; last full pass 2026-12-21, after the [state review](reviews/2026-12-21-state-review.md). Row
+Last updated 2026-12-24; last full pass 2026-12-21, after the [state review](reviews/2026-12-21-state-review.md). Row
 letters follow the [cleanup review](reviews/2026-12-14-cleanup.md).
 
 **Zach's time:** one 30-minute sitting a week (Sunday), with only what the rules keep his. Everything reversible that
@@ -23,9 +23,12 @@ What has a date, soonest first. Everything else below can wait.
 | **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
 | **Mon Dec 28** | Connect the Workspace mailbox, then the seed test | 30 min | A5 |
 | **Once A1 is approved** | Stripe live mode and Managed Payments | 45 min | D13 |
+| **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
+| **Sun Jan 10** | Bowerkeep: show the $99 offer in the app or by email. The app needs new privacy wording first | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch, then make the $99 Payment Link | 20 min | D13 |
 | **Tue Jan 26** | Pet sitters: approve the envelope, with its first note's Christmas line reworded | 20 min | C4 |
 | **Sun Jan 31, night** | Deactivate the $99 Payment Link | 2 min | D13 |
+| **Before Feb 24** | Cleaners: may the price and idea be reopened if a check finds a job worth $39 or more a month? ([Why](research/2026-12-24-lab-revenue-models.md)) | 5 min | None yet |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
 ## A. Sends to buyers
