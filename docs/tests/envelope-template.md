@@ -5,8 +5,9 @@ PR, not each email. From the [outreach autonomy plan](../outreach-autonomy.md), 
 (`decisions.md`, Zach, 2026-12-15).
 
 In O1 Zach sends every email by hand from the Google Workspace mailbox `zach@hello.autoshed.app` (D2: not through
-Resend), so the envelope is the rulebook he and the drafting agent follow. From O2 the sending tool reads an approved
-copy and refuses anything outside it; the agent can't edit that copy. How O2 sends is decided at O1's gate.
+Resend), so the envelope is the rulebook he and the drafting agent follow. The
+[evening checker](evening-batch.md) reads the approved copy on `main` and refuses anything outside it. Agent sending
+(O2) is on hold ([decisions](../decisions.md), 2026-12-24).
 
 **Status:** draft, awaiting Zach | approved (Zach, YYYY-MM-DD, PR link)
 
@@ -33,7 +34,7 @@ copy and refuses anything outside it; the agent can't edit that copy. How O2 sen
 | Stop rules | Per contact, per test and per channel: the table below, filled in before the first send |
 | Window | first and last send dates and the read date, in this one line; checked against every other test sending from the mailbox in the [combined daily sends](schedule.md#combined-daily-sends), never over 15 first notes or 30 sends |
 | Seed test | Before this test's first batch (N7; [Before each batch](#before-each-batch-o1-zach), step 0) |
-| Kill switch | O1: Zach stops sending. O2: `OUTREACH_ENABLED` in the sending Worker, set to `false` by Zach |
+| Kill switch | Zach stops sending and deletes anything left in Gmail's Scheduled folder. No sending Worker is built |
 | Footer | The CAN-SPAM footer below, under every email |
 
 ### Stop rules
@@ -120,6 +121,9 @@ Five business days after follow-up 1, in the same thread. The last touch: answer
 ```
 
 ## Before each batch (O1, Zach)
+
+The [evening checker](evening-batch.md) does steps 1 and 2, holds a test whose seed test isn't recorded, and applies the
+stop rules it can read from the log. Reading the digest, checking the openers and logging stay with Zach.
 
 0. **Before a test's first batch only: the seed test** (N7). Once A1's postal address is in the footer, send this
    test's real first note (merge fields filled with a made-up business) to the four seed mailboxes, as in the

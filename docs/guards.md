@@ -15,6 +15,7 @@ lives in `gebs2180/app-template` and runs in its CI (`scripts/check-banned-terms
 | Quote check | `node scripts/check-quotes.mjs` | By hand on each scout run's PR, before merging it; report-only (adopted 2026-12-20) |
 | Outreach domain check | `node scripts/check-domains.mjs <batch file>` | By hand before each outreach batch ([below](#outreach-domain-check)) |
 | Outreach due list | `node scripts/due-today.mjs <send log> <date>` | By hand each sending day, before the batch ([below](#outreach-due-list)) |
+| Evening batch | `node scripts/evening-batch.mjs <private folder>` | By hand the evening before each sending day ([below](#evening-batch)) |
 | Reply Worker opt-out matching | `workers/outreach-replies/src/triage.ts` | On every reply the Worker reads ([below](#reply-worker-opt-out-matching)) |
 | Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
 | Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 5 hours in practice); by hand after a deploy or an alert |
@@ -257,6 +258,13 @@ row a bounce or complaint answers. An unknown value stops the script with the li
 reads the one file it's given and writes nothing; the suppression list in D1 and the digest are still checked as the
 envelope's "Before each batch" says. Its tests (`scripts/due-today.test.mjs`) use the made-up logs in
 `scripts/fixtures/due-today/` and run in CI's `agent-run-scripts` job.
+
+## Evening batch
+
+Adopted 2026-12-24 (Zach, "Schedule by hand"). It takes who is due and which tests are stopped from the due list above,
+applies the rest of the envelope's rules and lays out each note with a send time. It sends nothing. Steps, files and
+rules are in [its own page](tests/evening-batch.md). Its tests (`scripts/evening-batch.test.mjs`) use made-up contacts
+and run in CI's `agent-run-scripts` job.
 
 ## Reply Worker opt-out matching
 

@@ -164,11 +164,13 @@ jobs:
 
       # One process per file, and every file runs even when an earlier one fails. No network: API answers, pages and DNS
       # are canned or faked, and the due list reads made-up logs in scripts/fixtures/due-today/.
+      # The evening batch uses made-up contacts, and reads the live envelope only to check that it still parses.
       # `ls` fails the step when a listed file is gone: given several files, `node --test` skips a missing one and passes.
       - name: script tests
         run: |
           files="scripts/agent-run.test.mjs scripts/health-check.test.mjs scripts/check-repo.test.mjs
-            scripts/check-quotes.test.mjs scripts/check-domains.test.mjs scripts/due-today.test.mjs"
+            scripts/check-quotes.test.mjs scripts/check-domains.test.mjs scripts/due-today.test.mjs
+            scripts/evening-batch.test.mjs"
           ls $files
           node --test $files
 

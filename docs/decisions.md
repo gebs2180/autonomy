@@ -3,6 +3,14 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Stage O2's sending tool is not built; a checker lays out each day's notes instead** (Zach, 2026-12-24, "Schedule by
+  hand"). Earlier that day he had said "let's go ahead and open with letting agents send approved emails". Reading
+  Google's policies before building turned up the Gmail API rule below, so that opening is closed for cold notes.
+  - **The checker** is `scripts/evening-batch.mjs` ([how to use it](tests/evening-batch.md)). It applies the caps, dates,
+    stops, suppression list and link rules. Until a new yes is recorded it stops at 30 first notes, and at any for
+    Wed Jan 6 or later.
+  - **Tradeoff:** Zach's evenings stay in the loop, and nothing rechecks for a reply between scheduling and sending.
+
 - **Bowerkeep's first 30 notes go out by hand, with the Gmail policy risk accepted** (Zach, 2026-12-24, "Send by
   hand" and "Schedule by hand"). [Gmail's Program Policies](https://support.google.com/mail/answer/16734397) bar
   unsolicited commercial mail and set no volume limit, so Google could suspend the mailbox. The page says other terms
