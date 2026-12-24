@@ -4,6 +4,9 @@ Research session, 2026-12-18, for Zach's "I want to move towards monetization st
 web source below was read on **2026-12-18** unless a line says otherwise. This is a plan, not legal or tax advice:
 the [short list](#confirm-with-a-professional) at the end says where Zach should check with a professional.
 
+> **Changed 2026-12-23 (Zach):** the offer goes out on day 7, not day 14, and the $99 price ends Jan 31, 2027. The
+> current steps and dates are in the [January runbook](../revenue/january-runbook.md); the text below is as written.
+
 **The plan in one paragraph.** Keep early access free and keep the test as it is. On day 14 of each early-access
 account that has entered a real client purchase (the same window as Tallybin's pass mark), offer that organizer a
 **founding-member year at $99, paid once, with no auto-renewal**, through a Stripe **Payment Link** that Zach makes

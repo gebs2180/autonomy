@@ -31,14 +31,14 @@ on 2026-12-22, because no working version exists.
 | Warm-up | None of its own: the mailbox's [first sending week](schedule.md#warm-up-week) is all Bowerkeep's (Zach, 2026-12-23). |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus the test plan's two additions (below) |
-| Window | First notes Wed 2027-01-06 to Wed 2027-02-24, after Bowerkeep's first 30 and then beside that test (Zach, 2026-12-23); last follow-up 2 Mon 2027-03-08; result read about Mon 2027-03-22. Day by day: [schedule](schedule.md#combined-daily-sends). |
+| Window | First notes Wed 2027-01-27 to Wed 2027-02-24, after all of Bowerkeep's (Zach, 2026-12-23); last follow-up 2 Mon 2027-03-08; result read about Mon 2027-03-22. Day by day: [schedule](schedule.md#combined-daily-sends). |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, [Open before approval](#open-before-approval)) |
 | Kill switch | Zach stops sending. `OUTREACH_ENABLED` stays `"false"`; there is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
 
 **The schedule at these caps** counts 105 first notes (accepted by Zach, 2026-12-15) and no replies, so it is the latest
-each date can be; reaching 120 adds about a week. From its start this test alternates each day's first notes with
-Bowerkeep ([schedule](schedule.md)).
+each date can be; reaching 120 adds about a week. This test's first notes start once
+Bowerkeep's are done ([schedule](schedule.md)).
 
 **Stop rules this test adds** to the [template's table](envelope-template.md#stop-rules):
 

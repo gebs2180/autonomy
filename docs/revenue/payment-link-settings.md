@@ -37,7 +37,8 @@ with Managed Payments ([Payment Links with Managed Payments][mp-links]).
 | Tax behavior | Leave unset (the default) | Managed Payments then adds tax on top of the $99 ([set up][mp-setup]). Don't turn on "Collect tax automatically": that is Stripe Tax, which Managed Payments replaces, and automatic tax isn't supported with it ([Payment Links with Managed Payments][mp-links]). |
 | Let customers adjust quantity | **Off** | One user, one year (decision, 2026-12-19). Stripe's docs don't say whether it's off by default ([customize][pl-custom]): check. |
 | **Limit the number of payments** | **Selected, 20** | Decided by the main session, 2026-12-19. At 20 completed payments the link deactivates by itself ([customize][pl-custom]). |
-| Deactivation message | `The founding-member year is full. Thank you for your interest: email support@autoshed.app and we'll tell you when Bowerkeep opens to everyone.` | Shown once the link is deactivated ([customize][pl-custom]) |
+| **Last day** | **Sun Jan 31, 2027.** Deactivate the link by hand that night. | The $99 price ends then (Zach, 2026-12-23). Stripe's page describes a payment limit and deactivating by hand, not an end date ([customize][pl-custom], read 2026-12-23). |
+| Deactivation message | `The founding-member price has ended. Thank you for your interest: email support@autoshed.app and we'll tell you when Bowerkeep opens to everyone.` | Shown once the link is deactivated ([customize][pl-custom]) |
 | Collect customer names | **Selected, individual name, required** | Helps match the payer to a Bowerkeep account ([customize][pl-custom]) |
 | Business name | Add it if the name option offers business names too (mark it optional) | Same section ([customize][pl-custom]) |
 | Email | Nothing to set. Link sends the receipt by email, so checkout asks for one. | Receipts come from Link ([how it works][mp-how]). Stripe's Payment Link pages don't say outright that email is always collected. |
