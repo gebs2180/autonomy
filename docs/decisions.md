@@ -3,6 +3,15 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Bowerkeep's first 30 notes go out by hand, with the Gmail policy risk accepted** (Zach, 2026-12-24, "Send by
+  hand" and "Schedule by hand"). [Gmail's Program Policies](https://support.google.com/mail/answer/16734397) bar
+  unsolicited commercial mail and set no volume limit, so Google could suspend the mailbox. The page says other terms
+  may apply to work accounts. The yes covers the first 30 only: notes from Wed Jan 6 on need a new one.
+- **Agents don't send or draft cold notes through the Gmail API.** Its
+  [policy](https://developers.google.com/workspace/workspace-api-user-data-developer-policy) bars apps that send
+  unsolicited commercial mail, with no exception for low volume or approved notes. Zach sends, or schedules in Gmail
+  the evening before; a checker with no Gmail access lays out each batch.
+
 - **The cleaners' price and idea may be reopened if a check finds a job worth $39 or more a month** (Zach,
   2026-12-24, "Run the check"). The check recommends and Zach decides. Until then the test keeps its idea, $12 price
   and dates.

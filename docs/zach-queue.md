@@ -23,6 +23,7 @@ What has a date, soonest first. Everything else below can wait.
 | **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
 | **Mon Dec 28** | Connect the Workspace mailbox, then the seed test | 30 min | A5 |
 | **Once A1 is approved** | Stripe live mode and Managed Payments | 45 min | D13 |
+| **Tue Jan 5** | Bowerkeep: say whether notes after the first 30 go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
 | **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: show the $99 offer in the app or by email. The app needs new privacy wording first | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch, then make the $99 Payment Link | 20 min | D13 |
