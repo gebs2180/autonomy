@@ -664,7 +664,8 @@ Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 a
   3. **A new app's setup becomes one `terraform apply`**: the repo, the preview database, the Turnstile widget and
      the non-secret settings, written by a session and applied by Zach. Secrets are still pasted by Zach.
   4. **Outreach drafts wait in the Workspace mailbox** for Zach to read and send; the send stays his. Set up in early
-     January, before the first send, since it needs a connector to that mailbox.
+     January, before the first send, since it needs a connector to that mailbox. (Replaced 2026-12-24: no connector, no
+     drafts; Zach schedules from the evening checker's sheet.)
   - Should move: Zach's hours per week (the weekly row), and his minutes per redeploy and per new app.
 - **First versions test by test, with an accurate preview as the fallback** (Zach, 2026-12-18; relayed by the main
   session). Answers [queue](zach-queue.md) D1 questions 1 and 2. This settles how the 2026-12-14 "working first

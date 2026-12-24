@@ -21,7 +21,7 @@ What has a date, soonest first. Everything else below can wait.
 |---|---|---|---|
 | **Now** | Form 1583: **approved** by Mon Dec 28, not just sent in, for the Dec 29 sends | as A1 says | A1 |
 | **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
-| **Mon Dec 28** | Connect the Workspace mailbox, then the seed test | 30 min | A5 |
+| **Mon Dec 28** | The seed test, then a trial of the evening checker | 30 min | A5 |
 | **Once A1 is approved** | Stripe live mode and Managed Payments | 45 min | D13 |
 | **Tue Jan 5** | Bowerkeep: say whether notes after the first 30 go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
 | **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
@@ -36,8 +36,8 @@ What has a date, soonest first. Everything else below can wait.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. Then the online notary and the location's approval. Zach plans to finish it within days (2026-12-23). **If it's late, the first sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; the later dates are in the [send schedule](tests/schedule.md#if-the-start-is-later). | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
-| A2 | Bowerkeep (was Tallybin): send the six Columbus drafts, then the rest of the list. Waits on A1. The six drafts need redrafting from the envelope's notes and openers. | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
-| A5 | Before the first send: connect the Workspace mailbox so drafted notes wait there for him to read and send (`decisions.md`, 2026-12-18, item 4). The main session sets out the steps then. | Less time per send | `decisions.md` |
+| A2 | Bowerkeep (was Tallybin): the evening before each sending day, lay out the notes with the [evening checker](tests/evening-batch.md) and schedule them in Gmail. Waits on A1. Don't send the six old Columbus drafts in Gmail: they carry the December note. | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
+| A5 | Before the first send: warm up the Workspace mailbox, run the [seed test](tests/outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), then [try the evening checker](tests/evening-batch.md#trial-before-the-first-real-batch) on his own addresses. Nothing is connected to the mailbox: Google bars cold notes through the Gmail API, drafts included (`decisions.md`, 2026-12-24). | The first send | [Evening checker](tests/evening-batch.md) |
 
 ## B. Accounts, servers and settings
 
