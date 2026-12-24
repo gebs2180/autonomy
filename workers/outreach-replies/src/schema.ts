@@ -16,7 +16,7 @@ import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqli
 export const LABELS = ["reply", "opt_out", "bounce", "auto_reply", "report"] as const;
 export type Label = (typeof LABELS)[number];
 
-export const SEND_TEMPLATES = ["first", "follow_up"] as const;
+export const SEND_TEMPLATES = ["first", "follow_up", "follow_up_2"] as const;
 export const SEND_STATUSES = ["sent", "failed"] as const;
 export const SEND_SOURCES = ["manual", "tool"] as const;
 export const SUPPRESSION_REASONS = ["opt_out", "bounce", "complaint", "manual"] as const;
@@ -73,7 +73,7 @@ export const send = sqliteTable(
       .default(sql`(unixepoch() * 1000)`),
   },
   (t) => [
-    // One first note and one follow-up per contact per test: the envelope's limit, enforced by the database too.
+    // One row per contact, test and touch: a first note and up to two follow-ups, the envelope's limit.
     uniqueIndex("send_test_contact_template_unique").on(t.testId, t.contactEmail, t.template),
     index("send_contact_idx").on(t.contactEmail),
     index("send_sent_at_idx").on(t.sentAt),

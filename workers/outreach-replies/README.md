@@ -72,6 +72,10 @@ opt-out, but a false one suppresses a real answer for every test, so "remove" al
 | `suppression` | this Worker (opt-outs, bounces); Zach by hand (`manual`, `complaint`) | Zach before each O1 batch; the O2 sender before every send |
 | `digest` | the digest, one row a day | the digest |
 
+`send.template` is `first`, `follow_up` or `follow_up_2`. The send log calls both follow-ups `follow_up`;
+`record-sends.mjs` numbers a contact's sent ones by `sent_at` within a test (two at most), so give it the whole log each
+time. The digest counts both as follow-ups.
+
 To check the suppression list before a batch:
 
 ```powershell

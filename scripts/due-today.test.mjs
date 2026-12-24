@@ -250,3 +250,8 @@ test("main reads a log path and a date and prints the list", () => {
   assert.equal(main([fixturePath("send-log-20-due.csv")], { out: () => {} }), 2);
   assert.equal(main([fixturePath("send-log-20-due.csv"), "Jan 12"], { out: () => {} }), 2);
 });
+
+test("a contact form's stand-in address is accepted", () => {
+  const text = log("2027-01-fixture-c,form@org-012.invalid,Org Twelve,first,2027-01-07T09:00:00-05:00,none,,form,none");
+  assert.deepEqual(dueToday(text, "2027-01-12").followUps.map((f) => f.email), ["form@org-012.invalid"]);
+});

@@ -157,6 +157,9 @@ script ignores extra columns, so one CSV serves both):
 | `answer_letter` | A to D, from follow-up 2 |
 | `signed_up` | date of a page sign-up |
 
+For a form with no published address, set `contact_email` to `form@` plus the row, such as `form@org-012.invalid`. Give
+each row its own domain.
+
 Report each test as a funnel with counts and ranges, never bare percentages: contacted, delivered, replied by touch,
 useful answers, **interest**, **signed up**, with bounces and opt-outs beside it.
 
