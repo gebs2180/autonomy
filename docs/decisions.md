@@ -3,6 +3,14 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Work continues on Autoshed, Rawmark and Combpatible together** (Zach, 2026-12-24, "move ahead with all 3"). He has
+  about 10 hours a week after February 1. None of the three has a paying customer yet, so the main session reads this
+  as looking for customers first: Bowerkeep's notes go out as planned, and the other two each start with a small test
+  of whether anyone will buy. The hold on new Autoshed apps stays until someone pays or Zach lifts it.
+- **Research turned to money and reach first, and no idea passed** (Zach, 2026-12-24, asked for the search across all
+  niches). The reports are the [money makers](research/2026-12-24-best-money-makers.md),
+  [niche reach](research/2026-12-24-niche-reach.md) and search demand
+  (`docs/research/2026-12-24-search-demand.md`). The pet-sitter newsletter ad is dropped for now (Zach, 2026-12-24).
 - **Stage O2's sending tool is not built; a checker lays out each day's notes instead** (Zach, 2026-12-24, "Schedule by
   hand"). Earlier that day he had said "let's go ahead and open with letting agents send approved emails". Reading
   Google's policies before building turned up the Gmail API rule below, so that opening is closed for cold notes.
