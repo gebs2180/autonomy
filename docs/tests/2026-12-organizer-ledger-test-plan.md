@@ -323,5 +323,5 @@ Times are estimates.
 | 5 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about ten weeks |
 | 6 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
-Total hands-on time for Zach: about 10 to 13 hours over about ten weeks, plus the one-time mailbox setup. Sharing the
-mailbox with the pet-sitter test spreads the 117 first notes over eight weeks ([schedule](schedule.md)).
+Total hands-on time for Zach: about 10 to 13 hours over about ten weeks, plus the one-time mailbox setup. At the
+mailbox's caps the 117 first notes take about four weeks ([schedule](schedule.md)).

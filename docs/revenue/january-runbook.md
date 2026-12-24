@@ -1,5 +1,7 @@
 # January 2027 runbook: Bowerkeep's first real payment
 
+**The goal: a first payment before Mon Feb 1, 2027** (Zach, 2026-12-23).
+
 Prepared 2026-12-20; dates moved up 2026-12-23 (Zach). Zach's steps for January, in order: from Stripe activation to
 what happens when someone pays. Each step says when, how long it takes, what must be true first, and which doc has the
 detail. Everything else (drafts, records, the queue) is a session's or the main session's.
@@ -25,9 +27,9 @@ The docs:
 | 6 | Any time before step 9 | **Restore drill** on the template's database (queue G5). The plan asks for it before anyone pays, since paying users' data sits on `preview`. | 30 min | — | Queue G5 |
 | 7 | **Before the first sends** ([queue](../zach-queue.md#this-sitting) D13) | **Read and approve the terms and privacy wording.** Answer its [Zach] marks: your legal name and the mailbox on the live page or not; "US only" kept or not; the 30 days' notice and the latest start date for the paid year. A Bowerkeep session then puts it live; CI deploys `preview` on merge. It should be live before the [first invites](../tests/schedule.md#windows-and-read-dates). | 20 min | — | [Terms draft](terms-draft.md) |
 | 8 | Between steps 4 and 10 | Optional **dry run**: make the same Payment Link in test mode and pay it with a Stripe test card. Check which buyer fields the payment shows against the privacy wording. | 10 min | Step 4 | [Payment Link settings](payment-link-settings.md#dry-run-first-optional-10-minutes) |
-| 9 | **When step 4's review passes, by Sun Jan 17** | **Launch approval** for "charge through a Payment Link while Bowerkeep stays on `preview`, capped at 20 payments". You gave it ahead on 2026-12-19, conditional on the terms page being live: confirm the condition holds and tell the main session. | 5 min | Step 7 live on `bowerkeep.autoshed.app/terms` | `decisions.md`, 2026-12-19, call 5 |
-| 10 | **Same sitting as 9** | **Make the Payment Link** in live mode: Managed Payments on, $99 one time, `txcd_10103001`, limit 20, promotion codes off, confirmation message. Send its URL to the main session. | 15 min | Steps 4 (Managed Payments approved), 7 and 9; the terms URL set in Public details | [Payment Link settings](payment-link-settings.md#the-settings) |
-| 11 | From about Jan 18 to Mar 3 | **Send the founding offers.** Each account that entered a real purchase reaches day 14; the main session drafts the offer in the Workspace mailbox with the link; you read and send. Ask payers to pay with the email they use for Bowerkeep. | 2 min each | Step 10 | [Plan, section 1](../research/2027-01-first-revenue-plan.md#recommendation-option-c-as-a-founding-member-year) |
+| 9 | **When step 4's review passes, by Sun Jan 10** | **Launch approval** for "charge through a Payment Link while Bowerkeep stays on `preview`, capped at 20 payments". You gave it ahead on 2026-12-19, conditional on the terms page being live: confirm the condition holds and tell the main session. | 5 min | Step 7 live on `bowerkeep.autoshed.app/terms` | `decisions.md`, 2026-12-19, call 5 |
+| 10 | **Same sitting as 9** | **Make the Payment Link** in live mode: Managed Payments on, $99 one time, `txcd_10103001`, limit 20, promotion codes off, confirmation message. Send its URL to the main session. **Deactivate it on the night of Sun Jan 31**: the $99 price ends then. | 15 min | Steps 4 (Managed Payments approved), 7 and 9; the terms URL set in Public details | [Payment Link settings](payment-link-settings.md#the-settings) |
+| 11 | From about Mon Jan 11 to Sun Jan 31 | **Send the founding offers.** Each account that entered a real purchase is offered the year on day 7; the main session drafts the offer in the Workspace mailbox with the link and the Jan 31 deadline; you read and send. Ask payers to pay with the email they use for Bowerkeep. | 2 min each | Step 10 | [Plan, section 1](../research/2027-01-first-revenue-plan.md#recommendation-option-c-as-a-founding-member-year) |
 | 12 | **When someone pays** | See [below](#when-someone-pays). | 5 min | — | [Payment Link settings](payment-link-settings.md#what-zach-does-after-a-payment-about-5-minutes) |
 | 13 | Weekly (Sunday) | Give the main session one line from the Stripe Dashboard: payments, refunds, cash in. It updates `metrics.md`. | 5 min | — | [Plan, section 5](../research/2027-01-first-revenue-plan.md#5-what-to-measure) |
 
@@ -35,7 +37,10 @@ The docs:
 stays free meanwhile.
 
 If step 1 slips, steps 3, 4 and 5 slip with it. Stripe doesn't say how long the Managed Payments review takes, so
-starting step 3 the day the address is approved leaves the most room before the first offers, about Jan 18.
+starting step 3 the day the address is approved leaves the most room before the first offers, about Jan 11.
+
+**The $99 price ends Sun Jan 31** (Zach, 2026-12-23). An account opened after Jan 24 reaches day 7 too late for it. From
+Feb 1 a year costs the list price, $120. No $120 link exists yet: making one is Zach's step, once someone wants it.
 
 ## When someone pays
 

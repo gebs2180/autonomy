@@ -140,8 +140,8 @@ form the list's notes use is settled through the main session before the envelop
 
 ## Timing
 
-- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, once Bowerkeep's first 30 have gone, then sharing each
-  day's first notes with it (Zach, 2026-12-23). The dates are in the [send schedule](schedule.md#windows-and-read-dates).
+- **First notes:** Tuesday to Thursday, 9 to 11 AM Eastern, once all of Bowerkeep's have gone (Zach,
+  2026-12-23). The dates are in the [send schedule](schedule.md#windows-and-read-dates).
 - **Why January still works:** the question looks back at the holidays while the memory is fresh, and sitters are
   quieter. PSI says 53% of sitters start taking holiday bookings six months ahead, so summer requests start arriving
   in January and February: the next booking windows are spring break and Easter (2027-03-28), then summer.

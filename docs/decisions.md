@@ -3,6 +3,22 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **The goal is a first payment before Mon Feb 1, 2027, and three changes to Bowerkeep's plan serve it** (Zach,
+  2026-12-23, "Yes, all three"). He goes back to work that day.
+  1. **Only Bowerkeep's first notes go out until its list is done.** About 100 organizers are contacted by Jan 14,
+     where taking turns with the pet-sitter test reached about 65. This replaces the turns after the first 30 in the
+     entry below.
+  2. **The founding year is offered on day 7, not day 14,** still only to accounts with a real purchase. First offers
+     about Jan 11. This replaces call 4 of the 2026-12-19 first-revenue entry. The pass mark keeps its 14 days.
+  3. **The $99 price ends Sun Jan 31.** After that a year costs the list price, $120. The deadline is real: Zach
+     deactivates the link that night, and later accounts don't get $99.
+  - **New dates:** Bowerkeep's whole list is read Mon Feb 22 (was Mar 10). Pet sitters start Wed Jan 27 (was Jan 6)
+    and are still read Mon Mar 22. The first 30's read (Jan 29), the cleaners' test and Gate 1 don't move
+    ([schedule](tests/schedule.md)).
+  - **Tradeoffs:** the pet-sitter note asks about Christmas later, so its wording needs a change Zach approves. An
+    organizer who joins after Jan 24 is too late for a day-7 offer at $99.
+  - **Unchanged:** daily caps, follow-up gaps, stop rules, pass marks, the ten free places and the 20-payment limit.
+
 - **Sends start Tue Dec 29, with Bowerkeep's first 30 first notes before any pet-sitter note** (Zach, 2026-12-23). He
   finds the lab's timelines too cautious rather than too fast. This replaces the Jan 5 start for both tests and their
   alternating first rows (Zach, 2026-12-21). Caps, follow-up gaps, stop rules and pass marks are unchanged.

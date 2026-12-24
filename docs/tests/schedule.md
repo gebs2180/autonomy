@@ -7,19 +7,19 @@ moves, change it here, in the one Window row of that test's envelope (Zach appro
 The daily caps, follow-up gaps and stop rules are in the [envelope template](envelope-template.md#fields); each pass
 mark is in its own test plan.
 
-**Zach's choice (2026-12-23): start Tue Dec 29, and send Bowerkeep's first 30 first notes before any pet-sitter
-note.** It replaces his 2026-12-21 choice (both tests from Jan 5, alternating rows). Bowerkeep is the only test with a
-working app, and the [January runbook](../revenue/january-runbook.md)'s founding offers wait on it. The daily caps,
-follow-up gaps, stop rules and pass mark are unchanged. After the first 30, the two tests share each day's first notes,
-alternating rows. The cleaners' test starts once the pet-sitter test's first notes are done, so at most two tests send
-first notes at once (Zach's hours, G9's reasoning).
+**Zach's choice (2026-12-23): start Tue Dec 29, and send all of Bowerkeep's first notes before any pet-sitter note.**
+The goal is a first payment before Mon Feb 1, 2027. Bowerkeep is the only test with a working app, and the
+[January runbook](../revenue/january-runbook.md)'s founding offers wait on it: about 100 organizers hear from it by
+Thu Jan 14. The daily caps, follow-up gaps, stop rules and pass mark are unchanged. The pet-sitter test starts when
+Bowerkeep's first notes are done, and the cleaners' test when the pet-sitter test's are, so at most two tests send first
+notes on the same day (Zach's hours, G9's reasoning).
 
 ## Windows and read dates
 
 | Test | First notes | Last follow-up 2 | Read about |
 |---|---|---|---|
-| Bowerkeep (117) | Tue Dec 29 – Thu Feb 11 (first 30 by Tue Jan 5) | Wed Feb 24 (first 30: Fri Jan 15) | First 30, the pass mark: Fri Jan 29. Whole list: Wed Mar 10 |
-| Pet sitters (105) | Wed Jan 6 – Wed Feb 24 | Mon Mar 8 | Mon Mar 22 |
+| Bowerkeep (117) | Tue Dec 29 – Wed Jan 27 (first 30 by Tue Jan 5) | Mon Feb 8 (first 30: Fri Jan 15) | First 30, the pass mark: Fri Jan 29. Whole list: Mon Feb 22 |
+| Pet sitters (105) | Wed Jan 27 – Wed Feb 24 | Mon Mar 8 | Mon Mar 22 |
 | Cleaners (120) | Wed Feb 24 – Wed Mar 24 | Mon Apr 5 | Mon Apr 19 |
 
 - **The first 30** are Bowerkeep's pass-mark sample, read once
@@ -44,8 +44,8 @@ once the first 30 first notes have had follow-up 1, that test's next first notes
 
 | Test | 30th first note | Checkpoint | What waits |
 |---|---|---|---|
-| Bowerkeep | Tue Jan 5 | Fri Jan 8 | The first notes from Tue Jan 12. The 15 that go on Jan 6 and 7 are sent before this check. |
-| Pet sitters | Thu Jan 14 | Wed Jan 20 | Its next first notes |
+| Bowerkeep | Tue Jan 5 | Fri Jan 8 | The first notes from Tue Jan 12. The 30 that go on Jan 6 and 7 are sent before this check. |
+| Pet sitters | Wed Feb 3 | Mon Feb 8 | Its next first notes |
 | Cleaners | Counted per trade | Once a trade's first 30 have had follow-up 1 | That trade's next first notes; the other trade carries on |
 
 ## Holidays
@@ -64,19 +64,19 @@ around it move a day later:
   sends about 30 first notes a week, not 45.
 - **The tradeoff Zach accepted:** 15 of the 30 deciding notes go out in the holiday week, when fewer people may be at
   their inbox. Their two follow-ups land on normal working days, from Jan 4.
-- **If a first-30 note bounces,** a replacement goes first on Wed Jan 6 (Bowerkeep keeps going first until 30 have been
-  contacted without a bounce), and the first read moves to Tue Feb 2.
+- **If a first-30 note bounces,** the next Bowerkeep note, on Wed Jan 6, counts in its place, and the first read moves
+  to Tue Feb 2.
 
 ## If the start is later
 
-**If the postal address (queue A1) isn't approved by Mon Dec 28,** the Dec 29 sends wait, for every test. Bowerkeep's
-30 still go first in every case:
+**If the postal address (queue A1) isn't approved by Mon Dec 28,** the Dec 29 sends wait, for every test. All of
+Bowerkeep's first notes still go first:
 
 | First sends | Bowerkeep's 30th | First read | Pet sitters start |
 |---|---|---|---|
-| Wed Dec 30 | Wed Jan 6 | Tue Feb 2 | Thu Jan 7 |
-| Thu Dec 31 | Thu Jan 7 | Wed Feb 3 | Tue Jan 12 |
-| Tue Jan 5 | Tue Jan 12 | Mon Feb 8 | Wed Jan 13 |
+| Wed Dec 30 | Wed Jan 6 | Tue Feb 2 | Thu Jan 28 |
+| Thu Dec 31 | Thu Jan 7 | Wed Feb 3 | Thu Jan 28 |
+| Tue Jan 5 | Tue Jan 12 | Mon Feb 8 | Thu Jan 28 |
 
 ## Combined daily sends
 
@@ -95,34 +95,34 @@ isn't counted.
 | Thu Dec 31 | — | 5 FN | — | 5 | 5 |
 | Mon Jan 4 | — | 5 FU1 | — | 0 | 5 |
 | Tue Jan 5 | — | 15 FN, 5 FU1 | — | 15 | 20 |
-| Wed Jan 6 | 8 FN | 7 FN, 5 FU1 | — | 15 | 20 |
-| Thu Jan 7 | 7 FN | 8 FN | — | 15 | 15 |
+| Wed Jan 6 | — | 15 FN, 5 FU1 | — | 15 | 20 |
+| Thu Jan 7 | — | 15 FN | — | 15 | 15 |
 | Fri Jan 8 | — | 15 FU1 | — | 0 | 15 |
-| Mon Jan 11 | 8 FU1 | 7 FU1, 5 FU2 | — | 0 | 20 |
-| Tue Jan 12 | 5 FN, 7 FU1 | 5 FN, 8 FU1, 5 FU2 | — | 10 | 30 |
-| Wed Jan 13 | 8 FN | 7 FN, 5 FU2 | — | 15 | 20 |
-| Thu Jan 14 | 7 FN | 8 FN | — | 15 | 15 |
-| Fri Jan 15 | 5 FU1 | 5 FU1, 15 FU2 | — | 0 | 25 |
-| Tue Jan 19 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
-| Wed Jan 20 | 7 FU1, 7 FU2 | 8 FU1, 8 FU2 | — | 0 | 30 |
-| Thu Jan 21 | 8 FN | 7 FN | — | 15 | 15 |
-| Mon Jan 25 | 5 FU2 | 5 FU2 | — | 0 | 10 |
-| Tue Jan 26 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
-| Wed Jan 27 | 7 FN, 7 FU2 | 8 FN, 8 FU2 | — | 15 | 30 |
-| Thu Jan 28 | 8 FN | 7 FN | — | 15 | 15 |
-| Mon Feb 1 | 7 FU1 | 8 FU1 | — | 0 | 15 |
-| Tue Feb 2 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
-| Wed Feb 3 | 7 FN | 8 FN | — | 15 | 15 |
-| Thu Feb 4 | 8 FN | 7 FN | — | 15 | 15 |
-| Mon Feb 8 | 7 FU1, 7 FU2 | 8 FU1, 8 FU2 | — | 0 | 30 |
-| Tue Feb 9 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
-| Wed Feb 10 | 7 FN | 8 FN | — | 15 | 15 |
-| Thu Feb 11 | 8 FN | 7 FN | — | 15 | 15 |
-| Tue Feb 16 | 7 FU1, 7 FU2 | 8 FU1, 8 FU2 | — | 0 | 30 |
-| Wed Feb 17 | 8 FU1, 8 FU2 | 7 FU1, 7 FU2 | — | 0 | 30 |
+| Mon Jan 11 | — | 15 FU1, 5 FU2 | — | 0 | 20 |
+| Tue Jan 12 | — | 10 FN, 15 FU1, 5 FU2 | — | 10 | 30 |
+| Wed Jan 13 | — | 15 FN, 5 FU2 | — | 15 | 20 |
+| Thu Jan 14 | — | 15 FN | — | 15 | 15 |
+| Fri Jan 15 | — | 10 FU1, 15 FU2 | — | 0 | 25 |
+| Tue Jan 19 | — | 15 FU1, 15 FU2 | — | 0 | 30 |
+| Wed Jan 20 | — | 15 FU1, 15 FU2 | — | 0 | 30 |
+| Thu Jan 21 | — | 15 FN | — | 15 | 15 |
+| Mon Jan 25 | — | 10 FU2 | — | 0 | 10 |
+| Tue Jan 26 | — | 15 FU1, 15 FU2 | — | 0 | 30 |
+| Wed Jan 27 | 13 FN | 2 FN, 15 FU2 | — | 15 | 30 |
+| Thu Jan 28 | 15 FN | — | — | 15 | 15 |
+| Mon Feb 1 | 13 FU1 | 2 FU1 | — | 0 | 15 |
+| Tue Feb 2 | 15 FU1 | 15 FU2 | — | 0 | 30 |
+| Wed Feb 3 | 15 FN | — | — | 15 | 15 |
+| Thu Feb 4 | 15 FN | — | — | 15 | 15 |
+| Mon Feb 8 | 15 FU1, 13 FU2 | 2 FU2 | — | 0 | 30 |
+| Tue Feb 9 | 15 FU1, 15 FU2 | — | — | 0 | 30 |
+| Wed Feb 10 | 15 FN | — | — | 15 | 15 |
+| Thu Feb 11 | 15 FN | — | — | 15 | 15 |
+| Tue Feb 16 | 15 FU1, 15 FU2 | — | — | 0 | 30 |
+| Wed Feb 17 | 15 FU1, 15 FU2 | — | — | 0 | 30 |
 | Thu Feb 18 | 15 FN | — | — | 15 | 15 |
-| Tue Feb 23 | 15 FU1, 7 FU2 | 8 FU2 | — | 0 | 30 |
-| Wed Feb 24 | 2 FN, 8 FU2 | 7 FU2 | 13 FN | 15 | 30 |
+| Tue Feb 23 | 15 FU1, 15 FU2 | — | — | 0 | 30 |
+| Wed Feb 24 | 2 FN, 15 FU2 | — | 13 FN | 15 | 30 |
 | Thu Feb 25 | — | — | 15 FN | 15 | 15 |
 | Mon Mar 1 | 2 FU1 | — | 13 FU1 | 0 | 15 |
 | Tue Mar 2 | 15 FU2 | — | 15 FU1 | 0 | 30 |

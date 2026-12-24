@@ -35,10 +35,10 @@ in the [send schedule](schedule.md).
 | Size | 100 to 120 organizers (Zach, 2026-12-15); the approved list has 117. The prediction and pass mark are judged on the **first 30 contacted** (test plan, "Size"): the first 30 in send order that didn't bounce, forms included. The report says how many of them never had a link. |
 | Caps | First notes Tuesday to Thursday only, 9 to 11 AM Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). |
 | Warm-up | The mailbox's [first sending week](schedule.md#warm-up-week) allows 5 first notes a day **across the mailbox**, not per test. All 15 are Bowerkeep's. |
-| Order | Bowerkeep's first 30 go before any pet-sitter first note (Zach, 2026-12-23). After that, each sending day's first notes alternate Bowerkeep and pet-sitter rows while both have rows left. |
+| Order | All of Bowerkeep's first notes go before any pet-sitter first note (Zach, 2026-12-23). |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1), plus this test's additions below |
-| Window | First notes Tue 2026-12-29 to Thu 2027-02-11; last follow-up 2 by Wed 2027-02-24; the whole list read about Wed 2027-03-10 (14 days after, test plan "When to read the result"). The first 30, which decide the pass mark, are contacted by Tue Jan 5 and read about Fri Jan 29. Zach, 2026-12-23. Day by day: [schedule](schedule.md#combined-daily-sends). |
+| Window | First notes Tue 2026-12-29 to Wed 2027-01-27; last follow-up 2 by Mon 2027-02-08; the whole list read about Mon 2027-02-22 (14 days after, test plan "When to read the result"). The first 30, which decide the pass mark, are contacted by Tue Jan 5 and read about Fri Jan 29. Zach, 2026-12-23. Day by day: [schedule](schedule.md#combined-daily-sends). |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, below) |
 | Kill switch | Zach stops sending. There is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |
