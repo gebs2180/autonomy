@@ -1,16 +1,12 @@
-# Bowerkeep terms and privacy: draft for the founding-member year
+# Bowerkeep terms and privacy for the founding-member year
 
-> **Draft for Zach's approval (legal). Not live.** Prepared 2026-12-20 for item 5 of the
-> [first-revenue plan](../research/2027-01-first-revenue-plan.md#terms-refunds-and-privacy-item-5), for his read
-> before the first sends ([queue](../zach-queue.md#this-sitting) D13): the first invites go out days
-> later, and nobody should join on terms about to change. It builds on Bowerkeep's current `/terms` and `/privacy`
-> (`gebs2180/tallybin` `main`, `56b5f75`, both "Last changed December 19, 2026"), whose wording is already waiting
-> for his approval (`decisions.md`, 2026-12-19). It doesn't fork them: approving this approves those pages with these
-> changes. Once approved, a Bowerkeep build session puts the text into `app/routes/terms.tsx` and
-> `app/routes/privacy.tsx` and updates their content tests; CI deploys `preview` on merge.
+> **Approved by Zach, 2026-12-23 ("Terms OK"), and no lawyer has reviewed it.** The text is on Bowerkeep's `/terms`
+> and `/privacy` (`gebs2180/tallybin`, `app/routes/terms.tsx` and `privacy.tsx`). Those pages are the live wording;
+> this file keeps the reasons and the points for a professional. Any further change of wording is Zach's (legal).
 
 Plain English, no legal claims beyond what the lab does. Marks: **[Professional]** means worth a lawyer's or
-accountant's look; **[Zach]** means a choice only he can make. Stripe facts cite pages [read on 2026-12-20](#sources).
+accountant's look; **[Zach]** means a choice only he can make, with his answer. Stripe facts cite pages [read on
+2026-12-20](#sources).
 
 ## The open questions this answers
 
@@ -19,13 +15,12 @@ section 8):
 
 1. **30 days' notice before Bowerkeep stops.** Kept as it is, and tied to the refund rule: a founding member whose year
    is cut short gets the unused months back (point 7).
-2. **Who is the business behind it.** The draft says "Autoshed, run by one developer". **[Zach]** Whether the live
-   page also gives your legal name and the postal mailbox address. They aren't written here because this repo is
-   public. Stripe's receipts already show the public business name and support address
-   ([activate][activate]).
+2. **Who is the business behind it.** The page says "Autoshed, run by one developer". **[Zach]** His legal name and
+   the postal address stay off the page (2026-12-23). Stripe's receipts already show the public business name and
+   support address ([activate][activate]).
 3. **US only.** The operations review suggested saying the service is offered in the US. Managed Payments sells to
    buyers in more than 195 countries and territories ([eligibility][mp-elig]), so the page should say who it's for.
-   Draft: point 1. **[Zach]** Keep or drop.
+   Point 1. **[Zach]** Kept (2026-12-23).
 4. **The 15-character password minimum** isn't terms wording; it stays a separate open call.
 
 ## Terms: proposed text
@@ -57,9 +52,10 @@ The full text, as it would read on the page:
 >    There's nothing to pay to use it until then, and no card is asked for. Nothing is ever charged unless you choose
 >    to pay.
 > 3. **The founding-member year.** If we offer it to you, you can pay $99, once, plus any sales tax, for 12
->    months of Bowerkeep. The 12 months start on the day it becomes a paid app, not the day you pay. It doesn't
->    renew by itself and no card is kept for later. A month before it
->    ends, we email you the price to renew; founding members keep the $99 price for as long as they renew each year.
+>    months of Bowerkeep. The 12 months start on the day it becomes a paid app, not the day you pay. If it
+>    hasn't started by December 31, 2027, you can have your money back. It doesn't renew by itself and no card is
+>    kept for later. A month before it ends, we email you the price to renew; founding members keep the $99 price for
+>    as long as they renew each year.
 > 4. **Paying.** Payment is taken on Stripe's checkout page. Sold through Link, a Stripe company, is the merchant of
 >    record: it charges your card, works out and collects any sales tax, and emails your receipt, under its own
 >    customer terms shown at checkout. Your card statement shows `LINK.COM* AUTOSHED BOWERKEEP`. We never see your
@@ -87,10 +83,9 @@ The full text, as it would read on the page:
   or should say "for at least the next renewal".
 - **Points 2 and 3, when the year starts.** Zach, 2026-12-21: when the paywall ships, with access free until then, in
   place of the fixed 2027-03-31. The Payment Link's description and confirmation message say the same. The 30 days'
-  notice is the drafter's addition, to match point 7. **[Zach]** Keep it or drop it.
-- **Point 3, no latest date.** Someone could pay in January and wait months for the year to start, past the 30-day
-  refund. **[Zach]** The main session suggests adding: "If it hasn't started by December 31, 2027, you can have your
-  money back."
+  notice is the drafter's addition, to match point 7. **[Zach]** Kept (2026-12-23).
+- **Point 3, the latest date.** Someone could pay in January and wait months for the year to start, past the 30-day
+  refund. **[Zach]** Added: the money back if it hasn't started by December 31, 2027 (2026-12-23).
 - **Point 4: merchant of record, not seller of record.** Stripe's service terms say Sold through Link, LLC is "the
   merchant of record" and "is not the seller of record": Zach, as the user, is the seller ([Managed Payments
   terms][mp-terms], section 2.1). The [first-revenue plan](../research/2027-01-first-revenue-plan.md) calls Stripe
@@ -101,8 +96,8 @@ The full text, as it would read on the page:
   policy stays subject to Link's, which controls where the seller's is stricter ([Managed Payments terms][mp-terms],
   sections 3.3 and 7). Ours (30 days, no questions) sits inside Link's 60-day right; where the two differ, Link's
   applies. The live page should link Link's refund policy, which the terms link at
-  `https://support.link.com/questions/sold-through-link-refunds` (not read today: check the link works before it goes
-  on the page). **[Professional]** Whether these two sentences are the disclosure section 7 asks for.
+  `https://support.link.com/questions/sold-through-link-refunds` (read 2026-12-23: it loads and matches point 5).
+  **[Professional]** Whether these two sentences are the disclosure section 7 asks for.
 - **Who pays refunds.** Zach, as the seller, is liable for the full amount of refunds and disputes, and Stripe debits
   them from the balance or bank account ([Managed Payments terms][mp-terms], section 3.3). Stripe keeps its fees on a
   refund (plan, section 2).

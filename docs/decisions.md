@@ -3,6 +3,12 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Bowerkeep's founding-member terms and privacy wording are approved** (Zach, 2026-12-23, "Terms OK"). No lawyer
+  has reviewed them; the points worth one are [listed](revenue/terms-draft.md#for-a-professional-in-one-list). His
+  four answers: his legal name and mailing address stay off the page; it stays for businesses in the United States;
+  the 30 days' notice before the free period ends stays; and a buyer can have their money back if the paid year hasn't
+  started by December 31, 2027.
+
 - **The goal is a first payment before Mon Feb 1, 2027, and three changes to Bowerkeep's plan serve it** (Zach,
   2026-12-23, "Yes, all three"). He goes back to work that day.
   1. **Only Bowerkeep's first notes go out until its list is done.** About 100 organizers are contacted by Jan 14,
