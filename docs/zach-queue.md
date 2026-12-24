@@ -21,10 +21,11 @@ What has a date, soonest first. Everything else below can wait.
 |---|---|---|---|
 | **Now** | Form 1583: **approved** by Mon Dec 28, not just sent in, for the Dec 29 sends | as A1 says | A1 |
 | **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
-| **Mon Dec 28** | Read Bowerkeep's terms draft | 20 min | D13 |
 | **Mon Dec 28** | Connect the Workspace mailbox, then the seed test | 30 min | A5 |
 | **Once A1 is approved** | Stripe live mode and Managed Payments | 45 min | D13 |
+| **Sun Jan 10** | Bowerkeep: confirm the launch, then make the $99 Payment Link | 20 min | D13 |
 | **Tue Jan 26** | Pet sitters: approve the envelope, with its first note's Christmas line reworded | 20 min | C4 |
+| **Sun Jan 31, night** | Deactivate the $99 Payment Link | 2 min | D13 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
 
 ## A. Sends to buyers
@@ -57,7 +58,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md), starting with the terms draft, then Stripe live mode and Managed Payments as soon as A1 is approved, and the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
+| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md). The terms were approved 2026-12-23; next is Stripe live mode and Managed Payments as soon as A1 is approved, and the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. The paid year starts when the paywall ships (Zach, 2026-12-21), so before that day a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
@@ -77,7 +78,7 @@ What has a date, soonest first. Everything else below can wait.
 | G2 | Sentry: shared or separate account; a project and DSN per app (`wrangler secret put SENTRY_DSN --env preview`); an alert to his phone; name Sentry as a processor in each app's privacy note first (his legal call). The wiring is merged and off until a DSN is set. | Knowing an app is down | Each app's `docs/ops/monitoring.md` |
 | G5 | Restore drill on the template's database (30 minutes), from app-template `docs/ops/runbook.md`, "Restore drill"; send back the date and minutes | Holding a stranger's records | App-template runbook |
 | G6 | Run the first database export, once the main session has set where exports live and for how long (Zach, 2026-12-21) | The deletion promise | Operations review |
-| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; decide it with the terms draft (D13). (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
+| G9 | Smaller operations calls: the teardown notice rule, which the landing pages will now state up front (`decisions.md`, 2026-12-21, "Standalone app brands"). The main session recommends at least 30 days' notice and a full data export before any app with users is retired; Bowerkeep's approved terms already promise 30 days (2026-12-23). (The cap of two apps and the health check were decided by the main session, 2026-12-18; the CI deploy token is done, see G13 in Closed.) | The operations kit's scope | Operations review 3, 7 and 9 |
 
 The operations review's 12 dashboard checks and its runbook are steps inside G2–G6, not separate asks.
 

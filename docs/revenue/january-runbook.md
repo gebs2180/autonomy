@@ -13,7 +13,7 @@ The docs:
 
 - [Stripe live-mode checklist](stripe-live-checklist.md): activation field by field, then Managed Payments.
 - [Payment Link settings](payment-link-settings.md): the founding-year link, and what to do after a payment.
-- [Terms and privacy draft](terms-draft.md): for your approval (legal).
+- [Terms and privacy](terms-draft.md): approved 2026-12-23.
 
 ## The steps
 
@@ -25,7 +25,7 @@ The docs:
 | 4 | Same sitting as 3 | **Turn on Managed Payments** (Settings, Managed Payments). Leave refund auto-approve on. Its eligibility review starts; Stripe doesn't say how long it takes. Send the main session one line: "Stripe live: activated, review pending". | 10 min, then waiting | Step 3 | [Checklist, section 2](stripe-live-checklist.md#2-turn-on-managed-payments) |
 | 5 | On the [send schedule](../tests/schedule.md) | **First Bowerkeep sends** from the Workspace mailbox: sessions draft, you read and send. Invite links go out in replies and follow-up 1. | Counted in the test | A1 approved (step 1); the list and openers approved (queue C11); the mailbox connected (queue A5) | [Test plan](../tests/2026-12-organizer-ledger-test-plan.md); queue A2 |
 | 6 | Any time before step 9 | **Restore drill** on the template's database (queue G5). The plan asks for it before anyone pays, since paying users' data sits on `preview`. | 30 min | — | Queue G5 |
-| 7 | **Before the first sends** ([queue](../zach-queue.md#this-sitting) D13) | **Read and approve the terms and privacy wording.** Answer its [Zach] marks: your legal name and the mailbox on the live page or not; "US only" kept or not; the 30 days' notice and the latest start date for the paid year. A Bowerkeep session then puts it live; CI deploys `preview` on merge. It should be live before the [first invites](../tests/schedule.md#windows-and-read-dates). | 20 min | — | [Terms draft](terms-draft.md) |
+| 7 | **Before the first sends** ([queue](../zach-queue.md#this-sitting) D13) | **Approved 2026-12-23**: the terms and privacy wording. Nothing left for you here; the main session puts it live. | done | — | [Terms draft](terms-draft.md) |
 | 8 | Between steps 4 and 10 | Optional **dry run**: make the same Payment Link in test mode and pay it with a Stripe test card. Check which buyer fields the payment shows against the privacy wording. | 10 min | Step 4 | [Payment Link settings](payment-link-settings.md#dry-run-first-optional-10-minutes) |
 | 9 | **When step 4's review passes, by Sun Jan 10** | **Launch approval** for "charge through a Payment Link while Bowerkeep stays on `preview`, capped at 20 payments". You gave it ahead on 2026-12-19, conditional on the terms page being live: confirm the condition holds and tell the main session. | 5 min | Step 7 live on `bowerkeep.autoshed.app/terms` | `decisions.md`, 2026-12-19, call 5 |
 | 10 | **Same sitting as 9** | **Make the Payment Link** in live mode: Managed Payments on, $99 one time, `txcd_10103001`, limit 20, promotion codes off, confirmation message. Send its URL to the main session. **Deactivate it on the night of Sun Jan 31**: the $99 price ends then. | 15 min | Steps 4 (Managed Payments approved), 7 and 9; the terms URL set in Public details | [Payment Link settings](payment-link-settings.md#the-settings) |
