@@ -112,7 +112,7 @@ export async function loadDigestData(database: Db, now: Date, outreachEnabled: b
       testId: send.testId,
       contacts: sql<number>`count(distinct case when ${send.template} = 'first' and ${send.status} = 'sent' then ${send.contactEmail} end)`,
       sendsLast24h: sql<number>`sum(case when ${send.sentAt} >= ${since.getTime()} and ${send.status} = 'sent' then 1 else 0 end)`,
-      followUps: sql<number>`sum(case when ${send.template} = 'follow_up' and ${send.status} = 'sent' then 1 else 0 end)`,
+      followUps: sql<number>`sum(case when ${send.template} in ('follow_up', 'follow_up_2') and ${send.status} = 'sent' then 1 else 0 end)`,
       failedSends: sql<number>`sum(case when ${send.status} = 'failed' then 1 else 0 end)`,
     })
     .from(send)

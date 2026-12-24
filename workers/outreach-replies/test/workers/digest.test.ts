@@ -149,6 +149,17 @@ describe("loadDigestData and runDigest", () => {
     ]);
   });
 
+  it("counts both follow-ups of one contact", async () => {
+    await database.insert(send).values([
+      { testId: TEST, contactEmail: "a@x.example", template: "first", sentAt: new Date("2027-01-05T15:00:00Z") },
+      { testId: TEST, contactEmail: "a@x.example", template: "follow_up", sentAt: new Date("2027-01-08T15:00:00Z") },
+      { testId: TEST, contactEmail: "a@x.example", template: "follow_up_2", sentAt: new Date("2027-01-15T15:00:00Z") },
+    ]);
+    const data = await loadDigestData(database, new Date("2027-01-16T12:00:00Z"), false);
+    expect(data.tests).toMatchObject([{ testId: TEST, contacts: 1, followUps: 2 }]);
+    expect(buildDigest(data).text).toContain("follow-ups: 2;");
+  });
+
   it("sends through Resend once a day and marks messages digested", async () => {
     await seed();
     const fetchStub = vi.fn<typeof fetch>(() => Promise.resolve(Response.json({ id: "email_1" })));
