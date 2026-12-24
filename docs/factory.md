@@ -15,7 +15,7 @@ there instead of keeping their own lists.
 
 | Who | Where defined | Job | Holds credentials? |
 |---|---|---|---|
-| **Zach** | — | The decisions [Governance](#governance) keeps his; sends outreach until O2 | Yes, the only one |
+| **Zach** | — | The decisions [Governance](#governance) keeps his; sends all outreach ([O2 is on hold](outreach-autonomy.md#stages)) | Yes, the only one |
 | **Main session** | `AGENTS.md` files | Talks with Zach, decides reversible calls under the delegation rule, writes briefs for sessions, relays input both ways, reviews reports, quick fixes | GitHub through Zach's `gh` |
 | **Build sessions** | A brief from [the template](templates/session-brief.md) | Code, Terraform, docs; one PR each with auto-merge | Same; never secrets |
 | **Research sessions** | Same template | Niche research, deep checks, test prep; docs PRs only | Same |
@@ -43,7 +43,7 @@ checks the gate without anyone's judgment, where something does.
 | 4 | **Deep check** | Research session | Sourced verdict test / hold / drop in `docs/research/` | Zach picks which to test | — | — |
 | 5 | **Test prep** | Research session | Test plan, outreach list, mockup in `docs/tests/`; build or preview, by the four-part rule (`decisions.md`, 2026-12-18) | Zach: go-ahead, prediction, pass mark, name (after his USPTO search), list | — | — |
 | 6 | **First version or preview page** | Build session from `gebs2180/app-template` | `<name>.autoshed.app` | Zach sets up the repo, ruleset, preview database, Turnstile widget and secrets, by hand so far; the Terraform for all but the secrets ([`infra/apps`](../infra/apps/README.md)) is built but not yet used. Once he sets the preview-deploy token, CI deploys preview on each merge. Email needs no key or other step: the app sends through the shared [mail Worker](../workers/autoshed-mail/README.md) | Template CI (typecheck, lint, test, build, e2e, banned terms); smoke test; [page check](tests/page-check.md) | Days from decision to live |
-| 7 | **Outreach** | Zach (O0–O1), agent within an envelope (O2+) | Sends, replies, sign-ups | Zach approves each test's [envelope](tests/envelope-template.md) | The envelope in code from O2; reply Worker's suppression list | Reply and sign-up rates, Zach's minutes |
+| 7 | **Outreach** | Zach; agent sending is [on hold](outreach-autonomy.md#stages) | Sends, replies, sign-ups | Zach approves each test's [envelope](tests/envelope-template.md) | The [evening checker](tests/evening-batch.md); reply Worker's suppression list | Reply and sign-up rates, Zach's minutes |
 | 8 | **Read the result** | Main session drafts; Zach decides | Result against the pass mark, in the test plan and [`metrics.md`](metrics.md) | Zach: build, hold or drop | — | Critic agreement (Gate 1) |
 | 9 | **Build** (Phase 2) | Build sessions, later builder agents | MVP from the template | Zach approves which ideas get built | Template CI, smoke test, design audit | Days to live, manual fixes per deploy |
 | 10 | **Live and retire** | Zach launches; ops later | A live app, or a retired one | Zach: launch approval, graduating winners | Planned: 30-day teardown of dead apps | Share of apps with revenue |
@@ -71,7 +71,7 @@ deploys only report.
 | Automation | Unlocked by |
 |---|---|
 | Scheduled scout runs | Zach says so, after Gate 1 |
-| Agent-sent outreach (`send_outreach`) | O1's gate |
+| Agent-sent outreach (`send_outreach`) | On hold: the Gmail API's policy bars it for cold notes ([decisions](decisions.md), 2026-12-24) |
 | Agents deploy and press go | Gate 2 (5 clean auto-deploys) |
 | Ops agent opens fixes as PRs | Hosting autonomy step 3 |
 | Ops agent answers support mail (within 2 business days) | Hosting autonomy step 3 |

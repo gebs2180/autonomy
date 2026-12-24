@@ -23,7 +23,8 @@ limits Zach sets".
 
 ## Principles
 
-1. **Limits live in code, not in the prompt.** The agent never holds a sending key. It calls a `send_outreach` tool,
+1. **Limits live in code, not in the prompt.** (For now the code is a checker and Zach sends:
+   [O2 is on hold](#stages).) The agent never holds a sending key. It calls a `send_outreach` tool,
    and the tool checks the envelope (below) and refuses anything outside it. Same pattern as `run_status` in
    `archive/phase1-readiness-2026-12.md`.
 2. **Zach approves the envelope, not each email.** Per test he approves the template, the list rules and the caps.
@@ -41,6 +42,10 @@ limits Zach sets".
 | **O1 · shadow** | Zach, from the outreach mailbox | Approves the envelope (the main session approves the list and openers); sends the agent's final drafts, editing only where needed | Two tests in a row with 10% or fewer of drafts edited beyond the address and greeting, and no wrong-recipient or wrong-fact errors |
 | **O2 · capped sending** | Agent, through `send_outreach` | Approves each test's envelope; reads the daily digest; approves reply drafts | Two tests in a row with no envelope breach, bounce rate under 3% and no spam complaint |
 | **O3 · channels and budget** | Agent, across email plus approved channels (association posts; no paid ads) | Sets a monthly outreach budget and the allowed channels | None planned beyond this; reviewed at each phase gate |
+
+**O2 is on hold for cold email** (2026-12-24, [decisions](decisions.md)). The Gmail API's policy bars apps that send
+unsolicited commercial mail, so `send_outreach` isn't built. Until Zach picks another route, he schedules each day's
+notes in Gmail from a sheet the [evening checker](tests/evening-batch.md) lays out.
 
 Replies stay human-answered until O2's gate passes. From O2 the agent triages replies and drafts answers, and Zach
 approves each answer. Letting the agent answer on its own is a separate later decision, not part of this plan.
@@ -60,7 +65,7 @@ workflow loads; the agent can't edit it.
 | Follow-ups | Two, only if no reply, with the [template's](tests/envelope-template.md#fields) gaps |
 | Stop rules | Per contact, per test and per channel, set before sending ([template](tests/envelope-template.md#stop-rules)) |
 | Window | Start and end dates, e.g. Jan 5–Jan 23 |
-| Kill switch | `OUTREACH_ENABLED` in the sending Worker; Zach sets it to `false` to stop everything at once |
+| Kill switch | Zach stops scheduling and deletes what is in Gmail's Scheduled folder. With a sending Worker it would be `OUTREACH_ENABLED`; none is built |
 
 Every send writes a log row: contact, template, time, message id and result. The daily digest goes to Zach: sends,
 replies (with the triage label), bounces and opt-outs.
@@ -71,7 +76,8 @@ replies (with the triage label), bounces and opt-outs.
    DMARC records go on the subdomain (Terraform prepared by a session, applied by Zach).
 2. **Sending:** a Google Workspace mailbox on the subdomain, about $7 a month (D2, Zach, 2026-12-15). Not Resend:
    its acceptable-use policy bans cold outreach, and the account is shared with Rawmark and Combpatible. Resend keeps
-   the digest and the apps' own mail. How O2 sends (the mailbox's API or one-click drafts) is decided at O1's gate.
+   the digest and the apps' own mail. The mailbox's API is ruled out
+   for cold notes, drafts included (2026-12-24, [decisions](decisions.md)).
 3. **Replies:** land in the mailbox. A Workspace routing rule delivers a copy to a small Worker (through Cloudflare
    Email Routing on `in.hello.autoshed.app`) that logs each message to D1 for the digest. Details in the
    [setup checklist](tests/outreach-o1-setup-checklist.md).
@@ -132,5 +138,5 @@ Build order:
 - **Now, for O1:** the reply Worker and digest, the Terraform for the DNS records, the envelope template and Zach's
   setup checklist. In O1, Zach sends by hand from the Workspace mailbox on the subdomain (D2; the December plan's
   Gmail "Send mail as" through Resend's SMTP is dropped).
-- **After O1's gate:** the sending Worker and the `send_outreach` tool. Building them earlier would be later-phase
-  automation.
+- **Built for O1, 2026-12-24:** the [evening checker](tests/evening-batch.md), which lays out notes and sends nothing.
+- **On hold:** the sending Worker and the `send_outreach` tool ([Stages](#stages)).

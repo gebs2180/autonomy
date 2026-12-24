@@ -330,8 +330,8 @@ sending for `hello.autoshed.app`, all passing, decide whether to move to `p=quar
 `dmarc_policy = "quarantine"` in `terraform.tfvars`, plan (1 to change) and apply. Your call, recorded in
 `decisions.md`.
 
-**Before O2:** read Google Workspace's own rules for bulk and automated mail. How O2 sends (the Gmail API or one-click
-drafts) is decided at O1's gate (D2). A `List-Unsubscribe` header can't be set from the Gmail screen and isn't required
+**O2 is on hold:** Google's rules were read on 2026-12-24, and the Gmail API can't send or draft cold notes
+([decisions](../decisions.md)). A `List-Unsubscribe` header can't be set from the Gmail screen and isn't required
 at this volume; add it when an agent sends through an API.
 
 ## Rotation

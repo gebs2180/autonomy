@@ -7,7 +7,8 @@ inbound message to `log@in.hello.autoshed.app`, and Cloudflare Email Routing han
 logs each message to D1 with a triage label and forwards nothing: Zach reads the original in the mailbox. Once a day
 it emails him a digest through Resend, from `digest@autoshed.app`.
 
-It never sends outreach. `OUTREACH_ENABLED` is a stub for the stage-O2 sender, which waits for O1's gate.
+It never sends outreach. `OUTREACH_ENABLED` is a stub for the stage-O2 sender, which is on
+hold ([decisions](../../docs/decisions.md), 2026-12-24).
 
 Setup, deploy and secrets are in Zach's [O1 setup checklist](../../docs/tests/outreach-o1-setup-checklist.md).
 
@@ -68,8 +69,8 @@ opt-out, but a false one suppresses a real answer for every test, so "remove" al
 | Table | Written by | Read by |
 | --- | --- | --- |
 | `inbound_message` | this Worker | the digest |
-| `send` | O1: Zach or a session with [scripts/record-sends.mjs](scripts/record-sends.mjs) (`source = 'manual'`). O2: the `send_outreach` tool (`source = 'tool'`). | the digest; reply-to-test matching |
-| `suppression` | this Worker (opt-outs, bounces); Zach by hand (`manual`, `complaint`) | Zach before each O1 batch; the O2 sender before every send |
+| `send` | O1: Zach or a session with [scripts/record-sends.mjs](scripts/record-sends.mjs) (`source = 'manual'`). `source = 'tool'` is for the O2 sender, not built. | the digest; reply-to-test matching |
+| `suppression` | this Worker (opt-outs, bounces); Zach by hand (`manual`, `complaint`) | the [evening checker](../../docs/tests/evening-batch.md), from an export Zach makes before each batch |
 | `digest` | the digest, one row a day | the digest |
 
 `send.template` is `first`, `follow_up` or `follow_up_2`. The send log calls both follow-ups `follow_up`;

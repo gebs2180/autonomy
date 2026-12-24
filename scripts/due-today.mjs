@@ -44,7 +44,7 @@ const SEND_CAP = 30;
 const FIRST_CAP = 15;
 const REPLY_CLASSES = new Set(["", "none", "auto", "ooo", "referral", "opt-out", "no", "answer", "yes", "bounce", "complaint"]);
 /** reply_class values written by a person: they end every contact at the same business for the test (N1). */
-const PERSON_REPLY = new Set(["referral", "opt-out", "no", "answer", "yes", "complaint"]);
+export const PERSON_REPLY = new Set(["referral", "opt-out", "no", "answer", "yes", "complaint"]);
 /** reply_class values that end the contact for its test. auto and ooo don't (N1, Zach, 2026-12-21). */
 const ENDS_CONTACT = new Set([...PERSON_REPLY, "bounce"]);
 /** reply_class values that move the next touch to a return date given in notes. */
@@ -59,7 +59,7 @@ const DAY_MS = 86_400_000;
 const toDate = (iso) => new Date(`${iso}T00:00:00Z`);
 const toIso = (date) => date.toISOString().slice(0, 10);
 const plusDays = (iso, n) => toIso(new Date(toDate(iso).getTime() + n * DAY_MS));
-const weekday = (iso) => toDate(iso).getUTCDay();
+export const weekday = (iso) => toDate(iso).getUTCDay();
 
 /** The nth (1-based) given weekday of a month, or the last one when n is -1. Month is 1-12. */
 function nthWeekday(year, month, day, n) {
@@ -123,7 +123,7 @@ function holidayName(iso) {
 // ---- Log --------------------------------------------------------------------------------------------------------
 
 /** The log's rows, validated; throws listing every bad row by line. */
-function readLog(csvText) {
+export function readLog(csvText) {
   const [header, ...rows] = parseCsv(csvText.replace(/^\uFEFF/, ""));
   if (!header) return [];
   const names = header.map((h) => h.trim().toLowerCase());
@@ -150,6 +150,8 @@ function readLog(csvText) {
       notes: get(row, "notes"),
       status: get(row, "status").toLowerCase() || "sent",
       reply: get(row, "reply_class").toLowerCase(),
+      subject: get(row, "subject").toUpperCase(),
+      signedUp: get(row, "signed_up"),
     };
     if (!entry.test_id) errors.push(`line ${line}: test_id is empty`);
     if (!entry.email.includes("@")) errors.push(`line ${line}: contact_email is not an address`);
@@ -181,7 +183,7 @@ function returnDate(notes) {
 }
 
 /** Mail providers whose domain says nothing about the business: never grouped as one business. */
-const FREE_MAIL = new Set([
+export const FREE_MAIL = new Set([
   "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "hotmail.com", "outlook.com", "live.com", "msn.com",
   "aol.com", "icloud.com", "me.com", "mac.com", "comcast.net", "att.net", "sbcglobal.net", "verizon.net",
   "proton.me", "protonmail.com", "gmx.com", "mail.com", "zoho.com", "yandex.com",
