@@ -3,6 +3,11 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Bowerkeep can show the $99 offer in the app, built switched off** (main session, 2026-12-24, under Zach's
+  delegation). `/admin` shows only totals, so nobody can see which accounts qualify; the app can. The card stays
+  hidden while `FOUNDING_OFFER_URL` is empty. Turning it on is Zach's, and so is the privacy wording it needs first:
+  the page says payment records are kept outside Bowerkeep, and the new command records them inside.
+
 - **Bowerkeep's founding-member terms and privacy wording are approved** (Zach, 2026-12-23, "Terms OK"). No lawyer
   has reviewed them; the points worth one are [listed](revenue/terms-draft.md#for-a-professional-in-one-list). His
   four answers: his legal name and mailing address stay off the page; it stays for businesses in the United States;

@@ -315,7 +315,7 @@ Before each batch, follow the [envelope template](envelope-template.md#before-ea
 add the rows to your private send log (a CSV outside the repo; columns in the envelope template) and record them:
 
 ```powershell
-node scripts\record-sends.mjs C:\Users\chief\projects\autoshed-private\sends.csv > sends-batch.sql
+cmd /c "node scripts\record-sends.mjs C:\Users\chief\projects\autoshed-private\sends.csv > sends-batch.sql"
 ```
 
 ```powershell
