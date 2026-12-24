@@ -7,10 +7,9 @@ mailbox, the outreach review's notes, two follow-ups, an `{opener}` per organize
 stop rules per channel. **The prediction and pass mark are the use-based ones Zach set on 2026-12-18**
 ([below](#first-version-prediction-and-pass-mark-set-by-zach-2026-12-18)); the 2026-12-07 ones stay as the record.
 Zach approved the list and openers on 2026-12-20 and the note text with the envelope. The six Columbus drafts in
-his Gmail follow the
-December note; they are redrafted from the [envelope](2026-12-organizer-ledger-envelope.md)'s notes and wait for A1
-([queue](../zach-queue.md) A2). The pre-send check of the page is in
-[2026-12-tallybin-validation.md](2026-12-tallybin-validation.md).
+his Gmail follow the December note and aren't sent. The [evening checker](evening-batch.md) lays out each note from
+the [envelope](2026-12-organizer-ledger-envelope.md) instead, once A1 is done ([queue](../zach-queue.md) A2). The
+pre-send check of the page is in [2026-12-tallybin-validation.md](2026-12-tallybin-validation.md).
 
 Brief: [2026-12-08-organizer-client-purchase-ledger.md](../../briefs/2026-12-08-organizer-client-purchase-ledger.md).
 Modelled on Counterlot's plan (`gebs2180/counterlot`, `docs/demand-test-plan.md`), with its lessons kept: no paid
@@ -317,9 +316,9 @@ Times are estimates.
 | # | Step | Time |
 |---|---|---|
 | 1 | Postal address: Form 1583 (queue A1). | |
-| 2 | Read the six Gmail drafts, once redrafted from the new notes. (The envelope is approved, 2026-12-21.) | 15 min |
+| 2 | Try the [evening checker](evening-batch.md#trial-before-the-first-real-batch) on his own addresses. (The envelope is approved, 2026-12-21.) | 15 min |
 | 3 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
-| 4 | Send first notes Tuesday to Thursday mornings; follow-ups as they fall due. | about 20 min a sending day |
+| 4 | The evening before, schedule first notes for Tuesday to Thursday mornings, and follow-ups as they fall due. | about 20 min a sending day |
 | 5 | Read replies as they come and answer them himself; check the stop rules before each batch. | 10 min a day for about ten weeks |
 | 6 | Read the result once, write it into the brief, update `docs/metrics.md`, and decide: build, drop or retest. | 45 min |
 
