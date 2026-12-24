@@ -19,6 +19,7 @@ Reviews aren't edited after they merge; what is still open from each is in [Zach
 | [Scout comparison](2026-12-21-scout-comparison.md), 2026-12-21 | Three scouts on Opus 5.6 against Fable's runs in the same niches | Provisional: the critic's scores wait for `cal3`. Then Zach decides whether scouts stay on Fable. |
 | [Jan 5 rehearsal](2026-12-22-jan5-rehearsal.md), 2026-12-22 | A paper walk through the pet-sitter and organizer launches: notes, dates, lists, counts, reply Worker, live pages | Not decided yet: 4 blockers for Jan 4–5, 5 fixes by Jan 8, 6 later, and 4 questions for Zach. |
 | [Prompt audit](2026-12-22-prompt-audit.md), 2026-12-22 | The scout and critic prompts, the brief template, the agent rules and the `state-review` skill, against Anthropic's guidance for Opus 5.6 and Fable 5.2 | List A applied 2026-12-22 (main session). Five questions for Zach are open; list B waits for Gate 1 (D16) or Zach's OK. |
+| [Bowerkeep first use](2026-12-24-bowerkeep-first-use.md), 2026-12-24 | Four agents playing organizers on a phone-sized screen, from the invite to a first purchase | Not decided yet: four small changes to `tallybin` before Jan 4 (findings 1 to 4), four findings that can wait. |
 
 A private security report (2026-12-14) sits outside the repo in `~/projects/autoshed-private`; its open ask is B4 in the
 queue (B2 is done).
