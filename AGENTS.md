@@ -23,6 +23,8 @@ research session brief starts from `docs/templates/session-brief.md`.
   what worries you, the evidence and what you'd do instead. Build sessions tell the main session, which tells Zach. If
   you work around something odd, report the oddity too. The decision stays with whoever owns it.
 - Pin every Terraform provider version. The Anthropic provider's source is `anthropics/anthropic`.
+- **Log every live problem** in `docs/incidents.md` (Zach, 2026-12-27): the session that fixes it adds the symptom,
+  cause, fix and what to check next time. Read the log before working on one.
 - No long-lived keys for CI: use workload identity. One exception: each app repo's preview-deploy Cloudflare token,
   scoped to Workers and D1, created by Zach (`docs/decisions.md`, 2026-12-18).
 - App stack: React Router v8 on Cloudflare Workers, shadcn/ui + Tailwind, D1 through Drizzle, Better Auth in the app,
