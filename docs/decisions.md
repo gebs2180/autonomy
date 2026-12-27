@@ -3,6 +3,11 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Live problems get a log, and happy customers get asked for one concrete result** (Zach, 2026-12-27, "Agreed on 3
+  and 5", after a look at how Factory works). The [incident log](incidents.md) starts now, by hand, so the future ops
+  agent has real history to read. The customer question is drafted in the private sales kit; Zach approves its wording
+  before it is used, and nothing is quoted without the customer's written yes.
+
 - **Session briefs ask for more self-checking** (main session, 2026-12-26, after Zach asked to apply
   [Addy Osmani's article](https://x.com/addyosmani/status/2136723307953262903) on handing over bigger work). Sessions
   run the real app, have a fresh agent try to disprove high-stakes findings, make small reversible choices themselves,
