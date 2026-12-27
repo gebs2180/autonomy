@@ -3,6 +3,12 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Session briefs ask for more self-checking** (main session, 2026-12-26, after Zach asked to apply
+  [Addy Osmani's article](https://x.com/addyosmani/status/2136723307953262903) on handing over bigger work). Sessions
+  run the real app, have a fresh agent try to disprove high-stakes findings, make small reversible choices themselves,
+  and report the hardest change to undo and what they needed help with. The
+  [template](templates/session-brief.md) has the wording. No new recurring agents: gates still decide those.
+
 - **Work continues on Autoshed, Rawmark and Combpatible together** (Zach, 2026-12-24, "move ahead with all 3"). He has
   about 10 hours a week after February 1. None of the three has a paying customer yet, so the main session reads this
   as looking for customers first: Bowerkeep's notes go out as planned, and the other two each start with a small test

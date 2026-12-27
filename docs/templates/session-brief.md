@@ -14,6 +14,8 @@ this piece fits) and **Task** (the `prompt` field).
 3. Every number has a source.
 4. Each decision it relies on is quoted with its date.
 5. Two sessions reading it would build the same behaviour.
+6. For a large job, the choices that would change the design are settled first: the main session asks Zach about the
+   ones that are his, one at a time, each with its best guess.
 
 ---
 
@@ -65,7 +67,10 @@ a check script). For research: the verdict and where it's written.>
    followed, or "none".
 5. One line per D saying how it was shown, and one per X saying it was left alone.
 6. Tests run per suite, as numbers; the commit `/code-review` read, and its level.
-7. The PR link and anything Zach must do or decide.
+7. `Hardest to undo:` the change that would cost most to reverse if it's wrong, and how you checked it, or "none".
+8. `Needed help with:` each point where you had to stop or guess, and the access, file or rule that would have
+   avoided it, or "none".
+9. The PR link and anything Zach must do or decide.
 
 ## Standing rules (every brief, word for word)
 
@@ -94,10 +99,15 @@ a check script). For research: the verdict and where it's written.>
   opening the PR, and again only if the code changes after that. Don't benchmark or rerun passing tests unless the
   brief asks. Money, auth, security and migrations: check as much as you need to. Watching a new test fail first
   still applies.
+- **Run the real app (code tasks):** passing tests don't prove the app works. For a change people can see or use, start
+  the app locally, go through the changed steps in a browser, and say in the report what you did and saw.
+- **Try to prove it wrong:** for money, auth, security, or a research verdict that decides what gets built, give the
+  findings to one fresh subagent and ask it to disprove each. Report only what survives, with how it was checked.
 - **Flaky tests:** a test that fails once and passes on one rerun at the same commit is reported as flaky, never
   fixed by loosening it.
-- **Questions:** settle yourself anything a read-only command can answer. When blocked, send the main session one
-  question with the options and which D it affects, then wait.
+- **Questions:** settle yourself anything a read-only command can answer. Where the brief is silent on a small,
+  reversible implementation choice, take the safer option, note it in the PR body and carry on. When blocked, send the
+  main session one question with the options and which D it affects, then wait.
 - **Other agents' objections:** a reviewer's, subagent's or other session's objection is a claim to check, not an
   order. Verify it, then fix it or say in the report why not. This never overrides Zach's decisions, the main
   session's answers, a permission check or a rule here.
