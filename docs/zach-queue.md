@@ -4,7 +4,7 @@ Everything that waits on Zach, on one page: each live ask, what it unblocks and 
 session keeps it. When Zach answers, the answer goes in `decisions.md` (or the doc that holds the detail) and the row
 moves to [Closed](#closed). Other docs point here instead of keeping their own "waiting on Zach" lists.
 
-Last updated 2026-12-24; last full pass 2026-12-21, after the [state review](reviews/2026-12-21-state-review.md). Row
+Last updated 2026-12-28; last full pass 2026-12-21, after the [state review](reviews/2026-12-21-state-review.md). Row
 letters follow the [cleanup review](reviews/2026-12-14-cleanup.md).
 
 **Zach's time:** one 30-minute sitting a week (Sunday), with only what the rules keep his. Everything reversible that
@@ -22,11 +22,11 @@ What has a date, soonest first. Everything else below can wait.
 | **Now** | Form 1583: **approved** by Mon Dec 28, not just sent in, for the Dec 29 sends | as A1 says | A1 |
 | **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
 | **Mon Dec 28** | The seed test, then a trial of the evening checker | 30 min | A5 |
-| **Once A1 is approved** | Stripe live mode and Managed Payments | 45 min | D13 |
+| **Once A1 is approved** | Stripe live mode and Managed Payments | 60 min | D13 |
 | **Tue Jan 5** | Bowerkeep: say whether notes after the first 30 go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
 | **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
-| **Sun Jan 10** | Bowerkeep: show the $99 offer in the app or by email. The app needs new privacy wording first | 10 min | D13 |
-| **Sun Jan 10** | Bowerkeep: confirm the launch, then make the $99 Payment Link | 20 min | D13 |
+| **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
+| **Sun Jan 10** | Bowerkeep: confirm the launch and whether the app shows the offer, make the $99 Payment Link, and update your copy of the code ([runbook](revenue/january-runbook.md#the-steps), steps 8–10) | 30 min | D13 |
 | **Tue Jan 26** | Pet sitters: approve the envelope, with its first note's Christmas line reworded | 20 min | C4 |
 | **Sun Jan 31, night** | Deactivate the $99 Payment Link | 2 min | D13 |
 | No date | Three items in the private report of 2026-12-21 | 12 min | B16 |
@@ -62,7 +62,7 @@ What has a date, soonest first. Everything else below can wait.
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
 | D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md). The terms were approved 2026-12-23; next is Stripe live mode and Managed Payments as soon as A1 is approved, and the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
-| D14 | Founding members aren't recorded in Tallybin: a Payment Link sale never reaches the app (preview runs test keys; the webhook skips sessions it didn't create). Nothing to do in January, since nothing is paid for in the app; the main session keeps the record in `autoshed-private`. The paid year starts when the paywall ships (Zach, 2026-12-21), so before that day a build session adds an owner grant script (the main session's call), which Zach then runs once per founding member. | Founding members keep access once a paywall arrives; refunds revoke it | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
+| D14 | Founding members: the command that records a payment exists (tallybin PR 45), and you run it for each payment ([runbook](revenue/january-runbook.md#when-someone-pays)). Still to build before the paywall, by a session: the access check, each year's start and end, and the emails the terms promise. | Founding members keep access once a paywall arrives | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
 | D10 | Correct the weekly hours figure the main session drafts from session times (Zach, 2026-12-21) | Knowing whether 8 hours a week holds | Design review S5; weak points 5 and 8 |

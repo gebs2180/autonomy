@@ -21,8 +21,7 @@ Its length isn't published ([eligibility][mp-elig]).
   Combpatible's.
 - [ ] To hand: your SSN, a bank account's routing and account number for payouts, a phone number you're happy for
   buyers to see, and an authenticator app or passkey for two-step sign-in.
-- [ ] Optional: Bowerkeep's terms page live with the refund rule ([terms draft](terms-draft.md)). Stripe
-  doesn't require it to activate. You need it before you make the Payment Link.
+- [x] Bowerkeep's [terms page](https://bowerkeep.autoshed.app/terms) is live with the refund rule.
 
 ## 1. Activate the account
 
