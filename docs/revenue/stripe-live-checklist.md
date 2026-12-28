@@ -54,7 +54,7 @@ Private: these are for Stripe's identity check, not shown to buyers.
 |---|---|---|---|
 | Industry | The closest software choice, such as "Software as a service" | No | Not in the docs read; pick what the list offers |
 | Website | `https://autoshed.app` (the lab's site). If the form asks for the product's page, `https://bowerkeep.autoshed.app`. | **Yes** | [activate][activate]: customers see "Business name and website URL" |
-| Product description | *Autoshed makes small web apps for small businesses. The first, Bowerkeep, is a purchase ledger for professional organizers: they record what they buy for clients, what was returned, and what to invoice. Sold as a yearly subscription to the software, paid once online, delivered instantly, no physical goods or services.* | No | Matches Managed Payments' "fully automated digital product" ([eligibility][mp-elig]) |
+| Product description | *Autoshed makes small web apps for small businesses. The first, Bowerkeep, is a purchase ledger for professional organizers: they record what they buy for clients, what was returned, and what to invoice. Access is online and immediate, and free for now. Early customers can prepay once for 12 months of the paid version, which start the day it becomes a paid app. No physical goods or services.* | No | Matches Managed Payments' "fully automated digital product" ([eligibility][mp-elig]) |
 
 ### 1.4 Public details
 
