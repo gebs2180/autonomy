@@ -50,9 +50,10 @@ Minutes are estimates. Stripe must be live first (runbook step 3).
    registration in a buyer's state, Stripe [charges no tax][st-taxlinks] there.
 4. **Turn on receipts (5 min).** Settings, Business, Customer emails: tick Successful payments and Refunds
    ([receipts][st-receipts]). Link would have sent these.
-5. **Put the new wording live (5 min).** The main session gives you the deploy command. Check both pages.
+5. **Check the new wording is live (5 min).** Merging it deploys it. Read both pages before you make the link.
 6. **Make the link (15 min, already planned).** Follow [payment-link-settings.md](payment-link-settings.md) with the
-   changes in the next section. Send the URL to the main session.
+   changes in the next section. Send the URL to the main session, but wait for step 7 before it goes in the
+   app.
 7. **Check it without paying (5 min).** Open the link and enter an Ohio address: tax should appear. Enter one in
    another state: none should. If Ohio shows none, stop and tell the main session.
 
@@ -62,7 +63,8 @@ twice a year, which it may when tax averages [under \$200 a month][oh-13]. A ret
 January's is due **Tue Feb 23**. Follow the schedule on your registration notice if it differs.
 
 **Don't sell first and license later.** Taxable sales [need the license][oh-17], and selling without one is an
-[offense with a fine][oh-99] of $25–$100 the first time, more serious if repeated.
+[offense with a fine][oh-99] of $25–$100 the first time, more serious if repeated. The 2026-12-19 note that the license
+is "cheap to fix later" was written for Managed Payments, where Link collects the tax. It doesn't cover this route.
 
 ## Changes to the link settings
 
@@ -99,7 +101,7 @@ The rest stays, including "$99, once, plus any sales tax", the 30-day refund and
 | If you buy a founding-member year, you pay on Stripe's checkout page. | **Stays** |
 | Sold through Link, a Stripe company, is the merchant of record and handles your card and billing details under its own privacy terms; we never see your card number. | Stripe processes the payment for us and handles your card and billing details under its own privacy policy; we never see your card number. |
 | Stripe tells us what we need to match your payment to your account: your name, email address, the amount and the date. | Stripe tells us what we need to match your payment to your account and to work out sales tax: your name, email address, billing address, the amount, any sales tax and the date. |
-| We keep a short record of each founding member, outside Bowerkeep: your email address, the date you paid, Stripe's reference for the payment, and when your year ends. | **Stays** |
+| We keep a short record of each founding member, outside Bowerkeep: your email address, the date you paid, Stripe's reference for the payment, and when your year ends. | Changes on both routes: use the wording approved in the [runbook](january-runbook.md#the-steps), step 6 |
 
 ## Dates
 

@@ -136,13 +136,15 @@ And in the existing paragraph, "Nobody else." becomes "Nobody else, apart from S
   today. The paragraph says only what the lab uses to match a payer (name, email, amount, date). If the Dashboard
   shows more, such as country or the card's last four digits, the lab still uses only those, and the sentence stays
   true. **[Zach]** Check one payment in test mode and tell the main session if the list should change.
-- **Where the record lives.** `autoshed-private`, kept by the main session. When the grant script exists
-  ([payment-link-settings.md](payment-link-settings.md#the-gap)), the record moves into Bowerkeep's `purchase`
-  table; then this section says so, and the account download includes it.
+- **Where the record lives.** `autoshed-private`, kept by the main session. The command that records a payment in
+  Bowerkeep now exists, and the live page says records are kept outside Bowerkeep. **[Zach]** So he approves new wording
+  before the command is first used ([runbook](january-runbook.md#the-steps), step 6).
 - **How long.** **[Professional]** How long a sole proprietor must keep sales records. The draft says "as long as tax
   rules require" rather than a number nobody has checked.
 - **Deleting an account** doesn't delete the payment record (it's a sales record). The new section says why.
-  `USER_OWNED_TABLES` doesn't change, because the record isn't in Bowerkeep's database yet.
+  A payment recorded in Bowerkeep also stays there after deletion, no longer tied to a name or email. The new wording
+  must say so, and so must the account page's delete section ("our copy no longer names you"), which isn't true of the
+  record in `autoshed-private`.
 - **The home page's privacy note** covers the early-access form only and needs no change.
 
 ## For a professional, in one list

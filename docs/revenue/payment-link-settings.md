@@ -9,9 +9,9 @@ Every Stripe claim cites a page [read on 2026-12-20](#sources); none shows a "la
 don't say, the line says so.
 
 **What must be true first:** Stripe live mode is active and Managed Payments is approved
-([checklist](stripe-live-checklist.md)); the terms and privacy wording in [terms-draft.md](terms-draft.md) is
-approved and live on `bowerkeep.autoshed.app`; the terms URL is set in Public details; launch approval is given
-(decision 5, 2026-12-19).
+([checklist](stripe-live-checklist.md)); the terms URL is set in Public details; you have confirmed the launch
+([runbook](january-runbook.md#the-steps), step 8). If Managed Payments isn't approved, use these settings with the
+[fallback's changes](managed-payments-refused.md#changes-to-the-link-settings).
 
 ## Dry run first (optional, 10 minutes)
 
@@ -37,7 +37,7 @@ with Managed Payments ([Payment Links with Managed Payments][mp-links]).
 | Tax behavior | Leave unset (the default) | Managed Payments then adds tax on top of the $99 ([set up][mp-setup]). Don't turn on "Collect tax automatically": that is Stripe Tax, which Managed Payments replaces, and automatic tax isn't supported with it ([Payment Links with Managed Payments][mp-links]). |
 | Let customers adjust quantity | **Off** | One user, one year (decision, 2026-12-19). Stripe's docs don't say whether it's off by default ([customize][pl-custom]): check. |
 | **Limit the number of payments** | **Selected, 20** | Decided by the main session, 2026-12-19. At 20 completed payments the link deactivates by itself ([customize][pl-custom]). |
-| **Last day** | **Sun Jan 31, 2027.** Deactivate the link by hand that night. | The $99 price ends then (Zach, 2026-12-23). Stripe's page describes a payment limit and deactivating by hand, not an end date ([customize][pl-custom], read 2026-12-23). |
+| **Last day** | **Sun Jan 31, 2027.** Deactivate the link by hand late that evening. | The $99 price ends then (Zach, 2026-12-23). Stripe's page describes a payment limit and deactivating by hand, not an end date ([customize][pl-custom], read 2026-12-23). |
 | Deactivation message | `The founding-member price has ended. Thank you for your interest: email support@autoshed.app and we'll tell you when Bowerkeep opens to everyone.` | Shown once the link is deactivated ([customize][pl-custom]) |
 | Collect customer names | **Selected, individual name, required** | Helps match the payer to a Bowerkeep account ([customize][pl-custom]) |
 | Business name | Add it if the name option offers business names too (mark it optional) | Same section ([customize][pl-custom]) |
@@ -54,8 +54,9 @@ with Managed Payments ([Payment Links with Managed Payments][mp-links]).
 | **After the payment** | **Show confirmation page**, custom message below. **Don't redirect** to Bowerkeep. | Choices are a custom confirmation message or a redirect ([after payment][pl-post]). Bowerkeep's `/checkout/success` asks the buyer to sign in, then finds only purchases the app created, so a redirect there would find nothing. |
 | Confirmation message | `Thank you for becoming a Bowerkeep founding member. Your 12 months start the day Bowerkeep becomes a paid app; it's free until then, and we'll email you before that day. Nothing renews by itself. Keep using Bowerkeep as you do now: there's nothing else to do. Link has emailed your receipt. Questions or a refund within 30 days: support@autoshed.app. Terms: bowerkeep.autoshed.app/terms` | Keep in step with the terms draft |
 
-Then click **Create link** ([create][pl-create]) and send the URL to the main session. The URL isn't secret, but
-it's only sent in offers.
+Then click **Create link** ([create][pl-create]). Open the link in a private window and check the $99, the tax line, the
+"Email you use for Bowerkeep" field and "Sold through Link", without paying. Send the URL to the main session: it must
+start with `https://buy.stripe.com/`, or Bowerkeep refuses it. It isn't secret, but it's only shown in offers.
 
 ### Receipts
 
@@ -67,64 +68,24 @@ receipt settings don't affect them ([how it works][mp-how]). Buyers see "Sold th
 
 - **`client_reference_id` in the link's URL.** Stripe lets a link carry a reference to its Checkout Session
   ([track a payment link][pl-track]), so each offer could carry the buyer's Bowerkeep account id. Nothing reads it
-  today (below), and the email match is enough for 20 payments. Revisit with the build task below.
+  today, and the email match is enough for 20 payments.
 - **Metadata.** The Payment Link pages read don't say whether Dashboard links can set metadata or copy it to the
   payment.
 
-## How a paying buyer gets founding-member access today
+## What a payment changes in Bowerkeep
 
-Read from `gebs2180/tallybin` `main` (`56b5f75`, 2026-12-20).
+Nothing by itself, and nothing is locked: every early-access account has the whole app free until the paywall ships
+(Zach, 2026-12-21). Bowerkeep never hears about a live payment or refund, because it runs Stripe's test keys.
 
-**There's nothing to unlock.** No page checks for a payment: `hasPaidPurchase` (`app/lib/payments.server.ts`) is
-defined but nothing calls it. Every early-access account has the whole app, free until the paywall ships (Zach, 2026-12-21).
-A founding member keeps using the same account on `preview`, unchanged.
-
-**And Bowerkeep never hears about the payment:**
-
-- Preview runs Stripe **test** keys: `config.server.ts` refuses a live key unless `APP_ENV` is `production` and
-  `STRIPE_ALLOW_LIVE_KEYS` is `true`, and `wrangler.jsonc` keeps both off on preview. Live payments' webhook events
-  never reach it.
-- Even in production, the webhook ignores a Checkout Session without its own `metadata.appUrl`
-  (`effectsFor`, logged as `stripe.webhook.other_app`). A Dashboard Payment Link's sessions carry none, so they
-  would be skipped, and a refund of one would only log `stripe.webhook.revocation_unmatched`.
-- `app/lib/products.ts` has only the template's example product; there is no founding-year product.
-- `CHECKOUT_ENABLED` is `"false"` in every environment.
-
-### What Zach does after a payment (about 5 minutes)
-
-1. Stripe emails you about the payment, or you see it in the Dashboard's Payments list.
-2. Send the main session one line: the buyer's email (and the "Email you use for Bowerkeep" answer if it differs),
-   the amount, the date and the payment's id (`pi_…` or `cs_live_…`). This goes to the main session, not the public
-   repo.
-3. The main session matches the email to a Bowerkeep account, records the founding member in `autoshed-private`
-   (email, payment date, payment id, year end 2028-03-31), updates `metrics.md` with counts only, and drafts a short
-   thank-you in the Workspace mailbox for you to send.
-4. **No command to run, no change in Bowerkeep.**
-
-**If they ask for a refund within 30 days:** refund it in the Dashboard: Payments, the payment's ⋯ menu, Refund
-payment ([after payment][pl-post]). With auto-approve on, Link may already have refunded it ([how it works][mp-how]).
-Tell the main session, which removes the record. The account stays as it is: early access is free anyway.
+So you record each payment with `purchase:grant`, and each refund with `--revoke`. The steps, and what each message
+means, are in the [runbook](january-runbook.md#when-someone-pays). Recording a payment hides the offer from that
+account and adds the payment to its data download.
 
 ### The gap
 
-Bowerkeep keeps **no record of who is a founding member, or until when**. Today that costs nothing, because nothing
-is paid for in the app. It matters the day a paywall arrives (planned for February, with production): founding
-members would be locked out unless they are carried over by hand, and refunds of Payment Link sales would never
-revoke anything.
-
-**Smallest fix, as a future build task (not built here).** Due before the paywall or production, whichever comes
-first. The main session schedules it; it's queue D14.
-
-- A `founding-year-2027` product in `app/lib/products.ts`, never offered at checkout.
-- An owner script, `npm.cmd run purchase:grant -- --env preview` (or `--env production`), modelled on
-  `admin:create`. It asks in the terminal for the account's email and the Stripe payment id, and inserts a `paid`
-  `purchase` row for that product (9900 cents). `--revoke` marks it `refunded`. Nothing typed goes into the command
-  line, so the command Zach runs has no values to fill in.
-- The paywall then grants access on `hasPaidPurchase(db, userId, "founding-year-2027")` until 2028-03-31.
-- Tests first: the grant is idempotent per payment id, refuses an unknown email, and `--revoke` is final, as the
-  webhook's statuses are.
-
-The founding members recorded in `autoshed-private` in January are then granted with the script once it exists.
+No page checks for a founding year yet, and nothing stores when one starts or ends. Before the paywall, a build session
+adds both, with the emails [the terms promise](january-runbook.md#after-january). The 12 months start the day Bowerkeep
+becomes a paid app, so no end date can be written down before then.
 
 ## Sources
 

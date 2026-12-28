@@ -3,6 +3,12 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **"Cheap to fix later" covers the vendor's license only while Link is the merchant of record** (payment
+  rehearsal session, 2026-12-28; the main session or Zach can overturn). Call 8 below (Zach, 2026-12-19) was made
+  with Managed Payments assumed, where Link collects the sales tax. If the lab sells through an ordinary link instead,
+  it has to collect the tax itself, and Ohio wants the license [before the first taxable
+  sale](revenue/managed-payments-refused.md#steps-for-the-recommended-option). Whether Managed Payments removes the
+  need for one altogether is a question for a professional.
 - **Live problems get a log, and happy customers get asked for one concrete result** (Zach, 2026-12-27, "Agreed on 3
   and 5", after a look at how Factory works). The [incident log](incidents.md) starts now, by hand, so the future ops
   agent has real history to read. The customer question is drafted in the private sales kit; Zach approves its wording
