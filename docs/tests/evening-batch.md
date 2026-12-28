@@ -14,8 +14,9 @@ Sending days are Monday to Friday except federal holidays. First notes go only T
 1. **Update the log.** Open `sends.csv` in Notepad, not Excel, which can change the dates.
    - Paste in the rows from the bottom of the last batch's sheet. Change `sent` to `failed` for any note that didn't go.
    - Add a row for anything else sent by hand from the mailbox under a test.
-   - Fill in `reply_class` for every reply, bounce and complaint so far. If someone answered from another address, put
-     that address in the row's `notes`.
+   - Fill in `reply_class` for every reply, bounce and complaint so far. A note that bounced did go, so its status stays
+     `sent`. An away message is `ooo` or `auto`, even if the export calls it a reply. If someone answered from
+     another address, put that address in the row's `notes`.
 2. **Get the latest code and approved texts.**
 
    ```powershell

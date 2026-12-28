@@ -35,6 +35,46 @@ describe("triage", () => {
     },
   );
 
+  it.each([
+    "Leave me alone",
+    "quit emailing me",
+    "Please cease contacting us.",
+    "Never contact me again",
+    "Please do not email this address",
+    "Do not contact this business again",
+    "unsubcribe",
+    "unsub",
+    "unsuscribe please",
+    "Please unsub me",
+    "Hi Zach.\n\nLeave me alone.\n\nPat",
+    "Got your note. Please never contact us again, thanks",
+  ])("labels %j as an opt-out", (newText) => {
+    expect(triage(input({ newText }))).toBe("opt_out");
+  });
+
+  it.each([
+    "Clients never contact me before the first visit",
+    "I quit emailing clients their lists, it took too long",
+    "I leave clients alone while they sort",
+    "Most people don't email this kind of list, they print it",
+    "We never write to customers twice",
+    "My clients leave me alone while I sort",
+    "They quit messaging me once the job is booked",
+    "Most people don't contact our business by email, they call",
+    "I'd say the majority of my long term clients\nleave me alone while I sort, then we go through the keep pile.",
+    "We found most of our regular customers\nquit messaging us once we had online booking.",
+    "In my experience the brides and their planners generally\ndon't contact our business by email at all.",
+    "I think my regular pet sitting clients\nnever contact me before the first visit, which is a shame.",
+    "Please don't email this address, use hello@tidy.example instead. I'd love to hear more!",
+    "please don't write to my email, text me at 614-555-0100",
+    "Never email me the list, they just text it.",
+    "It depends. Never contact us directly, they go through the wedding planner.",
+    "Leave me alone with them for a day and I have notes on everything.",
+    "I had to unsub from three apps already, so I use paper",
+  ])("labels %j as a reply", (newText) => {
+    expect(triage(input({ newText }))).toBe("reply");
+  });
+
   it("labels an opt-out written only in a fresh subject", () => {
     expect(triage(input({ subject: "Unsubscribe", newText: "" }))).toBe("opt_out");
   });
@@ -197,6 +237,22 @@ Reply "no thanks" and I won't write again.`;
 describe("stripQuoted", () => {
   it("cuts a wrapped Gmail attribution and quoted lines", () => {
     expect(stripQuoted(QUOTED_FOOTER)).toBe("Sounds useful, tell me more.");
+  });
+
+  it("keeps an answer typed under the quoted note", () => {
+    const quote = 'On Tue, Dec 29, 2026 at 9:03 AM Zach <zach@hello.autoshed.app> wrote:\n> Hi,\n> Reply "no thanks" and I won\'t write again.\n';
+    expect(stripQuoted(`${quote}\nNo thanks`)).toBe("No thanks");
+    expect(triage(input({ newText: stripQuoted(`${quote}\nNo thanks`) }))).toBe("opt_out");
+    // Nothing of their own, or a quote with no markers: we can't tell their words from ours, so none.
+    expect(stripQuoted(quote)).toBe("");
+    expect(stripQuoted("On Tue, Dec 29, 2026 Zach wrote:\nHi,\nLast note from me.")).toBe("");
+    // Our footer, wrapped by their mail app so that its last line lost the mark.
+    const wrapped = '> Autoshed · 1 Made Up St, Columbus, OH 43000 Reply\n"no thanks" and I won\'t write again.\n';
+    expect(triage(input({ newText: stripQuoted(`On Tue, Dec 29, 2026 Zach wrote:\n${wrapped}\nYes please`) }))).toBe("reply");
+    // An older, unmarked thread below their answer isn't theirs either.
+    expect(stripQuoted(`${quote}\nYes please\n\nOn Mon, Dec 28, 2026 Zach wrote:\nIf not, no thanks is fine`)).toBe("Yes please");
+    // An answer above the quote is still cut there.
+    expect(stripQuoted(`Sure\n${quote}\nSent from my phone`)).toBe("Sure");
   });
 
   it("cuts an Outlook header block", () => {

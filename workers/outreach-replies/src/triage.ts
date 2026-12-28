@@ -39,10 +39,21 @@ const AUTO_SUBJECT =
   /\b(out of (the )?office|automatic reply|auto[- ]?reply|autoreply|auto[- ]?response|away from (the )?office|on vacation|on holiday)\b/i;
 const NO_REPLY_SENDER = /^(no-?reply|do-?not-?reply|donotreply|notifications?|forwarding-noreply)[^@]*@/i;
 
+/**
+ * A request that stands alone: it starts the text, a paragraph or a sentence, or follows "please", and nothing but
+ * "again" or thanks comes after it. A line break alone starts nothing, since mail apps wrap long lines, so "most
+ * clients\nnever contact me before the visit" and "please don't email this address, use my other one" are answers.
+ */
+const request = (words: string) =>
+  new RegExp(
+    `(?:^\\s*|\\n\\n|[.!?]\\s+|\\bplease,?\\s+)(?:${words})(?:\\s+(?:again|any\\s?more|ever again))?(?:,?\\s+(?:please|thanks?|thank you))?\\s*(?:[.!]|\\n\\n|$)`,
+    "i",
+  );
 const OPT_OUT = [
   /\bno,? thanks?\b/i,
   /\bno thank you\b/i,
-  /\bunsubscribe\b/i,
+  /\bunsubs?cribe\b|\bunsuscribe\b/i,
+  /^[ \t]*(?:please[ \t,]+)?unsub(?:[ \t]+(?:me|us))?[ \t.!,]*(?:please|thanks?|thank you)?[ \t.!]*$/im,
   // "remove" alone is how cleaners describe their work ("we remove pet hair"), so it counts only with me, us or my
   // close after it, "removed" close after me or us, "be removed", or a list in the same sentence (N5).
   /\bremove\W+(?:\w+\W+){0,2}?(?:me|us)\b/i,
@@ -56,6 +67,10 @@ const OPT_OUT = [
   /\bopt(ing)?[- ]?out\b/i,
   /\bstop (emailing|e-mailing|writing|contacting|sending)\b/i,
   /\b(do not|don['’]?t) (email|e-mail|contact|write to|message) (me|us)\b/i,
+  request("(?:do not|don['’]?t|never) (?:email|e-mail|contact|write to|message) (?:this|our|my) (?:(?:email|e-mail) address|email|e-mail|address|business|company|inbox)"),
+  request("never (?:email|e-mail|contact|write to|message) (?:me|us)"),
+  request("(?:quit|cease) (?:emailing|e-mailing|contacting|messaging|writing(?: to)?) (?:me|us)"),
+  request("(?:just )?leave (?:me|us) alone"),
   // Only as a request (a sentence of its own, or after "please"), and only for mail or nothing named: "clients don't
   // send us photos" and "please don't send me attachments, just the link" are answers.
   /(?:^|[.!?]\s*|\bplease,?\s+)(?:do not|don['’]?t)\s+send\s+(?:me|us)\s+(?:(?:any|more|further|these|your|such)\s+){0,2}(?:e-?mails?|messages?|mailings?|anything|stuff)\b(?!\s+(?:until|before|yet))/im,
@@ -103,7 +118,7 @@ function isAutoReply({ fromAddress, subject, headers }: TriageInput): boolean {
 function isOptOut(subject: string, newText: string): boolean {
   // The subject counts only when the contact wrote one: "Re: <our subject>" carries nothing of theirs.
   const ownSubject = /^\s*(re|aw|sv|antw)\s*:/i.test(subject) ? "" : subject;
-  const text = collapseRuns(`${ownSubject}\n${dropOwnText(collapseRuns(newText))}`);
+  const text = collapseRuns(`${ownSubject}\n\n${dropOwnText(collapseRuns(newText))}`);
   return OPT_OUT.some((pattern) => pattern.test(text));
 }
 
@@ -121,10 +136,11 @@ function collapseRuns(text: string): string {
 
 /**
  * Our footer's opt-out sentence, as clients copy it: straight or curly quotes (or none), either apostrophe.
+ * "Reply" may be missing: a mail app can wrap the line just after it.
  * The notes themselves carry no opt-out wording (checked against every envelope on 2026-12-21); the footer is the
  * only own text that would match.
  */
-const OWN_OPT_OUT_SENTENCE = /reply\s+["'“”‘’]?\s*no thanks\s*["'“”‘’]?\s+and\s+i\s+won['’]?t\s+write\s+again\.?/gi;
+const OWN_OPT_OUT_SENTENCE = /(?:reply\s+)?["'“”‘’]?\s*no thanks\s*["'“”‘’]?\s+and\s+i\s+won['’]?t\s+write\s+again\.?/gi;
 /** The footer's address line: "Autoshed · [postal address]". */
 const OWN_ADDRESS_LINE = /^autoshed\s*·/i;
 
@@ -143,7 +159,8 @@ export function dropOwnText(text: string): string {
 
 /**
  * The part of a reply the contact wrote: drops quoted lines ("> ...") and everything from the first
- * "On <date>, <name> wrote:" or "-----Original Message-----" / Outlook "From: ... Sent: ..." block onwards.
+ * "On <date>, <name> wrote:" or "-----Original Message-----" / Outlook "From: ... Sent: ..." block onwards. If that
+ * leaves nothing, they may have answered under the quote: what follows its ">" lines is theirs.
  */
 export function stripQuoted(text: string): string {
   const normalised = text.replace(/\r\n?/g, "\n");
@@ -155,17 +172,17 @@ export function stripQuoted(text: string): string {
     /^[ \t]*From:[^\n]*\n([^\n]*\n)?[ \t]*(Sent|Date):/m,
     /^_{10,}[ \t]*$/m,
   ];
-  let end = normalised.length;
-  for (const marker of cutMarkers) {
-    const match = marker.exec(normalised);
-    if (match && match.index < end) end = match.index;
-  }
-  return normalised
-    .slice(0, end)
-    .split("\n")
-    .filter((line) => !/^[ \t]*>/.test(line))
-    .join("\n")
-    .trim();
+  const quoteStart = (part: string) => Math.min(part.length, ...cutMarkers.map((marker) => marker.exec(part)?.index ?? part.length));
+  const isQuoted = (line: string) => /^[ \t]*>/.test(line);
+  const unquoted = (lines: string[]) => lines.filter((line) => !isQuoted(line)).join("\n");
+  const end = quoteStart(normalised);
+  const above = unquoted(normalised.slice(0, end).split("\n")).trim();
+  if (above !== "") return above;
+  const lines = normalised.slice(end).split("\n");
+  const firstQuoted = lines.findIndex(isQuoted);
+  if (firstQuoted === -1) return "";
+  const below = unquoted(lines.slice(firstQuoted));
+  return below.slice(0, quoteStart(below)).trim();
 }
 
 /** Whitespace collapsed and cut to `max` characters, with an ellipsis when cut. */
