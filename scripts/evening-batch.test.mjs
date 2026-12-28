@@ -291,6 +291,70 @@ test("a logged auto-reply moves the follow-up; a person's reply after it still h
   assert.equal(followUps(plan({ log, exported: { replies: [auto, { ...auto, label: "reply" }] } })).length, 0);
 });
 
+test("an away message the Worker labelled a reply stops holding once it is logged, but a later message still holds", () => {
+  const log = [sent(200, "2026-12-29T09:30:00-05:00", { reply_class: "ooo", notes: "back 2027-01-04 https://bowerkeep.autoshed.app/invite/1" })];
+  const away = { email: "owner@org200.example", label: "reply", at: Date.parse("2026-12-29T15:00:00Z") };
+  const later = { ...away, at: Date.parse("2027-01-02T15:00:00Z") };
+  const count = (replies, rows = log) => followUps(plan({ log: rows, exported: { replies } })).length;
+  assert.equal(count([away]), 1);
+  assert.equal(count([{ ...away, email: "assistant@org200.example" }]), 1);
+  assert.equal(count([away, later]), 0);
+  assert.equal(count([away, { ...later, email: "partner@org200.example" }]), 0);
+  assert.equal(count([{ ...away, label: "opt_out" }]), 0);
+  assert.equal(count([later]), 0); // the away message never reached the Worker, so this one isn't it
+  assert.equal(count([away, { ...away, at: away.at + 60_000 }]), 0); // two in a day: one may be a person's
+  assert.match(plan({ log, exported: { replies: [away] } }).warnings.join("\n"), /owner@org200\.example.*away message/);
+  // The notes say the away message came from another address, so this one is someone else's.
+  assert.equal(count([away], [{ ...log[0], notes: `${log[0].notes} from desk@assistant.example` }]), 0);
+  assert.equal(count([away], [{ ...log[0], notes: `${log[0].notes} from Owner@org200.example` }]), 1);
+  // Not logged as away: it holds, as before.
+  assert.equal(count([away], [{ ...log[0], reply_class: "" }]), 0);
+  // One away message to each of two notes, each on its own row.
+  const both = [log[0], sent(200, "2027-01-04T09:30:00-05:00", { template: "follow_up", reply_class: "auto" })];
+  const again = { ...away, at: Date.parse("2027-01-04T16:00:00Z") };
+  const second = (replies) => followUps(plan({ log: both, now: "2027-01-08T19:00:00-05:00", exported: { replies } })).length;
+  assert.equal(second([away, again]), 1);
+  assert.equal(second([away, again, later]), 0);
+});
+
+test("a later log row with no business name keeps the business an opt-out covers", () => {
+  const shop = { contact_email: "shop@gmail.com", status: "failed" };
+  const log = [...warmUp(), sent(200, "2026-12-29T09:30:00-05:00", { ...shop, business: "Org 3" }), sent(200, "2026-12-30T09:30:00-05:00", { ...shop, business: "" })];
+  const r = plan({ log, contacts: [contact(3)], exported: { suppressed: new Map([["shop@gmail.com", "opt_out"]]) } });
+  assert.equal(firsts(r).length, 0);
+});
+
+test("every name an address has had counts: other rows' and the contacts file's", () => {
+  const link = { notes: "https://bowerkeep.autoshed.app/invite/1" };
+  const shop = { contact_email: "shop@gmail.com" };
+  const optOut = { suppressed: new Map([["shop@gmail.com", "opt_out"]]) };
+  const at = "2026-12-29T09:30:00-05:00";
+  const later = "2026-12-29T09:50:00-05:00";
+  const due = (log, over = {}) => followUps(plan({ log, ...over })).map((i) => i.email);
+  const org3 = sent(3, at, link);
+  assert.deepEqual(due([org3]), ["owner@org3.example"]);
+  // The name is spelled differently on a later row.
+  const renamed = [org3, sent(3, at, { ...shop, status: "failed" }), sent(3, later, { ...shop, business: "Org 3 LLC", status: "failed" })];
+  assert.deepEqual(due(renamed, { exported: optOut }), []);
+  // The log never names it; the contacts file does.
+  const contacts = [contact(4, { contact_email: "shop@gmail.com", business: "Org 3" })];
+  assert.deepEqual(due([org3, sent(3, later, { ...shop, business: "", status: "failed" })], { contacts, exported: optOut }), []);
+  // Their "no" is logged on a row with no name.
+  assert.deepEqual(due([org3, sent(3, later, { ...shop, business: "", reply_class: "no" })], { contacts }), []);
+  // The contact due a follow-up is the one with no name.
+  const blankDue = [sent(3, at, { ...link, ...shop, business: "" }), sent(3, later, { contact_email: "b@gmail.com", reply_class: "no" })];
+  assert.deepEqual(due(blankDue, { contacts }), []);
+  assert.deepEqual(due(blankDue, { contacts: [contact(4)] }), ["shop@gmail.com"]);
+});
+
+test("an opt-out from an address named in an away row's notes holds that contact until it is logged", () => {
+  const row = (over) => [sent(200, "2026-12-29T09:30:00-05:00", { reply_class: "ooo", notes: "back 2027-01-04 desk@assistant.example https://bowerkeep.autoshed.app/invite/1", ...over })];
+  const r = (label) => ({ email: "desk@assistant.example", label, at: Date.parse("2026-12-30T20:00:00Z") });
+  assert.match(held(plan({ log: row(), exported: { replies: [r("opt_out")] } }), "owner@org200.example"), /opt_out from desk@assistant\.example/);
+  assert.equal(followUps(plan({ log: row(), exported: { replies: [r("auto_reply")] } })).length, 1);
+  assert.equal(held(plan({ log: row({ reply_class: "opt-out" }), exported: { replies: [r("opt_out")] } }), "owner@org200.example"), "");
+});
+
 test("a person's logged reply ends the business; follow-ups stop after two", () => {
   const link = { notes: "https://bowerkeep.autoshed.app/invite/1" };
   const log = [sent(200, "2026-12-29T09:30:00-05:00", { ...link, business: "Same Co", reply_class: "no" }), sent(201, "2026-12-29T09:30:00-05:00", { business: "Same Co" })];

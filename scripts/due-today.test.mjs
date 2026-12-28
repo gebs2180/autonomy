@@ -234,6 +234,22 @@ test("rows dated after the given day and failed sends are ignored", () => {
   assert.equal(dueToday(failed, "2027-01-12").followUps.length, 0);
 });
 
+test("a reply or bounce on a failed row is an error: ignoring it would write to someone who said no", () => {
+  const row = (reply, status) => `${HEADER},status\n2027-01-fixture-c,b@two.example,Two,first,2027-01-07T09:00:00-05:00,none,,cold email,${reply},${status}\n`;
+  for (const reply of ["bounce", "opt-out", "complaint", "no", "auto"]) assert.throws(() => dueToday(row(reply, "failed"), "2027-01-12"), /line 2.*failed.*set status to sent/, reply);
+  assert.ok(dueToday(row("none", "failed"), "2027-01-12"));
+  assert.ok(dueToday(row("", "failed"), "2027-01-12"));
+  assert.ok(dueToday(row("bounce", "sent"), "2027-01-12"));
+});
+
+test("two businesses on the same internet provider's mail aren't one business", () => {
+  const text = log(
+    "2027-01-fixture-c,a@wowway.com,One,first,2027-01-07T09:00:00-05:00,none,,cold email,no",
+    "2027-01-fixture-c,b@wowway.com,Two,first,2027-01-07T09:30:00-05:00,none,,cold email,none",
+  );
+  assert.deepEqual(dueToday(text, "2027-01-12").followUps.map((f) => f.email), ["b@wowway.com"]);
+});
+
 test("an unknown template or reply_class is an error naming the line, not a guess", () => {
   assert.throws(() => dueToday(log("2027-01-fixture-c,a@one.example,One,first,2027-01-07T09:00:00-05:00,none,,cold email,maybe"), "2027-01-12"), /line 2.*reply_class/);
   assert.throws(() => dueToday(log("2027-01-fixture-c,a@one.example,One,second,2027-01-07T09:00:00-05:00,none,,cold email,none"), "2027-01-12"), /line 2.*template/);

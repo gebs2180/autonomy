@@ -48,7 +48,7 @@ export const PERSON_REPLY = new Set(["referral", "opt-out", "no", "answer", "yes
 /** reply_class values that end the contact for its test. auto and ooo don't (N1, Zach, 2026-12-21). */
 const ENDS_CONTACT = new Set([...PERSON_REPLY, "bounce"]);
 /** reply_class values that move the next touch to a return date given in notes. */
-const AWAY = new Set(["auto", "ooo"]);
+export const AWAY = new Set(["auto", "ooo"]);
 /** reply_class values that end the address in every test (they go on the suppression list). */
 const ENDS_EVERYWHERE = new Set(["opt-out", "complaint"]);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -162,6 +162,13 @@ export function readLog(csvText) {
     if (!REPLY_CLASSES.has(entry.reply)) {
       errors.push(`line ${line}: reply_class "${entry.reply}" is not one of ${[...REPLY_CLASSES].filter(Boolean).join(", ")}`);
     }
+    // Failed rows count for nothing below, so an opt-out or bounce on one would be lost.
+    if (entry.status === "failed" && entry.reply && entry.reply !== "none") {
+      errors.push(
+        `line ${line}: status is failed but reply_class is "${entry.reply}". A note that bounced or was answered did go: set status to sent. ` +
+        "If they answered another note, move reply_class to that note's row",
+      );
+    }
     if (!DATE.test(entry.day) || Number.isNaN(entry.time)) errors.push(`line ${line}: sent_at needs an ISO date-time`);
     out.push(entry);
   });
@@ -187,13 +194,27 @@ export const FREE_MAIL = new Set([
   "gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "hotmail.com", "outlook.com", "live.com", "msn.com",
   "aol.com", "icloud.com", "me.com", "mac.com", "comcast.net", "att.net", "sbcglobal.net", "verizon.net",
   "proton.me", "protonmail.com", "gmx.com", "mail.com", "zoho.com", "yandex.com",
+  "aim.com", "rocketmail.com", "pm.me", "fastmail.com", "hey.com", "gmx.net", "gmx.us", "yandex.ru", "usa.net", "juno.com", "netzero.net",
+  // Internet providers' mail, Ohio's included.
+  "bellsouth.net", "ameritech.net", "swbell.net", "pacbell.net", "snet.net", "charter.net", "spectrum.net", "cox.net", "earthlink.net",
+  "mindspring.com", "wowway.com", "windstream.net", "frontier.com", "frontiernet.net", "centurylink.net", "centurytel.net", "embarqmail.com",
+  "q.com", "optonline.net", "optimum.net", "roadrunner.com", "rr.com", "twc.com", "columbus.rr.com", "cinci.rr.com", "neo.rr.com",
+  "woh.rr.com", "insight.rr.com", "suddenlink.net", "mediacombb.net", "tds.net", "rcn.com", "fuse.net", "zoomtown.com", "buckeye-express.com",
 ]);
 
-/** The keys that tie a row to its business within its test: the business name (case ignored) and the email domain. */
-function businessKeys(row) {
-  const keys = [];
-  const name = row.business.trim().toLowerCase();
-  if (name) keys.push(`${row.test_id}\nname:${name}`);
+/** Every business name each address has had in `rows`, lower case. One row may leave it blank or spell it another way. */
+export function businessNames(rows) {
+  const names = new Map();
+  for (const { email, business } of rows) {
+    const name = business.trim().toLowerCase();
+    if (name) names.set(email, (names.get(email) ?? new Set()).add(name));
+  }
+  return names;
+}
+
+/** The keys that tie a row to its business within its test: its address's business names and its email domain. */
+function businessKeys(row, names) {
+  const keys = [...(names.get(row.email) ?? [])].map((name) => `${row.test_id}\nname:${name}`);
   const domain = row.email.slice(row.email.lastIndexOf("@") + 1);
   if (domain && !FREE_MAIL.has(domain)) keys.push(`${row.test_id}\ndomain:${domain}`);
   return keys;
@@ -203,11 +224,13 @@ function businessKeys(row) {
 
 /**
  * The due list for `date` (YYYY-MM-DD). Rows dated after it are ignored, so a past day can be replayed; rows dated on
- * it count as sent that day. Failed sends are ignored.
+ * it count as sent that day. Failed sends are ignored. `names` is businessNames() of more rows than the log's own.
  */
-export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_CAP } = {}) {
+export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_CAP, names } = {}) {
   if (!DATE.test(date) || Number.isNaN(toDate(date).getTime())) throw new Error(`Not a date: ${date}`);
-  const rows = readLog(csvText).filter((r) => r.status === "sent" && r.day <= date);
+  const log = readLog(csvText);
+  const rows = log.filter((r) => r.status === "sent" && r.day <= date);
+  const known = names ?? businessNames(log);
 
   const contacts = new Map();
   for (const row of rows) {
@@ -249,7 +272,7 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
   const businessReply = new Map();
   for (const row of [...rows].sort((a, b) => a.time - b.time)) {
     if (!PERSON_REPLY.has(row.reply)) continue;
-    for (const key of businessKeys(row)) if (!businessReply.has(key)) businessReply.set(key, row);
+    for (const key of businessKeys(row, known)) if (!businessReply.has(key)) businessReply.set(key, row);
   }
 
   const ended = [];
@@ -261,7 +284,7 @@ export function dueToday(csvText, date, { sendCap = SEND_CAP, firstCap = FIRST_C
     const firsts = touches.filter((r) => r.template === "first");
     const followUps = touches.filter((r) => r.template === "follow_up");
     const reply = touches.find((r) => ENDS_CONTACT.has(r.reply));
-    const colleague = touches.flatMap(businessKeys).map((key) => businessReply.get(key)).find(Boolean);
+    const colleague = touches.flatMap((r) => businessKeys(r, known)).map((key) => businessReply.get(key)).find(Boolean);
     if (everywhere.has(email)) {
       ended.push({ test_id, email, business, reason: everywhere.get(email) });
       continue;

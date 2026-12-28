@@ -130,14 +130,14 @@ export function toSql(csvText) {
 
   const touch = (e) => `${e.testId}\n${e.email}\n${e.stored}`;
   const sent = new Set(entries.filter((e) => e.stored && e.status === "sent").map(touch));
-  const failed = new Set(entries.filter((e) => e.stored && e.status === "failed").map(touch));
   // A touch with a sent row stores that one, not the failed attempt.
   const statements = entries
     .filter((e) => e.stored && !(e.status === "failed" && sent.has(touch(e))))
     .map((e) => {
-      // An earlier run may have stored the failed attempt: the sent row replaces it, and only it.
+      // An earlier run may have stored a failed attempt, or this row before it was corrected: the sent row replaces
+      // that, and only that.
       const onConflict =
-        e.status === "sent" && failed.has(touch(e))
+        e.status === "sent"
           ? "DO UPDATE SET business = excluded.business, sent_at = excluded.sent_at, message_id = excluded.message_id, " +
             "status = excluded.status WHERE send.status = 'failed'"
           : "DO NOTHING";

@@ -104,6 +104,10 @@ describe("record-sends: the second follow-up", () => {
     expect(record(log(bounced), log(bounced, THREE[0]))).toEqual([THREE_STORED[0]]);
   });
 
+  it("replaces a failed note recorded earlier once its own row is corrected to sent", () => {
+    expect(record(log(row("first", "04", { status: "failed" })), log(row("first", "04")))).toEqual([[SITTERS, "first", "sent", "04"]]);
+  });
+
   it("stores a failed follow-up under the touch it was attempting", () => {
     const retry = row("follow_up", "14", { status: "failed" });
     expect(record(log(THREE[0], THREE[1], retry))).toEqual([
@@ -135,7 +139,8 @@ describe("record-sends", () => {
     expect(sql).toBe(
       "INSERT INTO send (test_id, contact_email, business, template, sent_at, message_id, status, source) VALUES " +
         "('2026-12-petsitter-waitlist', 'owner@paws.example', 'Pat''s Paws, LLC', 'first', 1799159400000, NULL, 'sent', 'manual')" +
-        " ON CONFLICT (test_id, contact_email, template) DO NOTHING;\n",
+        " ON CONFLICT (test_id, contact_email, template) DO UPDATE SET business = excluded.business, sent_at = excluded.sent_at, " +
+        "message_id = excluded.message_id, status = excluded.status WHERE send.status = 'failed';\n",
     );
   });
 

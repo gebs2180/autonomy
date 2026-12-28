@@ -21,7 +21,7 @@ import { createInterface } from "node:readline";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { parseCsv } from "../workers/outreach-replies/scripts/record-sends.mjs";
-import { addBusinessDays, dueToday, FREE_MAIL, isBusinessDay, PERSON_REPLY, readLog, weekday } from "./due-today.mjs";
+import { addBusinessDays, AWAY, businessNames, dueToday, FREE_MAIL, isBusinessDay, PERSON_REPLY, readLog, weekday } from "./due-today.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const EMAIL = /^[^@\s,;<>"]+@[^@\s,;<>"]+\.[a-z]{2,}$/i;
@@ -223,11 +223,11 @@ function compose(template, settings, contact, invite, links) {
 // ---- The batch --------------------------------------------------------------------------------------------------
 
 const domainOf = (email) => email.slice(email.lastIndexOf("@") + 1);
-/** What ties an address to its business: its email domain, unless it is free mail, and the business name. */
-function identity(email, business) {
+/** What ties an address to its business: its email domain, unless it is free mail, and its names (businessNames). */
+function identity(email, names) {
   const keys = [`email:${email}`];
   if (!FREE_MAIL.has(domainOf(email))) keys.push(`domain:${domainOf(email)}`);
-  if (business) keys.push(`name:${business.toLowerCase()}`);
+  for (const name of names.get(email) ?? []) keys.push(`name:${name}`);
   return keys;
 }
 
@@ -300,44 +300,62 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
 
   // Why an address may not be written to: it is suppressed, or someone there replied and the log doesn't say so yet.
   const loggedReplies = new Map();
-  const namesByEmail = new Map();
+  const names = businessNames([...log, ...contacts]);
   for (const row of log) {
-    namesByEmail.set(row.email, row.business);
-    if (row.reply && row.reply !== "none") for (const key of identity(row.email, row.business)) loggedReplies.set(key, [...(loggedReplies.get(key) ?? []), row.reply]);
+    if (row.reply && row.reply !== "none") for (const key of identity(row.email, names)) loggedReplies.set(key, [...(loggedReplies.get(key) ?? []), row.reply]);
   }
 
   // The bounce stop is counted from the log, so a bounce only the export shows would let a stopped test go on.
   const bounces = [...exported.replies.filter((r) => r.label === "bounce").map((r) => r.email), ...[...exported.suppressed].filter(([, reason]) => reason === "bounce").map(([email]) => email)];
-  const unlogged = [...new Set(bounces)].filter((email) => namesByEmail.has(email) && !log.some((r) => r.email === email && r.reply === "bounce"));
+  const unlogged = [...new Set(bounces)].filter((email) => log.some((r) => r.email === email) && !log.some((r) => r.email === email && r.reply === "bounce"));
   if (unlogged.length > 0) {
     throw new Error(`These notes bounced, but ${FILES.log} doesn't say so. Set reply_class to bounce on each one's row, then run this again:\n${unlogged.map((e) => `  ${e}`).join("\n")}`);
   }
 
-  const openReplies = exported.replies.map((r) => ({ ...r, keys: identity(r.email, namesByEmail.get(r.email)) })).filter((r) => {
+  const inNotes = (email) => log.filter((r) => email !== "" && r.reply && r.reply !== "none" && r.notes.toLowerCase().includes(email));
+  // An opt-out from an address that a row's notes name (an assistant's, say) speaks for that row's business.
+  const replies = exported.replies.map((r) => ({
+    ...r,
+    keys: [r.email, ...(r.label === "opt_out" ? inNotes(r.email).map((row) => row.email) : [])].flatMap((email) => identity(email, names)),
+  }));
+  // The Worker labels some away messages "reply". Zach logs those as auto or ooo on the note's row, which accounts for
+  // one message in the day after that note. A second one that day, or one at another time, may be a person's. So may
+  // one from an address other than the one the row's notes say the away message came from.
+  const away = log.filter((row) => AWAY.has(row.reply)).map((row) => ({ ...row, keys: identity(row.email, names) }));
+  const isLoggedAway = (r) =>
+    away.some((row) => {
+      const answers = (m) => m.label !== "bounce" && m.at >= row.time && m.at <= row.time + 24 * 3_600_000 && m.keys.some((k) => row.keys.includes(k));
+      const from = row.notes.toLowerCase().match(/[^\s,;:<>()"']+@[^\s,;:<>()"']+[a-z0-9]/g) ?? [];
+      return answers(r) && replies.filter(answers).length === 1 && (from.length === 0 || from.includes(r.email));
+    });
+  const loggedAway = [];
+  const openReplies = replies.filter((r) => {
     // A bounce is about one address, not the business.
     if (r.label === "bounce") r.keys = r.keys.slice(0, 1);
     const classes = r.keys.flatMap((k) => loggedReplies.get(k) ?? []);
     if (r.label === "auto_reply") return classes.length === 0;
+    if (r.label === "reply" && isLoggedAway(r) && !classes.some((c) => PERSON_REPLY.has(c))) {
+      loggedAway.push(r.email);
+      return false;
+    }
     return !classes.some((c) => PERSON_REPLY.has(c) || (r.label === "bounce" && c === "bounce"));
   });
-  for (const c of contacts) if (!namesByEmail.has(c.email)) namesByEmail.set(c.email, c.business);
   // An opt-out speaks for the business; a bounce is about one address.
   const suppressed = new Map();
   for (const [email, reason] of exported.suppressed) {
-    for (const key of identity(email, namesByEmail.get(email)).slice(0, reason === "bounce" ? 1 : undefined)) suppressed.set(key, `${email}: ${reason}`);
+    for (const key of identity(email, names).slice(0, reason === "bounce" ? 1 : undefined)) suppressed.set(key, `${email}: ${reason}`);
   }
-  const blocked = (email, business) => {
-    const keys = identity(email, business);
+  const blocked = (email) => {
+    const keys = identity(email, names);
     const entry = keys.find((k) => suppressed.has(k));
     if (entry) return `on the suppression list (${suppressed.get(entry)})`;
     const reply = openReplies.find((r) => r.keys.some((k) => keys.includes(k)));
     return reply && `${reply.label} from ${reply.email} isn't in the log yet: read it and set reply_class, then run this again`;
   };
-  const known = new Set([...sent, ...contacts].flatMap((r) => identity(r.email, r.business)));
+  const known = new Set([...sent, ...contacts].flatMap((r) => identity(r.email, names)));
   const firstSent = Math.min(...sent.map((r) => r.time)); // no note yet: Infinity, so nothing can be an answer
-  const named = (email) => email !== "" && log.some((r) => r.reply && r.reply !== "none" && r.notes.toLowerCase().includes(email));
   for (const r of openReplies) {
-    if (r.at < firstSent || r.keys.some((k) => known.has(k)) || named(r.email)) continue;
+    if (r.at < firstSent || r.keys.some((k) => known.has(k)) || inNotes(r.email).length > 0) continue;
     if (r.label !== "opt_out" && now.getTime() - r.at > UNMATCHED_REPLY_AGE) continue;
     warnings.push(
       `${r.label} from ${r.email || "(no address)"} matches no contact. Find who it is before scheduling anything. If it answers a note, ` +
@@ -346,8 +364,11 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
   }
 
   // ---- Follow-ups. No cap here: contacts with nowhere to write are dropped before the cap is applied. ----
-  const due = dueToday(logCsv, target, { sendCap: Number.MAX_SAFE_INTEGER });
+  const due = dueToday(logCsv, target, { sendCap: Number.MAX_SAFE_INTEGER, names });
   warnings.push(...due.warnings);
+  for (const email of new Set(loggedAway)) {
+    warnings.push(`${email}: the export calls their message a reply and the log calls it an away message. The log wins: if a person wrote it, set reply_class to no or answer and run this again`);
+  }
   const stopped = new Map(due.testsStopped.map((t) => [t.test_id, t.reason]));
   for (const [id, reason] of stopped) pauses.push(`${id} is stopped: ${reason}. Tell the main session.`);
 
@@ -363,7 +384,7 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
     const first = rows.find((r) => r.template === "first" && r.status === "sent");
     const reason =
       (!test && `${f.test_id} isn't in ${FILES.settings}`) ||
-      blocked(f.email, f.business) ||
+      blocked(f.email) ||
       (rows.some((r) => r.signedUp && !/^(no|none|0|false)$/i.test(r.signedUp)) && "signed up, so no more notes") ||
       (target > test.envelope.lastFollowUp && `after the envelope's last day, ${test.envelope.lastFollowUp}`);
     if (reason) {
@@ -415,12 +436,12 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
   }
 
   // ---- First notes, one test after another in the settings file's order ----
-  const contacted = new Set(sent.flatMap((r) => identity(r.email, r.business)));
+  const contacted = new Set(sent.flatMap((r) => identity(r.email, names)));
   const firsts = [];
   for (const test of tests) {
     if (room === 0) break;
     const { test_id, envelope } = test;
-    const waiting = contacts.filter((c) => c.test_id === test_id && !identity(c.email, c.business).some((k) => contacted.has(k)));
+    const waiting = contacts.filter((c) => c.test_id === test_id && !identity(c.email, names).some((k) => contacted.has(k)));
     if (waiting.length === 0 || target < envelope.firstFrom || target > envelope.firstTo) continue;
 
     const started = delivered.filter((r) => r.test_id === test_id).slice(0, CHECKPOINT);
@@ -443,7 +464,7 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
     let formRoom = formReplied ? Infinity : FORM_STOP - forms.length;
     for (const c of waiting) {
       if (firsts.length >= room) break;
-      const keys = identity(c.email, c.business);
+      const keys = identity(c.email, names);
       if (EMAIL.test(c.email) && keys.some((k) => contacted.has(k))) continue; // the same business, chosen a moment ago
       const reason =
         (c.approved.toLowerCase() !== "yes" && "not approved in the contacts file") ||
@@ -451,7 +472,7 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
         (!["email", "form"].includes(c.channel) && `channel must be email or form, not "${c.channel}"`) ||
         (c.channel === "email" && c.email.endsWith(".invalid") && "a stand-in address can't get email") ||
         (/[\r\n]/.test(c.business + c.city + c.first_name + c.opener) && "a field has a line break in it") ||
-        blocked(c.email, c.business) ||
+        blocked(c.email) ||
         (c.channel === "form" && formRoom <= 0 && `${FORM_STOP} forms have gone with no reply, so forms are stopped for this test`);
       if (reason) {
         hold(test_id, c.email, 0, `row ${c.row}: ${reason}`);
