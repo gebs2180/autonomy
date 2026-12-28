@@ -3,6 +3,17 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **What the main session does with the [Dec 28 state review](reviews/2026-12-28-state-review.md)** (main session,
+  2026-12-28; Zach can overturn). His own asks are in [the queue](zach-queue.md#this-sitting).
+  - **Before the first invite links (Mon Jan 4):** move Bowerkeep's email to the shared mail Worker (A1), and prepare
+    the private security PRs. Zach still applies the settings and labels.
+  - **Before Stripe is activated:** the checklist no longer says "delivered instantly" (M3). The $99 link sells a year
+    that starts later. Stripe's Managed Payments eligibility and restricted-business pages don't mention prepaid
+    access that starts later (read 2026-12-28), so its approval isn't certain.
+  - **Counterlot gets no routine upkeep while it is parked** (I2). Security fixes still go in.
+  - **Stripe updates leave the grouped dependency PRs** (A3), so the rest can merge. Each repo's PR needs Zach's label.
+  - **Not accepted by the main session:** the Gmail-only inbox test. The envelope asks for four mailboxes and is
+    Zach's, so he decides (queue A5).
 - **"Cheap to fix later" covers the vendor's license only while Link is the merchant of record** (payment
   rehearsal session, 2026-12-28; the main session or Zach can overturn). Call 8 below (Zach, 2026-12-19) was made
   with Managed Payments assumed, where Link collects the sales tax. If the lab sells through an ordinary link instead,
