@@ -3,6 +3,10 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **The Gmail-only inbox test is enough for Bowerkeep's first sends** (Zach, 2026-12-28, "Gmail is enough"; queue A5).
+  The envelope asked for Gmail, Outlook, Yahoo and iCloud. The note reached the inbox in Gmail on 2026-12-27; the other
+  three weren't tried, and Zach has no accounts there. The first batch's four emails all go to Google-hosted addresses.
+  Later tests still ask for all four.
 - **15 first notes a day, sent from 9 AM to noon** (Zach, 2026-12-28, "15 a day is good then"; was 9 to 11 AM, queue
   A11). Two hours fit only 10 or 11 notes. The first sending week stays at 5 a day.
   - **Gaps stay random,** 10 to 20 minutes, or 10 to 15 on a full day so that 14 or 15 fit. Zach suggested a timer that
@@ -19,7 +23,7 @@ Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 a
   - **Counterlot gets no routine upkeep while it is parked** (I2). Security fixes still go in.
   - **Stripe updates leave the grouped dependency PRs** (A3), so the rest can merge. Each repo's PR needs Zach's label.
   - **Not accepted by the main session:** the Gmail-only inbox test. The envelope asks for four mailboxes and is
-    Zach's, so he decides (queue A5).
+    Zach's, so he decides (queue A5). He accepted it later that day (above).
 - **"Cheap to fix later" covers the vendor's license only while Link is the merchant of record** (payment
   rehearsal session, 2026-12-28; the main session or Zach can overturn). Call 8 below (Zach, 2026-12-19) was made
   with Managed Payments assumed, where Link collects the sales tax. If the lab sells through an ordinary link instead,

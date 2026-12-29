@@ -83,6 +83,9 @@ in the [setup checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailbo
 folders in the private send log. Inbox (or Outlook's "Other" tab) in all four, and SPF, DKIM and DMARC passing, or no
 batch goes. The pet-sitter test seeds its own first note the same way; both can go the same morning.
 
+**Passed for this test in Gmail only** (2026-12-27). Zach accepted that for the first sends on 2026-12-28; Outlook, Yahoo
+and iCloud weren't tried ([decisions](../decisions.md)).
+
 If A1 isn't approved in time, the first sends wait, for this test and every other: no note goes without the postal
 address the law requires, and no batch goes before its seed test. The deadline and the dates for a later start are in the
 [schedule](schedule.md#if-the-start-is-later).
