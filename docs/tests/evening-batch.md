@@ -90,10 +90,10 @@ folder; times start 15 minutes from now.
 
 ## What it checks
 
-- **Day and hours.** First notes from 9 to 11 AM, Tuesday to Thursday. Follow-ups after them until 4 PM, or from 9 AM
+- **Day and hours.** First notes from 9 AM to noon, Tuesday to Thursday. Follow-ups after them until 4 PM, or from 9 AM
   on a day without first notes. All times are Eastern, daylight saving included.
-- **Pace.** One note at a time, 10 to 20 minutes apart. About 9 to 11 first notes fit in the two hours, fewer than the
-  15 the cap allows; the rest wait for the next sending day.
+- **Pace.** One note at a time, 10 to 20 minutes apart, each gap picked at random. On a full day of 15 first
+  notes, usually 14 or 15 fit before noon; any left over waits for the next sending day.
 - **Caps.** 30 sends and 15 first notes a day for the mailbox, or 5 first notes a day in its first sending week. Notes
   already logged that day count, whichever test they belong to. Follow-ups go first.
 - **The first 30.** No more than 30 first notes in all, bounced ones counted, and none from Wed Jan 6 on, until

@@ -37,7 +37,7 @@ const FIRST_NOTES_ACCEPTED = 30;
 const NEW_YES_FROM = "2027-01-06";
 /** Eastern, in minutes after midnight. */
 const OPEN = 9 * 60;
-const FIRST_NOTES_END = 11 * 60;
+const FIRST_NOTES_END = 12 * 60;
 const CLOSE = 16 * 60;
 const GAP_MIN = 10;
 const GAP_MAX = 20;
@@ -497,7 +497,7 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
     }
   }
 
-  // ---- Send times: first notes in their two hours, then follow-ups until 16:00 ----
+  // ---- Send times: first notes until noon, then follow-ups until 16:00 ----
   const open = target === clock.date ? Math.max(OPEN, clock.minute + LEAD) : OPEN;
   const firstTimes = slots(open, FIRST_NOTES_END, firsts.length, rng);
   const from = firstTimes.length > 0 ? firstTimes.at(-1) + GAP_MIN : open;
@@ -581,7 +581,7 @@ export function formatBatch(result, path) {
     ...result.items.map((i) => `  ${clockTime(i.sentAt).padStart(8)}  ${TOUCH[i.touch]}${i.channel === "form" ? " (form)" : ""}  ${i.email}`),
     ...result.pauses,
   ];
-  if (result.firstNotesLeft > 0) lines.push(`${result.firstNotesLeft} more first notes were allowed but don't fit before 11 AM. They wait for the next day.`);
+  if (result.firstNotesLeft > 0) lines.push(`${result.firstNotesLeft} more first notes were allowed but don't fit before noon. They wait for the next day.`);
   if (result.carried.length > 0) lines.push(`Follow-ups carried to the next business day: ${result.carried.map((c) => c.email).join(", ")}`);
   if (result.held.length > 0) lines.push("Held:", ...result.held.map((h) => `  ${h.email}  ${TOUCH[h.touch]}: ${h.reason}`));
   lines.push(...result.warnings.map((w) => `Warning: ${w}`));

@@ -3,6 +3,12 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **15 first notes a day, sent from 9 AM to noon** (Zach, 2026-12-28, "15 a day is good then"; was 9 to 11 AM, queue
+  A11). Two hours fit only 10 or 11 notes. The first sending week stays at 5 a day.
+  - **Gaps stay random,** 10 to 20 minutes, or 10 to 15 on a full day so that 14 or 15 fit. Zach suggested a timer that
+    sends at random times. The evening checker already picks random gaps, and Zach schedules each note in Gmail. A timer
+    that sends by itself isn't built, because of the Gmail API rule below (main session, 2026-12-28).
+  - **Unchanged:** the yes for the first 30 notes, and its Jan 6 end. Notes from then on still need a new one.
 - **What the main session does with the [Dec 28 state review](reviews/2026-12-28-state-review.md)** (main session,
   2026-12-28; Zach can overturn). His own asks are in [the queue](zach-queue.md#this-sitting).
   - **Before the first invite links (Mon Jan 4):** move Bowerkeep's email to the shared mail Worker (A1), and prepare

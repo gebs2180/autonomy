@@ -27,9 +27,8 @@ What has a date, soonest first. Everything else below can wait.
 | **Before the first reply** | Approve the sales kit's reply wordings | 10 min | A10 |
 | **Sun Jan 3** | Sentry and an uptime alert, the restore drill, the first database export | as the rows say | G2, G5, G6 |
 | **Once A1 is approved** | Stripe live mode and Managed Payments | 60 min | D13 |
-| **Mon Jan 4** | Choose how many first notes go out a day: 15 with sending until noon, or about 10 | 5 min | A11 |
 | **Mon Jan 4** | The private security items, before the first invite link goes out | 17 min | B16 |
-| **Tue Jan 5** | Bowerkeep: say whether notes after the first 30 go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
+| **Tue Jan 5** | Bowerkeep: say whether notes after the first 30, and any of the 30 not sent by then, go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
 | **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
 | **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch and whether the app shows the offer, make the $99 Payment Link, and update your copy of the code ([runbook](revenue/january-runbook.md#the-steps), steps 8–10) | 30 min | D13 |
@@ -46,7 +45,6 @@ What has a date, soonest first. Everything else below can wait.
 | A5 | Before the first send: warm up the Workspace mailbox, run the [seed test](tests/outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), then [try the evening checker](tests/evening-batch.md#trial-before-the-first-real-batch) on his own addresses. Nothing is connected to the mailbox: Google bars cold notes through the Gmail API, drafts included (`decisions.md`, 2026-12-24). The inbox test passed on 2026-12-27 in Gmail only; Outlook, Yahoo and iCloud weren't tried. | The first send | [Evening checker](tests/evening-batch.md) |
 | A9 | Deploy the reply Worker: its code on `main` is newer than the live version (Dec 22). The main session sends the commands. | New opt-out wordings, and answers typed under the quoted note, are read | [State review](reviews/2026-12-28-state-review.md), O1 |
 | A10 | Approve the private sales kit's wordings: the replies before the first one is answered, the founding-year messages by Jan 10 | Replies and offers go out in words you've approved | `autoshed-private`, sales kit; [state review](reviews/2026-12-28-state-review.md), M1 |
-| A11 | The evening checker fits 10 or 11 first notes between 9 and 11 AM, but the [schedule](tests/schedule.md) counts on 15. Either send first notes until noon at the same spacing (recommended), or keep the hours and re-lay the dates | About 23 more organizers reached by Jan 14; the first read stays Jan 29 | [State review](reviews/2026-12-28-state-review.md), P1 |
 
 ## B. Accounts, servers and settings
 
