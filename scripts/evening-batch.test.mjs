@@ -133,7 +133,7 @@ test("the day comes from the Eastern clock, not the computer's or UTC's", () => 
   assert.equal(plan({ now: "2027-01-05T04:00:00Z" }).date, "2027-01-05");
 });
 
-test("first notes go Tuesday to Thursday only, from 9 to 11 AM", () => {
+test("first notes go Tuesday to Thursday only, from 9 AM to noon", () => {
   const settings = { more_than_30_approved: "2027-01-04" };
   assert.ok(firsts(plan({ now: "2027-01-06T19:00:00-05:00", settings })).length > 0); // for Thursday
   assert.equal(firsts(plan({ now: "2027-01-07T19:00:00-05:00", settings })).length, 0); // for Friday
@@ -141,8 +141,17 @@ test("first notes go Tuesday to Thursday only, from 9 to 11 AM", () => {
   for (const r of [() => 0, () => 0.5, () => 0.999]) {
     const list = firsts(plan({ log: warmUp(), rng: r }));
     assert.ok(list.length >= 5);
-    for (const item of list) assert.ok(minutes(item) >= 540 && minutes(item) <= 660, item.sentAt);
+    for (const item of list) assert.ok(minutes(item) >= 540 && minutes(item) <= 720, item.sentAt);
   }
+});
+
+test("a day of 15 first notes nearly fits by noon, 10 to 20 minutes apart", () => {
+  for (const r of [() => 0, () => 0.5, () => 0.999]) {
+    const times = slots(540, 720, 15, r);
+    assert.ok(times.length >= 12, `${times.length} fit`);
+    times.slice(1).forEach((m, i) => assert.ok(m - times[i] >= 10 && m - times[i] <= 20));
+  }
+  assert.equal(slots(540, 720, 15, () => 0.5).length, 14);
 });
 
 test("follow-ups stay between 9:00 and 16:00 and every gap is 10 to 20 minutes", () => {

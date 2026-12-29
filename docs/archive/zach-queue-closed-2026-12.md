@@ -15,6 +15,7 @@
 | B17 | Shared mail Worker: create its database, set its Resend key and deploy it | **Done** 2026-12-22 (Zach): deployed, and `autoshed.app/status/mail` answers `ok`. Next, the main session moves the apps to it one at a time. |
 | C22 | Bowerkeep (was Tallybin): put the new address live | **Done** 2026-12-21 (Zach): `bowerkeep.autoshed.app` and its tracked link work, and a test sign-up got both emails. Resend had been refusing the app's key as invalid, so it sent no email until he set a new one. |
 | C21 | Tallybin's new name and its USPTO search | **Done** 2026-12-21: Bowerkeep, no hits (Zach), recorded in the [test plan](../tests/2026-12-organizer-ledger-test-plan.md#name-ideas). |
+| A11 | How many first notes go out a day: 15 with sending until noon, or about 10 | **Answered** 2026-12-28: 15 a day, sent until noon (Zach, `decisions.md`). |
 | A8 | Redeploy the reply Worker with the new bounce rule and the clearer opt-out wording | **Done** 2026-12-22 (Zach), version `3220e612`. |
 | A7 | Deploy the reply Worker with the 5% bounce rule | **Done** 2026-12-21 (Zach). |
 | E7 | Move the critic to Opus 5.6 and run `cal3` | **Done** 2026-12-21: it passed, so 5.6 stays (`agents/critic.md`). |
