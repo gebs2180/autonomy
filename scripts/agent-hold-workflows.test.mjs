@@ -64,10 +64,17 @@ test("the token reads, and the pull request run may also remove a label", () => 
   assert.match(dispatched, /\n {4}permissions:\n {6}contents: read\n {4}steps:/);
 });
 
-test("the agent-run workflow starts both checks on the branch it pushed", () => {
-  for (const file of ["ci.yml", "agent-hold-dispatch.yml"]) {
+// A pull request opened with the workflow token starts no `pull_request` run, so a check that is required on main and
+// missing here would leave it waiting for good.
+test("the agent-run workflow starts every pull request check on the branch it pushed", () => {
+  const checks = ["ci.yml", "agent-hold-dispatch.yml", "autoshed-mail.yml", "autoshed-site.yml"];
+  for (const file of checks) {
     assert.ok(agentRun.includes(`gh workflow run ${file} --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"\n`), file);
+    assert.match(read(file), /^ {2}workflow_dispatch:\n/m, file);
   }
+  const onPullRequest = readdirSync(dir).filter((name) => /^ {2}pull_request:/m.test(read(name)));
+  const elsewhere = ["dependabot-automerge.yml"]; // Dependabot's pull requests only.
+  assert.deepEqual(onPullRequest.filter((name) => !checks.includes(name) && !elsewhere.includes(name)), []);
 });
 
 test("the Actions policy allows that one trigger for that one file", () => {
