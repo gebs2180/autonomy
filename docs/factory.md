@@ -73,7 +73,8 @@ deploys only report.
 | Scheduled scout runs | Zach says so, after Gate 1 |
 | Agent-sent outreach (`send_outreach`) | On hold: the Gmail API's policy bars it for cold notes ([decisions](decisions.md), 2026-12-24) |
 | Agents deploy and press go | Gate 2 (5 clean auto-deploys) |
-| Ops agent opens fixes as PRs | Hosting autonomy step 3 |
+| Builder and ops runs on a schedule | Zach says so, after the runs he starts by hand ([plan](proposals/2026-12-29-builder-ops-agents.md)) |
+| Ops agent opens fixes as PRs by itself | Hosting autonomy step 3 |
 | Ops agent answers support mail (within 2 business days) | Hosting autonomy step 3 |
 
 ## Governance
