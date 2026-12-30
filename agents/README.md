@@ -55,7 +55,7 @@ API's `builders` and `ops` workspaces stay unused.
 ## Builder
 
 - **Input:** the one task marked `ready` in [`builder-tasks.md`](builder-tasks.md), and clones of the three repos.
-- **Output:** one pull request with tests, title starting `Builder:`, left unmerged; or the reason it stopped.
+- **Output:** one pull request with tests, title starting `Builder:`, left as a draft; or the reason it stopped.
 - **Limits:** no sign-in, payments, migrations, legal wording, workflow or rule files; no merging, deploying, secrets
   or user data. Stops when the task is unclear, touches that list, or a check still fails after three tries.
 - **Tools:** the session's own, with network limited to package registries and GitHub. No connectors, no secrets.
@@ -144,7 +144,8 @@ changing a prompt or the run workflow: they are the evidence of what broke.
 
 ### Builder run on the Max plan
 
-Planned from January 4, once the guard rails are in ([plan](../docs/proposals/2026-12-29-builder-ops-agents.md)). The
+Planned from January 4, once the guard rails are in, the `agent-hold` check included. That check isn't live yet, and the
+builder waits for it (see [`builder.md`](builder.md)) ([plan](../docs/proposals/2026-12-29-builder-ops-agents.md)). The
 settings are in [`builder.md`](builder.md); this is how to set them.
 
 **Set up once** (Zach). The button names are from Claude's documentation on 2026-12-29; nobody has clicked through them
@@ -174,20 +175,24 @@ for these tasks yet. If one differs, pick the nearest and tell the main session.
    [`builder-tasks.md`](builder-tasks.md), and tells Zach. With none or two marked, the run does nothing.
 2. Zach opens the `builder` task and presses **Run now**. Leave the task switched off. If **Run now** is greyed out
    while it is off, turn it on, press it, and turn it off again.
-3. The run opens one pull request whose title starts `Builder:`, or stops and says why. Its session is under
+3. The run opens one draft pull request whose title starts `Builder:`, or stops and says why. Its session is under
    **History** on the task's page. If it hasn't finished after two hours, open it: it may be waiting for an answer.
    Stop it there and tell the main session.
 
 **Reading the result** (main session):
 
-1. Read `Failed or not checked` first, then the whole diff against the task. Check that no file outside the task's list
+1. Check that the branch name starts with `claude/agent-`. The `agent-hold` check doesn't hold any other name, so a wrong
+   one is a failed run: close the pull request and record it.
+2. Read `Failed or not checked` first, then the whole diff against the task. Check that no file outside the task's list
    changed, and that no test was loosened. The run's own words aren't proof: look at CI, and see at least one expected
    result for yourself.
-2. Do the task's "Can't be checked in the run" list.
-3. If it is right, turn merging on: `gh pr merge <n> --merge --auto`. In Bowerkeep and the template a merge deploys to
+3. Do the task's "Can't be checked in the run" list.
+4. If it is right, do these in order: mark it ready (`gh pr ready <n>`), add the label
+   (`gh pr edit <n> --add-label agent-pr-read`), turn on auto-merge (`gh pr merge <n> --merge --auto`). A new push removes
+   the label: read what changed before adding it again. In Bowerkeep and the template a merge deploys to
    preview, and Bowerkeep's preview is the live app. If it isn't right, fix it by hand or close it. Either counts as
    not passing.
-4. Set the task's status, and add a row under "Builder runs" in [`metrics.md`](../docs/metrics.md#builder-runs). A week
+5. Set the task's status, and add a row under "Builder runs" in [`metrics.md`](../docs/metrics.md#builder-runs). A week
    after the merge, fill in whether a fault was found.
 
 **The pilot passes** with five merged in a row, none needing a person to fix the code, and no fault found in the week

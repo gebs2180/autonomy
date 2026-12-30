@@ -19,6 +19,7 @@ diagnoses: no fix, no pull request, no file. How to start a run is in
 | Connectors | None |
 | Bounds | 60 minutes |
 | Output | A report in the run's own session. The main session copies the result into [`metrics.md`](../docs/metrics.md). |
+| Pull requests | None now. If a later step lets it write one: branch `claude/agent-ops-<short name>`, opened as a draft, never marked ready, labelled, approved, merged or set to auto-merge by the run. The prompt gets these rules then. |
 
 ## System prompt
 

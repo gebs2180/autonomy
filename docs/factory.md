@@ -94,8 +94,10 @@ queue's [Delegated](zach-queue.md#delegated-to-the-main-session) section.
 **Rules every session follows** (global and project `AGENTS.md`):
 
 - Secrets never pass through a session; `.env` files only with masked output; never a server's `.env`.
-- Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes. A builder agent's PR (title
-  `Builder: …`) is the exception: the main session reads it, then turns auto-merge on (Zach, 2026-12-29).
+- Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes. An agent's PR (branch
+  `claude/agent-…`) is the exception: it opens as a draft, and the main session reads it, marks it ready, adds the label
+  `agent-pr-read` and only then turns auto-merge on (Zach, 2026-12-29; the draft and label steps are the main
+  session's, same day). The check that holds it isn't live yet.
 - `/code-review` before committing: medium by default, high for money, auth, security and anything that sends email.
   Docs-only changes skip it.
 - At most ten heavy writing sessions at once (Zach, 2026-12-21); check the 5-hour meter first.

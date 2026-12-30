@@ -28,7 +28,7 @@ the exit code.
 ```markdown
 ## Task N: <what will be true afterwards>
 
-- **Slug:** `<branch becomes claude/builder-<slug>>`
+- **Slug:** `<branch becomes claude/agent-builder-<slug>>`
 - **Repository:** `gebs2180/<repo>`
 - **Problem today:** <what is wrong, and where it shows on `main`, with the date it was checked>
 - **Goal:** <one sentence>
