@@ -148,7 +148,8 @@ jobs:
         run: node scripts/check-briefs.mjs
 
   # The agent run workflow's scripts (.github/workflows/agent-run.yml), the live health check's
-  # (.github/workflows/live-health.yml) and the ones run by hand (docs/guards.md). A required check: keep the job name.
+  # (.github/workflows/live-health.yml), the agent hold's (.github/workflows/agent-hold.yml) and the ones run by hand
+  # (docs/guards.md). A required check: keep the job name.
   agent-run-scripts:
     name: agent-run-scripts
     runs-on: ubuntu-24.04
@@ -170,7 +171,8 @@ jobs:
         run: |
           files="scripts/agent-run.test.mjs scripts/health-check.test.mjs scripts/check-repo.test.mjs
             scripts/check-quotes.test.mjs scripts/check-domains.test.mjs scripts/due-today.test.mjs
-            scripts/evening-batch.test.mjs"
+            scripts/evening-batch.test.mjs scripts/check-agent-hold.test.ts
+            scripts/agent-hold-workflows.test.mjs"
           ls $files
           node --test $files
 

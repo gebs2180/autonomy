@@ -1,0 +1,33 @@
+name: Agent hold (dispatched)
+
+# Reports `agent-hold` on the pull requests agent-run.yml opens. GITHUB_TOKEN opens those, so GitHub starts no
+# pull_request_target run for them (agent-hold.yml), and a required check that never reports would block them for good.
+# agent-run.yml starts this workflow on the branch it has just pushed, as it does ci.yml.
+#
+# It is here so that the check reports, not as a guard: only the pull_request_target run (agent-hold.yml) judges with
+# main's copy, so don't take a green result of this one as a sign that anybody read the pull request. It passes the
+# scout/... and critic/... branches; those pull requests wait for Zach anyway, with no auto-merge.
+# A file of its own, so that agent-hold.yml keeps one trigger and one job.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  agent-hold:
+    name: agent-hold
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Check that the branch isn't a held one
+        run: node scripts/check-agent-hold-run.ts

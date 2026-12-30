@@ -1,7 +1,8 @@
 # Guards: checks that used to be done by hand
 
 The first of these were chosen by Zach on 2026-12-08; the table lists them all. None changes a repository or a
-setting, except the Dependabot auto-merge workflow, which turns on auto-merge for minor and patch bumps; the only file
+setting, except the Dependabot auto-merge workflow, which turns on auto-merge for minor and patch bumps, and the agent
+hold, which removes its own label when it no longer counts; the only file
 any of them writes is the calibration batch, in a folder outside `briefs/`. A further guard, the banned-terms check,
 lives in `gebs2180/app-template` and runs in its CI (`scripts/check-banned-terms.ts` there). It was added on
 2026-12-08, after Counterlot and Bowerkeep were copied. Counterlot, which is parked, still lacks it (cleanup review
@@ -20,6 +21,7 @@ lives in `gebs2180/app-template` and runs in its CI (`scripts/check-banned-terms
 | Critic calibration | `node scripts/critic-calibration.mjs` | Once after each change to a scout or critic prompt; before and after once the set has ten hand-scored briefs (Zach, 2026-12-18) |
 | Live health check | `node scripts/health-check.mjs` | On a schedule on GitHub Actions (about every 5 hours in practice); by hand after a deploy or an alert |
 | Dependabot auto-merge | `.github/workflows/dependabot-automerge.yml` | On every Dependabot PR; turns on auto-merge for minor and patch ([below](#dependabot-auto-merge)) |
+| Agent hold | `.github/workflows/agent-hold.yml` | On every PR; fails one from an agent run until somebody has read it ([below](#agent-hold)) |
 | Claude Code deny rules | `.claude/settings.json` | On every Claude Code tool call in this repo ([below](#claude-code-deny-rules)) |
 
 Plain Node 24, no dependencies: run them from the repository root in PowerShell.
@@ -400,6 +402,64 @@ groups with a major in them, get no action and wait for a person (Zach, 2026-12-
 `/infra/anthropic` (the beta provider) manual, as its `dependabot.yml` says. It also leaves
 `/workers/autoshed-site` manual until its check is required on `main`. A person pushing to a Dependabot branch
 turns auto-merge off. Alerts are separate and Zach's.
+
+## Agent hold
+
+Holds a pull request from a builder or ops run until somebody has read it (main session, 2026-12-29). The check is
+called `agent-hold`. It fails a pull request whose branch starts with `claude/agent-` until the pull request has the
+label `agent-pr-read`, and passes every other one. Merging and auto-merge wait for it once it is a required check on
+`main`. The app repos run the same script as a second job in their `owner-paths.yml`.
+
+**Marking a pull request** (the main session, after reading the whole change and checking it out of draft):
+
+1. Note the commit you read: `gh pr view <n> --json headRefOid`.
+2. Add the label: `gh pr edit <n> --add-label agent-pr-read`.
+3. Turn on auto-merge for that commit only: `gh pr merge <n> --merge --auto --match-head-commit <commit>`.
+
+**When the label counts:**
+
+- The repository's owner added it, at least a minute after the last push and after the pull request was opened. A label
+  that arrives with the pull request, or right behind a push, doesn't count.
+- A new commit, reopening the pull request or a new base branch undoes it. The check removes a label that doesn't
+  count, so a label that shows is one that counts.
+- Adding another label or editing the description afterwards doesn't undo it. In the app repos a pull request that also
+  needs `owner-approved` gets `agent-pr-read` first and `owner-approved` last: the `owner-paths` check counts only the
+  run its own label started.
+- Anything the check can't read or confirm on GitHub fails it. Remove the label and add it again to run it once more.
+
+**What it doesn't stop.** It stops accidents: an agent's change merging before anybody has looked at it. It doesn't
+stop a run that sets out to get round it, because an agent run on the Max plan acts on GitHub as Zach, and GitHub can't
+tell the two apart. Nor does it check the reading: a label says that somebody added it, not that they read well. It
+knows an agent's pull request only by its branch name, so a run that uses another name isn't held (the agents'
+instructions require the name, and the main session checks it). The real lock is a separate GitHub identity for agent
+runs.
+
+**How it is built.** `scripts/check-agent-hold.ts` holds the rule and `scripts/check-agent-hold-run.ts` runs it. The
+workflow uses `pull_request_target`, so main's copy judges every pull request, and it never checks out or runs anything
+from one; `scripts/agent-hold-workflows.test.mjs` holds that. Scout and critic pull requests are opened with the
+workflow token, which starts no such run, so `agent-run.yml` starts `agent-hold-dispatch.yml` for them. That one only
+makes the check report. It is not a guard, and a green result from it doesn't mean that anybody read the pull request.
+
+**Setting it up in a repository** (Zach, in this order, so that no open pull request waits on a check that never
+reports):
+
+1. Merge the workflow.
+2. Allow its trigger. GitHub refuses `pull_request_target` in a public repository until an Actions policy allows it;
+   `docs/ops/actions-policy-agent-hold.json` allows it for this one file. The app repos' `owner-paths` policy already
+   covers them.
+
+   ```powershell
+   gh api --method POST "repos/gebs2180/autonomy/actions/policies" -H "X-GitHub-Api-Version: 2026-03-10" --input docs/ops/actions-policy-agent-hold.json
+   ```
+
+3. Create the label:
+
+   ```powershell
+   gh label create agent-pr-read --repo gebs2180/autonomy --color 0E8A16 --description "Somebody has read this agent pull request's commits"
+   ```
+
+4. Push to every open pull request, or close and reopen it, and see `agent-hold` report on each.
+5. Make `agent-hold` a required check on `main`.
 
 ## Claude Code deny rules
 

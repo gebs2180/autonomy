@@ -1,0 +1,51 @@
+name: Agent hold
+
+# Holds a pull request opened by an agent run until somebody has read it (docs/guards.md, "Agent hold"; main session,
+# 2026-12-29). A pull request whose branch starts with claude/agent- fails this check until it has the label
+# agent-pr-read, given after its last push. Every other pull request passes.
+#
+# Why pull_request_target, which no other workflow here uses: a check that judges a pull request must not come from
+# that pull request. On this trigger GitHub takes the workflow file from main, and the checkout below takes main too.
+# GitHub refuses to start it in a public repository until an Actions policy allows it:
+# docs/ops/actions-policy-agent-hold.json.
+#
+# What keeps that trigger safe here. It runs with this repository's token even for a fork, so:
+# - it never checks out, installs, builds or runs anything from the pull request;
+# - nothing from the pull request (title, branch name, labels) is written into this file's commands. The script reads
+#   the event from GITHUB_EVENT_PATH;
+# - the token can read the repository and change a pull request's labels, nothing else, and there are no secrets.
+# scripts/agent-hold-workflows.test.mjs holds these properties.
+#
+# A pull request opened by agent-run.yml starts no run here: agent-hold-dispatch.yml covers it.
+on:
+  pull_request_target:
+    # edited: a pull request pointed at main after it was opened against another branch is judged then.
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  # To be required on main by this name. It has no `if`: a skipped job would count as a pass.
+  agent-hold:
+    name: agent-hold
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # No ref: the default for this trigger is the commit main is at, which is what must run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      # Needs no install: the script uses Node alone.
+      - name: Check that somebody has read an agent's pull request
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-agent-hold-run.ts
