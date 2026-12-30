@@ -275,7 +275,7 @@ jobs:
 
   # workflow_dispatch is the one event GITHUB_TOKEN can start (with repository_dispatch). CI runs on the branch's head
   # commit, the PR's head, so its terraform, markdown and briefs checks show on the PR and count as the required checks.
-  # Its own job, so `actions: write` sits on a token with nothing else and no checkout. ci.yml only: autoshed-site.yml
+  # Its own job, so `actions: write` sits on a token with nothing else and no checkout. Not autoshed-site.yml: it
   # isn't required, and agent PRs touch only briefs/. If this job fails, the PR is still open: close and reopen it to
   # start CI by hand. Decided by Zach on 2026-12-18, over a GitHub App whose private key would be a long-lived secret.
   ci:
@@ -287,11 +287,14 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Dispatch ci.yml on the PR's branch
+      # agent-hold-dispatch.yml reports the agent-hold check: its own workflow doesn't start for this PR either.
+      - name: Dispatch ci.yml and the agent hold on the PR's branch
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ needs.publish.outputs.branch }}
-        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+        run: |
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          gh workflow run agent-hold-dispatch.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
 
   calibration-report:
     name: calibration report
