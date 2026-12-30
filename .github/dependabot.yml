@@ -47,3 +47,13 @@ updates:
     cooldown:
       default-days: 3
     versioning-strategy: increase
+
+  # Every bump waits for a person, for the same reason: autoshed-mail.yml isn't a required check either. Its directory
+  # has to be left out in dependabot-automerge.yml too.
+  - package-ecosystem: npm
+    directory: /workers/autoshed-mail
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    versioning-strategy: increase
