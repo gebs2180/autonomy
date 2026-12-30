@@ -22,13 +22,16 @@ there instead of keeping their own lists.
 | **App-template orchestrator** | Its own session in `~/projects/app-template` | Template changes and their build sessions | Same |
 | **Scout agent** | [`agents/scout.md`](../agents/scout.md) | Researches one niche, files 0–3 briefs | Real runs push their own branch through Claude Code's GitHub access; the API fallback has none |
 | **Critic agent** | [`agents/critic.md`](../agents/critic.md) | Scores, ranks and gives verdicts on a batch of briefs | None |
+| **Builder agent** | [`agents/builder.md`](../agents/builder.md) | Turns one written task into one pull request, which the main session reads and merges. Not run yet | Pushes through Claude Code's GitHub access; no secrets |
+| **Ops agent** | [`agents/ops.md`](../agents/ops.md) | Says what is wrong with a live app, and why; fixes nothing. Takes a test first; not run yet | Same GitHub access, told to only read; no secrets |
 
 The critic runs when Zach dispatches `.github/workflows/agent-run.yml` by hand. The scout runs as a Claude Code scheduled
 task on the Max plan, one per niche, which Zach starts with Run now; the workflow's scout is the fallback (Zach,
 2026-12-18). Both first ran on 2026-12-14: the critic's calibration run `cal1` and two scout pilots, `pilot1` and
 `pilot2` (`decisions.md`). How to run them is in [`agents/README.md`](../agents/README.md); the wiring was
-decided on 2026-12-10 from the [Phase 1 readiness memo](archive/phase1-readiness-2026-12.md), now archived. Builder
-and ops agents are Phase 2 and 3 and aren't drafted.
+decided on 2026-12-10 from the [Phase 1 readiness memo](archive/phase1-readiness-2026-12.md), now archived. The
+builder and ops prompts were written on 2026-12-29 and will run the same way as the scout, started by Zach
+([plan](proposals/2026-12-29-builder-ops-agents.md)).
 
 ## Workflow
 
@@ -91,7 +94,8 @@ queue's [Delegated](zach-queue.md#delegated-to-the-main-session) section.
 **Rules every session follows** (global and project `AGENTS.md`):
 
 - Secrets never pass through a session; `.env` files only with masked output; never a server's `.env`.
-- Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes.
+- Every PR: body from a file, auto-merge on, no polling; `main` takes no direct pushes. A builder agent's PR (title
+  `Builder: …`) is the exception: the main session reads it, then turns auto-merge on (Zach, 2026-12-29).
 - `/code-review` before committing: medium by default, high for money, auth, security and anything that sends email.
   Docs-only changes skip it.
 - At most ten heavy writing sessions at once (Zach, 2026-12-21); check the 5-hour meter first.
