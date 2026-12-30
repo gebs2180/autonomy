@@ -11,8 +11,8 @@ Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 a
   - **Auto-merge:** these pull requests are the exception to "turn on auto-merge". They open as drafts, and the main
     session turns it on after reading.
   - **A change from 2026-12-20:** that entry puts a separate GitHub identity before the first builder pilot. The
-    hand-started pilot goes ahead without one, since every pull request is read first. Zach's to confirm. The identity
-    is to be settled before anything runs unattended.
+    hand-started pilot goes ahead without one, since the main session reads every pull request first (Zach,
+    2026-12-30, "Yes"). The identity is to be settled before anything runs unattended.
 - **The builder and ops agents start now, run by hand on the Max plan** (Zach, 2026-12-29: "I would initially want to
   run them manually through my max plan, similar to what we are doing with the scout agents").
   - **How:** Zach starts each run; nothing runs on a schedule. They only open pull requests, on apps we already have,
