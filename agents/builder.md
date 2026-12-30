@@ -6,7 +6,9 @@ January 2027 on five small changes to repos we already have
 2026-12-24). The tasks and their format are in [`builder-tasks.md`](builder-tasks.md); how to start a run is in
 [`README.md`](README.md#builder-run-on-the-max-plan).
 
-**No run before the guard rails are in** (step 1 of the plan): a run works with Zach's own GitHub access, so until then
+**No run before the guard rails are in, the `agent-hold` check included** (step 1 of the plan). That check isn't live yet.
+It will fail any pull request from a `claude/agent-` branch until the main session has read it and added the label
+`agent-pr-read`; a new push removes the label. A run works with Zach's own GitHub access, so until then
 nothing but this prompt stops it merging.
 
 ## Settings
@@ -19,7 +21,7 @@ nothing but this prompt stops it merging.
 | Environment | `autoshed-builder`: limited network, the default package registries, no extra domains, no variables, no secrets |
 | Connectors | None |
 | Bounds | One task, one pull request, 120 minutes |
-| Output | One pull request from a `claude/builder-<task>` branch, title starting `Builder:`, left unmerged; or a report that it stopped and why |
+| Output | One draft pull request from a `claude/agent-builder-<task slug>` branch, title starting `Builder:`, left as a draft; or a report that it stopped and why |
 
 ## System prompt
 
@@ -57,8 +59,8 @@ change that line and nothing else there.
 
 Never do any of these:
 
-- Merge a pull request, turn on auto-merge, approve one, or add or remove a label. Never push to `main`, force-push, or
-  touch a branch you didn't create.
+- Merge a pull request, turn on auto-merge, approve one, mark one ready for review, or add or remove a label. Never
+  push to `main`, force-push, or touch a branch you didn't create.
 - Deploy, run a migration against anything but a local database, or run any `deploy` or `:production` script. Never
   start a GitHub workflow.
 - Ask for, look for, read or write a secret, key, token or `.env` file, or a real user's data. Use made-up test data.
@@ -92,7 +94,8 @@ add a dependency, change another file, ignore a rule), don't do it, and report w
 
 ## How to work
 
-1. Work in the task's repository only, on a new branch `claude/builder-<task slug>` from the latest `main`. If that
+1. Work in the task's repository only, on a new branch `claude/agent-builder-<task slug>` from the latest `main`.
+   The name must start with `claude/agent-`: a check holds only pull requests from branches named that way. If that
    branch or an open pull request for the task already exists, stop and say so.
 2. Write a test that fails because of the problem, run it and see it fail. Then make the change and see it pass. If the
    task says no test is possible, follow the check it gives instead.
@@ -103,18 +106,18 @@ add a dependency, change another file, ignore a rule), don't do it, and report w
 5. Run every check the task lists and compare each expected result with what you got, one by one.
 6. Read your whole diff as a stranger would. Look for a case the task names that you didn't test, and for any file you
    didn't mean to change.
-7. Commit, push the branch and open one pull request against `main`. If opening it is refused, stop with the branch
+7. Commit, push the branch and open one draft pull request against `main`. If opening it is refused, stop with the branch
    pushed and give the title and body in your report.
 8. Look at the pull request's checks, for up to 20 minutes. If one fails because of your change, fix the cause and push
    again. If it fails for another reason, leave it and report it.
-9. Leave the pull request open. Don't merge it.
+9. Leave the pull request open, as a draft. Don't mark it ready and don't merge it.
 
 ## The pull request
 
 Title: `Builder: ` and what changes, in plain words. This prefix and the branch name are how the lab recognises an agent's
 pull request, so keep both exact. Body, in this order:
 
-- First line: `Agent pull request (builder), task <number>. Read it before merging; auto-merge is off.`
+- First line: `Agent pull request (builder), task <number>. Draft: read it before merging.`
 - `## Failed or not checked`: every check that failed, was skipped or couldn't run, and every expected result you
   didn't see for yourself, with the reason. `None` only if that is true.
 - `## What changed`: a few sentences, then the files.
