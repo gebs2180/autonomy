@@ -3,6 +3,11 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **The builder and ops agents start now, run by hand on the Max plan** (Zach, 2026-12-29: "I would initially want to
+  run them manually through my max plan, similar to what we are doing with the scout agents").
+  - **How:** Zach starts each run; nothing runs on a schedule. They only open pull requests, on apps we already have,
+    and the main session reads each one before it merges ([plan](proposals/2026-12-29-builder-ops-agents.md)).
+  - **Unchanged:** Gate 1 still comes before agents build new apps, and Gate 2 before they deploy.
 - **The Gmail-only inbox test is enough for Bowerkeep's first sends** (Zach, 2026-12-28, "Gmail is enough"; queue A5).
   The envelope asked for Gmail, Outlook, Yahoo and iCloud. The note reached the inbox in Gmail on 2026-12-27; the other
   three weren't tried, and Zach has no accounts there. The first batch's four emails all go to Google-hosted addresses.
