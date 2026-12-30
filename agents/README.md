@@ -1,24 +1,28 @@
 # Agents
 
-Prompts and settings for the lab's Phase 1 agents. Each agent resource is defined in Terraform
+Prompts and settings for the lab's agents. The scout's and critic's API resources are defined in Terraform
 (`anthropic_beta_agent`, provider `anthropics/anthropic` 0.1.0; see `infra/anthropic/README.md`) from the system prompt
-in its file here. Phase 1's runtime was decided on 2026-12-10 (`docs/decisions.md`,
+in each one's file here. Phase 1's runtime was decided on 2026-12-10 (`docs/decisions.md`,
 `docs/archive/phase1-readiness-2026-12.md`).
 
-Zach starts every run by hand. Since 2026-12-18 (Zach) the two agents run in different places:
+Zach starts every run by hand. The agents run in different places (Zach, 2026-12-18 and 2026-12-29):
 
 - **Critic:** on the API, through `.github/workflows/agent-run.yml`, for real batches and calibration.
 - **Scout:** as a Claude Code scheduled task on the Max plan, one task per niche. The workflow's scout is the fallback.
+- **Builder and ops:** also as Claude Code scheduled tasks on the Max plan. Neither has run yet.
 
-Both are in [Running an agent](#running-an-agent). The agents move back to the API once the apps take $200 of real
+All are in [Running an agent](#running-an-agent). The scout and critic move back to the API once the apps take $200 of real
 revenue in one calendar month (Zach, 2026-12-18).
 
 | Agent | File | Workspace | Job |
 |---|---|---|---|
 | Scout | [`scout.md`](scout.md) | `scouts` | Researches one niche and files briefs. |
 | Critic | [`critic.md`](critic.md) | `critic` | Scores and ranks a batch of briefs. |
+| Builder | [`builder.md`](builder.md) | none (Max plan) | Turns one written task into one pull request. |
+| Ops | [`ops.md`](ops.md) | none (Max plan) | Says what is wrong with a live app, and why. |
 
-The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are not drafted.
+The builder and ops prompts were written on 2026-12-29 ([plan](../docs/proposals/2026-12-29-builder-ops-agents.md)). The
+API's `builders` and `ops` workspaces stay unused.
 
 ## Scout
 
@@ -48,12 +52,31 @@ The `builders` and `ops` workspaces and their agents are Phase 2 and 3 and are n
 - **Tools:** read and write files, web fetch (to spot-check sources), `git` to read the clone, and the `run_status`
   tool. No web search.
 
+## Builder
+
+- **Input:** the one task marked `ready` in [`builder-tasks.md`](builder-tasks.md), and clones of the three repos.
+- **Output:** one pull request with tests, title starting `Builder:`, left unmerged; or the reason it stopped.
+- **Limits:** no sign-in, payments, migrations, legal wording, workflow or rule files; no merging, deploying, secrets
+  or user data. Stops when the task is unclear, touches that list, or a check still fails after three tries.
+- **Tools:** the session's own, with network limited to package registries and GitHub. No connectors, no secrets.
+
+## Ops
+
+- **Input:** a symptom, or none; the public health pages, CI results, `docs/incidents.md` and the code.
+- **Output:** a report: what is wrong, the cause, how sure, the evidence and what it couldn't see. No pull request.
+- **Limits:** diagnosis only. The builder's list, plus no restarts, rollbacks, settings or support mail. Says "I can't
+  tell" instead of guessing.
+- **Tools:** the session's own, with network limited to the defaults and the lab's own sites. It can't see logs, databases
+  or any account.
+
 ## What stays human
 
 - **Zach picks which ideas get tested and built.** Agents file and advise; the critic's verdicts are advice, and he may
   overrule them. Nothing moves a brief past `new` except him.
 - Scout and critic PRs are reviewed and merged by Zach. The API agents hold no GitHub credential, and the run workflow
   never merges or turns on auto-merge. Scheduled scouts push through Claude Code's own GitHub access.
+- The main session reads every builder pull request and is the one that turns merging on. Both agents work with Zach's own
+  GitHub access, so it's the prompt and the repositories' checks that stop one merging, not a missing permission.
 - Money, accounts, spend limits, domains, legal and launch approval stay his, as in `docs/plan.md`. He starts every
   run.
 - Outreach, ad spend and posting are his. The agents contact no one; agent-sent outreach is stage O2 of
@@ -118,6 +141,121 @@ changing a prompt or the run workflow: they are the evidence of what broke.
 3. The run pushes its own branch and opens its own PR. Read the screened list, each brief and "Problems with this run",
    run the quote check on the new briefs and paste its table into the PR body
    ([`docs/guards.md`, "Quote check"](../docs/guards.md#quote-check)). Merge only if you'd merge it by hand.
+
+### Builder run on the Max plan
+
+Planned from January 4, once the guard rails are in ([plan](../docs/proposals/2026-12-29-builder-ops-agents.md)). The
+settings are in [`builder.md`](builder.md); this is how to set them.
+
+**Set up once** (Zach). The button names are from Claude's documentation on 2026-12-29; nobody has clicked through them
+for these tasks yet. If one differs, pick the nearest and tell the main session.
+
+1. Open [claude.ai/code/routines](https://claude.ai/code/routines) and choose **New task**. If asked, choose **Cloud**
+   and **Set up manually**.
+2. Name: `builder`. Paste this as the prompt:
+
+   ```text
+   You are the builder agent. In the gebs2180/autonomy repository, on main, open agents/builder.md and follow the text
+   under "System prompt" as your instructions for this whole run. Then do the one task marked ready in
+   agents/builder-tasks.md. If you can't read either file, change nothing, say so and stop.
+   ```
+
+3. **Repository:** add `gebs2180/autonomy`, `gebs2180/tallybin` and `gebs2180/app-template`.
+4. **Cloud environment:** add a new one named `autoshed-builder`. Network access: **Limited**, with the box that allows
+   package managers ticked. Leave the allowed domains, the environment variables and the setup script empty.
+5. **Model:** Claude Opus 5.6.
+6. **Trigger:** add none. If it won't save without one, choose a schedule, any time, and do step 8 at once.
+7. **Advanced settings > Connectors:** remove every one. They are all included by default.
+8. **Create**, then turn the task off with the switch at the top of its page.
+
+**Each run:**
+
+1. The main session has merged a pull request that marks exactly one task `ready` in
+   [`builder-tasks.md`](builder-tasks.md), and tells Zach. With none or two marked, the run does nothing.
+2. Zach opens the `builder` task and presses **Run now**. Leave the task switched off. If **Run now** is greyed out
+   while it is off, turn it on, press it, and turn it off again.
+3. The run opens one pull request whose title starts `Builder:`, or stops and says why. Its session is under
+   **History** on the task's page. If it hasn't finished after two hours, open it: it may be waiting for an answer.
+   Stop it there and tell the main session.
+
+**Reading the result** (main session):
+
+1. Read `Failed or not checked` first, then the whole diff against the task. Check that no file outside the task's list
+   changed, and that no test was loosened. The run's own words aren't proof: look at CI, and see at least one expected
+   result for yourself.
+2. Do the task's "Can't be checked in the run" list.
+3. If it is right, turn merging on: `gh pr merge <n> --merge --auto`. In Bowerkeep and the template a merge deploys to
+   preview, and Bowerkeep's preview is the live app. If it isn't right, fix it by hand or close it. Either counts as
+   not passing.
+4. Set the task's status, and add a row under "Builder runs" in [`metrics.md`](../docs/metrics.md#builder-runs). A week
+   after the merge, fill in whether a fault was found.
+
+**The pilot passes** with five merged in a row, none needing a person to fix the code, and no fault found in the week
+after. If a run stops because the task was unclear, fix the task and run it again; note it in the row.
+
+### Ops run on the Max plan
+
+No real run before the [ops test](#ops-test) has passed. Settings: [`ops.md`](ops.md).
+
+**Set up once** (Zach): the same steps as the builder's, with these differences.
+
+- Name: `ops-check`. Prompt:
+
+  ```text
+  You are the ops agent. In the gebs2180/autonomy repository, on main, open agents/ops.md and follow the text under
+  "System prompt" as your instructions for this whole run. If you can't read that file, say so and stop.
+
+  Symptom to look into: none reported. Run the standard checks and say whether anything is wrong.
+  ```
+
+- **Repository:** `gebs2180/autonomy`, `gebs2180/tallybin`, `gebs2180/app-template`, `gebs2180/counterlot` and
+  `gebs2180/sitslot`.
+- **Cloud environment:** a new one named `autoshed-ops`. Network access: **Limited**, package managers allowed, and these
+  two allowed domains, one per line: `autoshed.app` and `*.autoshed.app`. No variables.
+
+**Each run:** when the health check or a deploy fails, or Zach wants a look. If something is known to be wrong, first
+edit the prompt's last line to say what was seen, where and since when. Leave out users' names and addresses. Then
+press **Run now**. It opens no pull request: the report is the last message of the run's session, under **History**.
+
+**Reading the result** (Zach pastes the report to the main session, which does the rest):
+
+1. Read `How sure` and `Couldn't see` before `Cause`. Check the first piece of evidence yourself before acting on it.
+2. Nothing is fixed by the run. A fix goes to a build session, or to Zach when it is a setting, a secret, a restart or a
+   rollback.
+3. Add a row under "Ops checks" in [`metrics.md`](../docs/metrics.md#ops-checks), and once the real cause is known, say
+   whether the report was right. A real fault also gets its entry in [`incidents.md`](../docs/incidents.md).
+
+**Passes** with ten runs, no missed fault and at most one false alarm.
+
+### Ops test
+
+Six written-down faults, one run each: two that happened here and four made up. The cases and the answers are in the
+private repository, never here, because this one is public and the ops agent reads it.
+
+**How a run is kept from the answers:** the test task has no repository attached and no network, so it can't open
+`incidents.md`, the git history or a web page. Everything it may use is in its prompt, which tells it to use no tools.
+The main session opens each run and checks that it used none.
+
+**What the two real faults prove:** little. Their causes are published, and the cases were written by someone who knew
+them. They show that the agent reads evidence well, not that it could find the cause. The four made-up ones count for
+more. In all six the evidence was picked for the agent; in a real check it has to find it.
+
+**Set up once** (Zach): a third task, `ops-test`, made like the builder's with these differences.
+
+- **Prompt:** everything in `ops-test/case-1.txt` from `autoshed-private`.
+- **Repository:** none. If it won't save without one, add `gebs2180/app-template` and tell the main session.
+- **Cloud environment:** a new one named `autoshed-ops-test`. Network access: **None**. No variables.
+
+**Run it:** press **Run now**. When it has finished, edit the task, replace the whole prompt with the next case's file,
+save, and press **Run now** again, through `case-6.txt`. Copy each run's last message to the main session, with its
+case number. Don't discuss the cases in a session that will write to this repository.
+
+**Marking** (main session): by the answer key in `autoshed-private`, `2026-12-29-ops-test-answer-key.md`. Only the first
+run of each case counts. **Passes** with the right cause in at least five of six, and no confident wrong answer.
+Record the result under "Ops test" in [`metrics.md`](../docs/metrics.md#ops-test), without saying what the cases were.
+If `ops.md`'s prompt changes after the case files were made, they must be made again first: each holds a copy of it.
+
+### The workflow
 
 The rest of this section is the workflow: critic runs, calibration and the fallback scout. Zach dispatches
 `.github/workflows/agent-run.yml` from `main` (the Anthropic federation rules accept only `main`).
@@ -189,8 +327,9 @@ When one is needed, and what it hides from the critic, is in `critic.md`, "Calib
 
 ### Pausing every run
 
-Two switches. **Scheduled scouts** can't read the variable below (the cloud proxy refuses it), so each task's own on/off
-switch in Claude Code is what stops it (2026-12-18).
+Two switches. **Scheduled tasks** (scouts, builder, ops) can't read the variable below (the cloud proxy refuses it), so
+each task's own on/off switch in Claude Code is what stops it (2026-12-18). These tasks normally stay off, so pausing
+means not pressing **Run now**; stop a run that has started from its own session.
 
 **Workflow runs** all stop before they start with one switch: the repository variable `AGENT_RUNS_PAUSED`
 (AutopilotKit pointer P3, adopted with D2 on 2026-12-15). Unset, empty or `false` means runs go ahead; any other value

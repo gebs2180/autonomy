@@ -106,6 +106,32 @@ try with batch `empty` matched no brief and scored nothing).
 couldn't reach or didn't check the sources. A scheduled run can open its own PR, which closes the scout pilot's open
 question.
 
+### Builder runs
+
+One row per run of the [builder](../agents/builder.md). Passes with five merged in a row, none needing a person to fix the
+code, and no fault found in the week after.
+
+| Date | Task | Pull request, or why it stopped | Merged | Fixed by hand | Fault within a week | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | |
+
+### Ops test
+
+One row per try of the six-case test ([how](../agents/README.md#ops-test)). Passes with the right cause in at least
+five of six and no confident wrong answer. Don't say what the cases were: this file is public.
+
+| Date | Model | Right cause | Can't tell | Confident wrong | Result | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | | |
+
+### Ops checks
+
+One row per real run of the [ops agent](../agents/ops.md). Passes with ten runs, no missed fault and at most one false alarm.
+
+| Date | Why it was started | Verdict and how sure | Was it right? | Zach's minutes | Notes |
+| --- | --- | --- | --- | --- | --- |
+| _none yet_ | | | | | |
+
 ## Deploy log
 
 One row per agent deploy, from Phase 2 on.
