@@ -353,7 +353,7 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | Postal address: Form 1583 (queue A1). | |
+| 1 | Postal address: Form 1583 (queue A1). Approved 2026-12-31. | |
 | 2 | Approve the envelope. | 15 min |
 | 3 | Week 0: send the podcast guest-form note and the group-admin message from his own accounts (friend intros dropped, 2026-12-20). | 30 min |
 | 4 | Send first notes Tuesday to Thursday mornings ([schedule](schedule.md)); follow-ups as they fall due. | about 20 min a sending day |

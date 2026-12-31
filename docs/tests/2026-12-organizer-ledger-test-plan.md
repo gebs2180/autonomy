@@ -315,7 +315,7 @@ Times are estimates.
 
 | # | Step | Time |
 |---|---|---|
-| 1 | Postal address: Form 1583 (queue A1). | |
+| 1 | Postal address: Form 1583 (queue A1). Approved 2026-12-31. | |
 | 2 | Try the [evening checker](evening-batch.md#trial-before-the-first-real-batch) on his own addresses. (The envelope is approved, 2026-12-21.) | 15 min |
 | 3 | Warm channels first: the podcast host, the YouTube coach, NAPO-Ohio, from his own accounts (no friend intros: dropped 2026-12-20). | 45 min |
 | 4 | The evening before, schedule first notes for Tuesday to Thursday mornings, and follow-ups as they fall due. | about 20 min a sending day |

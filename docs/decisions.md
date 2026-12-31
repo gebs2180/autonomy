@@ -3,6 +3,8 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **The ops agent covers Autoshed's apps only** (Zach, 2026-12-30, "Leave Rawmark out for now"). Rawmark runs on a
+  different stack and server, and joins only if Zach brings it up again.
 - **Agent pull requests are held until the main session has read them** (main session, 2026-12-29, under Zach's
   delegation rule; Zach can overturn). A branch that starts `claude/agent-` fails the `agent-hold` check until someone
   adds the `agent-pr-read` label, and a new push removes it. It becomes required once Zach has changed the settings.
