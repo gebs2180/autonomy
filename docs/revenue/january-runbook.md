@@ -12,8 +12,8 @@ against a local database on 2026-12-28. Everything not listed here is the main s
 
 | # | When | Step | Time |
 |---|---|---|---|
-| 1 | **Now** | **Get Form 1583 approved** ([queue A1](../zach-queue.md#a-sends-to-buyers)). Stripe shows buyers the mailbox address, so nothing below starts without it. | as A1 says |
-| 2 | Same day as 1's approval | **Gather what Stripe asks for** ([list](stripe-live-checklist.md#before-you-start)). | 10 min |
+| 1 | **Done** (2026-12-31) | Form 1583 is approved ([queue A1](../zach-queue.md#a-sends-to-buyers)), so Stripe can show buyers the mailbox address. | |
+| 2 | **Now** | **Gather what Stripe asks for** ([list](stripe-live-checklist.md#before-you-start)). | 10 min |
 | 3 | Same sitting | **Activate Stripe live mode** ([field by field](stripe-live-checklist.md#1-activate-the-account)), in the lab's own Stripe account. | 30–45 min |
 | 4 | Same sitting | **Turn on Managed Payments** ([how](stripe-live-checklist.md#2-turn-on-managed-payments)). Tell the main session "Stripe live: activated, review pending". Stripe doesn't say how long the review takes. | 10 min |
 | 5 | Any day before step 8 | **Restore drill** (queue G5), on the template's database, so you have practised restoring before strangers pay. | 30 min |

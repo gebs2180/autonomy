@@ -70,7 +70,8 @@ around it move a day later:
 ## If the start is later
 
 **If the postal address (queue A1) isn't approved by Mon Dec 28,** the Dec 29 sends wait, for every test. All of
-Bowerkeep's first notes still go first:
+Bowerkeep's first notes still go first. The address came through Thu Dec 31, so **the first sends are Tue Jan 5**, the last
+row:
 
 | First sends | Bowerkeep's 30th | First read | Pet sitters start |
 |---|---|---|---|

@@ -19,14 +19,14 @@ What has a date, soonest first. Everything else below can wait.
 
 | By | Ask | Time | Row |
 |---|---|---|---|
-| **Now** | Form 1583: **approved** by Mon Dec 28, not just sent in, for the Dec 29 sends | as A1 says | A1 |
-| **Daily to Dec 28** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
-| **Mon Dec 28** | A trial of the evening checker | 20 min | A5 |
-| **Tue Dec 29** | Deploy the reply Worker from `main`, before replies arrive | 5 min | A9 |
+| **Daily to Mon Jan 4** | Two or three real email conversations from the new mailbox, to warm it up | 5 min a day | A5 |
+| **Mon Jan 4, daytime** | A trial of the evening checker (before Monday it would lay out no first notes) | 20 min | A5 |
+| **By Mon Jan 4** | Deploy the reply Worker from `main`, before replies arrive | 5 min | A9 |
 | **Before the first reply** | Approve the sales kit's reply wordings | 10 min | A10 |
 | **Sun Jan 3** | Sentry and an uptime alert, the restore drill, the first database export | as the rows say | G2, G5, G6 |
-| **Once A1 is approved** | Stripe live mode and Managed Payments | 60 min | D13 |
+| **Now** | Stripe live mode and Managed Payments | 60 min | D13 |
 | **Mon Jan 4** | The private security items, before the first invite link goes out | 17 min | B16 |
+| **Mon Jan 4, evening** | Bowerkeep: lay out and schedule the first five notes for Tue Jan 5 | 20 min | A2 |
 | **Tue Jan 5** | Bowerkeep: say whether notes after the first 30, and any of the 30 not sent by then, go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
 | **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
 | **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
@@ -39,8 +39,8 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| A1 | Finish USPS Form 1583 for the postal mailbox (bought 2026-12-18; iPostal1, Columbus, $9.99 a month; address in `autoshed-private/outreach-postal-address.md`). Needs a second ID with the home address: vehicle registration, car insurance policy, voter registration card, or lease. The online notary is done (2026-12-27); iPostal1 is reviewing the form and had not approved it as of 2026-12-28. **If it's late, the first sends wait** (N7, Zach, 2026-12-21): no note goes without the address, and each test's seed test (checklist step 10, with its real first note) follows A1 before its first batch; the later dates are in the [send schedule](tests/schedule.md#if-the-start-is-later). | The first send by any test: the footer address isn't valid until the form is approved | [USPS ID list](https://faq.usps.com/articles/FAQ/Acceptable-Form-of-Identification) |
-| A2 | Bowerkeep (was Tallybin): the evening before each sending day, lay out the notes with the [evening checker](tests/evening-batch.md) and schedule them in Gmail. Waits on A1. Don't send the six old Columbus drafts in Gmail: they carry the December note. | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
+| A1 | **Done** (Zach, 2026-12-31): Form 1583 for the postal mailbox (iPostal1, Columbus, $9.99 a month) is approved. The address is in `autoshed-private/outreach-postal-address.md`. | Nothing now | [Send schedule](tests/schedule.md#if-the-start-is-later) |
+| A2 | Bowerkeep (was Tallybin): the evening before each sending day, lay out the notes with the [evening checker](tests/evening-batch.md) and schedule them in Gmail. A1 is approved, so the first batch is laid out Mon Jan 4 for Tue Jan 5. Don't send the six old Columbus drafts in Gmail: they carry the December note. | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A5 | Before the first send: warm up the Workspace mailbox, run the [seed test](tests/outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), then [try the evening checker](tests/evening-batch.md#trial-before-the-first-real-batch) on his own addresses. Nothing is connected to the mailbox: Google bars cold notes through the Gmail API, drafts included (`decisions.md`, 2026-12-24). The inbox test passed on 2026-12-27 in Gmail only; Outlook, Yahoo and iCloud weren't tried. Zach accepted that for the first sends (2026-12-28). | The first send | [Evening checker](tests/evening-batch.md) |
 | A9 | Deploy the reply Worker: its code on `main` is newer than the live version (Dec 22). The main session sends the commands. | New opt-out wordings, and answers typed under the quoted note, are read | [State review](reviews/2026-12-28-state-review.md), O1 |
 | A10 | Approve the private sales kit's wordings: the replies before the first one is answered, the founding-year messages by Jan 10 | Replies and offers go out in words you've approved | `autoshed-private`, sales kit; [state review](reviews/2026-12-28-state-review.md), M1 |
@@ -67,7 +67,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md). The terms were approved 2026-12-23; next is Stripe live mode and Managed Payments as soon as A1 is approved, and the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
+| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md). The terms were approved 2026-12-23; next is Stripe live mode and Managed Payments now that A1 is approved, and the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members: the command that records a payment exists (tallybin PR 45), and you run it for each payment ([runbook](revenue/january-runbook.md#when-someone-pays)). Still to build before the paywall, by a session: the access check, each year's start and end, and the emails the terms promise. | Founding members keep access once a paywall arrives | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
