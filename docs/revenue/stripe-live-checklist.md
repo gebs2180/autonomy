@@ -96,6 +96,9 @@ The first payout "typically" completes 7–14 days after the first live payment 
 
 ## 2. Turn on Managed Payments
 
+**State (Zach, 2027-01-01):** the product is added and the Dashboard says "Ready to use". It turns active after the
+first Managed Payments transaction. The page offered no activate button: adding an eligible product was the step.
+
 Stripe, as Link, becomes the merchant of record: it collects and remits sales tax, sends the receipts, and handles
 disputes ([how it works][mp-how]). Decided for every paid digital app (Zach, 2026-12-05).
 
@@ -135,9 +138,15 @@ screenshots of the bank section. The main session moves D13 on. The next step is
 
 ## Needs a professional's look
 
-- Using **"Autoshed"** as the public business name while selling as a sole proprietor. The plan notes an Ohio
-  trade-name filing may be wise and that its fee is unverified; the accountant hour is skipped for now (Zach,
-  2026-12-19). Revisit at tax time, at $200 a month, or with Ohio's free Small Business Development Center.
+- Using **"Autoshed"** as the public business name while selling as a sole proprietor. Our reading of Ohio's law
+  (2027-01-01, not legal advice): register it as a trade name, or report it as a fictitious name within 30 days of
+  first use ([ORC 1329.01](https://codes.ohio.gov/ohio-revised-code/section-1329.01)). Either costs $39 and lasts
+  [five years](https://codes.ohio.gov/ohio-revised-code/section-1329.04). Until it's filed, you can't
+  [sue over contracts made in that name](https://codes.ohio.gov/ohio-revised-code/section-1329.10). None of the Stripe
+  pages we read asks for it. Recommended: the trade name, with the mailbox as business address. Not confirmed: that
+  the state accepts a mailbox, how long approval takes, and that the name is free.
+- The accountant hour is skipped for now (Zach, 2026-12-19). Revisit at tax time, at $200 a month, or with Ohio's free
+  Small Business Development Center.
 
 ## Sources
 

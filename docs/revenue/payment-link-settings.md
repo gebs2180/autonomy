@@ -28,7 +28,7 @@ with Managed Payments ([Payment Links with Managed Payments][mp-links]).
 | Setting | Value | Why, and source |
 |---|---|---|
 | **Enable Managed Payments** | **Selected.** Check it before you click Create link. | It can't be turned on or off on an existing link ([Payment Links with Managed Payments][mp-links]). If you forget, deactivate the link and make a new one. |
-| Product | **+ Add a new product** ([create][pl-create]) | The lab has no Bowerkeep product in Stripe: in-app checkout builds prices from code |
+| Product | **Choose the existing `Bowerkeep founding-member year`** | Added 2027-01-01 to get Managed Payments ready. Check it against the rows below. |
 | Product name | `Bowerkeep founding-member year` | Shown on the checkout page and Link's receipt |
 | Description | `Bowerkeep, the purchase ledger for professional organizers: 12 months at the founding price, starting the day Bowerkeep becomes a paid app. Free until then. Paid once; nothing renews by itself.` | Keep it in step with the [terms draft](terms-draft.md), point 3 |
 | Image | None, or the Bowerkeep logo if one exists | Optional |
