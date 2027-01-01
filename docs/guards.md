@@ -243,7 +243,7 @@ It reads the private send log ([envelope template](tests/envelope-template.md#se
   and US federal holidays on their observed dates, MLK Day included. Over the 30-send cap, the rest are listed as
   carried to the next business day.
 - **First notes** that fit: follow-ups go first (N4), and sends already logged that day count. Zero outside Tuesday
-  to Thursday. `--first-cap 5` sets the warm-up week's lower limit; `--send-cap` changes the daily total.
+  to Thursday. `--first-cap 5` sets a lower limit than 15; `--send-cap` changes the daily total.
 - **Stops**: contacts a stop rule has ended and tests stopped by 2 complaints or by bounces (over 5% of first notes
   once 20 have gone, 2 before that),
   whose follow-ups aren't listed. A person's reply (`referral`, `opt-out`, `no`, `answer`, `yes`), a bounce or a

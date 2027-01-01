@@ -83,8 +83,8 @@ replies (with the triage label), bounces and opt-outs.
    [setup checklist](tests/outreach-o1-setup-checklist.md).
 4. **Postal address:** a virtual mailbox (about $10 a month) for the CAN-SPAM footer, so no email waits on an address
    again.
-5. **Warm-up:** genuine conversations from the mailbox until the first test, then 5 first notes a day in the first
-   sending week.
+5. **Warm-up:** genuine conversations from the mailbox until the first test, then the envelope's daily cap (Zach,
+   2027-01-01; it was 5 a day in the first sending week).
 
 Sessions write the Worker, the tool and the Terraform; Zach creates the accounts, pastes the keys and applies.
 

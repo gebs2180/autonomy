@@ -106,7 +106,7 @@ const firsts = (r) => r.items.filter((i) => i.touch === 0);
 const followUps = (r) => r.items.filter((i) => i.touch > 0);
 const minutes = (item) => Number(item.sentAt.slice(11, 13)) * 60 + Number(item.sentAt.slice(14, 16));
 const held = (r, email) => r.held.find((h) => h.email === email)?.reason ?? "";
-/** Five notes in the warm-up week, so later days have the normal cap. All already followed up. */
+/** Five notes sent the week before, all already followed up. */
 const warmUp = (count = 5) => Array.from({ length: count }, (_, i) => [
   sent(100 + i, "2026-12-29T09:30:00-05:00", { reply_class: i === 0 ? "answer" : "" }),
   sent(100 + i, "2027-01-04T10:00:00-05:00", { template: "follow_up" }),
@@ -192,11 +192,9 @@ test("a batch for today starts after now", () => {
 
 // ---- Caps ----
 
-test("the first sending week allows 5 first notes a day, hand-sent ones counted", () => {
-  assert.equal(firsts(plan({ now: "2026-12-28T19:00:00-05:00" })).length, 5);
-  const log = [sent(101, "2026-12-29T09:00:00-05:00"), sent(102, "2026-12-30T09:00:00-05:00"), sent(103, "2026-12-30T09:10:00-05:00")];
-  assert.equal(firsts(plan({ log, now: "2026-12-30T09:15:00-05:00", date: "2026-12-30" })).length, 3);
-  assert.ok(firsts(plan({ log: warmUp() })).length > 5);
+test("the first sending day gets a full batch, not a smaller one", () => {
+  const { length } = firsts(plan());
+  assert.ok(length > 10 && length <= 15, String(length));
 });
 
 test("at most 15 first notes a day, with hand-sent ones and every test's counted", () => {
@@ -232,9 +230,12 @@ test("only 30 first notes in all without a new yes, bounced ones counted", () =>
   assert.ok(firsts(plan({ log, settings: { more_than_30_approved: "2027-01-04" } })).length > 3);
 });
 
-test("first notes from Wed Jan 6 on need the new yes, however few have gone; follow-ups don't", () => {
+test("the first 30 may go on any date; the 31st needs the new yes, follow-ups don't", () => {
   const now = "2027-01-05T19:00:00-05:00";
-  const log = [...warmUp(), sent(200, "2026-12-29T09:30:00-05:00", { notes: "https://bowerkeep.autoshed.app/invite/1" })];
+  const due = sent(200, "2026-12-29T09:30:00-05:00", { notes: "https://bowerkeep.autoshed.app/invite/1" });
+  const today = (count) => Array.from({ length: count }, (_, i) => sent(300 + i, "2027-01-05T09:30:00-05:00"));
+  assert.equal(firsts(plan({ now, log: [due, ...today(26)] })).length, 3);
+  const log = [due, ...today(29)];
   const r = plan({ now, log });
   assert.equal(firsts(r).length, 0);
   assert.equal(followUps(r).length, 1);
@@ -568,7 +569,7 @@ test("once the ten places are taken, follow-up 1 carries the page link and needs
 test("the live Bowerkeep envelope still parses, with nothing left to fill but the known fields", () => {
   const env = parseEnvelope(readFileSync(join(repo, LIVE), "utf8"));
   assert.equal(env.subjects.length, 3);
-  assert.deepEqual([env.firstFrom, env.firstTo, env.lastFollowUp], ["2026-12-29", "2027-01-27", "2027-02-08"]);
+  assert.deepEqual([env.firstFrom, env.firstTo, env.lastFollowUp], ["2027-01-05", "2027-01-27", "2027-02-08"]);
   const r = plan({ log: warmUp(), envelope: readFileSync(join(repo, LIVE), "utf8") });
   const paragraphs = firsts(r)[0].body.split("\n\n");
   assert.equal(paragraphs.length, 4);

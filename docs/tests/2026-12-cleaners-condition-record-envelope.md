@@ -27,7 +27,7 @@ app, so there is one set of notes, the page version.
 | List | Built 2026-12-21, awaiting the main session's approval (Zach, 2026-12-21): `lists/2026-12-cleaners-outreach-list-ohio.md` in the private `gebs2180/autoshed-private` repo, never in this public one (lists rule, Zach and the main session, 2026-12-20). 60 sendable rows a trade, with reserves, each with `trade`, kind of buyer, contact route and opener set from the business's own site. |
 | Size | 120 contacts: 60 carpet and upholstery, 60 window (Zach, 2026-12-21). |
 | Caps | First notes Tuesday to Thursday only, 9 AM to noon Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). Before each batch Zach counts the day's sends for every test, Bowerkeep's and the pet-sitter test's included. |
-| Warm-up | None: the mailbox's [warm-up week](schedule.md#warm-up-week) comes before this test. |
+| Warm-up | None: the mailbox is already in use by then ([schedule](schedule.md#warm-up-week)). |
 | Order | Each day's first notes alternate carpet and window rows, so both trades get the same days and slots. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus this test's additions below |

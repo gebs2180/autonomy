@@ -26,8 +26,9 @@ What has a date, soonest first. Everything else below can wait.
 | **Sun Jan 3** | Sentry and an uptime alert, the restore drill, the first database export | as the rows say | G2, G5, G6 |
 | **Now** | Register "Autoshed" as a trade name with Ohio, $39 ([why](revenue/stripe-live-checklist.md#needs-a-professionals-look)) | 20 min | D13 |
 | **Mon Jan 4** | The private security items, before the first invite link goes out | 17 min | B16 |
-| **Mon Jan 4, evening** | Bowerkeep: lay out and schedule the first five notes for Tue Jan 5 | 20 min | A2 |
-| **Tue Jan 5** | Bowerkeep: say whether notes after the first 30, and any of the 30 not sent by then, go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
+| **Mon Jan 4, evening** | Bowerkeep: lay out and schedule up to 15 first notes for Tue Jan 5 | 1 hour | A2 |
+| **Tue Jan 5, evening** | Bowerkeep: log Tuesday's notes, then lay out and schedule the rest of the 30 for Wed Jan 6 | 1 hour | A2 |
+| **Mon Jan 11** | Bowerkeep: say whether first notes after the first 30 go out from Tue Jan 12, and from which mailbox, given the Gmail policy risk (`decisions.md`, 2027-01-01) | 5 min | A2 |
 | **Fri Jan 8** | Only if Managed Payments stops saying "Ready to use": choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
 | **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch and whether the app shows the offer, make the $99 Payment Link, and update your copy of the code ([runbook](revenue/january-runbook.md#the-steps), steps 8–10) | 30 min | D13 |
