@@ -24,11 +24,11 @@ What has a date, soonest first. Everything else below can wait.
 | **By Mon Jan 4** | Deploy the reply Worker from `main`, before replies arrive | 5 min | A9 |
 | **Before the first reply** | Approve the sales kit's reply wordings | 10 min | A10 |
 | **Sun Jan 3** | Sentry and an uptime alert, the restore drill, the first database export | as the rows say | G2, G5, G6 |
-| **Now** | Stripe live mode and Managed Payments | 60 min | D13 |
+| **Now** | Register "Autoshed" as a trade name with Ohio, $39 ([why](revenue/stripe-live-checklist.md#needs-a-professionals-look)) | 20 min | D13 |
 | **Mon Jan 4** | The private security items, before the first invite link goes out | 17 min | B16 |
 | **Mon Jan 4, evening** | Bowerkeep: lay out and schedule the first five notes for Tue Jan 5 | 20 min | A2 |
 | **Tue Jan 5** | Bowerkeep: say whether notes after the first 30, and any of the 30 not sent by then, go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
-| **Fri Jan 8** | If Stripe hasn't approved Managed Payments: choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
+| **Fri Jan 8** | Only if Managed Payments stops saying "Ready to use": choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
 | **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch and whether the app shows the offer, make the $99 Payment Link, and update your copy of the code ([runbook](revenue/january-runbook.md#the-steps), steps 8–10) | 30 min | D13 |
 | **Sun Jan 10** | Approve the kit's founding-year messages, and say what happens if nobody has paid by Feb 1 | 15 min | A10, D17 |
@@ -67,7 +67,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md). The terms were approved 2026-12-23; next is Stripe live mode and Managed Payments now that A1 is approved, and the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
+| D13 | First revenue: all eight answered 2026-12-19 (`decisions.md`; the accountant hour is skipped for now). Next for Zach: follow the [January runbook](revenue/january-runbook.md). The terms were approved 2026-12-23; Managed Payments says "Ready to use" (2027-01-01). Next is the Ohio name filing, then the Payment Link. | A first paying customer before Mon Feb 1 (Zach's goal, 2026-12-23) | [Runbook](revenue/january-runbook.md); [first-revenue plan](research/2027-01-first-revenue-plan.md) |
 | D14 | Founding members: the command that records a payment exists (tallybin PR 45), and you run it for each payment ([runbook](revenue/january-runbook.md#when-someone-pays)). Still to build before the paywall, by a session: the access check, each year's start and end, and the emails the terms promise. | Founding members keep access once a paywall arrives | [Payment Link settings, "The gap"](revenue/payment-link-settings.md#the-gap) |
 | D15 | **Parked** (Zach, 2026-12-20): sell `app-template` as an agent-ready starter for developers (rules files, deny rules, tests agents keep green, deploy checks). Raised after comparing Autoshed with Shipper, a hosted AI app builder. Revisit after Gate 1: a research pass on starter-kit prices, agent-ready competitors and what a stranger would need, then a demand test only if it earns one. | A second revenue line that reuses the template | Main session notes, 2026-12-20 |
 | D16 | After Gate 1: give the critic a revenue floor from the 2x-cost aim (an app's likely revenue at least double its build and running cost) and calibrate it. The scout and critic stay as they are until Gate 1. A session's work; Zach approves the rubric change | Ideas that can't pay for themselves dropped before a test | `plan.md`, "Aim"; weak points 9 |
