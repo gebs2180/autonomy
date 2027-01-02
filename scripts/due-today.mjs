@@ -8,7 +8,7 @@
  *   - the contacts and tests a stop rule has ended.
  *
  *   node scripts/due-today.mjs C:\path\to\sends.csv 2027-01-12
- *   node scripts/due-today.mjs C:\path\to\sends.csv 2027-01-05 --first-cap 5     (the warm-up week's limit)
+ *   node scripts/due-today.mjs C:\path\to\sends.csv 2027-01-05 --first-cap 5     (a lower limit than 15)
  *
  * Read-only: it reads the one file it is given and writes nothing. The log holds business contacts, so it stays
  * outside the repo; only made-up fixtures live here.

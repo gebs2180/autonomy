@@ -28,13 +28,11 @@ const EMAIL = /^[^@\s,;<>"]+@[^@\s,;<>"]+\.[a-z]{2,}$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MINUTE = 60_000;
 
-/** Per mailbox, every test and hand-sent note counted (envelope template, "Caps" and "Warm-up"). */
+/** Per mailbox, every test and hand-sent note counted (envelope template, "Caps"). */
 const SEND_CAP = 30;
 const FIRST_CAP = 15;
-const WARM_UP_FIRST_CAP = 5;
-/** First notes Zach accepted the Gmail policy risk for, all before Jan 6; others need a new yes (docs/decisions.md, 2026-12-24). */
+/** First notes Zach accepted the Gmail policy risk for; others need a new yes (docs/decisions.md, 2026-12-24 and 2027-01-01). */
 const FIRST_NOTES_ACCEPTED = 30;
-const NEW_YES_FROM = "2027-01-06";
 /** Eastern, in minutes after midnight. */
 const OPEN = 9 * 60;
 const FIRST_NOTES_END = 12 * 60;
@@ -419,17 +417,14 @@ export function planBatch({ contactsCsv, logCsv, plannedCsv, settings, exported,
   const capacity = Math.max(0, SEND_CAP - sentThatDay.length);
   const chosenFollowUps = followUps.slice(0, capacity);
   const allFirsts = sent.filter((r) => r.template === "first").sort((a, b) => a.time - b.time);
-  const monday = (iso) => new Date(Date.parse(iso) - ((weekday(iso) + 6) % 7) * 24 * 60 * MINUTE).toISOString().slice(0, 10);
-  const warmUp = allFirsts.length === 0 || monday(allFirsts[0].day) === monday(target);
-  const firstCap = warmUp ? WARM_UP_FIRST_CAP : FIRST_CAP;
   const approvedMore = isDate(settings.more_than_30_approved) && settings.more_than_30_approved <= clock.date;
-  const accepted = approvedMore ? Infinity : target >= NEW_YES_FROM ? 0 : FIRST_NOTES_ACCEPTED - allFirsts.length;
+  const accepted = approvedMore ? Infinity : FIRST_NOTES_ACCEPTED - allFirsts.length;
   const bounced = new Set(log.filter((r) => r.reply === "bounce").map((r) => `${r.test_id}\n${r.email}`));
   const delivered = allFirsts.filter((r) => !bounced.has(`${r.test_id}\n${r.email}`));
   let room = [2, 3, 4].includes(weekday(target))
-    ? Math.max(0, Math.min(firstCap - sentThatDay.filter((r) => r.template === "first").length, capacity - chosenFollowUps.length, accepted))
+    ? Math.max(0, Math.min(FIRST_CAP - sentThatDay.filter((r) => r.template === "first").length, capacity - chosenFollowUps.length, accepted))
     : 0;
-  if (accepted <= 0) pauses.push(`No first notes: Zach accepted Gmail's policy risk for the first ${FIRST_NOTES_ACCEPTED}, before ${NEW_YES_FROM}, only. After a new yes, set more_than_30_approved to its date.`);
+  if (accepted <= 0) pauses.push(`No first notes: Zach accepted Gmail's policy risk for the first ${FIRST_NOTES_ACCEPTED} only. After a new yes, set more_than_30_approved to its date.`);
   if (answers.waiting > 5 || (answers.waiting > 0 && addBusinessDays(answers.oldest, 2) <= target)) {
     room = 0;
     pauses.push("No first notes: more than 5 replies are waiting, or one has waited 2 business days. Answer them first.");

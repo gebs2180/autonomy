@@ -94,10 +94,10 @@ folder; times start 15 minutes from now.
   on a day without first notes. All times are Eastern, daylight saving included.
 - **Pace.** One note at a time, 10 to 20 minutes apart, each gap picked at random. On a full day of 15 first
   notes, usually 14 or 15 fit before noon; any left over waits for the next sending day.
-- **Caps.** 30 sends and 15 first notes a day for the mailbox, or 5 first notes a day in its first sending week. Notes
-  already logged that day count, whichever test they belong to. Follow-ups go first.
-- **The first 30.** No more than 30 first notes in all, bounced ones counted, and none from Wed Jan 6 on, until
-  `more_than_30_approved` holds the date of Zach's new yes. Follow-ups to those already written to still go.
+- **Caps.** 30 sends and 15 first notes a day for the mailbox, from its first sending day. Notes already logged that day
+  count, whichever test they belong to. Follow-ups go first.
+- **The first 30.** No more than 30 first notes in all, bounced ones counted, until the date in
+  `more_than_30_approved`: the evening Zach's new yes takes effect. Follow-ups to those already written to still go.
 - **Who.** Nobody at a business that opted out or replied, whichever of its addresses that came from; no address that
   bounced; and nobody contacted before in any test. A reply the log doesn't show yet holds that business.
 - **Loose ends.** A bounce the log doesn't show stops the whole batch. A reply from an address that matches no contact

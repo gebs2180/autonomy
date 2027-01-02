@@ -28,7 +28,7 @@ on 2026-12-22, because no working version exists.
 | List | The sitter list in the private `gebs2180/autoshed-private` repo (110 rows: 87 in Ohio, 23 outside it), approved with its openers by Zach on 2026-12-20. Never in this public repo. |
 | Size | 100 to 120 contacts (D2) |
 | Caps | First notes Tuesday to Thursday only, 9 AM to noon Eastern. Follow-ups any business day, 9:00–16:00 Eastern. At most 15 first notes and 30 sends in all a day **per mailbox**, every test's sends counted. **Follow-ups first.** As in the [template](envelope-template.md#fields). |
-| Warm-up | None of its own: the mailbox's [first sending week](schedule.md#warm-up-week) is all Bowerkeep's (Zach, 2026-12-23). |
+| Warm-up | None: the mailbox is [already sending](schedule.md#warm-up-week) Bowerkeep's notes by then. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1, Zach, 2026-12-21), plus the test plan's two additions (below) |
 | Window | First notes Wed 2027-01-27 to Wed 2027-02-24, after all of Bowerkeep's (Zach, 2026-12-23); last follow-up 2 Mon 2027-03-08; result read about Mon 2027-03-22. Day by day: [schedule](schedule.md#combined-daily-sends). |
@@ -136,7 +136,7 @@ tracked in [Zach's queue](../zach-queue.md).
    2026-12-21): this test's real first note to the four seed mailboxes
    ([checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10) before the first batch; any
    spam folder or authentication fail, and no batch goes. Bowerkeep's 30 go first, so if A1 is late
-   this test's start moves too ([dates](schedule.md#if-the-start-is-later)).
+   this test's start moves too ([dates](schedule.md#windows-and-read-dates)).
 2. **App name and the page or demo:** live, page-checked ([page-check.md](page-check.md)) and matching the notes.
 
 ## Draft log

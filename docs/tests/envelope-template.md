@@ -29,7 +29,7 @@ Resend), so the envelope is the rulebook he and the drafting agent follow. The
 | List | link to the list file (business names, areas and sites only; addresses, first names and openers stay in the private folder) |
 | Size | 100 to 120 contacts for a test not yet started (D2), unless the test plan says why not |
 | Caps | The mailbox cap: at most 15 first notes and 30 sends a day **per mailbox**, across every test sending from it that day (`decisions.md`, "One mailbox cap across tests"); this test's sends count inside it. First notes Tuesday to Thursday, 9 AM to noon recipient time; follow-ups any business day, 9:00–16:00 recipient time. **Follow-ups first** (N4): on each sending day the follow-ups due, every test's, go first, and first notes fill what's left under 15 and 30. |
-| Warm-up | The mailbox's [first sending week](schedule.md#warm-up-week) allows 5 first notes a day **across the mailbox**, not per test (N3). If this test sends that week, state its share of the 5 each day. |
+| Warm-up | None for the mailbox already in use ([schedule](schedule.md#warm-up-week)). A new mailbox's first sending week is Zach's call: state it here. |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the link; follow-up 2 five business days after that, the last touch. Then never again for this test. A form contact gets at most one follow-up, by email, and only if the site publishes an address. Business days are Monday to Friday except US federal holidays ([dates](schedule.md#holidays)): they don't count, and nothing is sent on them. Follow-ups go before first notes when the cap binds (Caps, above); only if the follow-ups due alone pass 30 do the latest-due wait for the next business day. |
 | Stop rules | Per contact, per test and per channel: the table below, filled in before the first send |
 | Window | first and last send dates and the read date, in this one line; checked against every other test sending from the mailbox in the [combined daily sends](schedule.md#combined-daily-sends), never over 15 first notes or 30 sends |
@@ -129,7 +129,7 @@ stop rules it can read from the log. Reading the digest, checking the openers an
    test's real first note (merge fields filled with a made-up business) to the four seed mailboxes, as in the
    [setup checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10, and record the folders.
    Any spam folder, or an SPF, DKIM or DMARC fail, and no batch goes. Without A1 no note goes at all: if A1 is
-   late, the first sends wait ([dates](schedule.md#if-the-start-is-later)).
+   late, the first sends wait ([dates](schedule.md#windows-and-read-dates)).
 1. Check today's sends, for every test, against the mailbox cap, the send slot and the window: follow-ups due go
    first, then first notes up to what's left.
 2. Check the batch's addresses against the suppression list (command in

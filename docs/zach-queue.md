@@ -26,8 +26,9 @@ What has a date, soonest first. Everything else below can wait.
 | **Sun Jan 3** | Sentry and an uptime alert, the restore drill, the first database export | as the rows say | G2, G5, G6 |
 | **Now** | Register "Autoshed" as a trade name with Ohio, $39 ([why](revenue/stripe-live-checklist.md#needs-a-professionals-look)) | 20 min | D13 |
 | **Mon Jan 4** | The private security items, before the first invite link goes out | 17 min | B16 |
-| **Mon Jan 4, evening** | Bowerkeep: lay out and schedule the first five notes for Tue Jan 5 | 20 min | A2 |
-| **Tue Jan 5** | Bowerkeep: say whether notes after the first 30, and any of the 30 not sent by then, go out from Wed Jan 6, given the Gmail policy risk (`decisions.md`, 2026-12-24) | 5 min | A2 |
+| **Mon Jan 4, evening** | Bowerkeep: lay out and schedule up to 15 first notes for Tue Jan 5 | 1 hour | A2 |
+| **Tue Jan 5, evening** | Bowerkeep: log Tuesday's notes, then lay out and schedule the rest of the 30 for Wed Jan 6 | 1 hour | A2 |
+| **Mon Jan 11, evening** | Bowerkeep: lay out and schedule Tue Jan 12's notes, the first after the 30, if the checkpoint allows | 1 hour | A2 |
 | **Fri Jan 8** | Only if Managed Payments stops saying "Ready to use": choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
 | **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch and whether the app shows the offer, make the $99 Payment Link, and update your copy of the code ([runbook](revenue/january-runbook.md#the-steps), steps 8–10) | 30 min | D13 |
@@ -39,7 +40,7 @@ What has a date, soonest first. Everything else below can wait.
 
 | # | Ask | Unblocks | Detail |
 |---|---|---|---|
-| A1 | **Done** (Zach, 2026-12-31): Form 1583 for the postal mailbox (iPostal1, Columbus, $9.99 a month) is approved. The address is in `autoshed-private/outreach-postal-address.md`. | Nothing now | [Send schedule](tests/schedule.md#if-the-start-is-later) |
+| A1 | **Done** (Zach, 2026-12-31): Form 1583 for the postal mailbox (iPostal1, Columbus, $9.99 a month) is approved. The address is in `autoshed-private/outreach-postal-address.md`. | Nothing now | [Send schedule](tests/schedule.md#windows-and-read-dates) |
 | A2 | Bowerkeep (was Tallybin): the evening before each sending day, lay out the notes with the [evening checker](tests/evening-batch.md) and schedule them in Gmail. A1 is approved, so the first batch is laid out Mon Jan 4 for Tue Jan 5. Don't send the six old Columbus drafts in Gmail: they carry the December note. | Bowerkeep's result; Gate 1 | [Test plan](tests/2026-12-organizer-ledger-test-plan.md), [pre-send check](tests/2026-12-tallybin-validation.md) |
 | A5 | Before the first send: warm up the Workspace mailbox, run the [seed test](tests/outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), then [try the evening checker](tests/evening-batch.md#trial-before-the-first-real-batch) on his own addresses. Nothing is connected to the mailbox: Google bars cold notes through the Gmail API, drafts included (`decisions.md`, 2026-12-24). The inbox test passed on 2026-12-27 in Gmail only; Outlook, Yahoo and iCloud weren't tried. Zach accepted that for the first sends (2026-12-28). | The first send | [Evening checker](tests/evening-batch.md) |
 | A9 | Deploy the reply Worker: its code on `main` is newer than the live version (Dec 22). The main session sends the commands. | New opt-out wordings, and answers typed under the quoted note, are read | [State review](reviews/2026-12-28-state-review.md), O1 |
