@@ -26,9 +26,15 @@ jobs:
 
       # update-type is the highest semver change in the PR, so a group with one major in it does not merge.
       - name: Turn on auto-merge for minor and patch updates
-        # The Anthropic provider is beta and pinned exactly: dependabot.yml says to review every bump (/infra/anthropic).
-        # The site Worker's own check isn't required on main, so a failing bump would merge (/workers/autoshed-site).
-        if: steps.metadata.outputs.directory != '/infra/anthropic' && steps.metadata.outputs.directory != '/workers/autoshed-site' && (steps.metadata.outputs.update-type == 'version-update:semver-minor' || steps.metadata.outputs.update-type == 'version-update:semver-patch')
+        # Left for a person: every folder under /infra/ (a provider bump can change what the next plan does to live DNS
+        # and accounts, and no check on main runs that plan), and the two Workers whose own checks aren't required on
+        # main, so a failing bump would merge. dependabot.yml names the same folders.
+        if: >-
+          !startsWith(steps.metadata.outputs.directory, '/infra/')
+          && steps.metadata.outputs.directory != '/workers/autoshed-site'
+          && steps.metadata.outputs.directory != '/workers/autoshed-mail'
+          && (steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          || steps.metadata.outputs.update-type == 'version-update:semver-patch')
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
