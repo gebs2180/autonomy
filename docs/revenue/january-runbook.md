@@ -69,7 +69,8 @@ About 10 minutes, the same evening if you can. Until step 3 is done, the app sti
 1. **Open the payment** in the Dashboard. Check that it succeeded for $99 plus any tax, and look down the list for a
    second payment by the same person. Note the payment id that starts with `pi_`; the command refuses a `cs_` one.
 2. **Find the account's email:** the buyer's answer to "Email you use for Bowerkeep", or the payer's email if there is
-   no answer. **Read it twice.** A payment recorded on the wrong account can't be moved to the right one.
+   no answer. **Read it twice.** A payment on the wrong account can be moved, but until then the wrong person is a
+   founding member.
 3. **Record it**, once the privacy wording from step 6 is live. The command asks for that email, then the payment id.
    Wrangler then warns that the database will be unavailable for a moment and asks "Ok to proceed?": answer `y`.
 
@@ -78,17 +79,18 @@ About 10 minutes, the same evening if you can. Until step 3 is done, the app sti
    ```
 
 4. **Tell the main session:** both emails, amount, date, payment id and what the command printed. It keeps the record
-   in `autoshed-private` and drafts a thank-you for you to send. **Send it:** the app shows no "you're a founding member"
-   message, only no offer.
+   in `autoshed-private` and drafts a thank-you for you to send. **Send it:** the app says they're a founding
+   member at the top of their client list, but emails them nothing.
 
 | What you see | What to do |
 |---|---|
 | "Recorded: this account has a paid founding year." | Done. Running it twice for one payment is harmless. |
-| "This account now has 2 paid founding years" | They paid twice. Refund the second payment, then revoke that payment's id (below). |
+| "This account now has 2 paid founding years" | They paid twice. Refund the second payment, then revoke that payment's id (below). If you have just moved a payment, check first that you moved it to the right account. |
 | "Nothing recorded: no account has that email address" | Run it again, checking the spelling and answering `y`. Then try the payer's own email if it differs. If that fails too, tell the main session, which drafts a note asking the buyer. |
 | "couldn't read the result", or "wrangler d1 execute failed" | Run the same command again: that is safe. If it fails twice, send the main session the error. |
-| "already recorded for another account or product", or "already recorded as refunded" | Stop and tell the main session. |
-| It's recorded on the wrong account | **Don't revoke it:** that is permanent, and the payment could never be recorded again. Tell the main session. |
+| "already recorded for another account or product" | If you typed the wrong account the first time, [move it](#move-a-payment-to-the-right-account). Otherwise stop and tell the main session. |
+| "already recorded as refunded" | Stop and tell the main session. |
+| It's recorded on the wrong account | **Don't revoke it:** that is permanent, and the payment could never be recorded again. [Move it](#move-a-payment-to-the-right-account). |
 | The app still offers the year to them | Ask them to reload the page. If it stays, tell the main session. |
 
 **Mail from Stripe or a buyer:** answer Stripe within 48 hours, or it may refund the buyer
@@ -96,6 +98,18 @@ About 10 minutes, the same evening if you can. Until step 3 is done, the app sti
 tell the main session the same day. The first payout usually lands 7–14 days after the first payment. The payment
 counts as first revenue on its date, provisional until its 30 days for a refund end
 ([plan](../research/2027-01-first-revenue-plan.md#what-counts-as-first-revenue)).
+
+### Move a payment to the right account
+
+The command asks for the wrong account's email, the right account's email, then the payment id. It changes nothing unless
+all three match.
+
+```powershell
+Set-Location "$HOME\projects\tallybin"; npm.cmd run purchase:grant -- --env preview --move
+```
+
+"Done" means it is on the right account and only there. Anything else starts with "Nothing changed" and says why. An
+error means the same as in the table above.
 
 ## Refunds
 
@@ -111,9 +125,10 @@ pending. The command asks for the payment id:
 Set-Location "$HOME\projects\tallybin"; npm.cmd run purchase:grant -- --env preview --revoke
 ```
 
-"No founding year is recorded for that payment" means the payment was never recorded: nothing to undo, though the app
-still offers them the year until their 14 days end. "Still paid" means Wrangler's question wasn't answered `y`: run it
-again. Tell the main session either way. The buyer keeps free early access.
+If you refunded a payment before recording it, record it first, then run this: that stops the app offering them the year.
+"No founding year is recorded for that payment" means the same, unless it says Stripe already reported the refund. Then
+it can't be recorded, and the app offers them the year until their 14 days end. "Still paid" means Wrangler's question
+wasn't answered `y`: run it again. Tell the main session either way. The buyer keeps free early access.
 
 ## After January
 
