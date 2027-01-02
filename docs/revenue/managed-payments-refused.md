@@ -75,7 +75,7 @@ is "cheap to fix later" was written for Managed Payments, where Link collects th
 | Confirmation message | "Link has emailed your receipt." | "Stripe has emailed your receipt." |
 
 Everything else stays: product, description, $99 once, tax code, limit of 20, required email field, promotion codes
-off, deactivation on Sun Jan 31.
+off, and [how the offer ends](january-runbook.md#ending-the-offer).
 
 ## Replacement wording
 
@@ -109,7 +109,7 @@ The rest stays, including "$99, once, plus any sales tax", the 30-day refund and
   offers start Mon Jan 11 as planned.
 - **Wed Jan 20: the last workable day.** Thu and Fri cover the license (including a trip to the auditor's office if the
   Gateway fails), tax and wording; the weekend is slack; the link is ready by Mon Jan 25. That leaves a week for offers
-  and for buyers to answer before the $99 price ends on Sun Jan 31.
+  and for buyers to answer before Mon Feb 1, the goal's date.
 - **Later than Jan 20:** possible in a day if everything works first time, but don't plan on it.
 - **If Managed Payments is approved after you switch:** keep the ordinary link for this offer. It
   [can't be turned on](payment-link-settings.md) for an existing link.

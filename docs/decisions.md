@@ -3,6 +3,21 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Bowerkeep's $99 price ends 14 days after the offer first appears to each organizer, not on Sun Jan 31 for everyone**
+  (Zach, 2027-01-01, "Yes"). 42 of the 117 organizers would have been contacted too late for the old date
+  ([proposal](proposals/2027-01-01-selling-after-january.md), option A).
+  - **Replaced:** point 3 of the 2026-12-23 entry on the first payment, including Zach deactivating the link on Jan 31.
+  - **How:** the app stores the moment the offer first appears on an account's client list, once, and shows that
+    account its own closing date and time. Deleting purchases, or turning the offer off and on, doesn't restart or move
+    the days (free-hand session, 2027-01-02).
+  - **When the link is switched off:** on no fixed date. When Zach ends the offer, a session sets
+    `FOUNDING_OFFER_CLOSING`, which stops it appearing to anyone new. Once `/admin` shows 0 offers open, at most 14 days
+    later, Zach deactivates the link ([runbook](revenue/january-runbook.md#ending-the-offer)). At 20 payments the link
+    still closes by itself.
+  - **Known gap:** Stripe's link doesn't know anyone's 14 days, so a person who kept it can still pay $99 afterwards.
+  - **Unchanged:** the offer still appears from day 7, only to accounts with a real purchase (day 3 was not taken up),
+    and the 20-payment limit. Turning the offer on, the link itself and the privacy wording are still Zach's. What
+    happens if nobody has paid by Feb 1 goes to him about Jan 10.
 - **One session has a free hand to improve the project, up to 50% of the weekly usage** (Zach, 2027-01-01: "full autonomy
   to work on whatever it wants to better the project up to 50% of the weekly usage. Keep spinning up additional
   sessions as long as tokens are available and there are still plenty of prevailing ideas").
@@ -127,8 +142,9 @@ Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 a
      entry below.
   2. **The founding year is offered on day 7, not day 14,** still only to accounts with a real purchase. First offers
      about Jan 11. This replaces call 4 of the 2026-12-19 first-revenue entry. The pass mark keeps its 14 days.
-  3. **The $99 price ends Sun Jan 31.** After that a year costs the list price, $120. The deadline is real: Zach
-     deactivates the link that night, and later accounts don't get $99.
+  3. *Replaced 2027-01-01 (top entry): each organizer now has 14 days.* **The $99 price ends Sun Jan 31.** After that
+     a year costs the list price, $120. The deadline is real: Zach deactivates the link that night, and later accounts
+     don't get $99.
   - **New dates:** Bowerkeep's whole list is read Mon Feb 22 (was Mar 10). Pet sitters start Wed Jan 27 (was Jan 6)
     and are still read Mon Mar 22. The first 30's read (Jan 29), the cleaners' test and Gate 1 don't move
     ([schedule](tests/schedule.md)).

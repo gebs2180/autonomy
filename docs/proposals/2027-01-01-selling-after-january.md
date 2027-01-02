@@ -1,8 +1,10 @@
 # Selling Bowerkeep to the organizers January can't reach
 
-Proposal, 2027-01-01, from the "free hand" session. Nothing here is adopted until Zach decides, and the decision goes in
-[`decisions.md`](../decisions.md). **The cheapest time to decide is before the first offer appears, about Fri Jan 15.**
-Until then nobody has been told a date, so changing it breaks no promise.
+Proposal, 2027-01-01, from the "free hand" session. The text below is as written, before Zach decided.
+
+> **Decided (Zach, 2027-01-01, [`decisions.md`](../decisions.md)):** decision 1 is **yes, option A**: each organizer gets
+> 14 days from when the offer first appears. Decision 2: **the offer still appears on day 7**; day 3 wasn't taken up.
+> Decision 3 is **open** and goes to him about Jan 10.
 
 ## The problem
 

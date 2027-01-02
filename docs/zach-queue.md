@@ -30,11 +30,10 @@ What has a date, soonest first. Everything else below can wait.
 | **Tue Jan 5, evening** | Bowerkeep: log Tuesday's notes, then lay out and schedule the rest of the 30 for Wed Jan 6 | 1 hour | A2 |
 | **Mon Jan 11, evening** | Bowerkeep: lay out and schedule Tue Jan 12's notes, the first after the 30, if the checkpoint allows | 1 hour | A2 |
 | **Fri Jan 8** | Only if Managed Payments stops saying "Ready to use": choose whether to [switch to an ordinary link](revenue/managed-payments-refused.md) | 10 min | D13 |
-| **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it | 10 min | D13 |
+| **Fri Jan 8** | Bowerkeep: approve the new privacy wording. Recording a payment and showing the $99 offer in the app both need it. The line for the offer's 14 days is ready: [draft PR 57](https://github.com/gebs2180/tallybin/pull/57) | 10 min | D13 |
 | **Sun Jan 10** | Bowerkeep: confirm the launch and whether the app shows the offer, make the $99 Payment Link, and update your copy of the code ([runbook](revenue/january-runbook.md#the-steps), steps 8–10) | 30 min | D13 |
 | **Sun Jan 10** | Approve the kit's founding-year messages, and say what happens if nobody has paid by Feb 1 | 15 min | A10, D17 |
 | **Tue Jan 26** | Pet sitters: approve the envelope, with its first note's Christmas line reworded | 20 min | C4 |
-| **Sun Jan 31, night** | Deactivate the $99 Payment Link | 2 min | D13 |
 
 ## A. Sends to buyers
 
