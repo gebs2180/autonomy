@@ -38,7 +38,7 @@ in the [send schedule](schedule.md).
 | Order | All of Bowerkeep's first notes go before any pet-sitter first note (Zach, 2026-12-23). |
 | Follow-ups | Two, in the same thread, only if there's no reply: follow-up 1 three business days after the first note, with the invite link, follow-up 2 five business days after that, the last touch. A form contact gets at most one, by email, if the site publishes an address. Business days, [holidays](schedule.md#holidays) and the rest as in the [template](envelope-template.md#fields). |
 | Stop rules | The template's table (with N1), plus this test's additions below |
-| Window | First notes Tue 2027-01-05 to Wed 2027-01-27, those after the first 30 only with a new yes from Zach; last follow-up 2 by Mon 2027-02-08; the whole list read about Mon 2027-02-22 (14 days after, test plan "When to read the result"). The first 30, which decide the pass mark, are contacted by Wed Jan 6 and read about Tue Feb 2. Zach, 2026-12-23 and 2027-01-01. Day by day: [schedule](schedule.md#combined-daily-sends). |
+| Window | First notes Tue 2027-01-05 to Wed 2027-01-27, those after the first 30 from Tue Jan 12 (Zach, 2027-01-01); last follow-up 2 by Mon 2027-02-08; the whole list read about Mon 2027-02-22 (14 days after, test plan "When to read the result"). The first 30, which decide the pass mark, are contacted by Wed Jan 6 and read about Tue Feb 2. Zach, 2026-12-23 and 2027-01-01. Day by day: [schedule](schedule.md#combined-daily-sends). |
 | Seed test | Before the first batch, once A1's postal address is in the footer (N7, below) |
 | Kill switch | Zach stops sending. There is no sending Worker in O1. |
 | Footer | The CAN-SPAM footer below, under every email |

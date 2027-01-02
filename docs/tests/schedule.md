@@ -14,8 +14,8 @@ wait on it. The daily caps, follow-up gaps, stop rules and pass mark are unchang
 Bowerkeep's first notes are done, and the cleaners' test when the pet-sitter test's are, so at most two tests send first
 notes on the same day (Zach's hours, G9's reasoning).
 
-**Bowerkeep's first notes after the first 30 need a new yes from Zach.** Every date below that depends on them assumes he
-gives it by Mon Jan 11. Without it, Bowerkeep stops at 30.
+**Bowerkeep's first notes after the first 30 go out from Tue Jan 12, from the same mailbox** (Zach, 2027-01-01, "Keep
+going Jan 12"), unless a stop rule or the Mon Jan 11 checkpoint holds them.
 
 ## Windows and read dates
 
@@ -47,7 +47,7 @@ once the first 30 first notes have had follow-up 1, that test's next first notes
 
 | Test | 30th first note | Checkpoint | What waits |
 |---|---|---|---|
-| Bowerkeep | Wed Jan 6 | Mon Jan 11 | The first notes from Tue Jan 12, which also need Zach's new yes |
+| Bowerkeep | Wed Jan 6 | Mon Jan 11 | The first notes from Tue Jan 12 |
 | Pet sitters | Wed Feb 3 | Mon Feb 8 | Its next first notes |
 | Cleaners | Counted per trade | Once a trade's first 30 have had follow-up 1 | That trade's next first notes; the other trade carries on |
 
@@ -69,13 +69,12 @@ around it move a day later:
   suspended than one that builds up. The bounce and reply stops still apply.
 - **Notes that don't fit:** a morning sometimes holds 14 first notes or, rarely, 13. The last one to three then go Thu
   Jan 7, and the first read moves to Wed Feb 3.
-- **If a first-30 note bounces,** the next Bowerkeep note counts in its place. It needs Zach's new yes, because bounced
-  notes count towards the 30 he approved. Sent Tue Jan 12, it moves the first read to Mon Feb 8.
+- **If a first-30 note bounces,** the next Bowerkeep note counts in its place. It goes Tue Jan 12 at the earliest,
+  because bounced notes count towards the 30 that go before then. That moves the first read to Mon Feb 8.
 
 ## Combined daily sends
 
-Every sending day from Tue Jan 5 to the last follow-up, under Zach's choices, with his new yes for Bowerkeep's notes from
-Tue Jan 12. Counted with no replies, bounces or
+Every sending day from Tue Jan 5 to the last follow-up, under Zach's choices. Counted with no replies, bounces or
 stops, so it is the most the mailbox could have to send: every reply, opt-out or bounce removes later follow-ups,
 which leaves room for more first notes and ends each test a little sooner. FN is first notes, FU1 and FU2 are
 follow-ups 1 and 2. No day has more than 15 first notes or 30 sends, and no follow-up waits past its due day, so the

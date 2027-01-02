@@ -3,13 +3,21 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **Bowerkeep keeps sending after the first 30, from the same mailbox, from Tue Jan 12** (Zach, 2027-01-01, "Keep going
+  Jan 12"), without waiting for the first read.
+  - **Gmail's policy risk is accepted** for the rest of the approved organizer list (117). The pet-sitter and cleaner
+    tests still need their own yes.
+  - **How:** `more_than_30_approved` is set to 2027-01-11, the evening Jan 12's notes are laid out. Until then the
+    checker holds at 30, so a bounced note can't be replaced before Jan 12.
+  - **Unchanged:** the caps and every stop. If nobody has replied by the Mon Jan 11 checkpoint, or bounces pass the
+    limit, it still waits for Zach.
 - **All of Bowerkeep's first 30 notes go out at once: up to 15 on Tue Jan 5 and the rest on Wed Jan 6** (Zach,
   2027-01-01, "all 30, be more aggressive with the sending and accept risk").
   - **Replaced:** the five-a-day first sending week (2026-12-28) and the Jan 6 end of his yes (2026-12-24). The evening
     checker now stops at 30 first notes, whatever the date.
   - **Risk accepted:** a new mailbox starting at 15 a day is more likely to land in spam or be suspended by Google.
   - **Unchanged:** 15 first notes and 30 sends a day, Tuesday to Thursday mornings, scheduling by hand, and the bounce,
-    reply and no-reply stops. First notes after the 30 still need a new yes.
+    reply and no-reply stops. First notes after the 30 needed a new yes, given the same day (above).
   - **Effect:** the first read moves from Mon Feb 8 to about Tue Feb 2 ([schedule](tests/schedule.md)).
 - **The ops agent covers Autoshed's apps only** (Zach, 2026-12-30, "Leave Rawmark out for now"). Rawmark runs on a
   different stack and server, and joins only if Zach brings it up again.
