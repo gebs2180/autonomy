@@ -3,6 +3,12 @@
 Newest first. Each entry says who decided and when. **Entries dated 2026-12-15 and earlier are in
 [the archive](archive/decisions-2026-12-04-to-2026-12-15.md)**; they still stand unless an entry here replaces them.
 
+- **One session has a free hand to improve the project, up to 50% of the weekly usage** (Zach, 2027-01-01: "full autonomy
+  to work on whatever it wants to better the project up to 50% of the weekly usage. Keep spinning up additional
+  sessions as long as tokens are available and there are still plenty of prevailing ideas").
+  - **How:** it ranks its ideas in [one file](reviews/2027-01-01-free-hand.md), starts nothing new at 45%, and stops
+    early if what is left isn't worth doing (main session, 2027-01-01).
+  - **Unchanged:** everything that is Zach's alone, the gates, and the hold on new apps, niches and videos.
 - **Bowerkeep keeps sending after the first 30, from the same mailbox, from Tue Jan 12** (Zach, 2027-01-01, "Keep going
   Jan 12"), without waiting for the first read.
   - **Gmail's policy risk is accepted** for the rest of the approved organizer list (117). The pet-sitter and cleaner
