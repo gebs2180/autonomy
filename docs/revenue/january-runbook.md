@@ -22,22 +22,33 @@ against a local database on 2026-12-28. Everything not listed here is the main s
 | 8 | **Sun Jan 10** | **Confirm the launch**, and say whether the offer shows in the app. You approved charging through a link on 2026-12-19 once the terms page was live, and [it is](https://bowerkeep.autoshed.app/terms). That was for Jan 17; you moved the offers up to about Jan 11 on 2026-12-23. | 5 min |
 | 9 | Same sitting | **Make the Payment Link** ([settings](payment-link-settings.md#the-settings)). Open it in a private window, check it, and don't pay. Send the URL to the main session. A session then puts it in the app; merging that change deploys it. | 20 min |
 | 10 | Same sitting | **Get the payment command ready** ([below](#get-the-command-ready)). | 5 min |
-| 11 | Mon Jan 11 to Sun Jan 31, each evening | **Look at the Dashboard's Payments list** for new payments and refunds. Bowerkeep isn't told about either. For each, see [below](#when-someone-pays). | 1 min |
+| 11 | From Mon Jan 11, each evening while the link is live | **Look at the Dashboard's Payments list** for new payments and refunds. Bowerkeep isn't told about either. For each, see [below](#when-someone-pays). | 1 min |
 | 12 | Each Sunday | **Give the main session one line:** payments, refunds, cash in. | 5 min |
-| 13 | **Sun Jan 31, late evening** | **Deactivate the link:** Payment Links, the link's ⋯ menu, Deactivate. Keep the closing message already set. Don't close it early: Stripe describes reopening a link only through its API. The app stops showing the offer by itself at midnight Eastern; the link does not stop by itself. | 2 min |
-| 14 | **Mon Feb 1** | **Check Payments once more**, for one that finished as you closed the link. Stripe says a closed link can't be used to pay, but not what happens to a checkout already open. If there is one, record nothing and refund nothing: tell the main session. | 5 min |
+| 13 | **No date yet: when the main session says no offer is open** | **Deactivate the link** ([how the offer ends](#ending-the-offer)): Payment Links, the link's ⋯ menu, Deactivate. Keep the closing message already set. Don't close it early: organizers may still have days left, and Stripe describes reopening a link only through its API. Nothing to do on Jan 31. | 2 min |
+| 14 | The day after step 13 | **Check Payments once more**, for one that finished as you closed the link. Stripe says a closed link can't be used to pay, but not what happens to a checkout already open. If there is one, record nothing and refund nothing: tell the main session. | 5 min |
 
 Optional, 10 minutes, between steps 4 and 9: the [test-mode dry run](payment-link-settings.md#dry-run-first-optional-10-minutes).
 
 **If step 1 slips**, everything from step 2 slips with it: no route can take money before Stripe is live. Stripe has
-to be live by [Wed Jan 20](managed-payments-refused.md#dates) for the fallback to fit in before the $99 price ends.
+to be live by [Wed Jan 20](managed-payments-refused.md#dates) for the fallback to leave buyers a week before Feb 1.
 
 **The offer reaches organizers through the app.** The client list shows it from day 7 to accounts with a real purchase
 and no founding year. `/admin` counts those accounts but doesn't name them, so an offer by email can only go to people
-who have told you they use it. An account opened after Jan 24 is too late for it.
+who have told you they use it. Each organizer then has 14 days from the first time it appears, and their client list
+shows the exact date and time it closes (Zach, 2027-01-01).
 
 **If the link closes early** (20 payments reached), tell the main session the same day: the app keeps showing the offer
 until a session empties `FOUNDING_OFFER_URL`, and its button opens Stripe's "ended" message.
+
+### Ending the offer
+
+No date is set. To end it without cutting anyone's 14 days short, in this order:
+
+1. You tell the main session to end the offer.
+2. A session sets `FOUNDING_OFFER_CLOSING` to `"true"`. The offer appears to nobody new; anyone who has it keeps their
+   days.
+3. When `/admin` shows 0 for "Founding offers open now", at most 14 days later, the main session tells you.
+4. You do steps 13 and 14, and a session empties `FOUNDING_OFFER_URL`.
 
 ## Get the command ready
 
@@ -101,8 +112,8 @@ Set-Location "$HOME\projects\tallybin"; npm.cmd run purchase:grant -- --env prev
 ```
 
 "No founding year is recorded for that payment" means the payment was never recorded: nothing to undo, though the app
-still offers them the year until Jan 31. "Still paid" means Wrangler's question wasn't answered `y`: run it again.
-Tell the main session either way. The buyer keeps free early access.
+still offers them the year until their 14 days end. "Still paid" means Wrangler's question wasn't answered `y`: run it
+again. Tell the main session either way. The buyer keeps free early access.
 
 ## After January
 
@@ -117,4 +128,4 @@ any of it yet**: the main session schedules the build before the paywall.
 | Dec 31, 2027, if the 12 months haven't started | Money back to anyone who asks |
 | If Bowerkeep stops | 30 days' notice, and a refund of the months not delivered |
 
-From Feb 1 a year costs $120. No link for that exists; you make one once someone wants it.
+After their 14 days, a year costs an organizer $120. No link for that exists; you make one once someone wants it.

@@ -22,6 +22,9 @@ which the lab still can't show. **They are worth doing for that, not for January
 
 ## Why Feb 1 is out of reach
 
+> **Changed 2027-01-01 (Zach):** the $99 price no longer ends Jan 31; each organizer has 14 days from when the offer
+> first appears. The text below is as written.
+
 - The $99 offer goes out on day 7 of an account with a real purchase in it, and ends Jan 31. So the account must be
   opened by Sun Jan 24. New York's first possible slot is about Feb 1, and a talk would be Feb 19 or later.
 - That leaves two visits. The sum for each: gets in × someone opens an account by Jan 24 × enters a real purchase ×
