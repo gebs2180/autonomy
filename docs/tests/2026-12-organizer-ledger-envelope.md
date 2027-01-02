@@ -88,7 +88,7 @@ and iCloud weren't tried ([decisions](../decisions.md)).
 
 If A1 isn't approved in time, the first sends wait, for this test and every other: no note goes without the postal
 address the law requires, and no batch goes before its seed test. The deadline and the dates for a later start are in the
-[schedule](schedule.md#if-the-start-is-later).
+[schedule](schedule.md#windows-and-read-dates).
 
 ## Footer (CAN-SPAM)
 

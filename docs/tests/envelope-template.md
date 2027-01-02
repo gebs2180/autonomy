@@ -129,7 +129,7 @@ stop rules it can read from the log. Reading the digest, checking the openers an
    test's real first note (merge fields filled with a made-up business) to the four seed mailboxes, as in the
    [setup checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10, and record the folders.
    Any spam folder, or an SPF, DKIM or DMARC fail, and no batch goes. Without A1 no note goes at all: if A1 is
-   late, the first sends wait ([dates](schedule.md#if-the-start-is-later)).
+   late, the first sends wait ([dates](schedule.md#windows-and-read-dates)).
 1. Check today's sends, for every test, against the mailbox cap, the send slot and the window: follow-ups due go
    first, then first notes up to what's left.
 2. Check the batch's addresses against the suppression list (command in

@@ -136,7 +136,7 @@ tracked in [Zach's queue](../zach-queue.md).
    2026-12-21): this test's real first note to the four seed mailboxes
    ([checklist](outreach-o1-setup-checklist.md#10-seed-test-four-mailboxes), step 10) before the first batch; any
    spam folder or authentication fail, and no batch goes. Bowerkeep's 30 go first, so if A1 is late
-   this test's start moves too ([dates](schedule.md#if-the-start-is-later)).
+   this test's start moves too ([dates](schedule.md#windows-and-read-dates)).
 2. **App name and the page or demo:** live, page-checked ([page-check.md](page-check.md)) and matching the notes.
 
 ## Draft log
